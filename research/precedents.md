@@ -6,6 +6,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 
 - Rate the path a normal user uses to secure funds on the chain's base layer. Consensus, validator, and bridge signatures are out of scope.
 - The site rates blockchains, not tokens. When a token's project runs its own live chain, rate that chain (for example, OKB is rated as X Layer). Leave out tokens with no live chain of their own. `research/excluded.md` lists them.
+- A stablecoin issuer's own chain gets a row, with the stablecoin's ticker when the chain uses it for fees. Arc, which uses USDC, is the example. The stablecoin itself stays excluded.
 
 ## Level
 

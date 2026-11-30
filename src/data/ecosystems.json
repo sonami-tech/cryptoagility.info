@@ -5053,5 +5053,90 @@
       }
     ],
     "ratingNotes": "Access requires identity checks."
+  },
+  {
+    "name": "Arc",
+    "ticker": "USDC",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Native transactions use secp256k1 ECDSA. Contracts can also call built-in P-256 and SLH-DSA verifiers.",
+    "pqSchemes": "Contracts can check SLH-DSA-SHA2-128s on mainnet. Native post-quantum signing is planned, likely through EIP-8141.",
+    "pqShort": "Native post-quantum signing is planned.",
+    "mechanism": "A hard fork must add new native signing rules.",
+    "contractWorkaround": "Contracts can use the built-in SLH-DSA check at 230,000 gas. A Solidity version of the same check costs about 2 million gas.",
+    "summary": "Arc has one native signature scheme. It plans native post-quantum signing but has not built it yet.",
+    "keyMilestones": [
+      {
+        "date": "2026-05-30",
+        "event": "Circle published its post-quantum roadmap for Arc."
+      },
+      {
+        "date": "2026-09-16",
+        "event": "Arc mainnet opened with a built-in SLH-DSA verifier."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Circle confirms the public mainnet launch and USDC fees.",
+        "url": "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+        "date": "2026-09-16"
+      },
+      {
+        "title": "Arc's wallet guide names secp256k1 for transaction signing.",
+        "url": "https://docs.arc.io/integrate/wallets.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Arc roadmap separates live contract checks from future native signing.",
+        "url": "https://docs.arc.io/arc/concepts/post-quantum-security",
+        "date": "unknown"
+      },
+      {
+        "title": "Circle's whitepaper explains the ECDSA-only native path and the options for smart accounts.",
+        "url": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/quantum_paper.pdf",
+        "date": "2026-05-30"
+      },
+      {
+        "title": "Circle announced the whitepaper and its phased roadmap.",
+        "url": "https://community.arc.io/public/blogs/circles-post-quantum-security-roadmap-securing-blockchains-smart-contracts-and-digital-assets-for-the-quantum-era-2026-05-30",
+        "date": "2026-05-30"
+      },
+      {
+        "title": "Arc's compatibility guide confirms support for EIP-7702 delegation.",
+        "url": "https://docs.arc.io/arc/references/evm-differences.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The frame transaction draft specifies how accounts can use their own verification rules.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8141",
+        "date": "2026-01-29"
+      },
+      {
+        "title": "Arc's node code lists P-256 and SLH-DSA as EVM precompiles.",
+        "url": "https://raw.githubusercontent.com/circlefin/arc-node/v0.8.6/crates/precompiles/src/precompile_provider.rs",
+        "date": "2026-11-18"
+      },
+      {
+        "title": "The verifier interface specifies the signature type and gas cost.",
+        "url": "https://raw.githubusercontent.com/circlefin/arc-node/v0.8.6/contracts/src/pq/IPQ.sol",
+        "date": "2026-11-18"
+      },
+      {
+        "title": "The vault developers document how a signature releases USDC.",
+        "url": "https://raw.githubusercontent.com/thesithunyein/olinea/64fe3020e6d77a2b3725786d4b267b57fe1e7a66/README.md",
+        "date": "2026-10-14"
+      },
+      {
+        "title": "The Arc explorer records the gas used by a mainnet vault withdrawal.",
+        "url": "https://explorer.arc.io/api/v2/transactions/0x4f637edd2c27f0b2988e0c2cf62f833b215623a23cd624c7e7fa9b63e8320c43",
+        "date": "2026-10-10"
+      },
+      {
+        "title": "The Solidity benchmark measures the cost of checking the same signature without Arc's verifier.",
+        "url": "https://raw.githubusercontent.com/skalenetwork/slhdsa-solidity/44e2c6bb370cae8dd5a41e8ecc3ea97dc982ba4f/README.md",
+        "date": "2026-10-08"
+      }
+    ],
+    "ratingNotes": "The live SLH-DSA verifier is the case for higher progress, but it serves contracts only."
   }
 ]

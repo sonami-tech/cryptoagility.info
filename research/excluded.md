@@ -39,7 +39,7 @@ Top-100 assets that the site does not rate, because they have no live chain of t
 | TrueUSD | TUSD | TUSD is a stablecoin on Ethereum, TRON, and other existing chains. | [Source](https://tusd.io) |
 | United Stables | U | U is a stablecoin on existing chains such as BNB Chain and Ethereum, not on a chain of its own. | [Source](https://u.tech) |
 | UNUS SED LEO | LEO | LEO is a Bitfinex utility token on Ethereum and Vaulta with no chain of its own. | [Source](https://support.bitfinex.com/hc/en-us/articles/360023617554-Unus-Sed-LEO-Token-Conversion) |
-| USDC | USDC | USDC is a stablecoin on many chains. Circle also runs Arc, a separate chain that uses USDC for fees. Arc is not rated yet. | [Source](https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet) |
+| USDC | USDC | USDC is a stablecoin on many chains. Its issuer's own chain, Arc, is rated under the ticker USDC. | [Source](https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet) |
 | USDD | USDD | USDD is a stablecoin on TRON and other chains, and TRON's native token is TRX. | [Source](https://docs.usdd.io/introduction/core-features) |
 | Venice Token | VVV | VVV is a token on Base and Solana, not the native token of a Venice blockchain. | [Source](https://docs.venice.ai/overview/vvv-diem) |
 | World Liberty Financial | WLFI | WLFI is a governance token on existing chains, including Ethereum, BNB Smart Chain, and Solana. | [Source](https://docs.worldlibertyfinancial.com/wlfi-token/contract-addresses.md) |
