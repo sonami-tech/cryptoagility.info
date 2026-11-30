@@ -1,0 +1,2498 @@
+[
+  {
+    "name": "Ethereum",
+    "ticker": "ETH",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary accounts use secp256k1 ECDSA. Smart accounts choose their own verifier and can use the classical P-256 precompile added by EIP-7951.",
+    "pqSchemes": "Cointrol demonstrated a Keccak-based Falcon-1024 variant on mainnet. PQ1 deployed its SPHINCS+C10 wallet contracts and created an account on mainnet. Daisugi tests leanSPHINCS user signatures on a public development network. Draft EIPs 7619 and 8052 propose Falcon-512 verification, EIP-8051 proposes ML-DSA-44 and an EVM variant, and EIP-8355 proposes ML-DSA-44, ML-DSA-65, and ML-DSA-87 precompiles. Draft EIP-8164 proposes native ML-DSA-44 key replacement.",
+    "pqShort": "SPHINCS+ and Falcon wallets are on mainnet as experiments.",
+    "mechanism": "Anyone can deploy a fresh ERC-4337 smart account whose contract alone decides how to spend its funds. The protocol still authenticates ordinary transactions with secp256k1, including the key that can replace or revoke an EIP-7702 delegation.",
+    "summary": "Ethereum lets a fresh smart wallet use a new signature scheme without a network upgrade. A Falcon variant authorized a mainnet transfer at about 10.72 million gas for the full transaction, while PQ1 has a leaner verifier and early on-chain use. Native programmable transactions are planned for Hegotá, and the Foundation favors hash-based signatures for user migration.",
+    "keyMilestones": [
+      {
+        "date": "2021-09-29",
+        "event": "ERC-4337 was proposed as an account abstraction standard that needs no consensus change."
+      },
+      {
+        "date": "2023-06-22",
+        "event": "RIP-7212 proposed a classical P-256 verifier for rollups."
+      },
+      {
+        "date": "2024-05-01",
+        "event": "EIP-7701 proposed native account abstraction and was later withdrawn in favor of EIP-8141."
+      },
+      {
+        "date": "2025-05-07",
+        "event": "Pectra activated EIP-7702 code delegation on mainnet."
+      },
+      {
+        "date": "2025-10-03",
+        "event": "The Cointrol Falcon variant transfer succeeded through EntryPoint v0.8 on mainnet."
+      },
+      {
+        "date": "2025-12-03",
+        "event": "Fusaka activated EIP-7951, which keeps the RIP-7212 interface and fixes verification edge cases."
+      },
+      {
+        "date": "2026-01-29",
+        "event": "EIP-8141 proposed frame transactions that run account-defined validation in the protocol."
+      },
+      {
+        "date": "2026-10-21",
+        "event": "PQ1 deployed the current verifier, implementation, and factory, which superseded the May deployment."
+      },
+      {
+        "date": "2026-10-30",
+        "event": "An EntryPoint bundle created a PQ1 wallet and passed signature validation; its user operation reports failed execution."
+      },
+      {
+        "date": "2026-11-18",
+        "event": "The public Daisugi development network launched with frames, leanSPHINCS test accounts, and work on EIP-8288 aggregation."
+      },
+      {
+        "date": "2026-11-23",
+        "event": "The Ethereum Foundation backed hash-based migration and described 2029 as an internal deadline, with December 2028 as a more ambitious target."
+      }
+    ],
+    "sources": [
+      {
+        "title": "ERC-4337 defines account abstraction using an alternative mempool.",
+        "url": "https://eips.ethereum.org/EIPS/eip-4337",
+        "date": "2021-09-29"
+      },
+      {
+        "title": "RIP-7212 defines a precompile for secp256r1 verification.",
+        "url": "https://github.com/ethereum/RIPs/blob/master/RIPS/rip-7212.md",
+        "date": "2023-06-22"
+      },
+      {
+        "title": "The Ethereum Foundation announces Pectra mainnet activation.",
+        "url": "https://blog.ethereum.org/2025/04/23/pectra-mainnet",
+        "date": "2025-04-23"
+      },
+      {
+        "title": "The Ethereum Foundation announces Fusaka mainnet activation.",
+        "url": "https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement",
+        "date": "2025-11-06"
+      },
+      {
+        "title": "EIP-7701 proposed native account abstraction.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7701",
+        "date": "2024-05-01"
+      },
+      {
+        "title": "EIP-8141 proposes frame transactions.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8141",
+        "date": "2026-01-29"
+      },
+      {
+        "title": "Ethereum lists frame transactions in the Hegotá plan.",
+        "url": "https://ethereum.org/roadmap/hegota/",
+        "date": "unknown"
+      },
+      {
+        "title": "EIP-7619 proposes generic Falcon-512 verification.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7619",
+        "date": "2023-07-03"
+      },
+      {
+        "title": "EIP-8052 proposes Falcon-512 precompiles.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8052",
+        "date": "2025-10-17"
+      },
+      {
+        "title": "EIP-8051 proposes ML-DSA-44 precompiles.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8051",
+        "date": "2025-10-15"
+      },
+      {
+        "title": "EIP-8355 proposes precompiles for three ML-DSA parameter sets.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8355",
+        "date": "2026-07-30"
+      },
+      {
+        "title": "EIP-8164 proposes native key delegation for ordinary accounts.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8164",
+        "date": "2026-02-17"
+      },
+      {
+        "title": "Cointrol documents its QuantumAccount demonstration and verifier variants.",
+        "url": "https://github.com/Cointrol-Limited/QuantumAccount",
+        "date": "unknown"
+      },
+      {
+        "title": "Cointrol identifies the mainnet variant in the Ethereum Research discussion.",
+        "url": "https://ethresear.ch/t/the-road-to-post-quantum-ethereum-transaction-is-paved-with-account-abstraction-aa/21783",
+        "date": "2025-02-18"
+      },
+      {
+        "title": "The Falcon demo receipt records a successful user operation.",
+        "url": "https://eth.blockscout.com/tx/0x22d89bb12e9f50b1c8b890733b5eda50f1be2ebcd8e4c598ba5bdbea73cbd520",
+        "date": "2025-10-03"
+      },
+      {
+        "title": "PQ1 documents its signature-only owners and fixed implementation.",
+        "url": "https://github.com/EthereumPhone/PQ1/tree/master/contracts/smart-wallet",
+        "date": "unknown"
+      },
+      {
+        "title": "The PQ1 deployment manifest lists the current Ethereum contracts.",
+        "url": "https://raw.githubusercontent.com/EthereumPhone/PQ1/master/contracts/smart-wallet/deployments/eth-mainnet.json",
+        "date": "unknown"
+      },
+      {
+        "title": "The PQ1 account creation receipt distinguishes validation from execution.",
+        "url": "https://eth.blockscout.com/tx/0x14404dc18b8ae666341bb9981a0dcecb66dea06405498dd077d4f54bd68c5e42?tab=logs",
+        "date": "2026-10-30"
+      },
+      {
+        "title": "Project Eleven describes the Daisugi development network and NiceTry test wallet.",
+        "url": "https://research.projecteleven.com/articles/contributing-to-daisugi-post-quantum-devnet",
+        "date": "2026-11-24"
+      },
+      {
+        "title": "The Ethereum Foundation sets out its post-quantum priorities.",
+        "url": "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "date": "2026-11-23"
+      },
+      {
+        "title": "The Ethereum roadmap tracks quantum resistance for accounts and the protocol.",
+        "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "Level 1 counts control of funds held by a fresh contract. PQ1 uses post-quantum keys for bootstrap and spending and has no classical recovery or upgrade key in its published design; its deployer and bundler submit transactions without controlling the wallet. The Falcon demo shows inclusion at high gas cost and uses a variant rather than a standard FN-DSA verifier. The current PQ1 contracts and account creation are verified, but a successful spend from that account and a completed external audit were not verified. A rating limited to ordinary accounts would be lower: EIP-7702 retains the old key, and native frames and key replacement still need a fork. The Foundation's validator signature work is separate from account spending."
+  },
+  {
+    "name": "BNB Smart Chain",
+    "ticker": "BNB",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary accounts use secp256k1 ECDSA. Smart accounts can choose a verifier, including a classical P-256 precompile.",
+    "pqSchemes": "BNB Chain tested ML-DSA-44 for native transactions in a proof of concept. A community draft proposes a Falcon-512 precompile and optional Falcon-1024 support. QuantumVault lists a live hybrid WOTS+ and ECDSA factory.",
+    "pqShort": "ML-DSA-44 is in a proof of concept.",
+    "mechanism": "A fresh ERC-4337 account can enforce its own spend rule, and mainnet bundler service exists. Pascal added EIP-7702 delegation for existing accounts, which retain their original ECDSA key.",
+    "summary": "BNB Smart Chain supports new signature checks in fresh smart wallets without a network upgrade. Its native ML-DSA-44 work remains a prototype, and the published WOTS+ vault still requires an ECDSA signature.",
+    "keyMilestones": [
+      {
+        "date": "2024-06-20",
+        "event": "Haber added the BEP-381 P-256 precompile on mainnet."
+      },
+      {
+        "date": "2025-03-20",
+        "event": "Pascal activated BEP-441 for EIP-7702 code delegation."
+      },
+      {
+        "date": "2025-05-19",
+        "event": "A community pull request proposed Falcon verification and separate governance uses."
+      },
+      {
+        "date": "2026-04-28",
+        "event": "Mendel enabled BEP-659 to align P-256 verification with EIP-7951."
+      },
+      {
+        "date": "2026-05-14",
+        "event": "BNB Chain published ML-DSA-44 transaction benchmarks and a separate validator vote aggregation prototype."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BNB Chain documents the Haber upgrade.",
+        "url": "https://docs.bnbchain.org/announce/haber-bsc/",
+        "date": "unknown"
+      },
+      {
+        "title": "BNB Chain documents the Pascal upgrade.",
+        "url": "https://docs.bnbchain.org/announce/pascal-bsc/",
+        "date": "2025-04-17"
+      },
+      {
+        "title": "BNB Chain documents the Mendel upgrade.",
+        "url": "https://docs.bnbchain.org/announce/mendel-bsc/",
+        "date": "2026-04-28"
+      },
+      {
+        "title": "BEP-659 specifies the EIP-7951 P-256 precompile.",
+        "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-659.md",
+        "date": "2026-01-20"
+      },
+      {
+        "title": "The Falcon precompile proposal is a community draft.",
+        "url": "https://github.com/bnb-chain/BEPs/pull/575",
+        "date": "2025-05-19"
+      },
+      {
+        "title": "BNB Chain reports on post-quantum migration experiments.",
+        "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+        "date": "2026-05-14"
+      },
+      {
+        "title": "Candide lists its mainnet ERC-4337 service networks.",
+        "url": "https://docs.candide.dev/wallet/api/supported-networks/",
+        "date": "unknown"
+      },
+      {
+        "title": "QuantumVault lists its factory and documents both required factors.",
+        "url": "https://github.com/qvltmy/quantum-vault",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Level 1 applies to a fresh wallet with a custom verifier and no classical owner, recovery, or upgrade path. The hybrid factory establishes contract-level use of WOTS+, and withdrawals require a legacy signature. No mainnet spend controlled solely by a post-quantum scheme or comparable wallet gas result was verified. The strongest case for a lower rating is that ordinary transactions and EIP-7702 delegation remain rooted in ECDSA; enabling a native replacement requires a protocol change."
+  },
+  {
+    "name": "Avalanche C-Chain",
+    "ticker": "AVAX",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary C-Chain accounts use secp256k1 ECDSA. Contracts can choose their own verifiers and can call the classical P-256 precompile from ACP-204.",
+    "pqSchemes": "A community idea suggested Falcon and ML-DSA precompiles. The associated submission closed unmerged, and no C-Chain mainnet post-quantum wallet or precompile was verified.",
+    "pqShort": "No PQ wallet is verified yet.",
+    "mechanism": "A fresh ERC-4337 wallet can hold AVAX and enforce a verifier in its own code, with bundle submission available on mainnet. ACP-209 proposes EIP-7702-style delegation and still needs implementation and activation.",
+    "summary": "The C-Chain has live programmable wallets and an efficient precompile for classical passkeys. Sole post-quantum authorization is possible in a fresh wallet by design, but evidence of a mainnet spend and its gas cost is missing.",
+    "keyMilestones": [
+      {
+        "date": "2025-06-13",
+        "event": "ACP-209 proposed an Avalanche version of EIP-7702 code delegation."
+      },
+      {
+        "date": "2025-11-19",
+        "event": "Granite activated ACP-204 for classical P-256 verification."
+      },
+      {
+        "date": "2026-02-24",
+        "event": "The Avalanche Foundation closed the community post-quantum submission without merging it."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The AvalancheGo Granite release schedules mainnet activation.",
+        "url": "https://github.com/ava-labs/avalanchego/releases/tag/v1.14.0",
+        "date": "2025-11-05"
+      },
+      {
+        "title": "ACP-204 specifies the active P-256 precompile.",
+        "url": "https://docs.avax.network/docs/acps/204-precompile-secp256r1",
+        "date": "unknown"
+      },
+      {
+        "title": "ACP-209 proposes EIP-7702-style account abstraction.",
+        "url": "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/209-eip7702-style-account-abstraction/README.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The ACP-209 pull request records the proposal date.",
+        "url": "https://github.com/avalanche-foundation/ACPs/pull/209",
+        "date": "2025-06-13"
+      },
+      {
+        "title": "The community post-quantum submission closed without becoming an ACP.",
+        "url": "https://github.com/avalanche-foundation/ACPs/pull/278",
+        "date": "2026-02-21"
+      },
+      {
+        "title": "Candide lists ERC-4337 service for C-Chain mainnet.",
+        "url": "https://docs.candide.dev/wallet/api/supported-networks/",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The C-Chain rating counts fresh smart accounts that omit classical owners and administrators. It excludes custom Avalanche L1s and their test deployments. The strongest objection is that the evidence establishes a general deployment path and classical passkeys, while practical post-quantum gas use and a mainnet post-quantum spend remain unverified. A rule limited to ordinary C-Chain accounts would rate it lower."
+  },
+  {
+    "name": "TRON",
+    "ticker": "TRX",
+    "level": 2,
+    "state": "In Development",
+    "currentSchemes": "Native mainnet accounts use secp256k1 ECDSA and can set weighted owner and active permissions. The TVM supports classical P-256 verification through TIP-7951 under the Osaka flag.",
+    "pqSchemes": "Falcon-512 is enabled for native authorization on Nile testnet. ML-DSA-44 is implemented in Nile releases behind a separate inactive flag. Mainnet chain parameters show neither scheme enabled.",
+    "pqShort": "Falcon-512 is on testnet.",
+    "mechanism": "Draft TIP-899 adds schemes to native permission checks, with a separate committee vote for each scheme after compatible node software is available. Once enabled, users can replace all owner and active signing keys, or use a mix of schemes in their existing permissions.",
+    "summary": "TRON has tested a way for users to replace their spending keys without changing their account address. Falcon works on Nile, while native mainnet spending still uses classical keys. Larger signatures increase bandwidth use and fees; Nile proves testnet feasibility, while mainnet performance remains unverified.",
+    "keyMilestones": [
+      {
+        "date": "2026-06-30",
+        "event": "The Nile PQ1 release shipped both signature implementations and separate activation gates."
+      },
+      {
+        "date": "2026-07-01",
+        "event": "The TIP-899 draft was posted for review and described native permission changes and separate block signing support."
+      },
+      {
+        "date": "2026-07-15",
+        "event": "The Pyrrho mainnet release included the classical TIP-7951 P-256 verifier for TVM contracts."
+      },
+      {
+        "date": "2026-11-29",
+        "event": "The reviewed Nile parameters showed Falcon enabled and ML-DSA inactive; neither post-quantum flag appeared in the reviewed mainnet parameters."
+      }
+    ],
+    "sources": [
+      {
+        "title": "TRON documents owner, active, and witness permissions.",
+        "url": "https://developers.tron.network/docs/multi-signature",
+        "date": "unknown"
+      },
+      {
+        "title": "TIP-899 proposes native post-quantum signature support.",
+        "url": "https://github.com/tronprotocol/tips/issues/899",
+        "date": "2026-07-01"
+      },
+      {
+        "title": "Nile release notes describe the two post-quantum scheme implementations.",
+        "url": "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.2-PQ1-build1",
+        "date": "2026-06-30"
+      },
+      {
+        "title": "The Pyrrho release includes the TVM P-256 precompile.",
+        "url": "https://github.com/tronprotocol/java-tron/releases/tag/GreatVoyage-v4.8.2",
+        "date": "2026-07-15"
+      },
+      {
+        "title": "TRON DAO reports end-to-end post-quantum support on Nile.",
+        "url": "https://trondao.org/announcements/tron-dao-discusses-compliance-quantum-readiness-and-law-enforcement-dialogue-at-interpol-ntf",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "TronGrid exposes the live mainnet chain parameters.",
+        "url": "https://api.trongrid.io/wallet/getchainparameters",
+        "date": "unknown"
+      },
+      {
+        "title": "TronGrid exposes the live Nile chain parameters.",
+        "url": "https://nile.trongrid.io/wallet/getchainparameters",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "Level 2 describes the tested native multi-scheme design: governance enables a scheme and users then choose it. A converted account must replace every classical owner and active path to give post-quantum keys sole spending control. The strongest lower rating is Level 3, since the mainnet framework still needs activation; the In Development state captures this gap. A fresh TVM vault could offer a permissionless route, but a gas-feasible mainnet post-quantum-only wallet was not verified. Witness and network keys are separate from user spending."
+  },
+  {
+    "name": "Polygon PoS",
+    "ticker": "POL",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary accounts use secp256k1 ECDSA. Smart accounts use programmable validation and can use the classical P-256 verifier introduced by RIP-7212.",
+    "pqSchemes": "QuantumVault lists a mainnet factory that requires WOTS+ and ECDSA. A Bor implementation proposal contains ML-DSA-65 and SLH-DSA-SHA2-128s verifiers with no fork activation. ZK-ACE lists earlier Polygon contracts for hash-based proof authorization, but its fixed live tests cite other chains.",
+    "pqShort": "A hybrid WOTS+ wallet is live.",
+    "mechanism": "ERC-4337 allows a fresh funded contract account to choose its own signature checks without a fork. EIP-7702 adds programmable behavior to an existing account while retaining its secp256k1 authority.",
+    "summary": "Polygon PoS has smart accounts and classical passkey verification on mainnet. Its post-quantum precompile work is still in development, and the public evidence does not establish a current mainnet spend controlled solely by post-quantum cryptography.",
+    "keyMilestones": [
+      {
+        "date": "2024-03-20",
+        "event": "Napoli activated the PIP-27 implementation of RIP-7212 for P-256 verification."
+      },
+      {
+        "date": "2025-07-01",
+        "event": "Bhilai activated EIP-7702 through the PIP-61 set of Pectra changes."
+      },
+      {
+        "date": "2026-10-26",
+        "event": "A Bor pull request proposed ML-DSA-65 and SLH-DSA-SHA2-128s precompile code with provisional gas prices and no activation."
+      }
+    ],
+    "sources": [
+      {
+        "title": "PIP-27 specifies the P-256 precompile.",
+        "url": "https://forum.polygon.technology/t/pip-27-precompiled-for-secp256r1-curve-support/13049",
+        "date": "2023-10-12"
+      },
+      {
+        "title": "Polygon's Erigon release records the Napoli activation schedule.",
+        "url": "https://forum.polygon.technology/t/erigon-v2-58-2-release/13640",
+        "date": "unknown"
+      },
+      {
+        "title": "Polygon announces Bhilai and its EIP-7702 support.",
+        "url": "https://polygon.technology/blog/first-milestone-to-gigagas-1000-tps-with-bhilai-hardfork",
+        "date": "2025-07-01"
+      },
+      {
+        "title": "Polygon documents ERC-4337 smart accounts.",
+        "url": "https://docs.polygon.technology/pos/concepts/transactions/eip-4337",
+        "date": "unknown"
+      },
+      {
+        "title": "The Bor pull request implements two inactive post-quantum precompiles.",
+        "url": "https://github.com/0xPolygon/bor/pull/2516",
+        "date": "2026-10-26"
+      },
+      {
+        "title": "QuantumVault documents its hybrid authorization and Polygon factory.",
+        "url": "https://github.com/qvltmy/quantum-vault",
+        "date": "unknown"
+      },
+      {
+        "title": "ZK-ACE lists earlier deployments and distinguishes the fixed live tests.",
+        "url": "https://zkace.io/",
+        "date": "unknown"
+      },
+      {
+        "title": "The ZK-ACE repository lists earlier Polygon contracts.",
+        "url": "https://github.com/zkace/quantum-resistance",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Level 1 covers fresh ERC-4337 wallets that install a verifier with no classical owner, recovery, or upgrade key. The Bor benchmarks are provisional and do not establish mainnet gas costs. The strongest lower-rating argument is that ordinary accounts retain ECDSA, the demonstrated WOTS+ design requires it, and a network precompile needs a fork."
+  },
+  {
+    "name": "Arbitrum One",
+    "ticker": "ARB",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary accounts use secp256k1 ECDSA. Contract accounts can use custom validation or classical P-256 via EIP-7951.",
+    "pqSchemes": "An ML-DSA-65 Stylus wallet prototype ran on a local development node. QuantumVault lists a mainnet hybrid WOTS+ and ECDSA factory. ZK-ACE reports a fixed mainnet test using a hash-based STARK proof as the spend credential.",
+    "pqShort": "Hash-based proof tests are on mainnet.",
+    "mechanism": "Anyone can deploy an ERC-4337 account with a new EVM verifier and no legacy owner key. Stylus offers a second execution environment for verifier code, subject to the current pause on new or expired program activations.",
+    "summary": "Arbitrum users can secure a fresh smart account with a custom verifier. The ZK-ACE team reports a mainnet proof-authorized operation at about 12.50 million gas. The cheaper ML-DSA-65 signature demo used about 751,000 gas for a full user operation on a local node, so its production cost remains unverified.",
+    "keyMilestones": [
+      {
+        "date": "2024-09-03",
+        "event": "ArbOS 31 introduced Stylus and RIP-7212 P-256 verification."
+      },
+      {
+        "date": "2025-06-17",
+        "event": "Callisto activated EIP-7702 delegation."
+      },
+      {
+        "date": "2026-01-08",
+        "event": "Dia updated P-256 verification to EIP-7951."
+      },
+      {
+        "date": "2026-02-15",
+        "event": "The ML-DSA-65 prototype measured about 374,000 gas for verification on a local Nitro node."
+      },
+      {
+        "date": "2026-05-15",
+        "event": "ZK-ACE reports testing an updated proof-only smart account on mainnet."
+      },
+      {
+        "date": "2026-10-02",
+        "event": "The Security Council paused new and expired Stylus activations while leaving active programs and EVM contracts available."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Arbitrum Foundation records network upgrade dates.",
+        "url": "https://docs.arbitrum.foundation/network-upgrades",
+        "date": "unknown"
+      },
+      {
+        "title": "ArbOS 40 documents the Callisto changes.",
+        "url": "https://docs.arbitrum.io/run-arbitrum-node/arbos-releases/arbos40",
+        "date": "unknown"
+      },
+      {
+        "title": "ArbOS 51 documents the Dia changes.",
+        "url": "https://docs.arbitrum.io/run-arbitrum-node/arbos-releases/arbos51",
+        "date": "unknown"
+      },
+      {
+        "title": "Arbitrum documents the Stylus activation pause.",
+        "url": "https://docs.arbitrum.io/notices/stylus-activation-pause-notice",
+        "date": "unknown"
+      },
+      {
+        "title": "The Stylus wallet project reports local ML-DSA-65 benchmarks and limits.",
+        "url": "https://github.com/multivmlabs/pq-smart-wallet",
+        "date": "unknown"
+      },
+      {
+        "title": "ZK-ACE reports its fixed mainnet proof deployments and measurements.",
+        "url": "https://zkace.io/",
+        "date": "unknown"
+      },
+      {
+        "title": "QuantumVault documents its hybrid authorization and Arbitrum factory.",
+        "url": "https://github.com/qvltmy/quantum-vault",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The hash-only ZK-ACE design binds the proof to the operation and uses proof-based rotation and recovery; this tests a spend rule without an ECDSA owner. The proof is a different credential from a post-quantum signature, and the fixed implementation is explicitly pre-audit. The strongest objection is that the signature-only example is local, new Stylus activations are paused, and ordinary EIP-7702 accounts keep a classical override. Level 1 rests on the live EVM route, which remains available."
+  },
+  {
+    "name": "Optimism",
+    "ticker": "OP",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary OP Mainnet accounts use secp256k1 ECDSA. Smart accounts choose their verifiers and can use classical P-256 for passkeys.",
+    "pqSchemes": "ZK-ACE tested hash-only STARK authorization on OP Mainnet. OP Labs has proposed a transition to post-quantum smart accounts but has yet to select a signature scheme.",
+    "pqShort": "Hash-based proof tests are on mainnet.",
+    "mechanism": "ERC-4337 lets a fresh contract wallet enforce a new verifier without a fork. Replacing classical authorization for existing ordinary accounts under the OP Labs roadmap requires governance and a coordinated protocol upgrade.",
+    "summary": "A proof-authorized smart account operation ran on OP Mainnet at about 11.04 million gas. OP Labs separately proposed deprecating ECDSA-based ordinary accounts by January 2036, subject to governance approval. The current EIP-7702 feature leaves the existing ECDSA key in control of delegation.",
+    "keyMilestones": [
+      {
+        "date": "2024-07-10",
+        "event": "Fjord activated RIP-7212 for P-256 verification."
+      },
+      {
+        "date": "2025-05-09",
+        "event": "Isthmus activated EIP-7702 on OP Mainnet."
+      },
+      {
+        "date": "2026-01-14",
+        "event": "OP Labs published its proposed post-quantum migration and January 2036 ECDSA deprecation target."
+      },
+      {
+        "date": "2026-05-15",
+        "event": "A fixed ZK-ACE smart account completed a proof-backed user operation on OP Mainnet."
+      },
+      {
+        "date": "2026-07-08",
+        "event": "Karst aligned the P-256 verification gas charge with EIP-7951."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Fjord upgrade documentation lists P-256 activation.",
+        "url": "https://docs.optimism.io/op-stack/protocol/hardforks/fjord",
+        "date": "unknown"
+      },
+      {
+        "title": "Optimism announces EIP-7702 in the Isthmus upgrade.",
+        "url": "https://optimism.io/blog/optimism-brings-ethereum-s-pectra-upgrade-to-the-superchain",
+        "date": "2025-05-09"
+      },
+      {
+        "title": "OP Labs proposes a post-quantum roadmap for OP Stack chains.",
+        "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+        "date": "2026-01-14"
+      },
+      {
+        "title": "The Karst documentation lists the Osaka changes for OP Mainnet.",
+        "url": "https://docs.optimism.io/op-stack/protocol/hardforks/karst",
+        "date": "unknown"
+      },
+      {
+        "title": "ZK-ACE documents fixed proof-only wallet tests on OP Mainnet.",
+        "url": "https://zkace.io/",
+        "date": "unknown"
+      },
+      {
+        "title": "The OP Mainnet explorer records the proof-backed bundle and gas use.",
+        "url": "https://optimism.blockscout.com/tx/0x17c9a4e62f8ffd0231651814bc7440572a1ad460ea0723fe64ed4b1f63b666f4",
+        "date": "2026-05-15"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "Level 1 covers fresh accounts with no classical spend, upgrade, or recovery key. ZK-ACE reports proof-based rotation and recovery; its proof path is pre-audit and does not demonstrate a post-quantum signature scheme. The strongest lower-rating argument is that ordinary accounts retain ECDSA and their proposed migration resembles Level 3 until a fork changes the rules. The roadmap treats sequencer and batch submitter keys separately."
+  },
+  {
+    "name": "Base",
+    "ticker": "ETH",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ordinary accounts use secp256k1 ECDSA. Smart accounts use programmable verification, including classical P-256 for passkeys.",
+    "pqSchemes": "PQ1 deployed its SPHINCS+C10 smart wallet factory, implementation, and verifier on mainnet. ZK-ACE reports a fixed hash-only proof test on mainnet. QuantumVault lists a mainnet factory that requires both WOTS+ and ECDSA.",
+    "pqShort": "SPHINCS+ wallet contracts are on mainnet.",
+    "mechanism": "Fresh ERC-4337 accounts can use new signature verifiers with no protocol change. EIP-7702 delegation retains the original key, and the planned Everest transaction type initially accepts only secp256k1 authentication.",
+    "summary": "Base has mainnet infrastructure for a wallet that uses only post-quantum signatures. Its October PQ1 deployment supersedes the June set; successful production spends through the current PQ1 factory were not verified. ZK-ACE separately reports a mainnet proof-authorized operation at about 10.41 million gas.",
+    "keyMilestones": [
+      {
+        "date": "2024-07-10",
+        "event": "The Fjord upgrade brought RIP-7212 P-256 verification to Base."
+      },
+      {
+        "date": "2025-05-09",
+        "event": "Isthmus activated EIP-7702 on Base."
+      },
+      {
+        "date": "2026-02-18",
+        "event": "Base announced a move to its own software stack and upgrade process."
+      },
+      {
+        "date": "2026-05-15",
+        "event": "ZK-ACE reports a mainnet test of its fixed proof-based wallet."
+      },
+      {
+        "date": "2026-05-28",
+        "event": "Azul aligned the P-256 precompile gas charge with EIP-7951."
+      },
+      {
+        "date": "2026-10-21",
+        "event": "PQ1 deployed its current mainnet contract set, replacing the June set."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Base documents its P-256 precompile and Fjord and Azul changes.",
+        "url": "https://docs.base.org/base-chain/specs/protocol/execution/evm/precompiles",
+        "date": "unknown"
+      },
+      {
+        "title": "Optimism announces the Isthmus EIP-7702 rollout on Base and OP Mainnet.",
+        "url": "https://optimism.io/blog/optimism-brings-ethereum-s-pectra-upgrade-to-the-superchain",
+        "date": "2025-05-09"
+      },
+      {
+        "title": "Base announces its unified stack and separate upgrade process.",
+        "url": "https://www.base.org/blog/next-chapter-for-base-chain-1",
+        "date": "2026-02-18"
+      },
+      {
+        "title": "The PQ1 deployment manifest lists the current Base contracts.",
+        "url": "https://raw.githubusercontent.com/EthereumPhone/PQ1/master/contracts/smart-wallet/deployments/base-mainnet.json",
+        "date": "unknown"
+      },
+      {
+        "title": "The Base explorer records the current PQ1 factory deployment.",
+        "url": "https://base.blockscout.com/tx/0xd02e10ad30a1ac111a006e024e0e84aa2eab7566474ace040aa6fe36d3cd825b",
+        "date": "2026-10-21"
+      },
+      {
+        "title": "PQ1 documents the bootstrap and spending keys and the removal of the upgrade path.",
+        "url": "https://github.com/EthereumPhone/PQ1/tree/master/contracts/smart-wallet",
+        "date": "unknown"
+      },
+      {
+        "title": "Freedom Factory describes its wallet design and verifier gas measurement.",
+        "url": "https://freedomfactory.io/learn/25-quantum-wallet-myths-answered/",
+        "date": "unknown"
+      },
+      {
+        "title": "ZK-ACE reports proof wallet deployments and gas measurements.",
+        "url": "https://zkace.io/",
+        "date": "unknown"
+      },
+      {
+        "title": "QuantumVault documents its hybrid authorization and Base factory.",
+        "url": "https://github.com/qvltmy/quantum-vault",
+        "date": "unknown"
+      },
+      {
+        "title": "Base lists Everest as a planned upgrade.",
+        "url": "https://docs.base.org/upgrades/everest/overview",
+        "date": "unknown"
+      },
+      {
+        "title": "The Base Transactions specification defines the initial authenticator.",
+        "url": "https://docs.base.org/specifications/base-transactions",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The published PQ1 design uses SPHINCS+C10 for both bootstrap and spending, with no classical recovery or upgrade key. Its project-reported verifier cost is about 229,000 gas, which excludes full wallet execution and data fees. The factory receipt proves deployment; it does not establish audited production use or a successful wallet spend. The strongest lower-rating argument is that ordinary accounts remain tied to ECDSA and Everest still needs a fork and later changes for post-quantum authentication. Base has a separate upgrade process, so OP Labs' January 2036 target is not a Base commitment. ETH is Base's gas token."
+  },
+  {
+    "name": "ZKsync Era",
+    "ticker": "ZK",
+    "level": 1,
+    "state": "Fully Operational",
+    "currentSchemes": "Default accounts use secp256k1 ECDSA. Native smart accounts can define their own rules and can use classical P-256 passkeys through a system precompile.",
+    "pqSchemes": "Native smart accounts can implement post-quantum verifiers in account code. No specific post-quantum-only mainnet wallet, live signature precompile, or Era-specific verification cost was verified.",
+    "pqShort": "Native accounts can verify any scheme.",
+    "mechanism": "The EraVM bootloader calls a deployed smart account's validation code for native type-113 transactions, so the account can accept custom signature bytes. An account can control its own funds with no classical owner or recovery key and send through the native transaction path without an ERC-4337 bundler.",
+    "summary": "ZKsync Era has supported native programmable transaction validation since its public mainnet launch. Classical passkey wallets demonstrate the working route for a different signature scheme. The rating covers that live capability; practical use of a post-quantum signature on Era remains unverified.",
+    "keyMilestones": [
+      {
+        "date": "2023-03-24",
+        "event": "ZKsync Era opened its public mainnet with native account abstraction."
+      },
+      {
+        "date": "2024-04-10",
+        "event": "ZKsync announced public access to the Clave smart wallet, which uses device-backed signing."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Matter Labs opens ZKsync Era mainnet with native account abstraction.",
+        "url": "https://blog.matter-labs.io/gm-zkevm-171b12a26b36",
+        "date": "2023-03-24"
+      },
+      {
+        "title": "ZKsync documents how to build native smart accounts.",
+        "url": "https://docs.zksync.io/zksync-protocol/era-vm/account-abstraction/building-smart-accounts",
+        "date": "unknown"
+      },
+      {
+        "title": "ZKsync explains custom signature validation.",
+        "url": "https://docs.zksync.io/zksync-protocol/era-vm/account-abstraction/signature-validation",
+        "date": "unknown"
+      },
+      {
+        "title": "ZKsync documents EraVM precompiles, including P-256.",
+        "url": "https://docs.zksync.io/zksync-protocol/era-vm/differences/pre-compiles",
+        "date": "unknown"
+      },
+      {
+        "title": "ZKsync announces public access to Clave.",
+        "url": "https://x.com/zksync/status/1778131628633493880",
+        "date": "2024-04-10"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Fully Operational rates the live native mechanism and its use with alternative classical signatures. A fresh account can omit classical recovery and upgrade authority, provided the verifier meets EraVM validation and gas limits. The strongest case for Partially Live is the lack of a verified Era mainnet post-quantum-only spend and gas result. Gas measurements from other EVM chains do not establish Era feasibility, and proof-system research does not count as a user signature deployment."
+  },
+  {
+    "name": "Solana",
+    "ticker": "SOL",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Ed25519 signs native transactions, including for the fee payer. Ed25519, secp256k1 ECDSA, and secp256r1 ECDSA precompiles verify signatures supplied as instruction data.",
+    "pqSchemes": "Winternitz one-time signatures (WOTS) are reported live for mainnet vault withdrawals. Squads tested Falcon-512 mainnet multisig approvals through Blueshift Vector; native Falcon signing and proof-of-seed migration remain research and prototypes.",
+    "pqShort": "Winternitz vaults are on mainnet.",
+    "mechanism": "Anyone can deploy a program that holds SOL in a program-derived account and verifies a new signature scheme before releasing funds. Adding a native transaction signer requires a protocol change.",
+    "summary": "Solana users can move funds into a vault that checks a post-quantum signature before allowing a withdrawal. The vault path is live by developer report, while normal wallets and fee payers still use Ed25519.",
+    "keyMilestones": [
+      {
+        "date": "2025-01",
+        "event": "Blueshift released its first Winternitz vault."
+      },
+      {
+        "date": "2025-05-28",
+        "event": "SIMD-0296 proposed larger transactions and cited full-size Winternitz signatures as a use case."
+      },
+      {
+        "date": "2025-10-24",
+        "event": "SIMD-0385 specified a 4,096-byte version 1 transaction format that still uses Ed25519 and is now marked Activated."
+      },
+      {
+        "date": "2026-04-27",
+        "event": "Blueshift reported Winterwallet mainnet support, and Anza outlined native Falcon signing and a prototype for migrating existing keys in place."
+      },
+      {
+        "date": "2026-06-17",
+        "event": "The author closed SIMD-0461 unmerged after changing the proposed Falcon-512 precompile to a syscall and citing a software verifier under 170,000 compute units."
+      },
+      {
+        "date": "2026-10-13",
+        "event": "Squads reported a Falcon-512 test for multisig voting members on mainnet."
+      },
+      {
+        "date": "2026-10-14",
+        "event": "Omni reported launching an immutable Winternitz vault and testing withdrawals with real SOL on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SIMD-0075 specifies the secp256r1 verification precompile.",
+        "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0075-precompile-for-secp256r1-sigverify.md",
+        "date": "2024-02-27"
+      },
+      {
+        "title": "SIMD-0296 proposes larger transactions.",
+        "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0296-larger-transactions.md",
+        "date": "2025-05-28"
+      },
+      {
+        "title": "SIMD-0385 specifies version 1 transactions.",
+        "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0385-transaction-v1.md",
+        "date": "2025-10-24"
+      },
+      {
+        "title": "The SIMD-0461 discussion records the Falcon verification proposal and closure.",
+        "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/461",
+        "date": "2026-02-01"
+      },
+      {
+        "title": "Blueshift describes Winternitz vaults and Winterwallet.",
+        "url": "https://blueshift.gg/research/quantum-proofing-solana",
+        "date": "2026-04-27"
+      },
+      {
+        "title": "The Winterwallet repository describes its code and audit status.",
+        "url": "https://github.com/blueshift-gg/winterwallet",
+        "date": "unknown"
+      },
+      {
+        "title": "Anza outlines Solana's post-quantum transition options.",
+        "url": "https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary",
+        "date": "2026-04-27"
+      },
+      {
+        "title": "The Squads cofounder reports the Falcon-512 mainnet test.",
+        "url": "https://x.com/gansersol/status/2110056332023714037",
+        "date": "2026-10-13"
+      },
+      {
+        "title": "Omni reports launching an immutable Winternitz vault.",
+        "url": "https://x.com/omnizec/status/2110411660490080417",
+        "date": "2026-10-14"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The rating counts spending control over SOL held by a vault. An Ed25519 fee payer can pay for submission but cannot authorize a withdrawal on its own. A program upgrade key could bypass the vault check, so the immutability of the deployment matters. Winterwallet is unaudited, and the record for Omni's mainnet immutability and execution cost rests on the team's report of a frozen program and real withdrawals. WOTS requires a fresh key for each spend. The strongest objection is that a user who needs a native signer and fee payer still needs a protocol upgrade. Alpenglow's BLS signatures and their proposed replacements concern consensus separately."
+  },
+  {
+    "name": "Sui",
+    "ticker": "SUI",
+    "level": 2,
+    "state": "In Development",
+    "currentSchemes": "Sui mainnet accepts Ed25519, secp256k1 and secp256r1 ECDSA, weighted multisig, P-256 passkeys, and zkLogin. The zkLogin flow uses a Groth16 proof of an OpenID Connect login and an ephemeral transaction signature, so it still relies on classical cryptography.",
+    "pqSchemes": "ML-DSA-65 is enabled on testnet for standalone and multisig use, with mainnet targeted for Q1 2027. The Sui Foundation announced SLH-DSA-SHA2-128s Move vaults with a 2026 mainnet target; a live deployment remains unverified.",
+    "pqShort": "ML-DSA-65 is on testnet.",
+    "mechanism": "Sui adds native schemes through a protocol feature update. Address aliases let a user replace the authorized signer while keeping the address and assets in place.",
+    "summary": "Sui already lets users choose among several standard signing methods and replace the signer for an existing address. Its first native post-quantum signer has reached testnet, with the mainnet update still pending.",
+    "keyMilestones": [
+      {
+        "date": "2025-04-10",
+        "event": "Sui published its assessment of quantum risks and migration options."
+      },
+      {
+        "date": "2025-07-26",
+        "event": "Mysten researchers and collaborators published a preprint on replacing an Ed25519 signer by proving knowledge of its seed in zero knowledge."
+      },
+      {
+        "date": "2026-08-06",
+        "event": "The Sui Foundation announced native ML-DSA-65 and hash-based Move vaults, with audits and testnet feedback guiding rollout."
+      },
+      {
+        "date": "2026-08-18",
+        "event": "Mysten explained its choice of ML-DSA-65 and SLH-DSA-SHA2-128s and deferred the proof-of-seed migration path."
+      },
+      {
+        "date": "2026-11-24",
+        "event": "Mysten Labs published testnet v1.85.1 with the ML-DSA-65 feature set to enable from protocol version 143."
+      },
+      {
+        "date": "2026-11-26",
+        "event": "Sui testnet moved to protocol version 144 with standalone and multisig ML-DSA-65 enabled."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Sui documents its transaction authentication schemes.",
+        "url": "https://docs.sui.io/develop/transactions/transaction-auth/auth-overview",
+        "date": "unknown"
+      },
+      {
+        "title": "Sui documents how address aliases replace authorized signers.",
+        "url": "https://docs.sui.io/develop/transactions/transaction-auth/address-aliases",
+        "date": "unknown"
+      },
+      {
+        "title": "Sui describes its research on security in the quantum computing era.",
+        "url": "https://www.sui.io/blog/post-quantum-computing-cryptography-security",
+        "date": "2025-04-10"
+      },
+      {
+        "title": "Mysten researchers and collaborators describe proof-of-seed migration for EdDSA chains.",
+        "url": "https://eprint.iacr.org/2025/1368",
+        "date": "2025-07-26"
+      },
+      {
+        "title": "The Sui Foundation announces its post-quantum rollout plan.",
+        "url": "https://www.sui.io/blog/making-sui-quantum-ready",
+        "date": "2026-08-06"
+      },
+      {
+        "title": "Sui explains its choice of post-quantum signature schemes.",
+        "url": "https://www.sui.io/blog/suis-post-quantum-signature-schemes",
+        "date": "2026-08-18"
+      },
+      {
+        "title": "Mysten Labs records ML-DSA-65 enablement in its testnet release notes.",
+        "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
+        "date": "2026-11-24"
+      },
+      {
+        "title": "SuiWire reports the testnet activation using on-chain epoch data.",
+        "url": "https://suiwire.com/news/sui-testnet-quantum-safe-signatures-protocol-144",
+        "date": "2026-11-29"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The strongest Level 1 case is a Move vault that requires a post-quantum signature for all withdrawals and has no legacy recovery or upgrade key. A separate transaction signer or gas sponsor would be acceptable if it could only submit the request. A mainnet vault that meets those conditions and fits the execution budget remains unverified. The rating follows native user authentication; validator BLS signatures are a separate concern."
+  },
+  {
+    "name": "Aptos",
+    "ticker": "APT",
+    "level": 2,
+    "state": "In Development",
+    "currentSchemes": "Aptos mainnet supports Ed25519, secp256k1 ECDSA, secp256r1 WebAuthn, and threshold MultiKey accounts. Keyless accounts use OpenID Connect, a Groth16 proof, and an ephemeral signing key; this is classical authentication.",
+    "pqSchemes": "AIP-137's SLH-DSA-SHA2-128s authenticator is merged and enabled on devnet, with the feature flag off on mainnet and testnet. The AIP discusses ML-DSA and Falcon as alternatives.",
+    "pqShort": "SLH-DSA is on devnet.",
+    "mechanism": "Aptos governance can enable a new native authenticator after the node software supports it. Users can then rotate the authentication key without changing their account address.",
+    "summary": "Aptos users already have several ways to sign and can change their keys while keeping the same address. Aptos has added a hash-based post-quantum signer to its software and enabled it on devnet; mainnet activation remains a governance decision.",
+    "keyMilestones": [
+      {
+        "date": "2023-10-16",
+        "event": "AIP-55 proposed general transaction authentication and mixed-scheme threshold MultiKey accounts."
+      },
+      {
+        "date": "2024-01-04",
+        "event": "AIP-61 proposed Keyless accounts based on an OpenID Connect login."
+      },
+      {
+        "date": "2024-07-03",
+        "event": "Aptos Labs launched Aptos Connect as a wallet using Keyless accounts."
+      },
+      {
+        "date": "2025-02-18",
+        "event": "The proposal repository merged AIP-113 for domain-based account abstraction, which proposal 159 later enabled on mainnet."
+      },
+      {
+        "date": "2025-12-09",
+        "event": "AIP-137 proposed SLH-DSA-SHA2-128s as the first post-quantum signer for Aptos accounts and was later accepted."
+      },
+      {
+        "date": "2026-01-15",
+        "event": "Aptos merged the SLH-DSA authenticator with feature gating and dedicated gas charging."
+      },
+      {
+        "date": "2026-11-29",
+        "event": "The on-chain feature bitmaps showed that native SLH-DSA signing was enabled on devnet and disabled on mainnet and testnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "AIP-55 specifies general transaction authentication and MultiKey accounts.",
+        "url": "https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-055-multikey-accounts.md",
+        "date": "2023-10-16"
+      },
+      {
+        "title": "AIP-61 specifies Keyless accounts.",
+        "url": "https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-061-keyless-accounts.md",
+        "date": "2024-01-04"
+      },
+      {
+        "title": "Aptos Labs announces the Aptos Connect Keyless wallet.",
+        "url": "https://x.com/AptosLabs/status/1808534030717169671",
+        "date": "2024-07-03"
+      },
+      {
+        "title": "The merged AIP-113 draft describes domain-based account abstraction.",
+        "url": "https://raw.githubusercontent.com/aptos-foundation/AIPs/5b10df055aa40a499fa85504c9f3b2b5a2e40821/aips/aip-113.md",
+        "date": "2024-02-14"
+      },
+      {
+        "title": "The governance record shows that proposal 159 was executed.",
+        "url": "https://govscan.live/aptos/proposals/159",
+        "date": "unknown"
+      },
+      {
+        "title": "The Aptos framework source shows which custom verifier paths require governance.",
+        "url": "https://raw.githubusercontent.com/aptos-labs/aptos-core/mainnet/aptos-move/framework/aptos-framework/sources/account/account_abstraction.move",
+        "date": "unknown"
+      },
+      {
+        "title": "AIP-137 specifies post-quantum Aptos accounts using SLH-DSA-SHA2-128s.",
+        "url": "https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+        "date": "2025-12-09"
+      },
+      {
+        "title": "Aptos core pull request 18300 adds the feature-gated SLH-DSA authenticator.",
+        "url": "https://github.com/aptos-labs/aptos-core/pull/18300",
+        "date": "2025-12-10"
+      },
+      {
+        "title": "The Aptos on-chain configuration source defines feature flags 85, 88, and 107.",
+        "url": "https://raw.githubusercontent.com/aptos-labs/aptos-core/mainnet/types/src/on_chain_config/aptos_features.rs",
+        "date": "unknown"
+      },
+      {
+        "title": "The Aptos mainnet API exposes the active feature bitmap.",
+        "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+        "date": "unknown"
+      },
+      {
+        "title": "The Aptos testnet API exposes the active feature bitmap.",
+        "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+        "date": "unknown"
+      },
+      {
+        "title": "The Aptos devnet API exposes the active feature bitmap.",
+        "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "A Level 1 case is that a programmable Move verifier can authorize a new derived account without an original classical user key. The live derivable path uses a verifier registry controlled by governance, and the separate account-local abstraction flag was off on mainnet at the cutoff. A Move vault with no classical override could also support Level 1, but a PQ-only mainnet withdrawal and its execution cost remain unverified. The native implementation adds dedicated verification gas and handles 7,856-byte signatures. Validator BLS signatures are separate."
+  },
+  {
+    "name": "Starknet",
+    "ticker": "STRK",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Standard accounts commonly use Stark-curve ECDSA. Cairo account contracts define their own signature checks and can use other schemes or approval rules.",
+    "pqSchemes": "Falcon-512 authorized an experimental mainnet account transfer. Other verifier work, including ML-DSA and SLH-DSA, is research and benchmarking rather than confirmed mainnet account use.",
+    "pqShort": "A Falcon-512 transfer is on mainnet.",
+    "mechanism": "Anyone can deploy a Cairo account with a custom transaction validator that fits the network's validation limits. This account can pay its own fees and require the new signature without keeping a classical spending key.",
+    "summary": "Starknet wallets are accounts that can choose how to verify a transaction. An experimental Falcon-512 account sent a mainnet transfer, showing that a new scheme can control funds without a protocol change.",
+    "keyMilestones": [
+      {
+        "date": "2026-07-22",
+        "event": "StarkWare reported that an experimental Falcon-512 account sent a mainnet transfer for about US$0.06."
+      },
+      {
+        "date": "2026-10-22",
+        "event": "StarkWare published further work on the cost of Falcon-512 verification in Cairo."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Starknet specifies native account contracts and transaction validation.",
+        "url": "https://docs.starknet.io/learn/protocol/accounts",
+        "date": "unknown"
+      },
+      {
+        "title": "StarkWare reports its mainnet Falcon-512 transfer and links to the transaction.",
+        "url": "https://x.com/StarkWareLtd/status/2079955780019864015",
+        "date": "2026-07-22"
+      },
+      {
+        "title": "OpenZeppelin publishes Cairo post-quantum account code and validation benchmarks.",
+        "url": "https://github.com/OpenZeppelin/cairo-pq-verifiers",
+        "date": "unknown"
+      },
+      {
+        "title": "StarkWare discusses how to reduce the cost of post-quantum signatures.",
+        "url": "https://starkware.co/blog/closing-the-cost-gap-for-post-quantum-signatures/",
+        "date": "2026-10-22"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "OpenZeppelin reports about 24.5 million L2 gas and 220,000 Cairo steps for its direct Falcon-512 account validation, within the published caps of 100 million gas and one million steps. The strongest objection is that a single unaudited transfer establishes feasibility, while safe default wallets and broad use remain unverified. Each account must exclude classical recovery or upgrade paths if the post-quantum key is to have exclusive control. Ethereum settlement and bridge security are separate from the account rating."
+  },
+  {
+    "name": "TON",
+    "ticker": "GRAM",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Standard TON wallets use Ed25519, and the TON Virtual Machine also provides ECDSA P-256 verification for custom contracts. Wallet V5 supports contract extensions that can disable its built-in signature path.",
+    "pqSchemes": "No post-quantum spending wallet, public test deployment, or formal rollout plan was verified. Published ecosystem discussion describes possible contract-based designs.",
+    "pqShort": "No PQ wallet is verified yet.",
+    "mechanism": "Anyone can deploy a wallet contract that holds Gram and sets its own withdrawal checks. A custom wallet can omit classical keys and pay for execution from its balance or accept a funded message from a relay without giving the relay spending authority.",
+    "summary": "TON wallet code controls who can spend, so a developer can change the signing rules without a network upgrade. This flexibility is live on mainnet; a post-quantum wallet and its operating cost remain unverified.",
+    "keyMilestones": [
+      {
+        "date": "2023-12-20",
+        "event": "TON enabled a TVM upgrade that added P-256 verification instructions on mainnet."
+      },
+      {
+        "date": "2024-07-25",
+        "event": "Tonkeeper launched Wallet V5, which supports extensions and fee relays while using Ed25519 by default."
+      }
+    ],
+    "sources": [
+      {
+        "title": "TON explains how wallet contracts hold funds and process outgoing messages.",
+        "url": "https://docs.ton.org/contracts/standard/wallets/how-it-works",
+        "date": "unknown"
+      },
+      {
+        "title": "TON describes the roles of external and internal messages in signing.",
+        "url": "https://docs.ton.org/contracts/techniques/signing",
+        "date": "unknown"
+      },
+      {
+        "title": "TON documents the external-message gas credit and acceptance rules.",
+        "url": "https://docs.ton.org/tvm/accept",
+        "date": "unknown"
+      },
+      {
+        "title": "The TON node repository lists TVM upgrade dates and instructions.",
+        "url": "https://raw.githubusercontent.com/ton-blockchain/ton/master/doc/GlobalVersions.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Tonkeeper announces the launch of Wallet V5.",
+        "url": "https://x.com/tonkeeper/status/1816474221444227367",
+        "date": "2024-07-25"
+      },
+      {
+        "title": "TON documents Wallet V5 extension authority and fee relays.",
+        "url": "https://docs.ton.org/contracts/standard/wallets/v5",
+        "date": "unknown"
+      },
+      {
+        "title": "The TON media guide identifies Gram as the token and TON as the chain.",
+        "url": "https://ton.org/media/",
+        "date": "unknown"
+      },
+      {
+        "title": "The TON ecosystem guide discusses possible responses to quantum threats.",
+        "url": "https://ton.app/journal/guide/how-quantum-technologies-threaten-cryptocurrencies-and-is-ton-ready-for-them",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Partially Live rates the deployed wallet authorization model; verified post-quantum progress is None. The strongest objection is that direct external messages start with limited gas credit, and no published post-quantum verification budget or mainnet spend establishes practicality. Funded internal messages offer a different execution path, still subject to TVM limits. A classical recovery extension or upgrade authority would weaken exclusive post-quantum control."
+  },
+  {
+    "name": "Hedera",
+    "ticker": "HBAR",
+    "level": 2,
+    "state": "Planned",
+    "currentSchemes": "Hedera accepts Ed25519 and secp256k1 ECDSA for native accounts and supports threshold keys. Native key rotation preserves the account number.",
+    "pqSchemes": "Hedera targets an opt-in FN-DSA user key for 2027, with ML-DSA as a fallback if FN-DSA standardization is delayed. User-key activation on testnet and mainnet remains unverified.",
+    "pqShort": "FN-DSA keys are planned for 2027.",
+    "mechanism": "Hedera adds native account key types through a node software and Hedera API upgrade, as it did with HIP-222. Once enabled, users can rotate their account key to the new type.",
+    "summary": "Hedera already lets users switch between two classical signing schemes without moving their funds. It has published a plan for a post-quantum account key, with deployment still pending.",
+    "keyMilestones": [
+      {
+        "date": "2021-11-15",
+        "event": "HIP-222 proposed secp256k1 ECDSA alongside Ed25519 and later shipped in release v0.21.0."
+      },
+      {
+        "date": "2026-04-10",
+        "event": "Hedera published a roadmap targeting an opt-in FN-DSA account key in 2027, with ML-DSA as a fallback."
+      }
+    ],
+    "sources": [
+      {
+        "title": "HIP-222 specifies secp256k1 account keys and records their release.",
+        "url": "https://raw.githubusercontent.com/hiero-ledger/hiero-improvement-proposals/main/HIP/hip-222.md",
+        "date": "2021-11-15"
+      },
+      {
+        "title": "Hedera documents native account updates and key rotation.",
+        "url": "https://docs.hedera.com/native/accounts/update",
+        "date": "unknown"
+      },
+      {
+        "title": "Hedera outlines its post-quantum roadmap for user keys and event signatures.",
+        "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
+        "date": "2026-04-10"
+      },
+      {
+        "title": "Hedera documents sending and receiving HBAR through EVM contracts.",
+        "url": "https://docs.hedera.com/evm/tutorials/intermediate/send-receive-hbar",
+        "date": "unknown"
+      },
+      {
+        "title": "Hedera documents how applications invoke Hiero Hooks.",
+        "url": "https://docs.hedera.com/hedera/core-concepts/accounts/hiero-hooks",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The strongest Level 1 argument is that an immutable EVM contract could hold HBAR and require post-quantum proof for every release, with a relayer paying fees and no classical override. A mainnet deployment and gas measurements for that path remain unverified. Hiero Hooks are explicitly invoked and do not replace native account signature verification. The planned hybrid and later pure FN-DSA event signatures concern network security separately."
+  },
+  {
+    "name": "Internet Computer",
+    "ticker": "ICP",
+    "level": 2,
+    "state": "None",
+    "currentSchemes": "Native ingress accepts Ed25519, secp256k1 and secp256r1 ECDSA, and supported WebAuthn variants including P-256, RSA, and Ed25519. BLS-rooted canister signatures support authentication systems such as Internet Identity.",
+    "pqSchemes": "ICP Hub Egypt reported ML-DSA and a MAYO2 variant in a canister verification demo. A native post-quantum ingress signer or post-quantum-only ICP wallet remains unverified.",
+    "pqShort": "An ML-DSA demo exists.",
+    "mechanism": "The Internet Computer can add native ingress algorithms by changing replica verification rules through a Network Nervous System upgrade. Canisters can implement their own spending rules for balances owned by their ledger principal.",
+    "summary": "The Internet Computer already recognizes several kinds of signatures on incoming user messages. The community has demonstrated post-quantum verification in an app, but there is no verified plan to add it to native user authorization or demonstrated ICP wallet spend.",
+    "keyMilestones": [
+      {
+        "date": "2026-03-31",
+        "event": "ICP Hub Egypt published a canister demo for ML-DSA and a MAYO2 variant that generates and verifies signatures."
+      },
+      {
+        "date": "2026-08-14",
+        "event": "A developer forum discussion cited DFINITY's earlier statement about proposing cryptographic replacements through governance and asked for concrete threshold BLS milestones."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Internet Computer interface specification lists accepted ingress signature schemes.",
+        "url": "https://docs.internetcomputer.org/references/ic-interface-spec/",
+        "date": "unknown"
+      },
+      {
+        "title": "The Internet Computer documents ledger balances and transfers under the ICRC standards.",
+        "url": "https://docs.internetcomputer.org/guides/digital-assets/ledgers/",
+        "date": "unknown"
+      },
+      {
+        "title": "The Internet Computer describes the trust model for canisters without controllers.",
+        "url": "https://docs.internetcomputer.org/guides/canister-management/trust-in-canisters/",
+        "date": "unknown"
+      },
+      {
+        "title": "The Internet Computer describes chain-key cryptography and NNS upgrades.",
+        "url": "https://docs.internetcomputer.org/concepts/chain-key-cryptography/",
+        "date": "unknown"
+      },
+      {
+        "title": "ICP Hub Egypt announces its two post-quantum canister verifiers.",
+        "url": "https://x.com/icphub_EG/status/2039096661759463525",
+        "date": "2026-03-31"
+      },
+      {
+        "title": "The DFINITY forum discusses possible threshold BLS replacement through governance.",
+        "url": "https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099",
+        "date": "2026-08-14"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "None refers to verified post-quantum account progress; classical multi-scheme ingress is live. The strongest Level 1 case is an ICP-holding canister with no controller or classical recovery path that accepts a post-quantum proof through anonymous ingress and pays for execution from its own cycles. The verifier demo supports this design, but an end-to-end mainnet spend and its resource cost remain unverified. Changing the ingress key can change a self-authenticating principal, so in-place rotation depends on the identity mechanism. The BLS migration discussion concerns consensus, certification, and randomness; it does not establish a native user-key rollout."
+  },
+  {
+    "name": "Cardano",
+    "ticker": "ADA",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Standard payment keys use Ed25519. Plutus also has built-in verification for secp256k1 ECDSA and Schnorr signatures.",
+    "pqSchemes": "An open CIP candidate proposes ML-DSA and SLH-DSA verification in Plutus. A reduced-strength Lamport prototype spent funds on the Preview testnet. Falcon and SQIsign are research candidates.",
+    "pqShort": "ML-DSA and SLH-DSA built-ins are proposed.",
+    "mechanism": "Plutus scripts can set their own spending rules today. The proposed post-quantum built-ins require a hard fork and a new execution cost model.",
+    "summary": "Cardano has a proposal for efficient post-quantum spending through scripts. Standard wallets still use Ed25519, and the proposed script tools are pending.",
+    "keyMilestones": [
+      {
+        "date": "2023-02",
+        "event": "The Valentine hard fork activated CIP-0049's secp256k1 verification functions for Plutus."
+      },
+      {
+        "date": "2026-01-29",
+        "event": "CPS-0027 documented the need for practical post-quantum signature verification in Plutus."
+      },
+      {
+        "date": "2026-04-02",
+        "event": "CPS-0030 opened a broader settlement discussion covering spending and stake keys, as well as separate block-production risks from VRFs and KES."
+      },
+      {
+        "date": "2026-10-15",
+        "event": "CIP pull request 1300 proposed built-in ML-DSA and SLH-DSA verification."
+      }
+    ],
+    "sources": [
+      {
+        "title": "CIP-0049: ECDSA and Schnorr Signatures in Plutus",
+        "url": "https://raw.githubusercontent.com/cardano-foundation/CIPs/master/CIP-0049/README.md",
+        "date": "2022-04-27"
+      },
+      {
+        "title": "CIP-0040: Collateral Output",
+        "url": "https://raw.githubusercontent.com/cardano-foundation/CIPs/master/CIP-0040/README.md",
+        "date": "2022-02-10"
+      },
+      {
+        "title": "CPS-0027: Approaches to Post-Quantum Signatures",
+        "url": "https://raw.githubusercontent.com/cardano-foundation/CIPs/master/CPS-0027/README.md",
+        "date": "2026-01-29"
+      },
+      {
+        "title": "CPS-0030: Quantum-Secure Settlement Layer",
+        "url": "https://raw.githubusercontent.com/cardano-foundation/CIPs/master/CPS-0030/README.md",
+        "date": "2026-04-02"
+      },
+      {
+        "title": "Post-Quantum Plutus Built-ins Candidate, Pull Request 1300",
+        "url": "https://github.com/cardano-foundation/CIPs/pull/1300",
+        "date": "2026-10-15"
+      },
+      {
+        "title": "Lamport Signature Prototype for Cardano",
+        "url": "https://github.com/willpiam/lamport-cardano/blob/master/ReadMe.md",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The strongest case for Level 1 is that a Plutus script can control funds while a separate Ed25519 key supplies collateral without the power to bypass the script. The Lamport test required reduced parameters, and the evidence does not establish a full-strength verifier within the transaction and execution limits or a post-quantum wallet spend on mainnet. The draft built-ins cover script verification; standard wallet migration is a separate question."
+  },
+  {
+    "name": "Polkadot",
+    "ticker": "DOT",
+    "level": 2,
+    "state": "Partially Live",
+    "currentSchemes": "Native MultiSignature supports Ed25519, Sr25519 and secp256k1 ECDSA. The SDK's Eth variant uses the same ECDSA scheme with a different address derivation.",
+    "pqSchemes": "A draft proposes new SLH-DSA-SHAKE-128s accounts and a later Falcon hybrid with Ed25519 or Sr25519. It also discusses ML-DSA host support. A separate roadmap proposes ML-DSA for most validator signatures. These proposals have yet to activate on Polkadot mainnet.",
+    "pqShort": "SLH-DSA accounts are proposed.",
+    "mechanism": "Governance can upgrade the runtime to accept new native signature types. The account draft proposes a later hybrid upgrade for existing accounts without moving their balances.",
+    "summary": "Polkadot users can already choose among several classical signature schemes. The proposed post-quantum account types are still in draft.",
+    "keyMilestones": [
+      {
+        "date": "2025-06-05",
+        "event": "Web3 Foundation researchers published a roadmap covering Falcon account keys, seed proofs and separate validator changes."
+      },
+      {
+        "date": "2026-01-27",
+        "event": "The Revive runtime made smart contracts available on Polkadot Hub mainnet."
+      },
+      {
+        "date": "2026-04-13",
+        "event": "Fellowship pull request 165 opened for post-quantum accounts."
+      },
+      {
+        "date": "2026-11-27",
+        "event": "The updated draft specified hash-based accounts first and hybrid account upgrades later."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Polkadot SDK MultiSignature Reference",
+        "url": "https://paritytech.github.io/polkadot-sdk/master/sp_runtime/enum.MultiSignature.html",
+        "date": "unknown"
+      },
+      {
+        "title": "Post-Quantum Cryptography Roadmap for Polkadot and JAM",
+        "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
+        "date": "2025-06-05"
+      },
+      {
+        "title": "Release of Smart Contracts on Polkadot",
+        "url": "https://forum.polkadot.network/t/release-of-smart-contracts-on-polkadot/16848",
+        "date": "2026-01-27"
+      },
+      {
+        "title": "Hash-Based and Hybrid Post-Quantum Accounts Draft, Pull Request 165",
+        "url": "https://github.com/polkadot-fellows/RFCs/pull/165",
+        "date": "2026-04-13"
+      },
+      {
+        "title": "Revised Polkadot Post-Quantum Accounts Draft",
+        "url": "https://raw.githubusercontent.com/burdges/Polkadot-RFCs/pq_accounts/text/0000-pq_accounts.md",
+        "date": "2026-11-27"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Hub smart contracts make the strongest case for Level 1 because a funded contract can control its own DOT and an external caller can supply fees without controlling custody. A practical post-quantum verifier within Hub execution and size limits and a corresponding mainnet wallet spend remain unverified. The live classical options support Level 2; proposed deployments on Kusama or other chains do not establish Polkadot activation."
+  },
+  {
+    "name": "Cosmos Hub",
+    "ticker": "ATOM",
+    "level": 3,
+    "state": "In Development",
+    "currentSchemes": "Cosmos Hub user accounts use secp256k1 ECDSA. Hub validators use Ed25519 for consensus. The SDK gives chain developers pluggable key types.",
+    "pqSchemes": "Cosmos SDK 0.55 ships ML-DSA-65 for user accounts on adopting non-EVM chains. CometBFT 0.40 separately supports opt-in ML-DSA-65 validator keys. Cosmos Hub still runs the older SDK and consensus stack.",
+    "pqShort": "ML-DSA-65 is in the SDK, but not on the Hub yet.",
+    "mechanism": "A chain can register new key types and upgrade its transaction rules. The separate x/accounts framework supports custom authentication, including CosmWasm-backed accounts, and Gaia would need a coordinated upgrade to adopt native ML-DSA or wire in x/accounts.",
+    "summary": "The Cosmos toolkit ships a post-quantum key type that chains can adopt. Cosmos Hub remains on the older software, so native ATOM accounts still use classical keys.",
+    "keyMilestones": [
+      {
+        "date": "2024-04-26",
+        "event": "The Interchain Foundation introduced x/accounts as a framework for custom account behavior and authentication."
+      },
+      {
+        "date": "2025-08",
+        "event": "Cosmos Hub governance passed proposal 1007 for permissionless CosmWasm deployment."
+      },
+      {
+        "date": "2026-07-28",
+        "event": "Cosmos SDK 0.55.0 shipped native ML-DSA-65 support."
+      },
+      {
+        "date": "2026-11",
+        "event": "The Hub upgraded to Gaia 29.1.0, which uses Cosmos SDK 0.53.8 and CometBFT 0.38.25."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Introducing Smarter Account Management in the Cosmos SDK",
+        "url": "https://medium.com/the-interchain-foundation/introducing-smarter-account-management-in-the-cosmos-sdk-6705cd4bbb0a",
+        "date": "2024-04-26"
+      },
+      {
+        "title": "Cosmos Hub Proposal 1007: Permissionless CosmWasm Deployment",
+        "url": "https://forum.cosmos.network/t/proposal-1007-passed-enable-permissionless-cosmwasm-smart-contract-deployment-on-cosmos-hub/15904",
+        "date": "2025-08-06"
+      },
+      {
+        "title": "Cosmos SDK 0.55.0 Release",
+        "url": "https://github.com/cosmos/cosmos-sdk/releases/tag/v0.55.0",
+        "date": "2026-07-28"
+      },
+      {
+        "title": "Cosmos SDK Post-Quantum Keys",
+        "url": "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys",
+        "date": "unknown"
+      },
+      {
+        "title": "Gaia 29.1.0 Release",
+        "url": "https://github.com/cosmos/gaia/releases/tag/v29.1.0",
+        "date": "2026-11-09"
+      },
+      {
+        "title": "Cosmos Hub Software Versions",
+        "url": "https://docs.cosmos.network/hub/latest/start/versions",
+        "date": "unknown"
+      },
+      {
+        "title": "Modules on the Cosmos Hub",
+        "url": "https://docs.cosmos.network/hub/latest/modules/README",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The rating applies to Cosmos Hub. A non-EVM SDK chain that activates both key types fits Level 2 because users can opt in with a new address and transfer funds. The strongest Level 1 case for the Hub is a self-custodial CosmWasm vault with a separate classical fee payer, but neither a verifier within Hub gas and size limits nor a mainnet post-quantum wallet spend was verified."
+  },
+  {
+    "name": "Tezos",
+    "ticker": "XTZ",
+    "level": 2,
+    "state": "Partially Live",
+    "currentSchemes": "Mainnet users can choose Ed25519 for tz1, secp256k1 ECDSA for tz2, P-256 ECDSA for tz3 or BLS12-381 for tz4. Tezos also uses BLS to aggregate consensus attestations.",
+    "pqSchemes": "ML-DSA-44 accounts with the tz5 prefix are enabled on the experimental Quantumnet. Ushuaia includes the code, with the mainnet feature flag off. Quantumnet separately tests XMSS with STARK aggregation for consensus attestations.",
+    "pqShort": "ML-DSA-44 is on Quantumnet.",
+    "mechanism": "On-chain voting can activate new signature types in a protocol amendment. Users choose an enabled account type; stateful addresses that could support in-place rotation remain future work.",
+    "summary": "Tezos users can already choose among four classical signing options. The post-quantum account type works on a testnet and still awaits mainnet activation.",
+    "keyMilestones": [
+      {
+        "date": "2023-03-29",
+        "event": "The Mumbai upgrade added BLS12-381 tz4 accounts to mainnet."
+      },
+      {
+        "date": "2026-06-30",
+        "event": "Ushuaia activated on mainnet with the ML-DSA-44 account feature disabled there."
+      },
+      {
+        "date": "2026-09-24",
+        "event": "Quantumnet launched with experimental tz5 accounts and post-quantum consensus attestations."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Octez Account Types",
+        "url": "https://octez.tezos.com/docs/active/accounts.html",
+        "date": "unknown"
+      },
+      {
+        "title": "Mumbai Is Live",
+        "url": "https://research-development.nomadic-labs.com/Mumbai-is-live.html",
+        "date": "2023-03-29"
+      },
+      {
+        "title": "Octez Mumbai Protocol Changes",
+        "url": "https://octez.tezos.com/docs/protocols/016_mumbai.html#cryptography",
+        "date": "unknown"
+      },
+      {
+        "title": "Ushuaia Is Live",
+        "url": "https://spotlight.tezos.com/ushuaia-is-live/",
+        "date": "2026-06-29"
+      },
+      {
+        "title": "Octez Ushuaia Protocol Changes",
+        "url": "https://octez.tezos.com/docs/protocols/025_ushuaia.html",
+        "date": "unknown"
+      },
+      {
+        "title": "Introducing Quantumnet",
+        "url": "https://spotlight.tezos.com/introducing-quantumnet/",
+        "date": "2026-09-24"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The strongest Level 1 case is a Michelson KT1 contract that holds funds and checks a custom signature while a separate implicit account submits the call. Evidence for a post-quantum verifier within mainnet gas and operation-size limits and for a mainnet wallet spend remains unverified. Mainnet users normally change native schemes by moving funds to a new address."
+  },
+  {
+    "name": "Stellar",
+    "ticker": "XLM",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Classic accounts and Stellar Consensus Protocol nodes use Ed25519 signatures. Classic accounts also support hash and preauthorized-transaction conditions. Soroban custom accounts can enforce their own rules.",
+    "pqSchemes": "Protocol 30 activated metered ML-DSA-44, ML-DSA-65 and ML-DSA-87 host verification on mainnet. An experimental Falcon-512 Wasm verifier also ran on mainnet, and a Falcon-only smart account spent funds on testnet. The Stellar Development Foundation targets 2027 for native post-quantum signers on classic accounts.",
+    "pqShort": "ML-DSA verification is live on mainnet.",
+    "mechanism": "Anyone can deploy a Soroban account with a custom verifier in its authorization hook. A relayer signs the transaction envelope with Ed25519 and can pay fees without gaining control of the contract's funds.",
+    "summary": "A Stellar smart account can adopt a new spending rule without a network vote. Mainnet has post-quantum verification tools, while the verified Falcon wallet transfer took place on testnet.",
+    "keyMilestones": [
+      {
+        "date": "2024-03-19",
+        "event": "The Stellar Development Foundation announced the public mainnet launch of Soroban smart contracts."
+      },
+      {
+        "date": "2026-05-05",
+        "event": "A Falcon-512 smart account authorized a testnet transfer with a 666-byte signature."
+      },
+      {
+        "date": "2026-06-05",
+        "event": "CAP-0087 specified ML-DSA verification for Soroban contracts."
+      },
+      {
+        "date": "2026-06-12",
+        "event": "A standalone Falcon-512 Wasm verifier checked a signature in a mainnet transaction."
+      },
+      {
+        "date": "2026-07-08",
+        "event": "Protocol 27 activated CAP-0071 authorization delegation for Soroban."
+      },
+      {
+        "date": "2026-09-10",
+        "event": "The Falcon audit update confirmed fixes that the deployed verifier had yet to receive."
+      },
+      {
+        "date": "2026-11-23",
+        "event": "Protocol 30 activated all three ML-DSA host verification functions on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Smart Contracts Launch on Stellar",
+        "url": "https://stellar.org/press/smart-contracts-launch-on-stellar",
+        "date": "2024-03-19"
+      },
+      {
+        "title": "Soroban Authorization",
+        "url": "https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization",
+        "date": "unknown"
+      },
+      {
+        "title": "CAP-0071-01: Soroban Authorization Delegation",
+        "url": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071-01.md",
+        "date": "2025-09-10"
+      },
+      {
+        "title": "CAP-0072: Draft Delegated Signers for Classic Accounts",
+        "url": "https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0072.md",
+        "date": "2025-09-04"
+      },
+      {
+        "title": "CAP-0087: Host Functions for ML-DSA Signature Verification",
+        "url": "https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0087.md",
+        "date": "2026-06-05"
+      },
+      {
+        "title": "Stellar Protocol and Software Versions",
+        "url": "https://developers.stellar.org/docs/networks/software-versions",
+        "date": "unknown"
+      },
+      {
+        "title": "Soundness Labs Falcon Audit and On-Chain Receipts",
+        "url": "https://github.com/SoundnessLabs/stellar-pq/blob/main/docs/audit/README.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Introducing the Quantum Preparedness Plan",
+        "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The strongest Level 2 argument is that efficient ML-DSA host verification needed a protocol upgrade, while standard accounts and envelopes remain Ed25519-based and CAP-0072 is still a draft. Level 1 rests on the custom-account hook and metered guest Wasm verification, demonstrated on mainnet with a standalone Falcon verifier. The project warns against production use of that deployment, and a production post-quantum-only wallet spend on mainnet remains unverified."
+  },
+  {
+    "name": "Mina",
+    "ticker": "MINA",
+    "level": 3,
+    "state": "Partially Live",
+    "currentSchemes": "Standard payments and zkApp fee payers use Schnorr signatures over Pallas. A zkApp can use a proof to authorize a spend. Mina's proof system uses Pasta curves, and consensus separately uses curve-based cryptography.",
+    "pqSchemes": "No named post-quantum spending scheme, verified post-quantum wallet deployment or account migration proposal was found. Public work includes research on the quantum threat to signatures and proofs.",
+    "pqShort": "No PQ scheme is named yet.",
+    "mechanism": "A zkApp can set proof-only spending rules and run custom checks inside its proof circuit. A post-quantum custody path would need a protocol upgrade to replace the classical proof verifier or add a native post-quantum signature type.",
+    "summary": "Mina lets applications define spending rules with proofs. Those proofs still rely on classical cryptography, so adding a post-quantum signature inside an application would leave an underlying weakness.",
+    "keyMilestones": [
+      {
+        "date": "2024-06",
+        "event": "The Berkeley upgrade activated zkApps and proof-authorized account updates on mainnet."
+      },
+      {
+        "date": "2026-08-10",
+        "event": "An o1Labs researcher published an overview of quantum risks and possible migration approaches."
+      },
+      {
+        "date": "2026-09",
+        "event": "The Mesa upgrade expanded zkApp capacity and added an automated hard-fork mode."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Mina Signature Specification",
+        "url": "https://github.com/MinaProtocol/mina/blob/develop/docs/specs/signatures/description.md",
+        "date": "unknown"
+      },
+      {
+        "title": "MIP-0004: zkApps",
+        "url": "https://github.com/MinaProtocol/MIPs/blob/main/MIPS/mip-0004-zkapps.md",
+        "date": "2023-02-14"
+      },
+      {
+        "title": "Berkeley Network Upgrade",
+        "url": "https://docs.minaprotocol.com/network-upgrades/berkeley",
+        "date": "unknown"
+      },
+      {
+        "title": "o1Labs zkApp Permissions System",
+        "url": "https://docs.o1labs.org/o1js/zkapps/permissions",
+        "date": "unknown"
+      },
+      {
+        "title": "o1Labs Proof Systems and Pasta Curves",
+        "url": "https://github.com/o1-labs/proof-systems",
+        "date": "unknown"
+      },
+      {
+        "title": "Qubit or Not Qubit",
+        "url": "https://www.o1labs.org/blog/qubit-or-not-qubit",
+        "date": "2026-08-10"
+      },
+      {
+        "title": "Welcome to Mesa: Mina's Latest Upgrade",
+        "url": "https://minaprotocol.com/blog/welcome-to-mesa",
+        "date": "2026-09-08"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "None is the strongest alternative if only native transaction signatures count: Mina has one native scheme and no documented migration for it. Level 3 credits live proof-based account permissions, which also make a case for Level 1 for classical policies. For post-quantum custody, the verifier remains classical, and proof-only verification-key restrictions can fall back to the account's signature after a transaction-version upgrade. A post-quantum circuit within zkApp limits and a mainnet wallet spend remain unverified."
+  },
+  {
+    "name": "QRL",
+    "ticker": "QRL",
+    "level": 3,
+    "state": "In Development",
+    "currentSchemes": "QRL 1.x mainnet uses stateful XMSS signatures for spending. The address descriptor supports multiple XMSS hash options and reserves room for future schemes. The chain uses proof of work for consensus.",
+    "pqSchemes": "XMSS is live on QRL 1.x mainnet. QRL 2.0, also called Zond, tested Dilithium 5 in Testnet V1 and uses ML-DSA-87 for accounts and proof-of-stake validators in Testnet V2. Falcon-1024 exists in library code, and SLH-DSA is planned after the 2.0 mainnet launch.",
+    "pqShort": "XMSS is live, and ML-DSA-87 is on testnet.",
+    "mechanism": "The planned network cutover snapshots legacy balances and funds a redemption contract on QRL 2.0. Holders authorize a claim with their legacy XMSS key and receive funds at a new ML-DSA-87 address.",
+    "summary": "QRL already uses a post-quantum signature scheme on mainnet. Its move to a second scheme requires a coordinated migration, which is still in development.",
+    "keyMilestones": [
+      {
+        "date": "2018-06-26",
+        "event": "QRL launched its XMSS-based proof-of-work mainnet."
+      },
+      {
+        "date": "2026-03-31",
+        "event": "QRL 2.0 Testnet V2 launched with ML-DSA-87 accounts and validators."
+      },
+      {
+        "date": "2026-11-27",
+        "event": "The QRL core update reported Testnet V3 and legacy migration testing still in progress."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ten Years of Post-Quantum Digital Asset Security",
+        "url": "https://www.theqrl.org/blog/10-years-of-postquantum-digital-asset-security/",
+        "date": "2026-10-16"
+      },
+      {
+        "title": "QRL Address Scheme",
+        "url": "https://docs.theqrl.org/build/address/address-scheme/",
+        "date": "unknown"
+      },
+      {
+        "title": "QRL Roadmap",
+        "url": "https://www.theqrl.org/roadmap/",
+        "date": "unknown"
+      },
+      {
+        "title": "QRL Core Development Update for November 27",
+        "url": "https://www.theqrl.org/weekly/2026-november-27/",
+        "date": "2026-11-27"
+      },
+      {
+        "title": "Legacy QRL Mainnet Redemption Design",
+        "url": "https://github.com/theQRL/go-qrl/tree/main/migration",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The strongest Level 2 argument is that the address format anticipates several schemes and the new network can verify XMSS for legacy claims. The evidence shows one mainnet spending scheme and a coordinated cutover, rather than an ongoing choice between spending schemes. The state rates agility, while XMSS itself has been live since 2018."
+  },
+  {
+    "name": "NEAR",
+    "ticker": "NEAR",
+    "level": 2,
+    "state": "Fully Operational",
+    "currentSchemes": "NEAR accepts Ed25519, ECDSA over secp256k1, and ML-DSA-65 for native transaction signing and access keys.",
+    "pqSchemes": "ML-DSA-65 is live on mainnet for full-access and function-call keys. The 2.14 upgrade added contract verification through the ml_dsa_verify host function and lets new universal accounts start with only ML-DSA-65 keys. Validator staking keys remain Ed25519-only.",
+    "pqShort": "ML-DSA-65 keys are live on mainnet.",
+    "mechanism": "A protocol upgrade adds a new native signature scheme. An account holder can add a full-access key of the new type and remove the old keys without changing the account ID or moving funds.",
+    "summary": "NEP-645 set the ML-DSA-65 feature gate at protocol version 85. Mainnet skipped directly from version 84 to 86 with nearcore 2.13 on July 20, 2026. Account holders can opt in and rotate their keys today.",
+    "keyMilestones": [
+      {
+        "date": "2026-06-29",
+        "event": "NEP-645 specified ML-DSA-65 transaction signatures and access keys."
+      },
+      {
+        "date": "2026-07-09",
+        "event": "The nearcore 2.13.0 release shipped ML-DSA-65 and set the mainnet vote for protocol version 86."
+      },
+      {
+        "date": "2026-07-20",
+        "event": "Mainnet activated protocol version 86 at block 207762734, at 10:26:55 UTC, making ML-DSA-65 access keys live."
+      },
+      {
+        "date": "2026-10-26",
+        "event": "The nearcore 2.14.0 release added contract verification for ML-DSA-65 and implemented NEP-655 universal accounts, which use protocol version 88."
+      }
+    ],
+    "sources": [
+      {
+        "title": "NEP-645 specifies ML-DSA-65 transaction signatures.",
+        "url": "https://raw.githubusercontent.com/near/NEPs/master/neps/nep-0645.md",
+        "date": "2026-06-29"
+      },
+      {
+        "title": "The nearcore 2.13.0 release notes describe the jump from protocol version 84 to 86.",
+        "url": "https://github.com/near/nearcore/releases/tag/2.13.0",
+        "date": "2026-07-09"
+      },
+      {
+        "title": "NEAR announces quantum-safe signing on mainnet.",
+        "url": "https://www.prnewswire.com/news-releases/near-protocol-brings-quantum-safe-signing-to-mainnet-302829646.html",
+        "date": "2026-07-20"
+      },
+      {
+        "title": "The FastNear mainnet archive returns the block and protocol configuration at activation.",
+        "url": "https://archival-rpc.mainnet.fastnear.com",
+        "date": "unknown"
+      },
+      {
+        "title": "NEAR documents the supported access keys.",
+        "url": "https://docs.near.org/protocol/accounts-contracts/access-keys",
+        "date": "unknown"
+      },
+      {
+        "title": "NEP-655 specifies universal accounts.",
+        "url": "https://raw.githubusercontent.com/near/NEPs/master/neps/nep-0655.md",
+        "date": "2026-09-11"
+      },
+      {
+        "title": "The nearcore 2.14.0 release notes document contract verification and universal accounts.",
+        "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+        "date": "2026-10-26"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The evidence supports Level 2 and Fully Operational for native account authorization. The release and mainnet records confirm that NEP-645 shipped while the proposal remains marked Draft. The strongest case for Level 1 is a keyless contract account with its own verifier. That is a separate spending path, and the feasibility of a different custom post-quantum verifier within mainnet gas limits was not verified. Leaving a classical full-access key enabled leaves a classical way to control the account."
+  },
+  {
+    "name": "Algorand",
+    "ticker": "ALGO",
+    "level": 2,
+    "state": "Partially Live",
+    "currentSchemes": "Algorand accepts Ed25519 and native deterministic Falcon-1024 account signatures. It also accepts LogicSig authorization, while native multisig remains Ed25519-only.",
+    "pqSchemes": "Deterministic Falcon-1024 is live in native accounts, in LogicSig contracts through falcon_verify, and in State Proofs. Go-Algorand 5.1.1 includes Falcon-512, the mldsa_verify opcode, a new LogicSig category in pqsig, and hash-derived Ed25519 accounts. All four features remain disabled in mainnet consensus v43. Native post-quantum multisig is planned, and post-quantum voting and committee selection are under research.",
+    "pqShort": "Falcon-1024 is live on mainnet.",
+    "mechanism": "A consensus upgrade enables each new native scheme in the pqsig transaction format. Existing accounts can rekey to a Falcon-1024 address or use a LogicSig contract for spending rules.",
+    "summary": "Algorand proved that a Falcon-signed LogicSig account could spend on mainnet, then enabled native Falcon-1024 accounts and rekeying in August 2026. State Proofs use separate Falcon signatures to attest to blocks in 256-round intervals. Native post-quantum multisig and other upgrades are still pending.",
+    "keyMilestones": [
+      {
+        "date": "2022-09",
+        "event": "The 3.9.2 mainnet upgrade introduced State Proofs that use Falcon signatures to attest to ledger history."
+      },
+      {
+        "date": "2025-09-25",
+        "event": "The Falcon LogicSig transaction later cited by the Foundation landed at mainnet round 54015837 using falcon_verify in AVM v12 and consensus v41."
+      },
+      {
+        "date": "2025-11-03",
+        "event": "The Foundation published its technical brief on the earlier Falcon LogicSig mainnet transaction."
+      },
+      {
+        "date": "2026-06-18",
+        "event": "The Foundation published a roadmap for native post-quantum accounts, Falcon-512, post-quantum multisig, and consensus research."
+      },
+      {
+        "date": "2026-08-22",
+        "event": "Consensus v42 activated at mainnet round 64318659 at 17:43:06 UTC and enabled native Falcon-1024 accounts in the Go-Algorand 5.0.0 upgrade."
+      },
+      {
+        "date": "2026-11-06",
+        "event": "Mainnet round 66684510 activated consensus v43, which changed account closure rules and kept the v42 signature features."
+      },
+      {
+        "date": "2026-11-19",
+        "event": "Go-Algorand 5.1.1 shipped more post-quantum code without a protocol upgrade or activation of the new signature features."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Algorand announces the mainnet State Proofs upgrade.",
+        "url": "https://www.prnewswire.com/news-releases/algorand-protocol-upgrade-introduces-state-proofs-for-trustless-cross-chain-communication-and-5x-faster-performance-301619219.html",
+        "date": "2022-09-07"
+      },
+      {
+        "title": "Algorand documents how State Proofs use Falcon signatures.",
+        "url": "https://dev.algorand.co/concepts/protocol/state-proofs/",
+        "date": "unknown"
+      },
+      {
+        "title": "The mainnet ledger records the Falcon LogicSig demonstration transaction.",
+        "url": "https://mainnet-idx.algonode.cloud/v2/transactions/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ",
+        "date": "2025-09-25"
+      },
+      {
+        "title": "The Algorand Foundation explains the Falcon LogicSig demonstration.",
+        "url": "https://algorand.co/blog/technical-brief-quantum-resistant-transactions-on-algorand-with-falcon-signatures",
+        "date": "2025-11-03"
+      },
+      {
+        "title": "The Algorand Foundation publishes its post-quantum roadmap.",
+        "url": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+        "date": "2026-06-18"
+      },
+      {
+        "title": "The Go-Algorand 5.0.0 release notes announce native Falcon-1024 accounts.",
+        "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
+        "date": "2026-08-12"
+      },
+      {
+        "title": "The Go-Algorand source maps the v41 and v42 consensus versions to their specifications.",
+        "url": "https://github.com/algorand/go-algorand/blob/v5.0.0-stable/protocol/consensus.go",
+        "date": "2026-08-12"
+      },
+      {
+        "title": "Mainnet round 64318659 records the switch to consensus v42.",
+        "url": "https://mainnet-api.algonode.cloud/v2/blocks/64318659?header-only=true",
+        "date": "2026-08-22"
+      },
+      {
+        "title": "Algorand documents native post-quantum accounts and rekeying.",
+        "url": "https://dev.algorand.co/concepts/accounts/post-quantum/",
+        "date": "unknown"
+      },
+      {
+        "title": "Mainnet round 66684510 records the switch to consensus v43.",
+        "url": "https://mainnet-api.algonode.cloud/v2/blocks/66684510?header-only=true",
+        "date": "2026-11-06"
+      },
+      {
+        "title": "The tagged Go-Algorand code reserves newer signature features for a future protocol version.",
+        "url": "https://github.com/algorand/go-algorand/blob/v5.1.1-stable/config/consensus.go#L1566-L1593",
+        "date": "2026-11-19"
+      },
+      {
+        "title": "The Go-Algorand 5.1.1 release notes list the new features that are not yet enabled.",
+        "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable",
+        "date": "2026-11-19"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The reference state is retained. Fully Operational is the better fit for ordinary single-key account authorization because native Falcon-1024 signing and rekeying are live. Partially Live fits a wider account scope that includes native multisig and uneven wallet support. The strongest case for Level 1 is that an off-curve LogicSig can require only a post-quantum signature, as the mainnet demo shows. That demo used a consensus-added opcode, and no similarly feasible mainnet spend using a new verifier written within the LogicSig limits was verified. Consensus votes still use Ed25519, separately from State Proofs. A rekeyed account that is closed and later funded again reverts to its original spending key."
+  },
+  {
+    "name": "XRP Ledger",
+    "ticker": "XRP",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "XRP Ledger mainnet accepts ECDSA over secp256k1 and Ed25519 for master keys, regular keys, and multisigners.",
+    "pqSchemes": "ML-DSA-44 is proposed for account and validator signatures in XRP Ledger Standards discussion #295. Ripple reports ML-DSA prototyping on the experimental AlphaNet and plans hybrid testing with classical signatures on Devnet. No native post-quantum signature scheme was verified on mainnet.",
+    "pqShort": "ML-DSA-44 is proposed.",
+    "mechanism": "SetRegularKey lets users replace an account's regular signing key without moving funds or changing its address, and they can disable the master key. Adding ML-DSA-44 would require new server code and an amendment with more than 80 percent support from trusted validators for two weeks.",
+    "summary": "XRP Ledger can rotate keys without changing account addresses, and mainnet spending still uses classical signatures. Ripple proposes a phased transition with research, hybrid testing, and a new amendment for native post-quantum signing. Ripple targets 2028 and has left the activation date open.",
+    "keyMilestones": [
+      {
+        "date": "2025-07-08",
+        "event": "Discussion #295 opened and later documented a draft Quantum amendment to add ML-DSA-44 for accounts and validators."
+      },
+      {
+        "date": "2025-12-11",
+        "event": "Discussion #420 proposed single-use regular keys to limit public key exposure, without adding a new signature algorithm."
+      },
+      {
+        "date": "2026-04-01",
+        "event": "Draft XLS-0099 proposed rotation of the separate ElGamal keys that encrypt confidential token balances."
+      },
+      {
+        "date": "2026-04-20",
+        "event": "Ripple published a four-phase roadmap covering emergency recovery, experiments, hybrid Devnet testing, and a native amendment targeted for 2028."
+      },
+      {
+        "date": "2026-05-19",
+        "event": "Project Eleven announced its work with Ripple on hybrid signing, testing, and a custody wallet prototype."
+      },
+      {
+        "date": "2026-10-09",
+        "event": "Denis Angell reported a mainnet demo that used BatchV1_1 under XLS-0056 to pair a payment with rotation to a fresh classical key."
+      }
+    ],
+    "sources": [
+      {
+        "title": "XRP Ledger documents supported signing schemes and key rotation.",
+        "url": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+        "date": "unknown"
+      },
+      {
+        "title": "XRP Ledger documents the SetRegularKey transaction.",
+        "url": "https://xrpl.org/docs/references/protocol/transactions/types/setregularkey",
+        "date": "unknown"
+      },
+      {
+        "title": "XRP Ledger documents how amendments take effect.",
+        "url": "https://xrpl.org/docs/concepts/networks-and-servers/amendments",
+        "date": "unknown"
+      },
+      {
+        "title": "Discussion #295 proposes ML-DSA-44 in the Quantum amendment.",
+        "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+        "date": "2025-07-08"
+      },
+      {
+        "title": "Discussion #420 proposes single-use regular keys.",
+        "url": "https://github.com/XRPLF/XRPL-Standards/discussions/420",
+        "date": "2025-12-11"
+      },
+      {
+        "title": "Draft XLS-0099 specifies ElGamal encryption-key rotation for confidential tokens.",
+        "url": "https://raw.githubusercontent.com/XRPLF/XRPL-Standards/master/XLS-0099-confidential-mpt-key-rotation/README.md",
+        "date": "2026-04-01"
+      },
+      {
+        "title": "Ripple publishes its XRP Ledger post-quantum roadmap.",
+        "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+        "date": "2026-04-20"
+      },
+      {
+        "title": "Project Eleven announces its post-quantum collaboration with Ripple.",
+        "url": "https://www.projecteleven.com/blog/project-eleven-collaborates-with-ripple-to-secure-xrp-ledger-for-the-quantum-era",
+        "date": "2026-05-19"
+      },
+      {
+        "title": "XLS-0056 specifies atomic batch transactions.",
+        "url": "https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0056-batch",
+        "date": "2023-12-13"
+      },
+      {
+        "title": "Denis Angell reports a mainnet demonstration of key rotation within a batch.",
+        "url": "https://x.com/angell_denis/status/2108681010288156819",
+        "date": "2026-10-09"
+      },
+      {
+        "title": "The public XRP Ledger mainnet server reports that BatchV1_1 is enabled and that Quantum is unknown.",
+        "url": "https://s1.ripple.com:51234/",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The reference rating is retained. Level 2 is the better fit for existing authorization because users can rotate between two schemes and validators vote to add rules. Level 3 fits the proposed transition if a hard fork means a change that blocks older servers from following the network. In Development better describes the draft and reference code, while Planned describes the mainnet rollout. The Quantum proposal has no assigned XLS number. The Batch demo reduces public-key exposure by retiring the classical key once the transaction validates. Ripple reports AlphaNet work, and completion of the separate Devnet phase remains unverified."
+  },
+  {
+    "name": "CKB",
+    "ticker": "CKB",
+    "level": 1,
+    "state": "Mature",
+    "currentSchemes": "Nervos CKB provides a standard secp256k1 ECDSA lock and allows users to choose custom signature checks in RISC-V lock scripts.",
+    "pqSchemes": "The C implementation of the SPHINCS+ lock is live on mainnet and supports all 12 SLH-DSA parameter sets in NIST FIPS 205. Quantum Purse uses this lock, and the Cells team documented a mainnet transaction signed by the post-quantum key alone.",
+    "pqShort": "SPHINCS+ is live on mainnet.",
+    "mechanism": "Anyone can publish a RISC-V verifier as a code cell and use it to lock funds without a protocol upgrade or vote. To change schemes, users transfer assets to cells that use the new lock.",
+    "summary": "CKB lets users choose the code that decides how their funds can be spent. Cryptape and TeamCKB deployed an audited SPHINCS+ lock on January 13, 2026, and the mainnet code matches the published checksum. The lock can authorize spending without a classical account key.",
+    "keyMilestones": [
+      {
+        "date": "2023",
+        "event": "Nervos documents initial implementation of the SPHINCS+ lock by the CKB team and Cryptape researchers."
+      },
+      {
+        "date": "2024-08-13",
+        "event": "NIST published FIPS 205, the SLH-DSA standard based on SPHINCS+."
+      },
+      {
+        "date": "2025-12-16",
+        "event": "ScaleBit dated its final audit report for the quantum-resistant lock script."
+      },
+      {
+        "date": "2026-01-13",
+        "event": "Mainnet block 18363853 committed the C implementation in transaction 0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a at output 0x0. The Type ID code hash is 0x302d35982f865ebcbedb9a9360e40530ed32adb8e10b42fbbe70d8312ff7cedf, with hash type set to type and dependency type set to code."
+      },
+      {
+        "date": "2026-09-23",
+        "event": "The Cells team used SLH-DSA-SHA2-128s alone to authorize a change of manager for a name in mainnet transaction 0x06ee5bb5482fecc0298c9047aa1913b6827d6d08eac08ca1fd956b9fa072a86c at block 20543731."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nervos explains how CKB makes new signature schemes permissionless.",
+        "url": "https://docs.nervos.org/docs/ckb-features/native-quantum-resistance",
+        "date": "unknown"
+      },
+      {
+        "title": "NIST publishes FIPS 205 for SLH-DSA.",
+        "url": "https://csrc.nist.gov/pubs/fips/205/final",
+        "date": "2024-08-13"
+      },
+      {
+        "title": "ScaleBit publishes the final lock script audit report.",
+        "url": "https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf",
+        "date": "2025-12-16"
+      },
+      {
+        "title": "The Cryptape repository lists the deployed script, parameter sets, and benchmarks.",
+        "url": "https://github.com/cryptape/quantum-resistant-lock-script",
+        "date": "unknown"
+      },
+      {
+        "title": "The script maintainer confirms the mainnet deployment in pull request 16.",
+        "url": "https://github.com/cryptape/quantum-resistant-lock-script/pull/16#issuecomment-3741299931",
+        "date": "2026-01-13"
+      },
+      {
+        "title": "The deployment guide specifies Type ID and the code cell's three-of-five upgrade lock.",
+        "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/main/deployment/mainnet/README.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The CKB mainnet RPC returns the confirmed deployment, block timestamp, and live code cell.",
+        "url": "https://mainnet.ckb.dev",
+        "date": "unknown"
+      },
+      {
+        "title": "The project publishes the SHA-256 checksum that matches the mainnet C binary.",
+        "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/main/checksums.txt",
+        "date": "unknown"
+      },
+      {
+        "title": "The Cells team reports how it checked and used the post-quantum lock on mainnet.",
+        "url": "https://talk.nervos.org/t/post-quantum-ownership-on-ckb-without-changing-your-contract-notes-from-cells/10797",
+        "date": "2026-09-30"
+      },
+      {
+        "title": "Quantum Purse documents its use of Cryptape's post-quantum lock.",
+        "url": "https://github.com/quantumpurse/quantum-purse",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The evidence supports Level 1 and Mature for the base-chain lock mechanism. Adoption of this lock is less established. The mainnet Cells transaction demonstrates feasibility, and the repository reports about 11.5 million cycles and a 7,856-byte signature for the parameter set used. The strongest caveat is that three of five upgrade signers can change the shared code. Their approval applies to code upgrades, and users can deploy separate verifiers without their permission."
+  },
+  {
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "level": 2,
+    "state": "Partially Live",
+    "currentSchemes": "Bitcoin uses secp256k1 ECDSA for legacy and SegWit v0 spends and BIP 340 Schnorr for Taproot key-path spends and signature checks in Tapscript.",
+    "pqSchemes": "A nonstandard mainnet experiment used a Lamport-style HORS one-time signature in legacy Script. Blockstream has proposed the hash-based SHRINCS and SHRIMPS schemes and demonstrated SHRINCS on Liquid. BIP 360 discusses ML-DSA and SLH-DSA as research options and adds no signature verifier.",
+    "pqShort": "BIP-360 and hash-based schemes are proposed.",
+    "mechanism": "Tapscript can reveal and execute one branch of a script tree, and reserved opcodes, key types, and leaf versions give soft forks ways to add verification rules. Draft BIP 360, formerly Pay-to-Quantum-Resistant-Hash (P2QRH) and then Pay-to-Tapscript-Hash (P2TSH), proposes Pay-to-Merkle-Root (P2MR), a script-only output that removes the exposed Taproot key path.",
+    "summary": "Users can already choose ECDSA or Schnorr by choosing an output type. P2MR would hide keys in unrevealed script branches, but any classical keys exposed at spend time would still need protection. A one-time hash-signature experiment spent real bitcoin, while routine post-quantum spending still lacks standard relay and wallet support.",
+    "keyMilestones": [
+      {
+        "date": "2021-11-14",
+        "event": "Taproot activated on mainnet at block 709632."
+      },
+      {
+        "date": "2024-12-18",
+        "event": "The P2QRH proposal was assigned BIP 360."
+      },
+      {
+        "date": "2026-02",
+        "event": "BIP 360 entered the BIP repository as P2MR, and draft BIP 361 proposed restrictions on legacy signatures and a rescue path that depends on a separate post-quantum signature upgrade."
+      },
+      {
+        "date": "2026-08-26",
+        "event": "Mainnet block 964199 included the Quantum Safe Bitcoin experiment under existing rules."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bitcoin Core 0.21.1 documents the Taproot deployment.",
+        "url": "https://bitcoincore.org/en/releases/0.21.1/",
+        "date": "2021-05-01"
+      },
+      {
+        "title": "BIP 342 specifies Tapscript and its extension points.",
+        "url": "https://bips.dev/342/",
+        "date": "2020-01-19"
+      },
+      {
+        "title": "BIP 360 specifies the draft P2MR output.",
+        "url": "https://bips.dev/360/",
+        "date": "2024-12-18"
+      },
+      {
+        "title": "The BIP 360 pull request records the changes in name and scope.",
+        "url": "https://github.com/bitcoin/bips/pull/1670",
+        "date": "2024-09-27"
+      },
+      {
+        "title": "BIP 361 proposes post-quantum migration and a legacy signature sunset.",
+        "url": "https://bips.dev/361/",
+        "date": "2026-02-11"
+      },
+      {
+        "title": "BIP 347 specifies the proposed OP_CAT opcode.",
+        "url": "https://bips.dev/347/",
+        "date": "2023-12-11"
+      },
+      {
+        "title": "Blockstream explains its proposed hash-based signature opcode.",
+        "url": "https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/",
+        "date": "2026-05-12"
+      },
+      {
+        "title": "Avihu Levy documents the Quantum Safe Bitcoin construction and its costs.",
+        "url": "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions",
+        "date": "unknown"
+      },
+      {
+        "title": "StarkWare reports that the Quantum Safe Bitcoin transaction was mined.",
+        "url": "https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/",
+        "date": "2026-08-26"
+      },
+      {
+        "title": "StarkWare reports lower modeled compute costs after the optimization challenge began.",
+        "url": "https://starkware.co/blog/ai-research-competition-cut-quantum-safe-bitcoin-costs-by-79-in-a-week/",
+        "date": "2026-09-23"
+      },
+      {
+        "title": "The transaction record confirms inclusion of the hash-signature experiment.",
+        "url": "https://mempool.space/api/tx/305a24ffea912b9cf428f29ebf952321c96dab5bab284fc0d0801562f5abab07/status",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The confirmed bare-script spend is the strongest Level 1 case: the locked coin needed no secret curve key, although a separate fee input used a conventional signature. StarkWare reported a modeled GPU cost of about $67 per spend after September optimizations, and nonstandard relay still requires direct miner submission. A consensus-only reading could count this as Level 1. A Taproot output retains an exposed Schnorr key path even when the internal key has no known discrete logarithm. BIP 347 is a separate, inactive OP_CAT proposal that could help implement hash signatures on a script-only output."
+  },
+  {
+    "name": "Litecoin",
+    "ticker": "LTC",
+    "level": 2,
+    "state": "Partially Live",
+    "currentSchemes": "Litecoin uses secp256k1 ECDSA for legacy and SegWit v0 spends and secp256k1 Schnorr for Taproot and opt-in Mimblewimble Extension Block (MWEB) spends.",
+    "pqSchemes": "No Litecoin-specific post-quantum spend verifier or deployment was verified. A Litecoin developer suggested following Bitcoin's lead without selecting a scheme.",
+    "pqShort": "No PQ work is verified yet.",
+    "mechanism": "A consensus upgrade can add a spend format, as Taproot did, and users can opt in by sending to that format. Taproot inherits Tapscript extension points that could carry a future verifier after activation.",
+    "summary": "Litecoin users can move funds from traditional outputs to outputs that use Schnorr. These choices are live, but both signature schemes use elliptic curves, and Litecoin has no verified post-quantum spending option or migration schedule.",
+    "keyMilestones": [
+      {
+        "date": "2022-05-05",
+        "event": "Taproot activated at mainnet block 2257920."
+      },
+      {
+        "date": "2022-05-20",
+        "event": "The Litecoin Foundation announced that optional MWEB transactions were live."
+      },
+      {
+        "date": "2025-03-11",
+        "event": "MWEB developer David Burkett said that Litecoin would follow Bitcoin's lead on quantum readiness."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Litecoin Core 0.21.2 documents the Taproot and MWEB release.",
+        "url": "https://github.com/litecoin-project/litecoin/releases/tag/v0.21.2",
+        "date": "2022-05-08"
+      },
+      {
+        "title": "The Taproot activation report records the activation height.",
+        "url": "https://www.lookintolitecoin.com/post/breaking-taproot-activates-on-litecoin",
+        "date": "2022-05-05"
+      },
+      {
+        "title": "The Litecoin Foundation announces MWEB activation.",
+        "url": "https://litecoin.com/news/mweb-has-officially-activated",
+        "date": "2022-05-20"
+      },
+      {
+        "title": "LIP 3 specifies the Mimblewimble extension block.",
+        "url": "https://raw.githubusercontent.com/litecoin-project/lips/master/lip-0003.mediawiki",
+        "date": "2019-10-20"
+      },
+      {
+        "title": "The MWEB consensus notes document Schnorr input signatures.",
+        "url": "https://raw.githubusercontent.com/ltc-mweb/litecoin/0.21/doc/mweb/consensus.md",
+        "date": "unknown"
+      },
+      {
+        "title": "David Burkett discusses Litecoin's response to quantum risk.",
+        "url": "https://github.com/litecoin-project/litecoin/issues/1009#issuecomment-2712867717",
+        "date": "2025-03-11"
+      },
+      {
+        "title": "The Litecoin Improvement Proposal repository lists published LIPs.",
+        "url": "https://github.com/litecoin-project/lips",
+        "date": "unknown"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Fully Operational is defensible if the test is simply whether two selectable classical signature schemes work today. Partially Live reflects working opt-in formats and the lack of a verified path to a new cryptographic family. Shared Bitcoin ancestry suggests a Litecoin port of a hash-signature experiment could be possible; no Litecoin deployment, standard relay path, or independent custody test was verified."
+  },
+  {
+    "name": "Dogecoin",
+    "ticker": "DOGE",
+    "level": 2,
+    "state": "In Development",
+    "currentSchemes": "Dogecoin Core uses secp256k1 ECDSA for standard signature-based spends.",
+    "pqSchemes": "Libdogecoin has experimental tooling for Falcon-512, Dilithium2, and Raccoon-G-44. The draft documents mainnet publication of signature evidence; these signatures do not control spending under current consensus.",
+    "pqShort": "Falcon and Dilithium tooling are experimental.",
+    "mechanism": "The first phase publishes commitments in OP_RETURN and can reveal signature material through data-carrier outputs for off-chain verification. The proposed second phase would make nodes enforce post-quantum signature checks through a reserved opcode activated by soft fork.",
+    "summary": "The Dogecoin Foundation has working software for publishing and checking experimental post-quantum signature data. Ordinary Dogecoin spends still depend on ECDSA, and the soft fork that would let users lock funds with a new signature scheme remains a draft path.",
+    "keyMilestones": [
+      {
+        "date": "2026-02-18",
+        "event": "Ed Tubbs created a draft that separates signature data publication from future consensus enforcement."
+      },
+      {
+        "date": "2026-04-07",
+        "event": "Libdogecoin merged initial post-quantum tooling and the draft into its development branch."
+      },
+      {
+        "date": "2026-04-20",
+        "event": "The draft records confirmed mainnet examples of Falcon-512 and Dilithium2 commitments and reveals under unchanged spend rules."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Dogecoin Core interpreter implements the live signature checks.",
+        "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/src/script/interpreter.cpp",
+        "date": "unknown"
+      },
+      {
+        "title": "The foundation's draft specifies post-quantum signature commitments and records prototype results.",
+        "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/c53935988cae8c4880a483c6d08b2e3926e296f9/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+        "date": "2026-02-18"
+      },
+      {
+        "title": "Libdogecoin pull request 288 records initial implementation and merge.",
+        "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
+        "date": "2026-03-02"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The working library prototype supports In Development for the ecosystem. A Core-only rating could be Planned or None because the exact opcode and activation process remain open and present spend rules accept transactions without post-quantum evidence. The intended soft-fork route supports Level 2 as a target."
+  },
+  {
+    "name": "Bitcoin Cash",
+    "ticker": "BCH",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Bitcoin Cash supports secp256k1 ECDSA and Schnorr in native signature checks, as well as custom spending rules in CashVM scripts.",
+    "pqSchemes": "Quantumroot demonstrates SHA-256 LM-OTS signatures in CashVM on Chipnet. A separate draft proposes native SPHINCS+ and hybrid signatures and discusses Falcon-512 as a candidate.",
+    "pqShort": "LM-OTS vaults are on Chipnet.",
+    "mechanism": "CashScript and CashAssembly can express custom locks for the live CashVM; transaction introspection lets a script check the actual inputs, outputs, and amounts of a spend. A lock can require a hash-based signature and omit a legacy-key branch without an additional protocol upgrade.",
+    "summary": "Bitcoin Cash already has the on-chain tools to enforce a custom signature lock and constrain where the money goes. Published Quantumroot signature transactions are on the Chipnet test network, and a production wallet using only post-quantum signatures on mainnet remains unverified.",
+    "keyMilestones": [
+      {
+        "date": "2019-05-15",
+        "event": "Bitcoin Cash activated native Schnorr transaction signatures."
+      },
+      {
+        "date": "2022-05-15",
+        "event": "Bitcoin Cash activated native transaction introspection."
+      },
+      {
+        "date": "2023-05-15",
+        "event": "Bitcoin Cash activated 32-byte Pay-to-Script-Hash outputs."
+      },
+      {
+        "date": "2023-11-29",
+        "event": "A developer published an example of an aged-commitment hash lock with transaction output checks and no signature requirement."
+      },
+      {
+        "date": "2025-11-20",
+        "event": "The Quantumroot developer published end-to-end Chipnet vault examples."
+      },
+      {
+        "date": "2026-05-15",
+        "event": "Bounded loops, functions, bitwise operations, and Pay-to-Script activated on mainnet."
+      },
+      {
+        "date": "2026-06-10",
+        "event": "The native post-quantum and hybrid signature registry proposal entered public discussion."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bitcoin Cash Node lists network upgrades and their activation dates.",
+        "url": "https://docs.bitcoincashnode.org/doc/bch-upgrades/",
+        "date": "unknown"
+      },
+      {
+        "title": "The May 2026 upgrade specification defines the new CashVM features.",
+        "url": "https://upgradespecs.bitcoincashnode.org/2026-05-15-upgrade/",
+        "date": "2026-01-09"
+      },
+      {
+        "title": "CashScript documents transaction fields that scripts can inspect.",
+        "url": "https://cashscript.org/docs/language/globals",
+        "date": "unknown"
+      },
+      {
+        "title": "The author documents a one-time hash lock with an aged commitment.",
+        "url": "https://bitcoincashresearch.org/t/quantum-resistant-one-time-use-lock/1197",
+        "date": "2023-11-29"
+      },
+      {
+        "title": "The Quantumroot developer explains the preview and estimates spend size.",
+        "url": "https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663",
+        "date": "2025-08-20"
+      },
+      {
+        "title": "Quantumroot publishes CashAssembly templates and spend examples.",
+        "url": "https://github.com/bitjson/quantumroot",
+        "date": "unknown"
+      },
+      {
+        "title": "The Quantumroot developer reports the Chipnet deployment.",
+        "url": "https://blog.bitjson.com/quantumroot-on-chipnet/",
+        "date": "2025-11-20"
+      },
+      {
+        "title": "The draft signature registry proposes native post-quantum and hybrid checks.",
+        "url": "https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864",
+        "date": "2026-06-10"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "Level 1 rests on the live VM and a practical script-only design. The developer estimates about 1.3 KB per input in a typical two-input post-quantum spend; fees scale with size and the wallet must manage one-time signing keys. The reference vault also offers a Schnorr path, so a policy that requires only LM-OTS must omit that path. The earlier hash-lock example is not a signature deployment. Requiring an independently verified mainnet spend from a post-quantum-only vault would make Level 2 more defensible today."
+  },
+  {
+    "name": "Zcash",
+    "ticker": "ZEC",
+    "level": 3,
+    "state": "Partially Live",
+    "currentSchemes": "Zcash uses secp256k1 ECDSA for transparent spends, RedJubjub for Sapling, and RedPallas for Ironwood and withdrawals from the sealed Orchard pool.",
+    "pqSchemes": "Zakura is preparing a proposal for SLH-DSA-192 transparent signatures. Shielded Labs' Epoch project is evaluating hash-based STARKs and lattice-based SNARKs for a future shielded pool. No post-quantum spend signature or recovery proof is live.",
+    "pqShort": "SLH-DSA is being prepared.",
+    "mechanism": "Zcash changes spend rules through network upgrades and can migrate funds between shielded pools. ZIP 2005 gives Ironwood notes a format designed for a future recovery protocol, which would need a further consensus-breaking upgrade.",
+    "summary": "Users can already move funds into Ironwood notes designed for future quantum-resistant recovery. Present Ironwood spends still use elliptic-curve cryptography, and users must wait for a further network upgrade to use a recovery protocol or a post-quantum spending scheme.",
+    "keyMilestones": [
+      {
+        "date": "2025-03-31",
+        "event": "ZIP 2005 was created to prepare shielded notes for a future recovery protocol."
+      },
+      {
+        "date": "2026-07-28",
+        "event": "NU6.3 activated Ironwood and its recovery-ready notes on mainnet at block 3428143."
+      },
+      {
+        "date": "2026-11-25",
+        "event": "Shielded Labs published early work on the Epoch post-quantum shielded pool."
+      },
+      {
+        "date": "2026-11-26",
+        "event": "Zakura's update, shared on the Zcash Community Forum, described work on a transparent SLH-DSA-192 proposal."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The NU6.3 protocol specification defines Zcash spend authorization.",
+        "url": "https://zips.z.cash/protocol/nu6_3.pdf",
+        "date": "unknown"
+      },
+      {
+        "title": "ZIP 2005 defines Ironwood quantum recoverability.",
+        "url": "https://zips.z.cash/zip-2005",
+        "date": "2025-03-31"
+      },
+      {
+        "title": "ZIP 258 specifies the NU6.3 deployment.",
+        "url": "https://zips.z.cash/zip-0258",
+        "date": "2026-06-19"
+      },
+      {
+        "title": "Shielded Labs records Ironwood's activation and the sealing of Orchard.",
+        "url": "https://shieldedlabs.net/ironwood/",
+        "date": "unknown"
+      },
+      {
+        "title": "Shielded Labs describes the Epoch proof-system candidates.",
+        "url": "https://shieldedlabs.net/epoch-post-quantum-shielded-pool/",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "The Zcash Community Forum reproduces Zakura's transparent signature proposal update.",
+        "url": "https://forum.zcashcommunity.com/t/riemann-is-solved-zcash-adapts/59672",
+        "date": "2026-11-26"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "Partially Live counts the activated note format and the ability to move funds into it. In Development is defensible if partial deployment requires a spend or recovery under post-quantum rules. The recovery outline covers eligible Ironwood notes, and funds in older pools would need to move to qualify. The shielded pools have fixed spend rules and do not supply a user-selectable verifier."
+  },
+  {
+    "name": "Monero",
+    "ticker": "XMR",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Monero mainnet uses CLSAG ring signatures over Edwards25519 for RingCT spends. The FCMP++ and Carrot stressnet still uses classical curve-based spend authorization.",
+    "pqSchemes": "Researchers have discussed Threshold Raccoon and rerandomizable Dilithium for future spend authorization, and WOTS or SHRINCS for a possible recovery path. Monero has no selected or live post-quantum spend scheme.",
+    "pqShort": "PQ schemes are in research.",
+    "mechanism": "A developer's draft describes a hard-fork migration path for eligible Carrot-derived outputs into a future post-quantum protocol. Monero would have to change the consensus proof and authorization rules to support a new scheme.",
+    "summary": "Monero researchers have described how some future wallet outputs could move into post-quantum protection. The Carrot test deployment still uses classical authorization, and the draft migration path does not cover existing RingCT outputs or outputs sent to legacy keys.",
+    "keyMilestones": [
+      {
+        "date": "2020-10-17",
+        "event": "Monero activated CLSAG in its October network upgrade."
+      },
+      {
+        "date": "2025-11-27",
+        "event": "Jeffro256 published a draft post-quantum turnstile for Carrot-derived outputs."
+      },
+      {
+        "date": "2026-02-26",
+        "event": "Jeffro256 reported changes to Carrot to prepare for a future turnstile."
+      },
+      {
+        "date": "2026-05-21",
+        "event": "The Monero Research Lab repository opened a discussion of post-quantum spend signature candidates."
+      },
+      {
+        "date": "2026-10-26",
+        "event": "The integration team published the FCMP++ and Carrot beta 3.1 stressnet release."
+      }
+    ],
+    "sources": [
+      {
+        "title": "GetMonero records the October 2020 CLSAG upgrade.",
+        "url": "https://www.getmonero.org/2020/08/18/network-upgrade-october-2020.html",
+        "date": "2020-08-18"
+      },
+      {
+        "title": "Moneropedia describes CLSAG in RingCT.",
+        "url": "https://www.getmonero.org/resources/moneropedia/clsag.html",
+        "date": "unknown"
+      },
+      {
+        "title": "The integration team's beta release documents public stressnet software.",
+        "url": "https://github.com/seraphis-migration/monero/releases/tag/v0.19.0.0-beta.3.1",
+        "date": "2026-10-26"
+      },
+      {
+        "title": "Jeffro256 proposes a post-quantum turnstile for Carrot-derived outputs.",
+        "url": "https://gist.github.com/jeffro256/146bfd5306ea3a8a2a0ea4d660cd2243",
+        "date": "2025-11-27"
+      },
+      {
+        "title": "Jeffro256 reports Carrot development and turnstile preparation.",
+        "url": "https://repo.getmonero.org/monero-project/ccs-proposals/-/raw/53a7d7f35d08c77afc3db8be2c422fb64502423e/jeffro256-full-time-2026Q1.md",
+        "date": "2026-02-26"
+      },
+      {
+        "title": "Monero Research Lab discusses candidate signature schemes in issue 159.",
+        "url": "https://github.com/monero-project/research-lab/issues/159",
+        "date": "2026-05-21"
+      }
+    ],
+    "confidence": "medium",
+    "ratingNotes": "The written migration design supports Level 3 as a planned path. None is defensible if formal adoption is required: the turnstile remains a research draft, its classical signature step raises a race risk after public-key exposure, and the community has neither selected an algorithm nor committed to activation. Privacy gains from FCMP++ and Carrot do not establish post-quantum spend control."
+  },
+  {
+    "name": "Kaspa",
+    "ticker": "KAS",
+    "level": 1,
+    "state": "Partially Live",
+    "currentSchemes": "Kaspa defaults to secp256k1 Schnorr, supports secp256k1 ECDSA as an option, and supports custom script-based locks.",
+    "pqSchemes": "Independent mainnet covenant demos verified hash-based XMSS with WOTS+ and a related two-layer hypertree construction. Draft KIP 22 hides classical public keys until spend; it adds no post-quantum verifier.",
+    "pqShort": "XMSS covenant demos are on mainnet.",
+    "mechanism": "Toccata added script operations for covenants that can check custom signature proofs and the outputs that a transaction will create. Developers can deploy a lock using those active rules without asking the network to add the signature scheme to its native verifier.",
+    "summary": "A mainnet demo used hash-based signatures to authorize a contract payout without a Schnorr or ECDSA key in that spend path. It shows that users can deploy new signature rules today, although the evidence comes from experimental covenants and does not establish a production wallet for general payments.",
+    "keyMilestones": [
+      {
+        "date": "2026-06-30",
+        "event": "Toccata activated extended covenant scripting on mainnet at DAA score 474165565."
+      },
+      {
+        "date": "2026-07-03",
+        "event": "Mainnet accepted XMSS covenant spends, including a payout with script-enforced recipient scripts and amounts."
+      },
+      {
+        "date": "2026-10-19",
+        "event": "Draft KIP 22 proposed an opt-in wallet convention that uses script hashes to hide public keys until spend."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kaspa's Toccata release specifies the activation and covenant support.",
+        "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.0.0",
+        "date": "2026-06-05"
+      },
+      {
+        "title": "KIP 17 specifies the covenant script extensions.",
+        "url": "https://raw.githubusercontent.com/kaspanet/kips/master/kip-0017.md",
+        "date": "2026-05-31"
+      },
+      {
+        "title": "The independent XMSS project documents its mainnet transactions.",
+        "url": "https://raw.githubusercontent.com/mrzeku2000XTTT/kaspa-xmss-covenants/main/docs/MAINNET_PROOFS.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Stag Hunt demonstration explains how XMSS choices determine a fixed payout.",
+        "url": "https://raw.githubusercontent.com/mrzeku2000XTTT/kaspa-xmss-covenants/main/covenants/stag_hunt/README.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Kaspa API records the accepted XMSS-authenticated payout.",
+        "url": "https://api.kaspa.org/transactions/e073e9a12dcd1236f42f2473aee969c957b001fdff53ce0730fd6f83923964ec",
+        "date": "unknown"
+      },
+      {
+        "title": "KIP 22 proposes a public-key-hiding wallet convention.",
+        "url": "https://raw.githubusercontent.com/kaspanet/kips/kip22/kip-0022.md",
+        "date": "2026-10-19"
+      }
+    ],
+    "confidence": "high",
+    "ratingNotes": "The accepted payout used 206014 units of transaction mass and bound recipient scripts and amounts. The demo operator held both keys, the implementation is unaudited, and XMSS users must avoid reusing one-time leaves. A stricter Level 2 reading would require a practical, general-purpose post-quantum wallet with flexible destinations, safe key state, and evidence outside a fixed-purpose demo. The rating rests on direct script verification, independent of native zero-knowledge verifier support."
+  }
+]

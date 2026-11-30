@@ -19,3 +19,9 @@ summary,
 select {
   cursor: pointer;
 }
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}

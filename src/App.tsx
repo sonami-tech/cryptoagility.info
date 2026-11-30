@@ -1,203 +1,229 @@
 import { LevelBadge, StateBadge } from './components/Badges'
+import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
-import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
-import { RESEARCH_DATE } from './data/ecosystems'
+import breaksTimeline from './assets/breaks-timeline.svg'
+import { ecosystems, RESEARCH_DATE } from './data/ecosystems'
+import { LEVEL_INFO, levelKey } from './data/status'
+import type { AgilityLevel, ProgressState } from './data/types'
 import { PROGRESS_STATES } from './data/types'
 
-const BROKEN = [
-  ['DES', '1998'],
-  ['MD5', '2008'],
-  ['SHA-1', '2017'],
-  ['Rainbow', '2022'],
-  ['SIKE', '2022'],
-  ['HAWK', '2026'],
-]
-
-function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: React.ReactNode }) {
+function Section({ id, eyebrow, title, intro, children }: {
+  id: string
+  eyebrow: string
+  title: string
+  intro?: React.ReactNode
+  children: React.ReactNode
+}) {
   return (
-    <section id={id} className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:py-20">
+    <section id={id} className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-20">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{eyebrow}</p>
       <h2 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
+      {intro && <div className="mt-4 max-w-3xl text-slate-300">{intro}</div>}
       <div className="mt-8">{children}</div>
     </section>
   )
 }
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+const THREATS = [
+  {
+    icon: <path d="M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9M3.6 8.5c2.5 4.3 6.4 8.2 10.7 10.7M20.4 8.5c-2.5 4.3-6.4 8.2-10.7 10.7M12 3c4.97 0 9 4.03 9 9" />,
+    title: 'Quantum Computers',
+    text: "Shor's algorithm recovers private keys from ECDSA and Ed25519 public keys.",
+  },
+  {
+    icon: <path d="M9 3h6M10 3v4M14 3v4M5 9h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 13h.01M15 13h.01M9 17h6" />,
+    title: 'AI Cryptanalysis',
+    text: 'In 2026 an AI model halved the key strength of HAWK, a post-quantum candidate.',
+    href: 'https://www.anthropic.com/research/discovering-cryptographic-weaknesses',
+  },
+  {
+    icon: <path d="M12 8v5l3 2M12 21a8 8 0 1 0 0-16a8 8 0 0 0 0 16zM9 2h6" />,
+    title: 'Slow Upgrades',
+    text: 'A hard fork takes months or years. Exposed keys can be drained in hours.',
+  },
+]
+
+function WhyItMatters() {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-      <h3 className="text-lg font-semibold text-white">{title}</h3>
-      <div className="mt-2 space-y-2 text-slate-300">{children}</div>
+    <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+      <ul className="space-y-6">
+        {THREATS.map((t) => (
+          <li key={t.title} className="flex gap-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-300 ring-1 ring-rose-500/30">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {t.icon}
+              </svg>
+            </span>
+            <div>
+              <h3 className="font-semibold text-white">{t.title}</h3>
+              <p className="text-slate-400">
+                {t.text}{' '}
+                {t.href && (
+                  <a href={t.href} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+                    Source.
+                  </a>
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+        <li className="rounded-xl border-l-2 border-emerald-400 bg-emerald-400/5 px-4 py-3 text-slate-200">
+          Breaks are normal. What matters is whether users can move to a safe scheme before attackers move first.
+        </li>
+      </ul>
+      <figure>
+        <img
+          src={breaksTimeline}
+          alt="A timeline of well-known ciphers and algorithms that were trusted and then broken, from Caesar around 850 to HAWK in 2026."
+          className="w-full rounded-2xl shadow-2xl shadow-black/40"
+        />
+      </figure>
     </div>
+  )
+}
+
+const LEVELS: AgilityLevel[] = [1, 2, 3, null]
+
+// Level rows by progress columns. Each cell lists the ecosystems with that rating.
+function Chips({ lvl, state }: { lvl: AgilityLevel; state: ProgressState }) {
+  const dot = LEVEL_INFO[levelKey(lvl)].dot
+  return (
+    <div className="flex flex-wrap gap-1">
+      {ecosystems
+        .filter((e) => e.level === lvl && e.state === state)
+        .map((e) => (
+          <span key={e.name} className={`rounded-md px-1.5 py-0.5 text-xs font-medium text-slate-950 ${dot}`} title={e.name}>
+            {e.ticker === 'ETH' && e.name !== 'Ethereum' ? e.name : e.ticker}
+          </span>
+        ))}
+    </div>
+  )
+}
+
+// Compact layout for small screens: one card per level, listing only states that have ecosystems.
+function RatingCards() {
+  return (
+    <div className="space-y-3 md:hidden">
+      {LEVELS.map((lvl) => {
+        const info = LEVEL_INFO[levelKey(lvl)]
+        const states = [...PROGRESS_STATES].reverse().filter((s) => ecosystems.some((e) => e.level === lvl && e.state === s))
+        return (
+          <div key={info.label} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+            <div className="flex items-center gap-2">
+              <LevelBadge level={lvl} />
+              <span className="font-semibold text-slate-100">{info.short}</span>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">{info.description}</p>
+            {states.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-500">No ecosystems have this rating.</p>
+            ) : (
+              <dl className="mt-3 space-y-2">
+                {states.map((s) => (
+                  <div key={s} className="grid grid-cols-[8.5rem_1fr] items-start gap-2">
+                    <dt>
+                      <StateBadge state={s} />
+                    </dt>
+                    <dd>
+                      <Chips lvl={lvl} state={s} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function RatingMatrix() {
+  const states = PROGRESS_STATES
+  return (
+    <>
+    <RatingCards />
+    <div className="hidden overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60 md:block">
+      <table className="w-full min-w-[860px] table-fixed border-collapse text-sm">
+        <thead>
+          <tr>
+            <th scope="col" className="w-56 p-3 text-left text-xs uppercase tracking-wider text-slate-500">
+              Level / Progress
+            </th>
+            {states.map((s) => (
+              <th key={s} scope="col" className="p-3 text-left align-bottom">
+                <StateBadge state={s} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {LEVELS.map((lvl) => {
+            const info = LEVEL_INFO[levelKey(lvl)]
+            return (
+              <tr key={info.label} className="border-t border-slate-800">
+                <th scope="row" className="p-3 text-left align-top font-normal">
+                  <LevelBadge level={lvl} />
+                  <div className="mt-1.5 font-semibold text-slate-100">{info.short}</div>
+                  <p className="mt-1 text-xs text-slate-500">{info.description}</p>
+                </th>
+                {states.map((s) => (
+                  <td key={s} className="border-l border-slate-800/70 p-2 align-top">
+                    <Chips lvl={lvl} state={s} />
+                  </td>
+                ))}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+    </>
   )
 }
 
 export default function App() {
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-          <a href="#top" className="font-bold text-white">
-            Crypto <span className="text-emerald-300">Agility</span>
-          </a>
-          <div className="hidden gap-6 text-sm text-slate-400 sm:flex">
-            <a href="#why" className="hover:text-white">Why It Matters</a>
-            <a href="#levels" className="hover:text-white">Levels</a>
-            <a href="#status" className="hover:text-white">Status</a>
-            <a href="#approaches" className="hover:text-white">Approaches</a>
-          </div>
-        </nav>
-      </header>
+      <main>
+        <Hero />
 
-      <main id="top">
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(52,211,153,0.18),transparent_60%)]" />
-          <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-20 md:pt-28">
-            <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-white md:text-6xl">
-              When Cryptography Breaks, Can Your Blockchain Move?
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-slate-300">
-              Crypto agility is the ability of a blockchain to switch to new signature schemes when old ones fail.
-              Quantum computers and AI both threaten the math that protects wallets today. This page explains why
-              agility matters and rates how ready each major ecosystem is.
+        <Section
+          id="status"
+          eyebrow="The Status"
+          title="Major Ecosystems at a Glance"
+          intro={
+            <p>
+              Ratings cover how users secure their funds, based on public sources as of {RESEARCH_DATE}. Select a row
+              for details and sources.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#status" className="rounded-full bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 hover:bg-emerald-300">
-                See the Status Table
-              </a>
-              <a href="#why" className="rounded-full px-5 py-2.5 font-semibold text-slate-200 ring-1 ring-slate-700 hover:ring-slate-500">
-                Why It Matters
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <Section id="why" eyebrow="The Problem" title="Why Crypto Agility Matters">
-          <div className="grid gap-5 md:grid-cols-3">
-            <Card title="Cryptography Has a Lifespan">
-              <p>
-                Every trusted algorithm can fail. DES, MD5, SHA-1, Rainbow, and SIKE were all trusted, and all
-                broke. A blockchain that cannot change its signatures is betting that today's math lasts forever.
-              </p>
-            </Card>
-            <Card title="AI Is Speeding Up the Clock">
-              <p>
-                AI models now find new attacks on cryptography. In 2026 an AI found a new attack on HAWK, and the
-                Ethereum Foundation called AI "a more urgent risk" than quantum computers.
-              </p>
-            </Card>
-            <Card title="Quantum Computers Target Wallets">
-              <p>
-                Shor's algorithm can recover a private key from an elliptic curve public key. Most chains use ECDSA
-                or Ed25519, so a large quantum computer could take funds from any exposed key.
-              </p>
-            </Card>
-          </div>
-
-          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-400">Trusted, Then Broken</h3>
-            <ol className="mt-4 flex flex-wrap items-center gap-2">
-              {BROKEN.map(([name, year], i) => (
-                <li key={name} className="flex items-center gap-2">
-                  <span className="rounded-lg bg-rose-500/10 px-3 py-1.5 text-sm ring-1 ring-rose-500/30">
-                    <span className="font-semibold text-rose-200">{name}</span>{' '}
-                    <span className="font-mono text-xs text-rose-300/70">{year}</span>
-                  </span>
-                  {i < BROKEN.length - 1 && <span className="text-slate-600">→</span>}
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-            <h3 className="text-xl font-semibold text-white">The Worst Case</h3>
-            <div className="mt-2 max-w-3xl space-y-3 text-slate-300">
-              <p>
-                Picture a whole class of algorithms breaking at once, from quantum computers or from AI. Attackers can
-                then sign transactions for any exposed key. How fast users can move to a safe scheme decides how much
-                value survives.
-              </p>
-              <p>
-                On a chain with little agility, users must wait for developers to ship a fork and for the network to
-                adopt it. On a more agile chain, users can switch on their own, or the switch is already built in.
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        <Section id="levels" eyebrow="The Framework" title="How We Rate Crypto Agility">
-          <p className="max-w-3xl text-slate-300">
-            Each ecosystem gets two ratings. The agility level shows who can add a new signature scheme. The progress
-            state shows how much of that capability is live today.
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {([1, 2, 3, null] as const).map((lvl) => {
-              const info = LEVEL_INFO[levelKey(lvl)]
-              return (
-                <div key={info.label} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-                  <LevelBadge level={lvl} />
-                  <h3 className="mt-3 font-semibold text-white">{info.short}</h3>
-                  <p className="mt-1 text-sm text-slate-400">{info.description}</p>
-                </div>
-              )
-            })}
-          </div>
-          <h3 className="mt-12 text-xl font-semibold text-white">Progress States</h3>
-          <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-            {PROGRESS_STATES.map((s) => (
-              <li key={s} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                <StateBadge state={s} />
-                <p className="mt-2 text-xs text-slate-400">{STATE_INFO[s].description}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="status" eyebrow="The Status" title="Major Ecosystems at a Glance">
-          <p className="mb-6 max-w-3xl text-slate-300">
-            Ratings focus on how users secure their funds. They reflect public sources as of {RESEARCH_DATE}. The
-            field moves fast, so check the linked sources before you rely on a rating.
-          </p>
+          }
+        >
           <StatusTable />
         </Section>
 
-        <Section id="approaches" eyebrow="The Approaches" title="How Chains Add New Schemes">
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            <Card title="Programmable Authorization">
-              <p>
-                The rule that guards funds is a program. Anyone can deploy a new verifier and use it at once, with no
-                fork.
-              </p>
-            </Card>
-            <Card title="Account Abstraction">
-              <p>
-                Smart contract accounts verify any scheme the contract supports. Cost and the base account type can
-                still limit how far this goes.
-              </p>
-            </Card>
-            <Card title="Built-In Key Types">
-              <p>
-                The protocol supports a fixed list of schemes. An upgrade adds a new one, and then users can rotate
-                their keys to it.
-              </p>
-            </Card>
-            <Card title="Fork-Based Migration">
-              <p>
-                Each new scheme needs a soft fork or hard fork. Users can migrate only after the network activates the
-                change.
-              </p>
-            </Card>
-          </div>
+        <Section id="why" eyebrow="The Problem" title="Why Crypto Agility Matters">
+          <WhyItMatters />
+        </Section>
+
+        <Section
+          id="ratings"
+          eyebrow="The Framework"
+          title="How to Read the Ratings"
+          intro={
+            <p>
+              The level shows who can add a new signature scheme. The progress state shows how much of that is live
+              today. Level 1 with Mature progress is the strongest rating.
+            </p>
+          }
+        >
+          <RatingMatrix />
         </Section>
       </main>
 
       <footer className="border-t border-slate-800">
-        <div className="mx-auto max-w-6xl px-5 py-8 text-sm text-slate-500">
-          <p>
-            This page is for education only and is not financial or security advice. Ratings use the framework above
-            and public sources. Select any row in the table to see its sources.
-          </p>
-          <p className="mt-3 text-xs text-slate-600">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>This page is for education only. It is not financial or security advice.</p>
+          <p className="text-slate-600">
             Made by{' '}
             <a href="https://sonami.cc" target="_blank" rel="noreferrer" className="hover:text-slate-400">
               Sōnami

@@ -30,9 +30,11 @@ export interface Ecosystem {
   state: ProgressState
   currentSchemes: string
   pqSchemes: string
+  pqShort: string
   mechanism: string
   summary: string
   keyMilestones: Milestone[]
   sources: Source[]
   confidence: 'high' | 'medium' | 'low'
+  ratingNotes: string
 }
