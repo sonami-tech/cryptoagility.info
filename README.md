@@ -18,6 +18,7 @@ Dev server settings are in `vite.config.ts`. Scripts are in `package.json`.
 - Ratings, sources, and notes for each ecosystem: `src/data/ecosystems.json`.
 - Level and progress definitions: `src/data/status.ts`.
 - Field types: `src/data/types.ts`.
+- Research notes, rating precedents, and sources to monitor: `research/`.
 
 ## Request an Update
 
