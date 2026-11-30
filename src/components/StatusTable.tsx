@@ -82,9 +82,7 @@ export function StatusTable() {
                 <Fragment key={e.name}>
                   <tr
                     onClick={() => setOpen(isOpen ? null : e.name)}
-                    className={`cursor-pointer border-b border-slate-800/70 transition hover:bg-slate-800/40 ${
-                      e.name === 'CKB' ? 'bg-emerald-400/[0.04]' : ''
-                    }`}
+                    className="cursor-pointer border-b border-slate-800/70 transition hover:bg-slate-800/40"
                   >
                     <td className="px-4 py-3">
                       <div className="font-semibold text-slate-100">{e.name}</div>

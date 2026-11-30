@@ -17,12 +17,10 @@ export const ecosystems: Ecosystem[] = [
       { date: '2019-11', event: 'CKB mainnet launches with programmable lock scripts.' },
       { date: '2023', event: 'Cryptape builds a SPHINCS+ quantum-resistant lock script.' },
       { date: '2025', event: 'The SPHINCS+ lock script is deployed on CKB mainnet.' },
-      { date: '2026-11', event: 'A Sōnami drill deploys a hybrid HAETAE-5 and QR-UOV lock on testnet in about an hour.' },
     ],
     sources: [
       { title: 'Native Quantum Resistance (Nervos Docs)', url: 'https://docs.nervos.org/docs/ckb-features/native-quantum-resistance', date: 'unknown' },
       { title: 'cryptape/quantum-resistant-lock-script', url: 'https://github.com/cryptape/quantum-resistant-lock-script', date: 'unknown' },
-      { title: 'Q-Day: A Worst-Case Analysis of Crypto Agility', url: 'https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/', date: '2026-11-28' },
     ],
     confidence: 'high',
   },

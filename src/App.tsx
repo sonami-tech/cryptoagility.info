@@ -1,6 +1,5 @@
 import { LevelBadge, StateBadge } from './components/Badges'
 import { StatusTable } from './components/StatusTable'
-import { TweetEmbed } from './components/TweetEmbed'
 import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
 import { RESEARCH_DATE } from './data/ecosystems'
 import { PROGRESS_STATES } from './data/types'
@@ -45,7 +44,7 @@ export default function App() {
             <a href="#why" className="hover:text-white">Why It Matters</a>
             <a href="#levels" className="hover:text-white">Levels</a>
             <a href="#status" className="hover:text-white">Status</a>
-            <a href="#ckb" className="hover:text-white">CKB</a>
+            <a href="#approaches" className="hover:text-white">Approaches</a>
           </div>
         </nav>
       </header>
@@ -110,26 +109,19 @@ export default function App() {
             </ol>
           </div>
 
-          <div className="mt-8 grid items-center gap-8 md:grid-cols-2">
-            <div className="space-y-4 text-slate-300">
-              <h3 className="text-2xl font-semibold text-white">The Q-Day Question</h3>
+          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+            <h3 className="text-xl font-semibold text-white">The Worst Case</h3>
+            <div className="mt-2 max-w-3xl space-y-3 text-slate-300">
               <p>
-                Picture the worst case. A whole class of algorithms breaks at once, from quantum computers or from AI.
-                On most chains, users can do nothing until developers ship a fork and the network agrees to it.
+                Picture a whole class of algorithms breaking at once, from quantum computers or from AI. Attackers can
+                then sign transactions for any exposed key. How fast users can move to a safe scheme decides how much
+                value survives.
               </p>
               <p>
-                On a crypto-agile chain, users can act on their own. They move funds to a lock that uses a safe
-                scheme, and they do not wait for anyone.
-              </p>
-              <p className="text-sm text-slate-400">
-                Jordan Mack shared this warning on X with a video. Read the full drill write-up on the{' '}
-                <a href="https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/" target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-                  Sōnami blog
-                </a>
-                .
+                On a chain with little agility, users must wait for developers to ship a fork and for the network to
+                adopt it. On a more agile chain, users can switch on their own, or the switch is already built in.
               </p>
             </div>
-            <TweetEmbed />
           </div>
         </Section>
 
@@ -169,51 +161,32 @@ export default function App() {
           <StatusTable />
         </Section>
 
-        <Section id="ckb" eyebrow="Spotlight" title="How CKB Does It">
-          <div className="grid gap-5 md:grid-cols-3">
-            <Card title="Locks Are Programs">
+        <Section id="approaches" eyebrow="The Approaches" title="How Chains Add New Schemes">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <Card title="Programmable Authorization">
               <p>
-                On CKB, the rule that guards a cell is a lock script. It is a RISC-V program that runs in CKB-VM.
-                The protocol does not hard-code secp256k1 or any other scheme.
+                The rule that guards funds is a program. Anyone can deploy a new verifier and use it at once, with no
+                fork.
               </p>
             </Card>
-            <Card title="Deploy, Adopt, Migrate">
+            <Card title="Account Abstraction">
               <p>
-                A developer deploys a new lock. A user makes an address that points to its code hash. The user then
-                moves funds to that address. There is no fork and no vote.
+                Smart contract accounts verify any scheme the contract supports. Cost and the base account type can
+                still limit how far this goes.
               </p>
             </Card>
-            <Card title="Big Signatures Fit">
+            <Card title="Built-In Key Types">
               <p>
-                Signatures live in the witness, apart from the lock. Inputs that share a lock are checked as one
-                group, so one signature can cover many cells.
+                The protocol supports a fixed list of schemes. An upgrade adds a new one, and then users can rotate
+                their keys to it.
               </p>
             </Card>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.05] p-6">
-              <h3 className="text-lg font-semibold text-white">SPHINCS+ on Mainnet</h3>
-              <p className="mt-2 text-slate-300">
-                Cryptape built a quantum-resistant lock script with SPHINCS+, the hash-based scheme NIST standardized
-                as SLH-DSA in FIPS 205. ScaleBit audited it, and it supports 12 parameter sets. The community wallet
-                Quantum Purse uses it.
+            <Card title="Fork-Based Migration">
+              <p>
+                Each new scheme needs a soft fork or hard fork. Users can migrate only after the network activates the
+                change.
               </p>
-              <a href="https://github.com/cryptape/quantum-resistant-lock-script" target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-sky-300 hover:underline">
-                View the Lock Script Repository
-              </a>
-            </div>
-            <div className="rounded-2xl border border-sky-400/30 bg-sky-400/[0.05] p-6">
-              <h3 className="text-lg font-semibold text-white">A New Lock in About an Hour</h3>
-              <p className="mt-2 text-slate-300">
-                In a Q-Day drill, the Sōnami team used AI to write, test, and deploy a hybrid lock on CKB testnet in
-                1 hour, 8 minutes, and 48 seconds. The lock needs both a HAETAE-5 lattice signature and a QR-UOV
-                multivariate signature, so one broken family cannot open it.
-              </p>
-              <a href="https://github.com/jordanmack/ckb-hybrid-pq-lock" target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-sky-300 hover:underline">
-                View the Hybrid Lock Source
-              </a>
-            </div>
+            </Card>
           </div>
         </Section>
       </main>
@@ -223,6 +196,13 @@ export default function App() {
           <p>
             This page is for education only and is not financial or security advice. Ratings use the framework above
             and public sources. Select any row in the table to see its sources.
+          </p>
+          <p className="mt-3 text-xs text-slate-600">
+            Made by{' '}
+            <a href="https://sonami.cc" target="_blank" rel="noreferrer" className="hover:text-slate-400">
+              Sōnami
+            </a>
+            .
           </p>
         </div>
       </footer>
