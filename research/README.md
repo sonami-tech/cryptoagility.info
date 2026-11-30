@@ -2,7 +2,13 @@
 
 One Markdown file per ecosystem. The file name is the ecosystem's `name` in `src/data/ecosystems.json`, lowercased, with each run of other characters replaced by one hyphen. For example, `CKB (Nervos Network)` becomes `ckb-nervos-network.md`.
 
-Keep only stable facts: the approach the chain takes and the evidence for it. Current ratings, progress, and recent events live in `src/data/ecosystems.json`.
+Keep only stable facts: the approach the chain takes and the evidence for it. Current ratings, progress, and recent events live in `src/data/ecosystems.json`. `scripts/check-data.mjs` fails the build when a file is missing or has no matching ecosystem.
+
+## Shared Files
+
+- `precedents.md`: rulings on edge cases. Apply them to every ecosystem.
+- `upstream.md`: shared sources that many chains inherit, such as EIPs and the Cosmos SDK. Check them once per update.
+- `excluded.md`: top-100 assets left out because they have no live chain of their own. Check here before researching an asset.
 
 ## File Format
 
