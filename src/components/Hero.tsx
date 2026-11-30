@@ -19,10 +19,10 @@ function LevelDistribution() {
           ) : null,
         )}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-400">
+      <ul className="mt-3 flex flex-nowrap gap-x-3 whitespace-nowrap text-xs text-slate-400 sm:gap-x-5 sm:text-sm">
         {keys.map((k, i) => (
-          <li key={k} className="flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 rounded-full ${LEVEL_INFO[k].dot}`} />
+          <li key={k} className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <span className={`h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5 ${LEVEL_INFO[k].dot}`} />
             {LEVEL_INFO[k].label}
             <span className="font-semibold text-slate-200">{counts[i]}</span>
           </li>
@@ -39,8 +39,7 @@ export function Hero() {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.18),transparent)]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-emerald-300">Crypto Agility Tracker</p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white md:text-6xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-6xl">
             Every Algorithm Breaks.{' '}
             <span className="bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
               Can Your Chain Switch?
@@ -53,12 +52,26 @@ export function Hero() {
           <div className="mt-8">
             <LevelDistribution />
           </div>
-          <a
-            href="#status"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-300"
-          >
-            Compare Ecosystems <span aria-hidden="true">↓</span>
-          </a>
+          <div className="mt-8 flex flex-wrap gap-2">
+            <a
+              href="#status"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-300"
+            >
+              Compare Ecosystems <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="#why"
+              className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
+            >
+              Why It Matters
+            </a>
+            <a
+              href="#ratings"
+              className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
+            >
+              How to Read
+            </a>
+          </div>
         </div>
         <HeroAnimationPreview />
       </div>

@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react'
-import { ecosystems } from '../data/ecosystems'
+import { ecosystems, ISSUES_URL } from '../data/ecosystems'
 import { LEVEL_INFO, STATE_INFO, levelKey } from '../data/status'
 import type { Ecosystem, ProgressState } from '../data/types'
 import { PROGRESS_STATES } from '../data/types'
@@ -11,10 +11,65 @@ type StateFilter = 'All' | ProgressState
 const LEVEL_FILTERS: LevelFilter[] = ['All', 'L1', 'L2', 'L3', 'None']
 const STATE_FILTERS: StateFilter[] = ['All', ...[...PROGRESS_STATES].reverse()]
 
+type SortKey = 'name' | 'level' | 'state'
+type SortDir = 'ascending' | 'descending'
+type Sort = { key: SortKey; dir: SortDir }
+
+const SORT_COLUMNS: { key: SortKey; label: string; short: string }[] = [
+  { key: 'name', label: 'Ecosystem', short: 'Name' },
+  { key: 'level', label: 'Agility Level', short: 'Level' },
+  { key: 'state', label: 'Progress', short: 'Progress' },
+]
+
+// First click on a column shows the most useful order: A to Z, most agile first, most progress first.
+const FIRST_DIR: Record<SortKey, SortDir> = { name: 'ascending', level: 'ascending', state: 'descending' }
+
+// Level ascending with its tie-breaks matches the original rank order, so it is the default.
+const DEFAULT_SORT: Sort = { key: 'level', dir: 'ascending' }
+
 // Lower level number means more agile. "None" sorts last.
-function rank(e: Ecosystem) {
-  const level = e.level ?? 4
-  return level * 10 - PROGRESS_STATES.indexOf(e.state)
+const byLevel = (a: Ecosystem, b: Ecosystem) => (a.level ?? 4) - (b.level ?? 4)
+const byState = (a: Ecosystem, b: Ecosystem) => PROGRESS_STATES.indexOf(a.state) - PROGRESS_STATES.indexOf(b.state)
+const byName = (a: Ecosystem, b: Ecosystem) => a.name.localeCompare(b.name)
+
+// The direction flips only the main key. Ties always list the most agile, most progress, then A to Z.
+function compare({ key, dir }: Sort) {
+  const sign = dir === 'ascending' ? 1 : -1
+  return (a: Ecosystem, b: Ecosystem) => {
+    if (key === 'name') return sign * byName(a, b)
+    if (key === 'level') return sign * byLevel(a, b) || byState(b, a) || byName(a, b)
+    return sign * byState(a, b) || byLevel(a, b) || byName(a, b)
+  }
+}
+
+function SortArrow({ dir }: { dir: SortDir }) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={`h-3 w-3 shrink-0 transition-transform ${dir === 'descending' ? 'rotate-180' : ''}`}
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M6 2.5 10 8.5H2z" />
+    </svg>
+  )
+}
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className={`h-5 w-5 transition-transform duration-200 ${open ? 'rotate-90' : ''}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7.5 4.5 13 10l-5.5 5.5" />
+    </svg>
+  )
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -23,7 +78,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full px-3 py-1 text-sm font-medium ring-1 ring-inset transition ${
+      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition sm:px-3 sm:text-sm ${
         active
           ? 'bg-slate-100 text-slate-900 ring-slate-100'
           : 'bg-slate-900 text-slate-300 ring-slate-700 hover:ring-slate-500'
@@ -38,6 +93,7 @@ export function StatusTable() {
   const [level, setLevel] = useState<LevelFilter>('All')
   const [state, setState] = useState<StateFilter>('All')
   const [open, setOpen] = useState<string | null>(null)
+  const [sort, setSort] = useState<Sort>(DEFAULT_SORT)
 
   const matchLevel = (e: Ecosystem, f: LevelFilter) => f === 'All' || levelKey(e.level) === f
   const matchState = (e: Ecosystem, f: StateFilter) => f === 'All' || e.state === f
@@ -46,9 +102,16 @@ export function StatusTable() {
     () =>
       ecosystems
         .filter((e) => matchLevel(e, level) && matchState(e, state))
-        .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)),
-    [level, state],
+        .sort(compare(sort)),
+    [level, state, sort],
   )
+
+  const sortBy = (key: SortKey) =>
+    setSort((s) =>
+      s.key === key
+        ? { key, dir: s.dir === 'ascending' ? 'descending' : 'ascending' }
+        : { key, dir: FIRST_DIR[key] },
+    )
 
   // Counts reflect the other active filter so users see what each choice will show.
   const levelCount = (f: LevelFilter) => ecosystems.filter((e) => matchLevel(e, f) && matchState(e, state)).length
@@ -56,9 +119,8 @@ export function StatusTable() {
 
   return (
     <div>
-      <div className="mb-4 space-y-3">
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by agility level">
-          <span className="w-16 text-xs font-semibold uppercase tracking-wider text-slate-500">Level</span>
+      <div className="mb-4 space-y-2 sm:space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Filter by agility level">
           {LEVEL_FILTERS.map((f) => (
             <Chip
               key={f}
@@ -73,8 +135,7 @@ export function StatusTable() {
             </Chip>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by progress state">
-          <span className="w-16 text-xs font-semibold uppercase tracking-wider text-slate-500">Status</span>
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Filter by progress state">
           {STATE_FILTERS.map((f) => (
             <Chip
               key={f}
@@ -85,19 +146,70 @@ export function StatusTable() {
               }}
             >
               {f !== 'All' && <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${STATE_INFO[f].bar}`} />}
-              {f} <span className="opacity-60">({stateCount(f)})</span>
+              {f === 'All' ? (
+                'All'
+              ) : (
+                <>
+                  <span className="sm:hidden">{STATE_INFO[f].short}</span>
+                  <span className="hidden sm:inline">{f}</span>
+                </>
+              )}{' '}
+              <span className="opacity-60">({stateCount(f)})</span>
             </Chip>
           ))}
         </div>
+      </div>
+
+      <div className="mb-3 flex items-center gap-1.5 md:hidden" role="group" aria-label="Sort ecosystems">
+        <span className="mr-1 text-xs text-slate-500" aria-hidden="true">Sort</span>
+        {SORT_COLUMNS.map((c) => {
+          const active = sort.key === c.key
+          return (
+            <button
+              key={c.key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => sortBy(c.key)}
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition ${
+                active
+                  ? 'bg-slate-800 text-slate-100 ring-slate-500'
+                  : 'text-slate-400 ring-slate-800 hover:ring-slate-600'
+              }`}
+            >
+              <span className="sr-only">Sort by </span>
+              {c.short}
+              {active && (
+                <>
+                  <span className="sr-only">, {sort.dir}</span>
+                  <SortArrow dir={sort.dir} />
+                </>
+              )}
+            </button>
+          )
+        })}
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
         <table className="w-full text-left text-sm">
           <thead className="hidden border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 md:table-header-group">
             <tr>
-              <th scope="col" className="px-4 py-3">Ecosystem</th>
-              <th scope="col" className="px-4 py-3">Agility Level</th>
-              <th scope="col" className="px-4 py-3">Progress</th>
+              {SORT_COLUMNS.map((c) => {
+                const active = sort.key === c.key
+                return (
+                  <th key={c.key} scope="col" className="px-2 py-1.5" aria-sort={active ? sort.dir : undefined}>
+                    <button
+                      type="button"
+                      onClick={() => sortBy(c.key)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 uppercase tracking-wider transition hover:bg-slate-800 hover:text-slate-100 ${
+                        active ? 'text-slate-100' : ''
+                      }`}
+                    >
+                      {c.label}
+                      {active && <SortArrow dir={sort.dir} />}
+                    </button>
+                  </th>
+                )
+              })}
               <th scope="col" className="px-4 py-3">New Scheme Status</th>
               <th scope="col" className="px-4 py-3"><span className="sr-only">Details</span></th>
             </tr>
@@ -144,9 +256,9 @@ export function StatusTable() {
                           ev.stopPropagation()
                           setOpen(isOpen ? null : e.name)
                         }}
-                        className="rounded-md px-2 py-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+                        className="-m-1 rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
                       >
-                        <span className={`inline-block transition ${isOpen ? 'rotate-180' : ''}`}>▾</span>
+                        <Chevron open={isOpen} />
                       </button>
                     </td>
                   </tr>
@@ -163,7 +275,13 @@ export function StatusTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-slate-500">Select a row to see how the rating was made and its sources.</p>
+      <p className="mt-3 text-xs text-slate-500">
+        Something out of date?{' '}
+        <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+          Request an update
+        </a>
+        .
+      </p>
     </div>
   )
 }

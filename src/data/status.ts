@@ -2,11 +2,12 @@ import type { AgilityLevel, ProgressState } from './types'
 
 export const LEVEL_INFO: Record<
   'L1' | 'L2' | 'L3' | 'None',
-  { label: string; short: string; badge: string; dot: string; description: string }
+  { label: string; short: string; switchTime: string; badge: string; dot: string; description: string }
 > = {
   L1: {
     label: 'Level 1',
     short: 'Permissionless',
+    switchTime: 'Hours to days',
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40',
     dot: 'bg-emerald-400',
     description:
@@ -14,7 +15,8 @@ export const LEVEL_INFO: Record<
   },
   L2: {
     label: 'Level 2',
-    short: 'Consensus-Enabled Multi-Scheme',
+    short: 'Consensus Enabled',
+    switchTime: 'Days to weeks',
     badge: 'bg-sky-400/15 text-sky-300 ring-sky-400/40',
     dot: 'bg-sky-400',
     description:
@@ -22,7 +24,8 @@ export const LEVEL_INFO: Record<
   },
   L3: {
     label: 'Level 3',
-    short: 'Framework With Hard-Fork Requirement',
+    short: 'Hard Fork Required',
+    switchTime: 'Weeks to years',
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
     description:
@@ -31,6 +34,7 @@ export const LEVEL_INFO: Record<
   None: {
     label: 'None',
     short: 'No Crypto Agility',
+    switchTime: 'Years, if ever',
     badge: 'bg-rose-500/15 text-rose-300 ring-rose-500/40',
     dot: 'bg-rose-500',
     description:
@@ -44,34 +48,40 @@ export function levelKey(level: AgilityLevel): keyof typeof LEVEL_INFO {
 
 export const STATE_INFO: Record<
   ProgressState,
-  { badge: string; bar: string; description: string }
+  { short: string; badge: string; bar: string; description: string }
 > = {
   None: {
+    short: 'None',
     badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/40',
     bar: 'bg-slate-500',
     description: 'No roadmap or work toward adding new schemes exists.',
   },
   Planned: {
+    short: 'Planned',
     badge: 'bg-violet-400/15 text-violet-300 ring-violet-400/40',
     bar: 'bg-violet-400',
     description: 'A roadmap or proposal exists, but little code is written.',
   },
   'In Development': {
+    short: 'Development',
     badge: 'bg-orange-400/15 text-orange-300 ring-orange-400/40',
     bar: 'bg-orange-400',
     description: 'Code, specs, or test networks are in active development.',
   },
   'Partially Live': {
+    short: 'Partial',
     badge: 'bg-yellow-300/15 text-yellow-200 ring-yellow-300/40',
     bar: 'bg-yellow-300',
     description: 'Part of the roadmap is live on mainnet.',
   },
   'Fully Operational': {
+    short: 'Operational',
     badge: 'bg-lime-400/15 text-lime-300 ring-lime-400/40',
     bar: 'bg-lime-400',
     description: 'The roadmap is live on mainnet, and users can use it today.',
   },
   Mature: {
+    short: 'Mature',
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40 shadow-[0_0_12px_rgba(52,211,153,0.35)]',
     bar: 'bg-emerald-400',
     description: 'The capability has been live for years and is proven in production.',
