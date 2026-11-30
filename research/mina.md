@@ -10,7 +10,7 @@ A native signature change would require a consensus upgrade. The roadmap's quant
 
 ## Why This Level
 
-The No Crypto Agility rule applies to native payments: there is one fixed signature scheme and no identified official plan to migrate it. The strongest case for Level 3 is that users could move funds to a proof-authorized zkApp. MinAA illustrates that option as an application wallet. It leaves the native signer and fee-payer rules in place. A proof wallet also raises a case for Level 1. The ECDSA circuit shows that a custom check can work, while the full proving cost for arbitrary schemes remains unmeasured.
+The Level None rule applies to native payments: there is one fixed signature scheme and no identified official plan to migrate it. The strongest case for Level 3 is that users could move funds to a proof-authorized zkApp. MinAA illustrates that option as an application wallet. It leaves the native signer and fee-payer rules in place. A proof wallet also raises a case for Level 1. The ECDSA circuit shows that a custom check can work, while the full proving cost for arbitrary schemes remains unmeasured.
 
 ## Evidence
 

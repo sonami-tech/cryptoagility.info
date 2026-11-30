@@ -10,7 +10,7 @@ The Foundation draft separates publication from enforcement. Its first phase pub
 
 ## Why This Level
 
-Level 3 applies because the rated path has one fixed scheme and the draft lays out a fork-based migration path. Dogecoin proposes a soft fork, not a hard fork. The strongest case for No Crypto Agility is that the draft leaves the actual spending rule to a later proposal. It still provides a clear migration design. The client checks and mainnet examples do not establish a choice of native spend schemes for Level 2.
+Level 3 applies because the rated path has one fixed scheme and the draft lays out a fork-based migration path. Dogecoin proposes a soft fork, not a hard fork. The strongest case for Level None is that the draft leaves the actual spending rule to a later proposal. It still provides a clear migration design. The client checks and mainnet examples do not establish a choice of native spend schemes for Level 2.
 
 ## Evidence
 

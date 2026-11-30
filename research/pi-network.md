@@ -10,7 +10,7 @@ Pi's payment guide builds a Stellar-format transaction and signs it with a Stell
 
 ## Why This Level
 
-No Crypto Agility fits because the documented native account path has one signing scheme and no official migration plan. The strongest case for a higher level is the contract work associated with protocol upgrades. Testnet subscriptions demonstrate a specific payment feature. They do not show that a user can replace the native mainnet signer or use a custom verifier to control an ordinary PI balance.
+Level None fits because the documented native account path has one signing scheme and no official migration plan. The strongest case for a higher level is the contract work associated with protocol upgrades. Testnet subscriptions demonstrate a specific payment feature. They do not show that a user can replace the native mainnet signer or use a custom verifier to control an ordinary PI balance.
 
 ## Evidence
 

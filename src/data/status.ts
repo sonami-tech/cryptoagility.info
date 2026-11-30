@@ -33,12 +33,12 @@ export const LEVEL_INFO: Record<
   },
   None: {
     label: 'None',
-    short: 'No Crypto Agility',
-    switchTime: 'Years, if ever',
+    short: 'No Clear Path',
+    switchTime: 'Unknown',
     badge: 'bg-rose-500/15 text-rose-300 ring-rose-500/40',
     dot: 'bg-rose-500',
     description:
-      'The protocol has one fixed scheme and no official migration plan.',
+      'No plan, development, or discussion toward adding a new scheme is publicly visible.',
   },
 }
 
@@ -54,7 +54,7 @@ export const STATE_INFO: Record<
     short: 'None',
     badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/40',
     bar: 'bg-slate-500',
-    description: 'No roadmap or work toward adding new schemes exists.',
+    description: 'No roadmap or work toward adding new schemes is publicly visible.',
   },
   Planned: {
     short: 'Planned',

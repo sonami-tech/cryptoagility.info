@@ -10,7 +10,7 @@ Monero changes spend rules by hard fork, as it did when CLSAG replaced MLSAG. FC
 
 ## Why This Level
 
-Level 3 applies because ordinary spends have one fixed scheme, a new rule requires a hard fork, and there is a design for changing that rule. The strongest case for No Crypto Agility is that the separate research on a post-quantum replacement has not selected a signer. This does not erase the fork path for replacing the spend rule. A change in privacy proofs does not, by itself, add a post-quantum signature.
+Level 3 applies because ordinary spends have one fixed scheme, a new rule requires a hard fork, and there is a design for changing that rule. The strongest case for Level None is that the separate research on a post-quantum replacement has not selected a signer. This does not erase the fork path for replacing the spend rule. A change in privacy proofs does not, by itself, add a post-quantum signature.
 
 ## Evidence
 

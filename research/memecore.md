@@ -10,7 +10,7 @@ The client uses secp256k1 ECDSA to authenticate native transactions. A hard fork
 
 ## Why This Level
 
-No Crypto Agility fits because the native sender uses one scheme and the published upgrade record gives no official migration to another. CanPraTree is the strongest case for Level 3, but its delegation rules still rely on ECDSA for the account's root authority. A separate smart wallet can hold M and check a different scheme. An experimental Falcon-512 check on a reference EVM costs about 500,000 gas including transaction overhead. That benchmark does not measure a MemeCore withdrawal or alter its native account rules.
+Level None fits because the native sender uses one scheme and the published upgrade record gives no official migration to another. CanPraTree is the strongest case for Level 3, but its delegation rules still rely on ECDSA for the account's root authority. A separate smart wallet can hold M and check a different scheme. An experimental Falcon-512 check on a reference EVM costs about 500,000 gas including transaction overhead. That benchmark does not measure a MemeCore withdrawal or alter its native account rules.
 
 ## Evidence
 
