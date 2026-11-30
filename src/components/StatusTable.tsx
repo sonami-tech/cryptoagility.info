@@ -98,7 +98,7 @@ export function StatusTable() {
               <th scope="col" className="px-4 py-3">Ecosystem</th>
               <th scope="col" className="px-4 py-3">Agility Level</th>
               <th scope="col" className="px-4 py-3">Progress</th>
-              <th scope="col" className="px-4 py-3">Post-Quantum Status</th>
+              <th scope="col" className="px-4 py-3">New Scheme Status</th>
               <th scope="col" className="px-4 py-3"><span className="sr-only">Details</span></th>
             </tr>
           </thead>
@@ -132,7 +132,9 @@ export function StatusTable() {
                         <ProgressMeter state={e.state} />
                       </div>
                     </td>
-                    <td className="col-start-1 text-slate-300 md:table-cell md:px-4 md:py-3">{e.pqShort}</td>
+                    <td className="col-start-1 text-slate-300 md:table-cell md:px-4 md:py-3">
+                      {e.pqShort}
+                    </td>
                     <td className="col-start-2 row-start-1 text-right md:table-cell md:px-4 md:py-3">
                       <button
                         type="button"
@@ -184,6 +186,12 @@ function Details({ e }: { e: Ecosystem }) {
             <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">How New Schemes Are Added</dt>
             <dd className="text-slate-300">{e.mechanism}</dd>
           </div>
+          {e.contractWorkaround && (
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Contract Workaround</dt>
+              <dd className="text-slate-300">{e.contractWorkaround}</dd>
+            </div>
+          )}
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Rating Notes</dt>
             <dd className="text-slate-400">{e.ratingNotes}</dd>

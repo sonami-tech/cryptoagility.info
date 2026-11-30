@@ -32,6 +32,8 @@ export interface Ecosystem {
   pqSchemes: string
   pqShort: string
   mechanism: string
+  // Set when contracts can verify new schemes, but not at a practical cost.
+  contractWorkaround: string | null
   summary: string
   keyMilestones: Milestone[]
   sources: Source[]

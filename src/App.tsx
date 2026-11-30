@@ -7,6 +7,8 @@ import { LEVEL_INFO, levelKey } from './data/status'
 import type { AgilityLevel, ProgressState } from './data/types'
 import { PROGRESS_STATES } from './data/types'
 
+const ISSUES_URL = 'https://github.com/sonami-tech/cryptoagility.info/issues'
+
 function Section({ id, eyebrow, title, intro, children }: {
   id: string
   eyebrow: string
@@ -211,8 +213,8 @@ export default function App() {
           title="How to Read the Ratings"
           intro={
             <p>
-              The level shows who can add a new signature scheme. The progress state shows how much of that is live
-              today. Level 1 with Mature progress is the strongest rating.
+              The level shows what a chain's design allows: who can add a new signature scheme, and how. Progress
+              shows how far the chain has come on its own roadmap toward that capability.
             </p>
           }
         >
@@ -222,7 +224,13 @@ export default function App() {
 
       <footer className="border-t border-slate-800">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>This page is for education only. It is not financial or security advice.</p>
+          <p>
+            This page is for education only. It is not financial or security advice. Something out of date?{' '}
+            <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+              Request an update on GitHub
+            </a>
+            .
+          </p>
           <p className="text-slate-600">
             Made by{' '}
             <a href="https://sonami.cc" target="_blank" rel="noreferrer" className="hover:text-slate-400">

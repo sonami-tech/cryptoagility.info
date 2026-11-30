@@ -1,0 +1,22 @@
+# AGENTS.md
+
+## Project
+
+Static React, TypeScript, Vite, and Tailwind site. Commands are in `package.json`. Dev server settings are in `vite.config.ts`.
+
+## Rules
+
+- Run every build, lint, and test command at low priority: `ionice -c3 nice -n19 <command>`.
+- Treat build and lint warnings as errors.
+- Keep the page neutral. Do not favor or spotlight any ecosystem.
+- The only Sōnami mention is the "Made by" credit in the footer.
+- Every major section needs a graphic or table, not only text.
+- Keep copy short. Use complete sentences, Title Case headings, and no em dashes as sentence connectors.
+
+## Ratings
+
+- Definitions live in `src/data/status.ts`. Data lives in `src/data/ecosystems.json`.
+- Level rates what the design allows. Level 1 means any user can add any scheme without permission and use it at practical cost. Every other design is Level 2, Level 3, or None.
+- Progress rates how far the ecosystem has come on its own roadmap toward that capability.
+- Back every rating change with primary sources in the entry's `sources`.
+- Update requests come in through GitHub issues.

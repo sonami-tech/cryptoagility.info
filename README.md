@@ -1,16 +1,24 @@
-# Crypto Agility Tracker
+# cryptoagility.info
 
-A single page that explains crypto agility and rates how ready major blockchain ecosystems are to adopt new signature schemes.
+A single page that explains crypto agility and rates how well major blockchain ecosystems can adopt new signature schemes.
 
 ## Development
 
 ```sh
 bun install
-bun run dev      # serves on all interfaces at port 5173
+bun run dev
 bun run build
 bun run lint
 ```
 
+Dev server settings are in `vite.config.ts`. Scripts are in `package.json`.
+
 ## Data
 
-Ecosystem ratings live in `src/data/ecosystems.json`. Each entry lists its sources and research date. The level and progress definitions live in `src/data/status.ts`.
+- Ratings, sources, and notes for each ecosystem: `src/data/ecosystems.json`.
+- Level and progress definitions: `src/data/status.ts`.
+- Field types: `src/data/types.ts`.
+
+## Request an Update
+
+If a rating is wrong or out of date, [open a GitHub issue](https://github.com/sonami-tech/cryptoagility.info/issues). Include the ecosystem, the change, and a link to a primary source.
