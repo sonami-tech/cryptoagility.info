@@ -22,6 +22,6 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 
 - Progress measures the chain's own roadmap toward adding new schemes. Post-quantum readiness alone does not count.
 - Years of use of classical schemes do not make a chain Mature.
-- A scheme added long ago, with no further roadmap, does not keep progress high. Cronos POS added P-256 in 2021 and has no further plan, so its progress is None.
-- A Level None chain has progress None. A Level 3 chain cannot be Partially Live or higher.
+- A scheme added long ago, with no further roadmap, does not keep progress high. Cronos POS added P-256 in 2021 and has no further plan, so its progress is No Plan.
+- A Level None chain has progress No Plan. A Level 3 chain cannot be Partially Live or higher.
 - A verifier live for contracts only does not count as a live scheme on the rated path. Filecoin's P-256 verifier is an example.
