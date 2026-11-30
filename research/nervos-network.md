@@ -1,4 +1,4 @@
-# CKB (Nervos Network)
+# Nervos Network
 
 ## Rated Path
 

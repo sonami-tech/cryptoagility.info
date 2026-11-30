@@ -1,6 +1,6 @@
 # Research
 
-One Markdown file per ecosystem. The file name is the ecosystem's `name` in `src/data/ecosystems.json`, lowercased, with each run of other characters replaced by one hyphen. For example, `CKB (Nervos Network)` becomes `ckb-nervos-network.md`.
+One Markdown file per ecosystem. The file name is the ecosystem's `name` in `src/data/ecosystems.json`, lowercased, with each run of other characters replaced by one hyphen. For example, `ASI Alliance (Fetch.ai)` becomes `asi-alliance-fetch-ai.md`.
 
 Keep only stable facts: the approach the chain takes and the evidence for it. Current ratings, progress, and recent events live in `src/data/ecosystems.json`. `scripts/check-data.mjs` fails the build when a file is missing or has no matching ecosystem.
 

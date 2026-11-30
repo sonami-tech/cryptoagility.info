@@ -2984,7 +2984,7 @@
     "ratingNotes": "The mainnet XMSS demos are community scripts, so they do not count as roadmap progress."
   },
   {
-    "name": "CKB (Nervos Network)",
+    "name": "Nervos Network",
     "ticker": "CKB",
     "level": 1,
     "state": "Mature",
