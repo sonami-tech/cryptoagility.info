@@ -1,12 +1,13 @@
-import { ConceptA } from './ConceptA'
-import { ConceptB } from './ConceptB'
-import { ConceptC } from './ConceptC'
+import { Gap2 } from './Gap2'
+import { Gap4 } from './Gap4'
+import { Carrier } from './Carrier'
+import { Dates } from './Dates'
 
-// Temporary: pick a concept with ?anim=a|b|c while the owner compares them.
-const CONCEPTS = { a: ConceptA, b: ConceptB, c: ConceptC }
+// Temporary: pick a demo with ?anim=gap2|gap4|carrier|dates while the owner compares them.
+const DEMOS = { gap2: Gap2, gap4: Gap4, carrier: Carrier, dates: Dates }
 
 export function HeroAnimationPreview() {
   const choice = new URLSearchParams(window.location.search).get('anim')
-  const Concept = CONCEPTS[choice as keyof typeof CONCEPTS] ?? ConceptA
-  return <Concept />
+  const Demo = DEMOS[choice as keyof typeof DEMOS] ?? Gap4
+  return <Demo />
 }

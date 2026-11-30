@@ -1,16 +1,15 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useSyncExternalStore, type RefObject } from 'react'
 
-// Each scheme in turn breaks and the next one takes its place.
-// The first is classical; the rest are post-quantum, because any scheme can break.
-export const SEQUENCE = ['ECDSA', 'ML-DSA', 'SLH-DSA', 'FN-DSA'] as const
+// Tailwind 400 shades used by the hero level bar, so the bar works as a legend.
+export const EMERALD = '#34d399'
+export const SKY = '#38bdf8'
+export const AMBER = '#fbbf24'
+export const ROSE = '#fb7185'
 
-// Accent color for each scheme in SEQUENCE.
-export const COLORS = ['#38bdf8', '#34d399', '#a78bfa', '#5eead4'] as const
-
-export const BROKEN = '#fb7185'
-export const SAFE = '#34d399'
-export const WARN = '#fbbf24'
-export const PANEL = '#0b1222'
+// Every demo is drawn on a 335 unit square, the box width on a 375px phone.
+// `u` turns design units into container units, so the drawing scales with the box.
+export const SIZE = 335
+export const u = (n: number) => `${+((n * 100) / SIZE).toFixed(4)}cqw`
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -24,31 +23,43 @@ export function useReducedMotion() {
   return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches)
 }
 
-// Steps through a fixed list on a timer. Each step only changes classes and
-// styles on a small SVG, so CSS transitions and keyframes do the motion.
-// With reduced motion the list holds at `stillIndex`.
-export function useTimeline<S extends { ms: number }>(steps: readonly S[], stillIndex: number) {
+// One keyframe: time in seconds, the style at that time, and the easing to the next keyframe.
+export type Frame = readonly [seconds: number, style: Keyframe, easing?: string]
+export type Tracks = Record<string, Keyframe[]>
+
+// Turns frames in seconds into Web Animations keyframes for a loop of `loop` seconds.
+// The first and last styles hold out to both ends of the loop.
+export function track(loop: number, frames: readonly Frame[]): Keyframe[] {
+  const out = frames.map(([t, style, easing]) => ({ ...style, offset: t / loop, easing: easing ?? 'linear' }))
+  if (out[0].offset > 0) out.unshift({ ...frames[0][1], offset: 0, easing: 'linear' })
+  if (out[out.length - 1].offset < 1) out.push({ ...frames[frames.length - 1][1], offset: 1, easing: 'linear' })
+  return out
+}
+
+// Runs every element under `ref` that has a `data-track` attribute on one shared
+// looping timeline. The browser runs the motion, so React renders only once.
+// With reduced motion every track holds at `still` seconds.
+export function useLoop(ref: RefObject<HTMLElement | null>, tracks: Tracks, loop: number, still: number) {
   const reduced = useReducedMotion()
-  const [pos, setPos] = useState({ index: 0, loop: 0 })
 
-  useEffect(() => {
-    if (reduced) return
-    const id = window.setTimeout(
-      () => setPos((p) => (p.index + 1 < steps.length ? { ...p, index: p.index + 1 } : { index: 0, loop: p.loop + 1 })),
-      steps[pos.index].ms,
+  useLayoutEffect(() => {
+    const root = ref.current
+    if (!root) return
+    const targets = root.querySelectorAll<HTMLElement | SVGElement>('[data-track]')
+    const animations = Array.from(targets, (el) =>
+      el.animate(tracks[el.dataset.track ?? ''], { duration: loop * 1000, iterations: Infinity, fill: 'both' }),
     )
-    return () => window.clearTimeout(id)
-  }, [pos, steps, reduced])
-
-  const index = reduced ? stillIndex : pos.index
-  return { step: steps[index], index, loop: reduced ? 0 : pos.loop, still: reduced }
+    if (reduced) {
+      animations.forEach((a) => {
+        a.pause()
+        a.currentTime = still * 1000
+      })
+    } else {
+      const start = document.timeline.currentTime ?? performance.now()
+      animations.forEach((a) => {
+        a.startTime = start
+      })
+    }
+    return () => animations.forEach((a) => a.cancel())
+  }, [ref, tracks, loop, still, reduced])
 }
-
-// Point at `r` from (cx, cy) in direction `deg`, measured clockwise from the x axis.
-export function polar(cx: number, cy: number, r: number, deg: number): [number, number] {
-  const a = (deg * Math.PI) / 180
-  return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
-}
-
-// Square, fixed-size box so the hero never shifts while the animation runs.
-export const FRAME = 'ha-root relative mx-auto aspect-square w-full max-w-[340px] select-none md:max-w-[460px]'
