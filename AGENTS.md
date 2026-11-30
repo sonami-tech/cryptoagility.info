@@ -4,6 +4,11 @@
 
 Static React, TypeScript, Vite, and Tailwind site. Commands are in `package.json`. Dev server settings are in `vite.config.ts`.
 
+## Folders
+
+- `research/`: one file per ecosystem with its approach, quoted evidence, sources, and a watch list of sources to monitor. The format is in `research/README.md`.
+- `playbooks/`: procedures we follow regularly, such as daily research and updates. Follow the matching playbook when you do that work.
+
 ## Rules
 
 - Run every build, lint, and test command at low priority: `ionice -c3 nice -n19 <command>`.

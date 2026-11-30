@@ -1,0 +1,40 @@
+# Research
+
+One Markdown file per ecosystem. The file name is the ecosystem's `name` in `src/data/ecosystems.json`, lowercased, with each run of other characters replaced by one hyphen. For example, `CKB (Nervos Network)` becomes `ckb-nervos-network.md`.
+
+Keep only stable facts: the approach the chain takes and the evidence for it. Current ratings, progress, and recent events live in `src/data/ecosystems.json`.
+
+## File Format
+
+```markdown
+# Ecosystem Name
+
+## Rated Path
+The account or transaction path that secures user funds, and why this path is the one rated.
+
+## Approach
+How the chain adds new signature schemes, in a few plain sentences.
+
+## Why This Level
+Which level rule in `src/data/status.ts` the design meets, and the strongest case for a different level.
+
+## Evidence
+> Exact short quote from official documentation.
+
+Source: [Title](https://example.com/permalink), accessed YYYY-MM-DD.
+
+## Sources
+- [Title](https://example.com): What this source supports.
+
+## Watch List
+- [Title](https://example.com): What to look for, and how to check it (feed, release page, or proposal repo).
+
+## Open Questions
+- Points to settle at the next update.
+```
+
+## Rules
+
+- Quote exact text. Keep quotes short.
+- Prefer stable links: pinned commits, versioned docs, and numbered proposals.
+- The Watch List names the places to check on each update, so they do not need to be found again.
