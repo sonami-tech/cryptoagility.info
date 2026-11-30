@@ -1,15 +1,12 @@
 import { useLayoutEffect, useSyncExternalStore, type RefObject } from 'react'
 
-// Tailwind 400 shades used by the hero level bar, so the bar works as a legend.
+// The title gradient colors (Tailwind 400 shades).
 export const EMERALD = '#34d399'
 export const SKY = '#38bdf8'
-export const AMBER = '#fbbf24'
-export const ROSE = '#fb7185'
+export const VIOLET = '#a78bfa'
 
 // Every demo is drawn on a 335 unit square, the box width on a 375px phone.
-// `u` turns design units into container units, so the drawing scales with the box.
 export const SIZE = 335
-export const u = (n: number) => `${+((n * 100) / SIZE).toFixed(4)}cqw`
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -63,3 +60,36 @@ export function useLoop(ref: RefObject<HTMLElement | null>, tracks: Tracks, loop
     return () => animations.forEach((a) => a.cancel())
   }, [ref, tracks, loop, still, reduced])
 }
+
+const f = (n: number) => +n.toFixed(2)
+
+// Smooth closed path through points, as cubic curves (Catmull-Rom).
+export function closedPath(points: readonly (readonly [number, number])[]) {
+  const n = points.length
+  let d = `M${f(points[0][0])} ${f(points[0][1])}`
+  for (let i = 0; i < n; i++) {
+    const [x0, y0] = points[(i - 1 + n) % n]
+    const [x1, y1] = points[i]
+    const [x2, y2] = points[(i + 1) % n]
+    const [x3, y3] = points[(i + 2) % n]
+    d += `C${f(x1 + (x2 - x0) / 6)} ${f(y1 + (y2 - y0) / 6)} ${f(x2 - (x3 - x1) / 6)} ${f(y2 - (y3 - y1) / 6)} ${f(x2)} ${f(y2)}`
+  }
+  return `${d}Z`
+}
+
+// A data URL for an inline SVG drawn on the shared square.
+export function svgData(body: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}">${body}</svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
+// The same as a CSS url(), for use as a mask image.
+export const svgUrl = (body: string) => `url("${svgData(body)}")`
+
+// Mask styles for a CSS image, scaled to the box.
+export const maskStyle = (image: string) => ({
+  maskImage: image,
+  WebkitMaskImage: image,
+  maskSize: '100% 100%',
+  WebkitMaskSize: '100% 100%',
+})
