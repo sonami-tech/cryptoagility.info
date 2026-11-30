@@ -24,23 +24,16 @@ function Section({ id, title, intro, children }: {
 
 function WhyItMatters() {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+    <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div className="max-w-prose space-y-4 text-slate-300">
         <p>
           Blockchains protect funds with digital signatures. A signature scheme is safe only until someone finds a way
           to break it. The timeline shows how often trusted schemes have fallen.
         </p>
         <p>
-          Two threats now grow fast. Quantum computers will be able to break the schemes that most chains use today. AI
-          is speeding up the search for flaws, and in 2026 an AI model weakened HAWK, a post-quantum candidate.{' '}
-          <a
-            href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sky-300 hover:underline"
-          >
-            Source.
-          </a>
+          Two threats are growing fast. Quantum computers will be able to break the schemes that most chains use today.
+          AI tools are also finding serious flaws in both classical and post-quantum cryptography, and they find them
+          faster every year.
         </p>
         <p>
           A hard fork can take months or years to plan. At AI speed, a chain may have only days to respond. A chain
@@ -60,6 +53,24 @@ function WhyItMatters() {
 
 const LEVELS: AgilityLevel[] = [1, 2, 3, null]
 
+function ClockIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="h-4 w-4 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="7.25" />
+      <path d="M10 6v4l2.5 1.75" />
+    </svg>
+  )
+}
+
 function RatingGuide() {
   return (
     <div className="space-y-12">
@@ -69,11 +80,25 @@ function RatingGuide() {
           {LEVELS.map((lvl) => {
             const info = LEVEL_INFO[levelKey(lvl)]
             return (
-              <li key={info.label} className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+              <li
+                key={info.label}
+                className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-5"
+              >
                 <span className={`absolute inset-x-0 top-0 h-1 ${info.dot}`} aria-hidden="true" />
-                <LevelBadge level={lvl} />
+                <div>
+                  <LevelBadge level={lvl} />
+                </div>
                 <h4 className="mt-3 font-semibold text-slate-100">{info.short}</h4>
                 <p className="mt-2 text-sm text-slate-400">{info.description}</p>
+                <div className="mt-auto pt-4">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-slate-800 pt-4 text-sm">
+                    <span className="text-slate-500">
+                      <ClockIcon />
+                    </span>
+                    <span className="text-slate-400">Time to switch:</span>
+                    <span className="font-semibold text-slate-100 sm:basis-full sm:pl-6">{info.switchTime}</span>
+                  </p>
+                </div>
               </li>
             )
           })}

@@ -2,11 +2,12 @@ import type { AgilityLevel, ProgressState } from './types'
 
 export const LEVEL_INFO: Record<
   'L1' | 'L2' | 'L3' | 'None',
-  { label: string; short: string; badge: string; dot: string; description: string }
+  { label: string; short: string; switchTime: string; badge: string; dot: string; description: string }
 > = {
   L1: {
     label: 'Level 1',
     short: 'Permissionless',
+    switchTime: 'Hours to days',
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40',
     dot: 'bg-emerald-400',
     description:
@@ -14,7 +15,8 @@ export const LEVEL_INFO: Record<
   },
   L2: {
     label: 'Level 2',
-    short: 'Consensus-Enabled Multi-Scheme',
+    short: 'Consensus Enabled',
+    switchTime: 'Days to weeks',
     badge: 'bg-sky-400/15 text-sky-300 ring-sky-400/40',
     dot: 'bg-sky-400',
     description:
@@ -22,7 +24,8 @@ export const LEVEL_INFO: Record<
   },
   L3: {
     label: 'Level 3',
-    short: 'Framework With Hard-Fork Requirement',
+    short: 'Hard Fork Required',
+    switchTime: 'Weeks to years',
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
     description:
@@ -31,6 +34,7 @@ export const LEVEL_INFO: Record<
   None: {
     label: 'None',
     short: 'No Crypto Agility',
+    switchTime: 'Years, if ever',
     badge: 'bg-rose-500/15 text-rose-300 ring-rose-500/40',
     dot: 'bg-rose-500',
     description:
