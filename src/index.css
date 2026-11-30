@@ -11,6 +11,7 @@ html {
 
 body {
   @apply bg-slate-950 text-slate-200 antialiased;
+  min-width: 375px;
 }
 
 button,

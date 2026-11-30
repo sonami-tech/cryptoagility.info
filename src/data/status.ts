@@ -44,34 +44,40 @@ export function levelKey(level: AgilityLevel): keyof typeof LEVEL_INFO {
 
 export const STATE_INFO: Record<
   ProgressState,
-  { badge: string; bar: string; description: string }
+  { short: string; badge: string; bar: string; description: string }
 > = {
   None: {
+    short: 'None',
     badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/40',
     bar: 'bg-slate-500',
     description: 'No roadmap or work toward adding new schemes exists.',
   },
   Planned: {
+    short: 'Planned',
     badge: 'bg-violet-400/15 text-violet-300 ring-violet-400/40',
     bar: 'bg-violet-400',
     description: 'A roadmap or proposal exists, but little code is written.',
   },
   'In Development': {
+    short: 'Development',
     badge: 'bg-orange-400/15 text-orange-300 ring-orange-400/40',
     bar: 'bg-orange-400',
     description: 'Code, specs, or test networks are in active development.',
   },
   'Partially Live': {
+    short: 'Partial',
     badge: 'bg-yellow-300/15 text-yellow-200 ring-yellow-300/40',
     bar: 'bg-yellow-300',
     description: 'Part of the roadmap is live on mainnet.',
   },
   'Fully Operational': {
+    short: 'Operational',
     badge: 'bg-lime-400/15 text-lime-300 ring-lime-400/40',
     bar: 'bg-lime-400',
     description: 'The roadmap is live on mainnet, and users can use it today.',
   },
   Mature: {
+    short: 'Mature',
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40 shadow-[0_0_12px_rgba(52,211,153,0.35)]',
     bar: 'bg-emerald-400',
     description: 'The capability has been live for years and is proven in production.',
