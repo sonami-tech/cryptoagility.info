@@ -1,0 +1,27 @@
+// Validates src/data/ecosystems.json before each build.
+import { readFileSync } from 'node:fs'
+
+const MIN_SOURCES = 3
+const STATES = ['None', 'Planned', 'In Development', 'Partially Live', 'Fully Operational', 'Mature']
+const data = JSON.parse(readFileSync(new URL('../src/data/ecosystems.json', import.meta.url), 'utf8'))
+
+const errors = []
+const names = new Set()
+for (const e of data) {
+  if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
+  names.add(e.name)
+  if (![1, 2, 3, null].includes(e.level)) errors.push(`${e.name}: invalid level ${e.level}.`)
+  if (!STATES.includes(e.state)) errors.push(`${e.name}: invalid state ${e.state}.`)
+  if (!Array.isArray(e.sources) || e.sources.length < MIN_SOURCES) {
+    errors.push(`${e.name}: needs at least ${MIN_SOURCES} sources.`)
+  }
+  for (const s of e.sources ?? []) {
+    if (!/^https:\/\//.test(s.url)) errors.push(`${e.name}: source URL must use https: ${s.url}`)
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'))
+  process.exit(1)
+}
+console.log(`Data check passed for ${data.length} ecosystems.`)

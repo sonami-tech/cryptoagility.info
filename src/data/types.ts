@@ -37,6 +37,5 @@ export interface Ecosystem {
   summary: string
   keyMilestones: Milestone[]
   sources: Source[]
-  confidence: 'high' | 'medium' | 'low'
   ratingNotes: string
 }

@@ -196,10 +196,6 @@ function Details({ e }: { e: Ecosystem }) {
             <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Rating Notes</dt>
             <dd className="text-slate-400">{e.ratingNotes}</dd>
           </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Research Confidence</dt>
-            <dd className="capitalize text-slate-300">{e.confidence}</dd>
-          </div>
         </dl>
       </div>
       <div className="space-y-4">
@@ -217,8 +213,10 @@ function Details({ e }: { e: Ecosystem }) {
           </div>
         )}
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Sources</h4>
-          <ul className="mt-2 space-y-1 text-sm">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Sources <span className="text-slate-600">({e.sources.length})</span>
+          </h4>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm marker:text-slate-600">
             {e.sources.map((s) => (
               <li key={s.url}>
                 <a href={s.url} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
@@ -227,7 +225,7 @@ function Details({ e }: { e: Ecosystem }) {
                 {s.date !== 'unknown' && <span className="text-xs text-slate-500"> ({s.date})</span>}
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </div>
     </div>
