@@ -1,109 +1,6 @@
-import { useEffect, useState } from 'react'
 import { ecosystems } from '../data/ecosystems'
+import { HeroAnimationPreview } from './hero-animation/PreviewSwitch'
 import { LEVEL_INFO, levelKey } from '../data/status'
-
-// Classical schemes that a large quantum computer can break.
-const CLASSICAL = ['ECDSA', 'Ed25519', 'Schnorr', 'BLS', 'RSA', 'ECDH']
-// Post-quantum replacements shown as they swap in.
-const POST_QUANTUM = ['ML-DSA', 'SLH-DSA', 'FN-DSA', 'XMSS', 'LMS', 'ML-KEM']
-// Order that slots break in, spread around the ring.
-const ORDER = [0, 3, 1, 4, 2, 5]
-
-type Slot = { name: string; phase: 'steady' | 'broken' | 'fresh' }
-
-const initial = (): Slot[] => CLASSICAL.map((name) => ({ name, phase: 'steady' }))
-
-function usePrefersReducedMotion() {
-  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  return reduced
-}
-
-// Each step one classical scheme breaks and a post-quantum scheme takes its place.
-// After every slot is replaced, the ring holds and then starts over.
-function SchemeOrbit() {
-  const reduced = usePrefersReducedMotion()
-  const [slots, setSlots] = useState<Slot[]>(initial)
-  const [lockPulse, setLockPulse] = useState(false)
-
-  useEffect(() => {
-    if (reduced) return
-    let step = 0
-    const timers: number[] = []
-    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms))
-    const id = window.setInterval(() => {
-      const cycle = step++ % (ORDER.length + 2)
-      if (cycle >= ORDER.length) {
-        if (cycle === ORDER.length + 1) setSlots(initial())
-        return
-      }
-      const i = ORDER[cycle]
-      setSlots((s) => s.map((x, j) => (j === i ? { ...x, phase: 'broken' } : x)))
-      later(() => {
-        setSlots((s) => s.map((x, j) => (j === i ? { name: POST_QUANTUM[i], phase: 'fresh' } : x)))
-        setLockPulse(true)
-        later(() => setLockPulse(false), 700)
-      }, 1100)
-    }, 2200)
-    return () => {
-      window.clearInterval(id)
-      timers.forEach((t) => window.clearTimeout(t))
-    }
-  }, [reduced])
-
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[320px] md:max-w-[420px]" aria-hidden="true">
-      <div className="absolute inset-[6%] rounded-full border border-dashed border-slate-700/70" />
-      <div className="absolute inset-[22%] rounded-full border border-slate-800" />
-      <div className="absolute inset-[30%] rounded-full bg-emerald-400/10 blur-2xl motion-safe:animate-pulse" />
-
-      <div className="absolute inset-0 motion-safe:animate-[spin_80s_linear_infinite]">
-        {slots.map((slot, i) => {
-          const a = (i / slots.length) * 2 * Math.PI - Math.PI / 2
-          return (
-            <div
-              key={i}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${50 + 40 * Math.cos(a)}%`, top: `${50 + 40 * Math.sin(a)}%` }}
-            >
-              <span
-                className={`block whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-xs font-semibold ring-1 transition-all duration-500 motion-safe:animate-[spin_80s_linear_infinite_reverse] ${
-                  slot.phase === 'broken'
-                    ? 'bg-rose-500/20 text-rose-300 line-through opacity-70 ring-rose-500/60'
-                    : slot.phase === 'fresh'
-                      ? 'bg-emerald-400/20 text-emerald-200 ring-emerald-400/60'
-                      : 'bg-slate-800/80 text-slate-300 ring-slate-600'
-                }`}
-              >
-                {slot.name}
-              </span>
-            </div>
-          )
-        })}
-      </div>
-
-      <svg viewBox="0 0 100 100" className="absolute left-1/2 top-1/2 w-[28%] -translate-x-1/2 -translate-y-1/2">
-        <path
-          d="M32 46 V32 a18 18 0 0 1 36 0 V46"
-          fill="none"
-          strokeWidth="7"
-          strokeLinecap="round"
-          className={`transition-all duration-500 ${lockPulse ? 'stroke-emerald-300' : 'stroke-slate-400'}`}
-          style={{ transform: lockPulse ? 'translateY(-4px)' : 'none' }}
-        />
-        <rect
-          x="20"
-          y="44"
-          width="60"
-          height="46"
-          rx="10"
-          className={`transition-colors duration-500 ${lockPulse ? 'fill-emerald-400' : 'fill-slate-200'}`}
-        />
-        <circle cx="50" cy="63" r="6" className="fill-slate-900" />
-        <rect x="47" y="64" width="6" height="14" rx="3" className="fill-slate-900" />
-      </svg>
-    </div>
-  )
-}
 
 function LevelDistribution() {
   const keys = ['L1', 'L2', 'L3', 'None'] as const
@@ -163,7 +60,7 @@ export function Hero() {
             Compare Ecosystems <span aria-hidden="true">↓</span>
           </a>
         </div>
-        <SchemeOrbit />
+        <HeroAnimationPreview />
       </div>
     </section>
   )
