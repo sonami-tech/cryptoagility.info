@@ -3099,5 +3099,1959 @@
       }
     ],
     "ratingNotes": "An SLH-DSA spend used about 13.5 million cycles, well under the 70 million limit. Broad SLH-DSA adoption is still limited."
+  },
+  {
+    "name": "Hyperliquid",
+    "ticker": "HYPE",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "HyperCore and HyperEVM accounts use secp256k1 ECDSA.",
+    "pqSchemes": "A third-party HyperEVM vault verifies Falcon for deposited HYPE. No native scheme is planned.",
+    "pqShort": "Falcon vault is live; native signing is fixed.",
+    "mechanism": "A protocol upgrade would need to add a new native scheme.",
+    "contractWorkaround": "The qVAULT contract checks Falcon on withdrawal. Its audit measured about 1.37 million gas for the check alone.",
+    "summary": "Hyperliquid has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2025-02-18",
+        "event": "HyperEVM launched on mainnet."
+      },
+      {
+        "date": "2026-09-22",
+        "event": "QLABS made its Falcon vault live for HYPE."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The foundation announced the HyperEVM mainnet launch.",
+        "url": "https://app.hyperliquid.xyz/announcement/wctu4xz6fze",
+        "date": "2025-02-18"
+      },
+      {
+        "title": "The developer guide identifies HyperEVM as part of Hyperliquid and names HYPE as its native gas token.",
+        "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm",
+        "date": "unknown"
+      },
+      {
+        "title": "The official SDK shows how HyperCore wallets sign actions.",
+        "url": "https://raw.githubusercontent.com/hyperliquid-dex/hyperliquid-python-sdk/master/hyperliquid/utils/signing.py",
+        "date": "unknown"
+      },
+      {
+        "title": "The improvement proposal index lists the published protocol proposals.",
+        "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips.md",
+        "date": "unknown"
+      },
+      {
+        "title": "QLABS confirms live Falcon verification for HYPE in qVAULT.",
+        "url": "https://qlabs.tech/blog/qvaultxyz-advances-quantum-safe-protection-for-hyperliquid",
+        "date": "2026-09-22"
+      },
+      {
+        "title": "The qVAULT audit reports verifier gas and tests delayed recovery.",
+        "url": "https://www.fairyproof.com/doc/PQC_Vault_audit_report.pdf",
+        "date": "2026-05-26"
+      }
+    ],
+    "ratingNotes": "The Falcon vault protects only deposited funds and has a delayed recovery path."
+  },
+  {
+    "name": "Canton Network",
+    "ticker": "CC",
+    "level": 2,
+    "state": "In Development",
+    "currentSchemes": "Self-custody Canton Coin keys can use Ed25519 or ECDSA on P-256, P-384, or secp256k1.",
+    "pqSchemes": "Digital Asset reports experimental ML-DSA signing in partner tests. It is not yet live for Canton Coin.",
+    "pqShort": "ML-DSA is in partner testing.",
+    "mechanism": "A protocol upgrade adds a scheme. Users then register keys of that type.",
+    "contractWorkaround": null,
+    "summary": "Canton supports several native schemes and adds more by upgrade. ML-DSA is in testing.",
+    "keyMilestones": [
+      {
+        "date": "2024-07-01",
+        "event": "Canton Coin went live on the Global Synchronizer."
+      },
+      {
+        "date": "2026-08-26",
+        "event": "Digital Asset confirmed experimental ML-DSA support."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The launch announcement confirms the live ledger and its native coin.",
+        "url": "https://www.canton.network/canton-network-press-releases/the-canton-networks-global-synchronizer-and-canton-coin-go-live",
+        "date": "2024-07-01"
+      },
+      {
+        "title": "The crypto reference lists supported signing schemes and key types.",
+        "url": "https://docs.canton.network/global-synchronizer/reference/crypto-schemes",
+        "date": "unknown"
+      },
+      {
+        "title": "The external party guide explains how users register keys and sign transactions.",
+        "url": "https://docs.canton.network/overview/reference/external-party",
+        "date": "unknown"
+      },
+      {
+        "title": "The transfer guide shows how external parties can send and receive Canton Coin.",
+        "url": "https://docs.canton.network/appdev/modules/m7-canton-coin-preapprovals",
+        "date": "unknown"
+      },
+      {
+        "title": "The Digital Asset update describes experimental ML-DSA and partner testing.",
+        "url": "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
+        "date": "2026-08-26"
+      },
+      {
+        "title": "The Quanton funding thread records the proposal and its closure.",
+        "url": "https://github.com/canton-foundation/canton-dev-fund/pull/222",
+        "date": "2026-04-15"
+      }
+    ],
+    "ratingNotes": "Self-custody users still rely on a confirming participant node."
+  },
+  {
+    "name": "Bittensor",
+    "ticker": "TAO",
+    "level": 2,
+    "state": "Fully Operational",
+    "currentSchemes": "Native wallets can use Sr25519, Ed25519, ML-DSA-65, Falcon-512, or Falcon-1024. EVM wallets use secp256k1 ECDSA.",
+    "pqSchemes": "ML-DSA-65 and Falcon wallets went live on mainnet in runtime 488.",
+    "pqShort": "ML-DSA and Falcon are live.",
+    "mechanism": "A runtime upgrade adds a new wallet key type.",
+    "contractWorkaround": "An EVM contract can hold TAO and check a custom scheme. A Falcon-512 check costs about 500,000 gas, about 24 times a transfer.",
+    "summary": "Bittensor offers five native schemes and adds more by runtime upgrade. Its new ML-DSA and Falcon wallets are live.",
+    "keyMilestones": [
+      {
+        "date": "2026-11-05",
+        "event": "Runtime 488 added ML-DSA and Falcon wallets on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The wallet guide lists supported schemes and explains wallet creation and signing.",
+        "url": "https://www.bittensor.com/docs/guides/wallet-crypto-types",
+        "date": "unknown"
+      },
+      {
+        "title": "The runtime 488 release includes the wallet upgrade.",
+        "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
+        "date": "2026-11-05"
+      },
+      {
+        "title": "Taostats confirms mainnet activation and describes the activation switch.",
+        "url": "https://taostats.io/docs/concepts/protocol-changes/quantum-wallets",
+        "date": "2026-11-17"
+      },
+      {
+        "title": "The deployment guide shows that Subtensor contracts can hold native TAO.",
+        "url": "https://www.bittensor.com/docs/guides/evm/deploy-a-contract",
+        "date": "unknown"
+      },
+      {
+        "title": "The ZKNox benchmark measures experimental Falcon verification on a reference EVM.",
+        "url": "https://github.com/ZKNoxHQ/ETHFALCON",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "An admin switch can pause the new schemes. The EVM path still uses ECDSA."
+  },
+  {
+    "name": "Cronos EVM",
+    "ticker": "CRO",
+    "level": 2,
+    "state": "In Development",
+    "currentSchemes": "Ethereum-style accounts use secp256k1 ECDSA. The Cosmos path also accepts Ed25519 for native CRO.",
+    "pqSchemes": "Version 1.9 adds opt-in ML-DSA-65 for Cosmos accounts. Cronos also plans to adopt EIP-8141.",
+    "pqShort": "ML-DSA for Cosmos accounts is in development.",
+    "mechanism": "A chain upgrade adds a Cosmos key type or a new EVM transaction format.",
+    "contractWorkaround": "Contract wallets can use the built-in P-256 check at 6,900 gas. A custom Falcon-512 check costs about 500,000 gas.",
+    "summary": "Cronos EVM accepts more than one native scheme through its Cosmos path. ML-DSA-65 support is in development.",
+    "keyMilestones": [
+      {
+        "date": "2026-10-22",
+        "event": "The v1.8 upgrade adopted Osaka."
+      },
+      {
+        "date": "2026-11-13",
+        "event": "Cronos opened the v1.9 change for ML-DSA-65 accounts."
+      },
+      {
+        "date": "2026-11-25",
+        "event": "Cronos announced plans to adopt EIP-8141."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The mainnet upgrade announcement gives the date and lists Osaka and the Cosmos SDK upgrade.",
+        "url": "https://blog.cronos.com/p/cronos-evm-mainnet-v18-upgrade",
+        "date": "2026-10-14"
+      },
+      {
+        "title": "The v1.8 application wires native bank accounts and the Ethermint transaction checks.",
+        "url": "https://raw.githubusercontent.com/crypto-org-chain/cronos/v1.8.0/app/app.go",
+        "date": "unknown"
+      },
+      {
+        "title": "Ethermint uses the SDK signature verifier for ordinary Cosmos transactions.",
+        "url": "https://raw.githubusercontent.com/crypto-org-chain/ethermint/v0.24.0/evmd/ante/handler_options.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The pinned SDK accepts Ed25519 in its transaction signature checks.",
+        "url": "https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/1e7193afaaf8/x/auth/ante/sigverify.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The upcoming upgrade announcement separates Cosmos account keys from Ethereum accounts.",
+        "url": "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "The v1.9 migration change documents the ML-DSA-65 charge for Cosmos account signatures.",
+        "url": "https://github.com/crypto-org-chain/cronos/commit/905073bf9b1094bce98ca6b204c365f463ba4500",
+        "date": "2026-11-13"
+      },
+      {
+        "title": "The account abstraction guide identifies mainnet contracts for separate smart wallets.",
+        "url": "https://docs.cronos.com/for-dapp-developers/dev-tools-and-integrations/account-abstraction-experimental",
+        "date": "unknown"
+      },
+      {
+        "title": "The Cronos EVM engine registers P-256 verification for Osaka.",
+        "url": "https://raw.githubusercontent.com/crypto-org-chain/go-ethereum/663dca6c618e/core/vm/contracts.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The Osaka specification sets P-256 verification at 6,900 gas.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7951",
+        "date": "2025-05-27"
+      },
+      {
+        "title": "The draft EIP-8141 specifies a new format for Ethereum account validation.",
+        "url": "https://eips.ethereum.org/EIPS/eip-8141",
+        "date": "2026-01-29"
+      },
+      {
+        "title": "The ZKNox benchmark measures experimental Falcon verification on a reference EVM.",
+        "url": "https://github.com/ZKNoxHQ/ETHFALCON",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Ordinary Ethereum wallets still use one scheme."
+  },
+  {
+    "name": "Cronos POS",
+    "ticker": "CRO",
+    "level": 2,
+    "state": "None",
+    "currentSchemes": "Native CRO accounts can use secp256k1 or P-256 ECDSA. The validation code also accepts Ed25519.",
+    "pqSchemes": "The 2021 Draco II upgrade added P-256. No further user scheme is planned.",
+    "pqShort": "No new user scheme is planned.",
+    "mechanism": "A governance-approved upgrade adds a key type that users can select.",
+    "contractWorkaround": null,
+    "summary": "Cronos POS supports several native schemes and adds more by upgrade. It has no current work on another scheme.",
+    "keyMilestones": [
+      {
+        "date": "2021-12-07",
+        "event": "Draco II added P-256 signing on mainnet."
+      },
+      {
+        "date": "2026-11-20",
+        "event": "Version 9 work added ML-DSA for cross-chain headers only."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Cronos POS reference documents P-256 and secp256k1 for transaction signing.",
+        "url": "https://docs.cronos-pos.org/cronos-pos-chain-protocol/chain-details/chain-id",
+        "date": "unknown"
+      },
+      {
+        "title": "The Draco II proposal lists P-256 as a new signing option.",
+        "url": "https://github.com/crypto-org-chain/chain-main/discussions/641",
+        "date": "2021-08-31"
+      },
+      {
+        "title": "The chain team confirms that Draco II went live after a governance vote.",
+        "url": "https://medium.com/crypto-org-chain/draco-phase-ii-of-the-crypto-org-chain-is-now-live-8fad8b9b127",
+        "date": "2021-12-07"
+      },
+      {
+        "title": "The chain FAQ identifies Cronos POS as the native issuer of CRO.",
+        "url": "https://docs.cronos-pos.org/resources-and-support/faq-and-troubleshooting",
+        "date": "unknown"
+      },
+      {
+        "title": "The v8 application uses the Cosmos SDK signature verifier for user transactions.",
+        "url": "https://raw.githubusercontent.com/crypto-org-chain/chain-main/v8.0.1/app/ante.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The pinned POS SDK accepts Ed25519 in its transaction signature checks.",
+        "url": "https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/74750d6b782e/x/auth/ante/sigverify.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The v9 change limits its ML-DSA work to cross-chain header verification.",
+        "url": "https://github.com/crypto-org-chain/chain-main/pull/1328",
+        "date": "2026-11-20"
+      }
+    ],
+    "ratingNotes": "Adding P-256 in 2021 is the case for Mature. Its ML-DSA work covers only cross-chain headers."
+  },
+  {
+    "name": "MemeCore",
+    "ticker": "M",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Accounts use secp256k1 ECDSA.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A hard fork would need to add a new scheme.",
+    "contractWorkaround": "Contract wallets can check custom schemes. A Falcon-512 check costs about 500,000 gas, about 24 times a transfer.",
+    "summary": "MemeCore has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2025-01-06",
+        "event": "MemeCore mainnet launched."
+      },
+      {
+        "date": "2026-03-25",
+        "event": "CanPraTree enabled EIP-7702 and BLS operations."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The hard fork record confirms mainnet launch and lists the changes in CanPraTree.",
+        "url": "https://docs.memecore.com/support/hardforks",
+        "date": "unknown"
+      },
+      {
+        "title": "The network guide identifies M as the mainnet currency.",
+        "url": "https://docs.memecore.com/memecore/connect-to-memecore",
+        "date": "unknown"
+      },
+      {
+        "title": "The MemeCore client shows how it recovers transaction signers.",
+        "url": "https://raw.githubusercontent.com/memecore-foundation/Go-MemeCore/master/core/types/transaction_signing.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The EIP-7702 specification shows that the original signing key retains control of delegation.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7702",
+        "date": "2024-05-07"
+      },
+      {
+        "title": "The ZKNox benchmark measures experimental Falcon verification on a reference EVM.",
+        "url": "https://github.com/ZKNoxHQ/ETHFALCON",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "EIP-7702 delegation keeps the original ECDSA key in control."
+  },
+  {
+    "name": "Pi Network",
+    "ticker": "PI",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Wallets use Ed25519.",
+    "pqSchemes": "No new wallet scheme is planned.",
+    "pqShort": "Native wallets use Ed25519 only.",
+    "mechanism": "A protocol upgrade would need to add a new scheme.",
+    "contractWorkaround": null,
+    "summary": "Pi has one wallet signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2025-02-20",
+        "event": "Pi opened its mainnet to outside networks."
+      },
+      {
+        "date": "2026-10-16",
+        "event": "Pi mainnet moved to Protocol 28."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Pi announces the Open Network launch date.",
+        "url": "https://minepi.com/blog/open-network-launch-date/",
+        "date": "2025-02-11"
+      },
+      {
+        "title": "The Pi SDK guide shows how Stellar-format keys sign native Pi payments.",
+        "url": "https://github.com/pi-apps/pi-sdk-integration-guide/blob/main/README.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Pi Desktop update confirms the move to Protocol 28.",
+        "url": "https://minepi.com/blog/solohost-pi-desktop-0-6-4/",
+        "date": "2026-10-22"
+      },
+      {
+        "title": "The summit recap describes testnet subscriptions and upcoming mainnet tools.",
+        "url": "https://minepi.com/blog/ecosystem-summit-recap/",
+        "date": "2026-11-24"
+      }
+    ],
+    "ratingNotes": "Custom contract wallets are not confirmed on mainnet."
+  },
+  {
+    "name": "X Layer",
+    "ticker": "OKB",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A network upgrade would need a new signing rule. No such proposal exists.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 3,450 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "X Layer has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2025-01-17",
+        "event": "OKX described built-in P-256 support for smart accounts."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The network guide lists X Layer mainnet and OKB.",
+        "url": "https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information",
+        "date": "unknown"
+      },
+      {
+        "title": "OKX explains RIP-7212 passkey support and its gas cost.",
+        "url": "https://www.okx.com/learn/revolutionizing-x-layer-with-secp256r1-support",
+        "date": "2025-01-17"
+      },
+      {
+        "title": "OKX Pay describes passkey spending and its co-signature rules.",
+        "url": "https://www.okx.com/help/okx-pay-product-disclosure-statement",
+        "date": "2026-06-08"
+      },
+      {
+        "title": "Safe documents built-in and contract-based passkey checks.",
+        "url": "https://docs.safe.global/advanced/passkeys/passkeys-safe",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo reports the gas cost of a Solidity P-256 check.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Live passkey smart accounts are the case for Level 2, but ordinary transactions still need ECDSA."
+  },
+  {
+    "name": "Mantle",
+    "ticker": "MNT",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "Mantle's roadmap lists protocol-level account abstraction. It names no new scheme.",
+    "pqShort": "Native account abstraction is on the roadmap.",
+    "mechanism": "A network upgrade would add native account abstraction or a new signing rule.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 6,900 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "Mantle has one native signature scheme. Its roadmap plans account abstraction that could allow new schemes.",
+    "keyMilestones": [
+      {
+        "date": "2025-03-19",
+        "event": "Everest brought the P-256 verifier to mainnet."
+      },
+      {
+        "date": "2026-01-14",
+        "event": "Limb raised the P-256 check cost to 6,900 gas."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The network guide lists Mantle mainnet and MNT.",
+        "url": "https://docs.mantle.xyz/network/for-developers/quick-access",
+        "date": "unknown"
+      },
+      {
+        "title": "The Everest notice documents RIP-7212 support.",
+        "url": "https://docs.mantle.xyz/network/introduction/updated-notices/mantle-network-mainnet-v2-everest-upgrade",
+        "date": "unknown"
+      },
+      {
+        "title": "The client patch sets the Everest mainnet activation time.",
+        "url": "https://github.com/mantle-xyz/op-geth/pull/104/files",
+        "date": "2025-03-06"
+      },
+      {
+        "title": "The Limb changelog gives the fork date and P-256 gas cost.",
+        "url": "https://docs.mantle.xyz/network/for-node-operators/network-updates/changelogs/mantle-v2-v1.4.2-limb-upgrade",
+        "date": "unknown"
+      },
+      {
+        "title": "The roadmap lists protocol-level account abstraction as unfinished work.",
+        "url": "https://docs.mantle.xyz/network/system-information/roadmap",
+        "date": "unknown"
+      },
+      {
+        "title": "Mantle documents its ERC-4337 smart account tooling.",
+        "url": "https://docs.mantle.xyz/network/for-developers/resources-and-tooling/account-abstraction",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "The live P-256 verifier is the case for higher progress, but it serves contracts only."
+  },
+  {
+    "name": "Ethereum Classic",
+    "ticker": "ETC",
+    "level": 3,
+    "state": "In Development",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA.",
+    "pqSchemes": "Draft proposals add P-256 and ML-DSA-65 verifiers. An ML-DSA-65 client prototype was tested locally.",
+    "pqShort": "An ML-DSA-65 verifier is prototyped.",
+    "mechanism": "A hard fork adds verifiers through an improvement proposal.",
+    "contractWorkaround": "A leanSPHINCS demo secures wrapped ETC on mainnet. A payment used about 293,000 gas, about 14 times a transfer.",
+    "summary": "Ethereum Classic has one native signature scheme. Draft proposals and a prototype for new verifiers are in progress.",
+    "keyMilestones": [
+      {
+        "date": "2026-01-26",
+        "event": "A draft proposed a built-in ML-DSA-65 verifier."
+      },
+      {
+        "date": "2026-06-30",
+        "event": "The Bastion draft proposed a built-in P-256 verifier."
+      },
+      {
+        "date": "2026-11-16",
+        "event": "A leanSPHINCS demo made a payment on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The developer FAQ lists Ethereum Classic mainnet and its native asset.",
+        "url": "https://ethereumclassic.org/faqs/developers/",
+        "date": "unknown"
+      },
+      {
+        "title": "The Bastion draft proposes P-256 and leaves fork blocks unset.",
+        "url": "https://ecips.ethereumclassic.org/ECIPs/ecip-1130",
+        "date": "2026-06-30"
+      },
+      {
+        "title": "The ECIP-1122 draft proposes a built-in ML-DSA verifier.",
+        "url": "https://github.com/ethereumclassic/ECIPs/pull/557",
+        "date": "2026-01-26"
+      },
+      {
+        "title": "The Core-Geth patch records the prototype and local test results.",
+        "url": "https://github.com/ethereumclassic/core-geth/pull/5",
+        "date": "2026-01-26"
+      },
+      {
+        "title": "Classix documents the mainnet leanSPHINCS demo and its gas costs.",
+        "url": "https://classix.dev/skinnycat",
+        "date": "2026-11-16"
+      }
+    ],
+    "ratingNotes": "Neither draft has an activation block, and the prototype patch closed without merging."
+  },
+  {
+    "name": "XDC Network",
+    "ticker": "XDC",
+    "level": 3,
+    "state": "In Development",
+    "currentSchemes": "Transactions use secp256k1 ECDSA.",
+    "pqSchemes": "A testnet client includes P-256 code. XDC Labs proposes built-in ML-DSA and Falcon verifiers.",
+    "pqShort": "ML-DSA and Falcon are proposed.",
+    "mechanism": "A hard fork adds verifiers or new transaction types.",
+    "contractWorkaround": "ERC-4337 accounts can run custom checks. A Falcon check in contract code costs about 3.8 million gas.",
+    "summary": "XDC has one native signature scheme. New verifiers are on testnet and on its roadmap.",
+    "keyMilestones": [
+      {
+        "date": "2025-08-16",
+        "event": "A developer proposed transaction types for new schemes."
+      },
+      {
+        "date": "2026-10-22",
+        "event": "XDC Labs listed ML-DSA and Falcon on its roadmap."
+      },
+      {
+        "date": "2026-10-27",
+        "event": "A testnet client added P-256 code."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The developer guide lists XDC mainnet and its network settings.",
+        "url": "https://docs.xdc.network/xdcchain/developers/quick-guide/",
+        "date": "unknown"
+      },
+      {
+        "title": "The mainnet client uses secp256k1 for transaction signatures.",
+        "url": "https://raw.githubusercontent.com/XinFinOrg/XDPoSChain/v2.7.1/core/types/transaction_signing.go",
+        "date": "unknown"
+      },
+      {
+        "title": "An XDC developer proposes new wallet transaction types and a migration path.",
+        "url": "https://www.xdc.dev/gary/securing-xdc-with-post-quantum-signatures-2j86",
+        "date": "2025-08-16"
+      },
+      {
+        "title": "The Labs roadmap proposes built-in ML-DSA and Falcon verifiers.",
+        "url": "https://xdc.network/quantum-roadmap.html",
+        "date": "2026-10-22"
+      },
+      {
+        "title": "The release notes identify the build as testnet only.",
+        "url": "https://github.com/XinFinOrg/XDPoSChain/releases/tag/v3.0.0-testnet-2",
+        "date": "2026-10-27"
+      },
+      {
+        "title": "The tagged client code places P-256 under the Osaka fork.",
+        "url": "https://raw.githubusercontent.com/XinFinOrg/XDPoSChain/v3.0.0-testnet-2/core/vm/contracts.go",
+        "date": "2026-10-27"
+      },
+      {
+        "title": "Etherspot announces ERC-4337 support on XDC mainnet.",
+        "url": "https://www.xdc.dev/alexandra_etherspot/account-abstraction-is-live-on-the-xdc-mainnet-with-etherspot-k8m",
+        "date": "2024-09-02"
+      },
+      {
+        "title": "ZKNOX reports gas costs for Falcon checks in EVM contract code.",
+        "url": "https://raw.githubusercontent.com/ZKNoxHQ/ETHFALCON/main/doc/benchmarks.md",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "No new verifier has a mainnet activation date."
+  },
+  {
+    "name": "Flare",
+    "ticker": "FLR",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "A 2022 research paper proposed a hybrid ECDSA and Dilithium transaction. No rollout is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A network upgrade would need a new signing rule. No such proposal is active.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 6,900 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "Flare has one native signature scheme and no active plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2022-07-05",
+        "event": "Flare Research published a hybrid Dilithium design."
+      },
+      {
+        "date": "2026-07-14",
+        "event": "Granite brought the P-256 verifier to mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The network guide lists Flare mainnet, FLR and its transaction format.",
+        "url": "https://dev.flare.network/network/overview",
+        "date": "unknown"
+      },
+      {
+        "title": "The Flare client release gives the Granite mainnet upgrade date.",
+        "url": "https://github.com/flare-foundation/go-flare/releases/tag/v1.14.0",
+        "date": "2026-06-17"
+      },
+      {
+        "title": "The bundled Avalanche changelog lists P-256 under Granite.",
+        "url": "https://raw.githubusercontent.com/flare-foundation/go-flare/v1.14.0/avalanchego/RELEASES.md",
+        "date": "unknown"
+      },
+      {
+        "title": "ACP-204 specifies the P-256 verifier and its gas cost.",
+        "url": "https://raw.githubusercontent.com/avalanche-foundation/ACPs/main/ACPs/204-precompile-secp256r1/README.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Flare Research describes the hybrid transaction design.",
+        "url": "https://dev.flare.network/pdf/whitepapers/20220722-HybridPostQuantumDigitalSignatureSchemeForTheEthereumVirtualMachine.pdf",
+        "date": "2022-07-05"
+      },
+      {
+        "title": "Safe documents how smart accounts call a built-in passkey verifier.",
+        "url": "https://docs.safe.global/advanced/passkeys/passkeys-safe",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "The Dilithium research is the case for Planned, but it set no rollout."
+  },
+  {
+    "name": "VeChain",
+    "ticker": "VET",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A hard fork would need a new signing rule. No such proposal exists.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 6,900 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "VeChain has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2026-09-16",
+        "event": "Interstellar enabled the P-256 verifier on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The network guide documents VeChainThor mainnet.",
+        "url": "https://docs.vechain.org/core-concepts/networks/mainnet",
+        "date": "unknown"
+      },
+      {
+        "title": "The VeChain SDK documents secp256k1 signing.",
+        "url": "https://docs.vechain.org/developer-resources/sdks-and-providers/sdk/cryptography",
+        "date": "unknown"
+      },
+      {
+        "title": "VIP-255 specifies the P-256 verifier and its gas cost.",
+        "url": "https://github.com/vechain/VIPs/blob/master/vips/VIP-255.md",
+        "date": "2026-08-03"
+      },
+      {
+        "title": "The Thor release identifies the Interstellar mainnet activation block.",
+        "url": "https://github.com/vechain/thor/releases/tag/v2.5.0",
+        "date": "2026-09-03"
+      },
+      {
+        "title": "VeChain documents smart contract wallets as work in progress.",
+        "url": "https://docs.vechain.org/developer-resources/account-abstraction",
+        "date": "unknown"
+      },
+      {
+        "title": "The VeChain roadmap describes wallet and EVM compatibility work.",
+        "url": "https://vechain.org/vechain-roadmap-2026-agentic-foundations-for-tomorrow-beyond",
+        "date": "2026-04-07"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "VeChain still calls smart wallet support a work in progress."
+  },
+  {
+    "name": "Stacks",
+    "ticker": "STX",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Accounts use secp256k1 ECDSA. Contracts can check P-256 and Ed25519 signatures.",
+    "pqSchemes": "The Satoshi Upgrades plan includes a post-quantum transition. It names no account scheme yet.",
+    "pqShort": "A post-quantum transition is planned.",
+    "mechanism": "A governance-approved hard fork adds an account scheme.",
+    "contractWorkaround": "A contract vault verified a Lamport signature on mainnet. The withdrawal cost 1.5 STX and needed a separate fee signer.",
+    "summary": "Stacks has one native account scheme. Its roadmap plans a transition but has not chosen a scheme.",
+    "keyMilestones": [
+      {
+        "date": "2026-07-30",
+        "event": "Clarity 6 added Ed25519 checks for contracts."
+      },
+      {
+        "date": "2026-10-07",
+        "event": "Stacks Labs outlined a post-quantum transition."
+      },
+      {
+        "date": "2026-10-15",
+        "event": "A Lamport-signed vault withdrawal ran on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SIP-005 specifies Stacks transaction authorization.",
+        "url": "https://github.com/stacksgov/sips/blob/main/sips/sip-005/sip-005-blocks-and-transactions.md",
+        "date": "2019-07-23"
+      },
+      {
+        "title": "SIP-039 describes the P-256 contract verifier and its fix.",
+        "url": "https://github.com/stacksgov/sips/blob/main/sips/sip-039/sip-039-clarity5.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Epoch 4.0 guide records activation of Ed25519 checks in Clarity 6.",
+        "url": "https://docs.stacks.co/reference/epoch-4-0-consensus-changes.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Satoshi Upgrades plan describes the transition through Stacks governance.",
+        "url": "https://www.stacks.co/blog/what-are-the-satoshi-upgrades-muneeb-alis-three-frontier-plan-for-stacks-through-2030",
+        "date": "2026-10-07"
+      },
+      {
+        "title": "The mainnet demo records the Lamport withdrawal and its costs.",
+        "url": "https://github.com/stx-labs/stacks-quantum/blob/main/mainnet/Mainnet-demo-result.md",
+        "date": "2026-10-15"
+      }
+    ],
+    "ratingNotes": "Built-in contract checks are the case for Level 2, but accounts still use one scheme."
+  },
+  {
+    "name": "Dash",
+    "ticker": "DASH",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Core payments use secp256k1 ECDSA.",
+    "pqSchemes": "Core has no plan for a new payment scheme. A Dash Platform pull request proposes ML-DSA-65 identity keys.",
+    "pqShort": "No new payment scheme is planned.",
+    "mechanism": "A protocol rule change would need to add a new payment scheme.",
+    "contractWorkaround": null,
+    "summary": "Dash Core payments use one signature scheme with no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2026-07",
+        "event": "Dash Platform 4.0 activated shielded balances."
+      },
+      {
+        "date": "2026-11-27",
+        "event": "A Platform pull request proposed ML-DSA-65 keys."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Core transaction guide describes payment scripts and signatures.",
+        "url": "https://docs.dash.org/en/stable/docs/core/guide/transactions.html",
+        "date": "unknown"
+      },
+      {
+        "title": "DIP-20 describes the added Script operations and their limits.",
+        "url": "https://github.com/dashpay/dips/blob/master/dip-0020.md",
+        "date": "2020-06-01"
+      },
+      {
+        "title": "Dash Core defines the Script limits.",
+        "url": "https://raw.githubusercontent.com/dashpay/dash/master/src/script/script.h",
+        "date": "unknown"
+      },
+      {
+        "title": "The Dash roadmap tracks Core payments and Platform upgrades separately.",
+        "url": "https://www.dash.org/roadmap/",
+        "date": "2026-09-30"
+      },
+      {
+        "title": "The Platform specification defines RedPallas signatures for shielded spends.",
+        "url": "https://docs.dash.org/projects/platform/en/latest/docs/protocol-ref/shielded-pool.html",
+        "date": "unknown"
+      },
+      {
+        "title": "The Platform pull request proposes ML-DSA-65 identity keys.",
+        "url": "https://github.com/dashpay/platform/pull/6354",
+        "date": "2026-11-27"
+      }
+    ],
+    "ratingNotes": "This rating covers Core payments. The ML-DSA-65 proposal for Dash Platform is the case for a higher rating."
+  },
+  {
+    "name": "Filecoin",
+    "ticker": "FIL",
+    "level": 2,
+    "state": "Planned",
+    "currentSchemes": "Native wallets can use secp256k1 ECDSA or BLS. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "A public funding request seeks a quantum migration plan and prototype. No scheme is chosen.",
+    "pqShort": "A quantum migration study is requested.",
+    "mechanism": "A network upgrade adds a native scheme that users can opt into.",
+    "contractWorkaround": "Contracts can use the built-in P-256 check. Its proposal calls a pure Solidity P-256 check often impractical.",
+    "summary": "Filecoin supports two native schemes and adds more by upgrade. A migration plan is requested but not started.",
+    "keyMilestones": [
+      {
+        "date": "2026-05-27",
+        "event": "Fire Horse activated the P-256 verifier on mainnet."
+      },
+      {
+        "date": "2026-11-20",
+        "event": "A funding request sought a quantum migration plan."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The address guide lists the native and Ethereum-style account types.",
+        "url": "https://docs.filecoin.io/core-concepts/filecoin-virtual-machine/addresses",
+        "date": "unknown"
+      },
+      {
+        "title": "The Filecoin specification lists secp256k1 and BLS signature rules.",
+        "url": "https://spec.filecoin.io/algorithms/crypto/signatures/",
+        "date": "unknown"
+      },
+      {
+        "title": "FIP-0113 defines the P-256 verifier, its uses, and how it is metered.",
+        "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0113.md",
+        "date": "2026-01-20"
+      },
+      {
+        "title": "The Lotus release lists the Fire Horse activation schedule.",
+        "url": "https://github.com/filecoin-project/lotus/releases/tag/v1.36.0",
+        "date": "2026-05-13"
+      },
+      {
+        "title": "Filecoin confirms that Fire Horse is live on mainnet.",
+        "url": "https://filecoin.io/blog/filecoins-nv28-fire-horse-network-upgrade-is-here",
+        "date": "unknown"
+      },
+      {
+        "title": "Filecoin Public Goods Funding announces the quantum readiness request.",
+        "url": "https://www.filpgf.io/blog/filecoin-r-and-d-funding-is-open-eight-requests-for-proposals/",
+        "date": "2026-11-20"
+      },
+      {
+        "title": "The quantum readiness request defines the migration study and prototype.",
+        "url": "https://www.filpgf.io/rnd/#rfp-6",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "The live P-256 verifier is the case for Partially Live, but it serves contracts only."
+  },
+  {
+    "name": "Bitcoin SV",
+    "ticker": "BSV",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Payments use secp256k1 ECDSA.",
+    "pqSchemes": "No new built-in scheme is planned. An independent project tested an ML-DSA-44 script lock locally.",
+    "pqShort": "An ML-DSA-44 script was tested locally.",
+    "mechanism": "A protocol rule change would need to add a new scheme.",
+    "contractWorkaround": "Script can lock funds with a custom verifier. A local ML-DSA-44 test needed a 509 KB transaction.",
+    "summary": "Bitcoin SV has one built-in signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2026-04-07",
+        "event": "Chronicle activated new Script rules."
+      },
+      {
+        "date": "2026-11",
+        "event": "A project measured an ML-DSA-44 script lock."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Script reference describes the built-in ECDSA signature check.",
+        "url": "https://hub.bsvblockchain.org/wiki/bitcoin-script-and-opcodes/script/op-checksig",
+        "date": "unknown"
+      },
+      {
+        "title": "The node release describes Chronicle's signing-hash and Script changes.",
+        "url": "https://github.com/bitcoin-sv/bitcoin-sv/releases/tag/v1.2.0",
+        "date": "2026-01-07"
+      },
+      {
+        "title": "The protocol upgrade history records the scope of Chronicle.",
+        "url": "https://protocol.bsvblockchain.org/specification/upgrade-history",
+        "date": "unknown"
+      },
+      {
+        "title": "The block explorer records Chronicle's mainnet activation block.",
+        "url": "https://whatsonchain.com/block-height/943816",
+        "date": "unknown"
+      },
+      {
+        "title": "The 4thGraph project reports local ML-DSA-44 payment tests and transaction sizes.",
+        "url": "https://github.com/linzhm/4thGraph/blob/main/projects/ml-dsa/README.md",
+        "date": "2026-11-27"
+      }
+    ],
+    "ratingNotes": "The ML-DSA-44 test used custom node settings, so routine relay is unproven."
+  },
+  {
+    "name": "Celestia",
+    "ticker": "TIA",
+    "level": 2,
+    "state": "None",
+    "currentSchemes": "Accounts use secp256k1 ECDSA. The node code also accepts P-256 account keys.",
+    "pqSchemes": "No new wallet scheme is planned.",
+    "pqShort": "No new scheme is planned.",
+    "mechanism": "A network upgrade adds a new account key type.",
+    "contractWorkaround": null,
+    "summary": "Celestia accepts two native account schemes and adds more by upgrade. It has no plan for another.",
+    "keyMilestones": [
+      {
+        "date": "2023-10-31",
+        "event": "Celestia launched its mainnet beta."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Celestia announces its live mainnet and native TIA.",
+        "url": "https://blog.celestia.org/celestia-mainnet-is-live/",
+        "date": "2023-10-31"
+      },
+      {
+        "title": "The Mainnet Beta guide identifies the current node software.",
+        "url": "https://docs.celestia.org/operate/networks/mainnet-beta/",
+        "date": "unknown"
+      },
+      {
+        "title": "The account specification describes secp256k1 accounts and Ed25519 validator keys.",
+        "url": "https://raw.githubusercontent.com/celestiaorg/celestia-app/v11.0.0/specs/src/public_key_cryptography.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Celestia transaction handler connects the SDK signature checks.",
+        "url": "https://raw.githubusercontent.com/celestiaorg/celestia-app/v11.0.0/app/ante/ante.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The Celestia decoder registers standard SDK transaction types.",
+        "url": "https://raw.githubusercontent.com/celestiaorg/celestia-app/v11.0.0/app/encoding/encoding.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The Celestia application pins the SDK used by mainnet software.",
+        "url": "https://raw.githubusercontent.com/celestiaorg/celestia-app/v11.0.0/go.mod",
+        "date": "unknown"
+      },
+      {
+        "title": "The SDK codec registers P-256 public keys.",
+        "url": "https://raw.githubusercontent.com/celestiaorg/cosmos-sdk/v0.52.12/crypto/codec/proto.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The SDK transaction handler accepts P-256 and rejects Ed25519 for accounts.",
+        "url": "https://raw.githubusercontent.com/celestiaorg/cosmos-sdk/v0.52.12/x/auth/ante/sigverify.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The SNARK account design proposes proof-based withdrawals.",
+        "url": "https://forum.celestia.org/t/celestia-snark-accounts-design-spec/1639",
+        "date": "2024-03-22"
+      }
+    ],
+    "ratingNotes": "The specification lists only secp256k1, and no P-256 spend on mainnet is confirmed."
+  },
+  {
+    "name": "Injective",
+    "ticker": "INJ",
+    "level": 2,
+    "state": "Planned",
+    "currentSchemes": "Wallets use secp256k1 ECDSA. The transaction code also accepts Ed25519.",
+    "pqSchemes": "Injective announced quantum-resistant infrastructure work. No scheme, specification, or testnet is public.",
+    "pqShort": "Quantum-resistant work is announced.",
+    "mechanism": "A network upgrade adds a new account key type.",
+    "contractWorkaround": "EVM smart accounts can run custom checks. A Solidity P-256 check costs about 330,000 gas.",
+    "summary": "Injective accepts two native schemes and adds more by upgrade. It has announced new work without details.",
+    "keyMilestones": [
+      {
+        "date": "2025-11-11",
+        "event": "Injective launched its native EVM."
+      },
+      {
+        "date": "2026-10-12",
+        "event": "Injective announced quantum-resistant infrastructure work."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The account guide lists the default Ethereum-style user key.",
+        "url": "https://docs.injective.network/defi/wallet/accounts",
+        "date": "unknown"
+      },
+      {
+        "title": "The audit snapshot allows Ed25519 in the ordinary SDK transaction handler.",
+        "url": "https://raw.githubusercontent.com/code-423n4/2026-02-injective/main/injective-chain/app/ante/ante.go",
+        "date": "2026-03-09"
+      },
+      {
+        "title": "The audit snapshot verifies SDK signatures using the account public key.",
+        "url": "https://raw.githubusercontent.com/code-423n4/2026-02-injective/main/injective-chain/app/ante/sig_verification.go",
+        "date": "2026-03-09"
+      },
+      {
+        "title": "The audit snapshot registers standard SDK types alongside the Injective types.",
+        "url": "https://raw.githubusercontent.com/code-423n4/2026-02-injective/main/injective-chain/codec/codec.go",
+        "date": "unknown"
+      },
+      {
+        "title": "Injective announces the launch of its native EVM.",
+        "url": "https://injective.com/blog/welcome-to-the-injective-era-native-evm-mainnet-launch-opens-new-frontiers-for-finance",
+        "date": "2025-11-11"
+      },
+      {
+        "title": "Injective announces work on quantum-resistant infrastructure.",
+        "url": "https://x.com/injective/status/2109620612054253814",
+        "date": "2026-10-12"
+      },
+      {
+        "title": "The EVM guide lists smart account and simple transfer gas costs.",
+        "url": "https://docs.injective.network/developers-evm/evm-equivalence.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo reports the gas cost of its reference Solidity P-256 verifier.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Wallet docs list only secp256k1, and the announcement may not cover user signing."
+  },
+  {
+    "name": "Sei",
+    "ticker": "SEI",
+    "level": 2,
+    "state": "Planned",
+    "currentSchemes": "EVM wallets use secp256k1 ECDSA. The legacy Cosmos path also accepts P-256 and sr25519 keys.",
+    "pqSchemes": "Draft SIP-5 proposes ML-DSA-44 for EVM accounts without changing addresses.",
+    "pqShort": "ML-DSA-44 is proposed.",
+    "mechanism": "A network upgrade adds a verifier or a new transaction signature type.",
+    "contractWorkaround": "Contract wallets can use the built-in P-256 check. A Solidity ML-DSA-44 check costs about 1.23 million gas.",
+    "summary": "Sei accepts more than one native scheme and adds more by upgrade. ML-DSA-44 is a draft proposal.",
+    "keyMilestones": [
+      {
+        "date": "2025-10",
+        "event": "Sei v6.2.0 re-enabled the built-in P-256 verifier."
+      },
+      {
+        "date": "2026-07-27",
+        "event": "Sei published draft SIP-5 for ML-DSA-44."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The network guide lists Sei's live mainnet.",
+        "url": "https://docs.sei.io/learn/dev-chains",
+        "date": "unknown"
+      },
+      {
+        "title": "Sei Labs explains the proposed wallet migration.",
+        "url": "https://www.seilabs.io/research/sip-5-a-post-quantum-upgrade-path-for-sei",
+        "date": "unknown"
+      },
+      {
+        "title": "Draft SIP-5 specifies ML-DSA-44 and the account cutover.",
+        "url": "https://raw.githubusercontent.com/sei-protocol/sips/main/sips/sip-5.md",
+        "date": "2026-07-27"
+      },
+      {
+        "title": "The P-256 guide documents built-in verification for contracts.",
+        "url": "https://docs.sei.io/evm/precompiles/p256-precompile",
+        "date": "unknown"
+      },
+      {
+        "title": "The v6.2.0 changelog records the return of the P-256 verifier.",
+        "url": "https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.2.0/CHANGELOG.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The v6.2.0 release identifies the October 2025 upgrade.",
+        "url": "https://github.com/sei-protocol/sei-chain/releases/tag/v6.2.0",
+        "date": "2025-10-17"
+      },
+      {
+        "title": "The v6.8.0 release confirms Cosmos transactions can still be broadcast.",
+        "url": "https://github.com/sei-protocol/sei-chain/releases/tag/v6.8.0",
+        "date": "2026-11-17"
+      },
+      {
+        "title": "The legacy signature checker lists accepted user key types.",
+        "url": "https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/sei-cosmos/x/auth/ante/sigverify.go",
+        "date": "unknown"
+      },
+      {
+        "title": "Fireblocks Labs benchmarks ML-DSA-44 in Solidity.",
+        "url": "https://raw.githubusercontent.com/fireblocks-labs/evm-ml-dsa-verifier/main/README.md",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Sei is phasing out the legacy Cosmos path, which is the case for Level 3."
+  },
+  {
+    "name": "ASI Alliance (Fetch.ai)",
+    "ticker": "FET",
+    "level": 2,
+    "state": "None",
+    "currentSchemes": "The transaction verifier accepts secp256k1, P-256, and Ed25519 keys.",
+    "pqSchemes": "No new user scheme is planned.",
+    "pqShort": "No new scheme is planned.",
+    "mechanism": "A software upgrade adds a key type.",
+    "contractWorkaround": "CosmWasm contracts can run custom checks. Loading an uncached contract alone costs 60 times a built-in secp256k1 check.",
+    "summary": "Fetch.ai accepts several native schemes and adds more by upgrade. It has no plan for another.",
+    "keyMilestones": [
+      {
+        "date": "2026-06-01",
+        "event": "Fetch.ai upgraded mainnet to Cosmos SDK release v0.20.0."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fetch documents its production chain and native FET.",
+        "url": "https://network.fetch.ai/docs/guides/ledger/references/active-networks",
+        "date": "unknown"
+      },
+      {
+        "title": "The upgrade guide identifies the SDK and activation block.",
+        "url": "https://raw.githubusercontent.com/fetchai/genesis-fetchhub/main/fetchhub-4/9-software-upgrade-v0.15.0.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Fetch SDK lists the accepted transaction signature types.",
+        "url": "https://raw.githubusercontent.com/fetchai/cosmos-sdk/v0.20.0/x/auth/ante/sigverify.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The Fetch application selects the default SDK verifier.",
+        "url": "https://raw.githubusercontent.com/fetchai/fetchd/v0.15.1/app/app.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The Fetch developer guide shows how to deploy and call contracts.",
+        "url": "https://network.fetch.ai/docs/guides/cosmpy/smart-contracts",
+        "date": "unknown"
+      },
+      {
+        "title": "The upstream CosmWasm gas schedule defines contract setup costs.",
+        "url": "https://github.com/CosmWasm/wasmd/blob/v0.61.11/x/wasm/types/gas_register.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The mainnet parameters show the built-in signature charges.",
+        "url": "https://rest-fetchhub.fetch.ai/cosmos/auth/v1beta1/params",
+        "date": "unknown"
+      },
+      {
+        "title": "The Alliance describes the separate ASI:Chain development network.",
+        "url": "https://superintelligence.io/products/asi-chain/",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Most wallets use secp256k1 only."
+  },
+  {
+    "name": "Kite",
+    "ticker": "KITE",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A network upgrade would need a new signing rule. No such proposal exists.",
+    "contractWorkaround": "Contract wallets can use the built-in P-256 check. A Solidity ML-DSA-44 check costs about 1.23 million gas.",
+    "summary": "Kite has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2026-04-29",
+        "event": "Kite announced its mainnet launch."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kite announces its live Avalanche-based chain and roadmap.",
+        "url": "https://x.com/GoKiteAI/status/2049522891403006029",
+        "date": "2026-04-29"
+      },
+      {
+        "title": "Kite lists its mainnet chain ID and node endpoints.",
+        "url": "https://docs.gokite.ai/kite-chain/1-getting-started/network-information.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The Avalanche specification defines built-in P-256 verification.",
+        "url": "https://docs.avax.network/docs/acps/204-precompile-secp256r1",
+        "date": "unknown"
+      },
+      {
+        "title": "The Kite SDK guide describes contract wallets and its default signing flow.",
+        "url": "https://docs.gokite.ai/kite-chain/5-advanced/account-abstraction-sdk.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Fireblocks Labs benchmarks the cost of a software verifier on the EVM.",
+        "url": "https://raw.githubusercontent.com/fireblocks-labs/evm-ml-dsa-verifier/main/README.md",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Kite Passport passkeys approve agent sessions but do not replace the wallet key."
+  },
+  {
+    "name": "Stable",
+    "ticker": "STABLE",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A network upgrade would need a new signing rule. No such proposal exists.",
+    "contractWorkaround": "Contract wallets can use the built-in P-256 check. Stable's Safe passkey setup uses a Solidity verifier at about 330,000 gas.",
+    "summary": "Stable has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2025-12-08",
+        "event": "Stable launched its mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Stable announces its live layer-one chain.",
+        "url": "https://blog.stable.xyz/the-payment-rail-for-stablecoins-now-live",
+        "date": "2025-12-08"
+      },
+      {
+        "title": "The mainnet parameters show permissionless contracts and the active verifier address.",
+        "url": "https://stable-rest.publicnode.com/cosmos/evm/vm/v1/params",
+        "date": "unknown"
+      },
+      {
+        "title": "Cosmos EVM documents the built-in P-256 verifier interface.",
+        "url": "https://docs.cosmos.network/evm/next/documentation/smart-contracts/precompiles/p256",
+        "date": "unknown"
+      },
+      {
+        "title": "Stable lists the deployed Safe passkey verifier and wallet modules.",
+        "url": "https://docs.stable.xyz/en/reference/wallets",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo reports the gas cost of its Solidity verifier.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      },
+      {
+        "title": "Stable explains that delegation preserves the original key.",
+        "url": "https://docs.stable.xyz/en/explanation/eip-7702",
+        "date": "unknown"
+      },
+      {
+        "title": "Stable lists its technical upgrade plans.",
+        "url": "https://docs.stable.xyz/en/explanation/technical-roadmap",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "EIP-7702 delegation keeps the original ECDSA key in control."
+  },
+  {
+    "name": "Aster Chain",
+    "ticker": "ASTER",
+    "level": 2,
+    "state": "None",
+    "currentSchemes": "EVM wallets sign with secp256k1 ECDSA and Solana wallets with Ed25519.",
+    "pqSchemes": "No new wallet scheme is planned.",
+    "pqShort": "No new scheme is planned.",
+    "mechanism": "A chain upgrade would enable another wallet signature type.",
+    "contractWorkaround": null,
+    "summary": "Aster Chain accepts two wallet schemes and has no plan for another.",
+    "keyMilestones": [
+      {
+        "date": "2026-03-17",
+        "event": "Aster Chain went live with cross-chain deposits."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Aster announces live trading on its own chain.",
+        "url": "https://x.com/Aster_DEX/status/2033894753520275508",
+        "date": "2026-03-17"
+      },
+      {
+        "title": "The chain overview explains balances, settlement and agent permissions.",
+        "url": "https://docs.asterdex.com/aster-chain/overview",
+        "date": "unknown"
+      },
+      {
+        "title": "The trading API lists both wallet signature schemes for moving balances.",
+        "url": "https://raw.githubusercontent.com/asterdex/api-docs/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md",
+        "date": "unknown"
+      },
+      {
+        "title": "The sub-account guide describes wallet authorization and withdrawal limits.",
+        "url": "https://docs.asterdex.com/trading/sub-accounts",
+        "date": "unknown"
+      },
+      {
+        "title": "Aster lists its planned chain and product changes.",
+        "url": "https://docs.asterdex.com/overview/roadmap",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Core code is closed, so it is unclear whether the chain or a gateway checks signatures."
+  },
+  {
+    "name": "Lighter",
+    "ticker": "LIT",
+    "level": 3,
+    "state": "In Development",
+    "currentSchemes": "Accounts are controlled by secp256k1 ECDSA keys. Revocable Schnorr keys sign trades.",
+    "pqSchemes": "A devnet EVM lets contracts control Lighter accounts and use a built-in P-256 check.",
+    "pqShort": "Contract-controlled accounts are on devnet.",
+    "mechanism": "The Lighter EVM upgrade adds contract-controlled accounts.",
+    "contractWorkaround": "An Ethereum contract wallet can request withdrawals with a 6,900 gas P-256 check. This path lacks fast withdrawals and transfers.",
+    "summary": "Lighter has one account control scheme. A devnet adds contract control, which allows new schemes.",
+    "keyMilestones": [
+      {
+        "date": "2025-10-01",
+        "event": "Lighter opened its public mainnet."
+      },
+      {
+        "date": "2026-10-16",
+        "event": "Lighter and Axiom opened the EVM devnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lighter announces its public mainnet.",
+        "url": "https://x.com/Lighter_xyz/status/1973508660061180363",
+        "date": "2025-10-01"
+      },
+      {
+        "title": "The signer guide lists operations that require the Ethereum wallet signature.",
+        "url": "https://docs.lighter.xyz/developers/reference/wasm-signer",
+        "date": "unknown"
+      },
+      {
+        "title": "The Lighter signer implements Schnorr for delegated keys.",
+        "url": "https://raw.githubusercontent.com/elliottech/lighter-go/main/signer/key_manager.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The smart-wallet guide describes Ethereum contract control and its limits.",
+        "url": "https://docs.lighter.xyz/developers/integration-guides/multi-signature-wallets",
+        "date": "unknown"
+      },
+      {
+        "title": "The priority transaction guide describes Ethereum calls and withdrawal gas.",
+        "url": "https://docs.lighter.xyz/developers/reference/priority-transactions",
+        "date": "unknown"
+      },
+      {
+        "title": "Axiom announces the joint devnet and describes the path to mainnet.",
+        "url": "https://www.axiom.xyz/blog/lighter-evm-devnet",
+        "date": "2026-10-16"
+      },
+      {
+        "title": "Lighter documents how an EVM contract controls a Core account.",
+        "url": "https://docs.lighter.xyz/evm/interop/accounts",
+        "date": "unknown"
+      },
+      {
+        "title": "EIP-7951 defines the built-in P-256 verification used by Fusaka.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7951",
+        "date": "2025-05-27"
+      }
+    ],
+    "ratingNotes": "Existing accounts keep their current key rules."
+  },
+  {
+    "name": "Unichain",
+    "ticker": "UNI",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "Unichain inherits OP Stack upgrades. OP Labs plans post-quantum accounts by 2036 without a chosen scheme.",
+    "pqShort": "Follows the OP Stack migration plan.",
+    "mechanism": "An OP Stack hard fork must add a new transaction format and verifier.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 6,900 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "Unichain has one native signature scheme. It inherits the OP Stack plan to add new schemes.",
+    "keyMilestones": [
+      {
+        "date": "2025-02-11",
+        "event": "Unichain mainnet opened with the P-256 verifier enabled."
+      },
+      {
+        "date": "2026-01-14",
+        "event": "OP Labs proposed a post-quantum account migration."
+      },
+      {
+        "date": "2026-07-08",
+        "event": "Karst set the P-256 check cost to 6,900 gas."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Uniswap Labs announces the public mainnet launch.",
+        "url": "https://blog.uniswap.org/unichain-mainnet-is-here",
+        "date": "2025-02-11"
+      },
+      {
+        "title": "The registry shows that Unichain inherits Superchain upgrades.",
+        "url": "https://raw.githubusercontent.com/ethereum-optimism/superchain-registry/main/superchain/configs/mainnet/unichain.toml",
+        "date": "unknown"
+      },
+      {
+        "title": "The OP Stack specification identifies Fjord's P-256 verifier.",
+        "url": "https://specs.optimism.io/protocol/precompiles.html",
+        "date": "unknown"
+      },
+      {
+        "title": "The Karst notice names Unichain and gives the new verification cost.",
+        "url": "https://docs.optimism.io/notices/upgrade-19",
+        "date": "unknown"
+      },
+      {
+        "title": "Uniswap lists Safe smart accounts on Unichain mainnet.",
+        "url": "https://developers.uniswap.org/docs/unichain/tools/account-abstraction",
+        "date": "unknown"
+      },
+      {
+        "title": "Safe explains how smart accounts use built-in passkey verification.",
+        "url": "https://docs.safe.global/advanced/passkeys/passkeys-safe",
+        "date": "unknown"
+      },
+      {
+        "title": "Uniswap lists the Calibur deployment on Unichain.",
+        "url": "https://developers.uniswap.org/docs/protocols/smart-wallet/deployments",
+        "date": "unknown"
+      },
+      {
+        "title": "The Calibur guide lists P-256 and WebAuthn signers.",
+        "url": "https://developers.uniswap.org/docs/protocols/smart-wallet/concepts/alternative-signers",
+        "date": "unknown"
+      },
+      {
+        "title": "EIP-7702 specifies delegation by the original account key.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7702",
+        "date": "2024-05-07"
+      },
+      {
+        "title": "OP Labs proposes a post-quantum migration for OP Stack chains.",
+        "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+        "date": "2026-01-14"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Live passkey smart accounts are the case for Level 2, but ordinary transactions still need ECDSA."
+  },
+  {
+    "name": "World Chain",
+    "ticker": "WLD",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "World Chain adopts OP Stack upgrades but has not committed to a new scheme.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "An OP Stack hard fork would need to add a new signing rule.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 6,900 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "World Chain has one native signature scheme and no stated plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2024-10-17",
+        "event": "World Chain opened its mainnet to the public."
+      },
+      {
+        "date": "2026-09-21",
+        "event": "Karst set the P-256 check cost to 6,900 gas."
+      }
+    ],
+    "sources": [
+      {
+        "title": "World announces the public mainnet launch and Safe support.",
+        "url": "https://world.org/blog/announcements/world-chain-now-open-every-human",
+        "date": "2024-10-17"
+      },
+      {
+        "title": "The registry records World Chain's Fjord and Karst activations.",
+        "url": "https://raw.githubusercontent.com/ethereum-optimism/superchain-registry/main/superchain/configs/mainnet/worldchain.toml",
+        "date": "unknown"
+      },
+      {
+        "title": "The OP Stack specification identifies Fjord's P-256 verifier.",
+        "url": "https://specs.optimism.io/protocol/precompiles.html",
+        "date": "unknown"
+      },
+      {
+        "title": "The OP Stack documentation gives Karst's P-256 verification cost.",
+        "url": "https://docs.optimism.io/op-stack/features/osaka-on-l2",
+        "date": "unknown"
+      },
+      {
+        "title": "World lists Safe deployments on mainnet.",
+        "url": "https://docs.world.org/world-chain/reference/useful-contracts",
+        "date": "unknown"
+      },
+      {
+        "title": "Safe explains how smart accounts use built-in passkey verification.",
+        "url": "https://docs.safe.global/advanced/passkeys/passkeys-safe",
+        "date": "unknown"
+      },
+      {
+        "title": "World Money explains how its private key signs transactions.",
+        "url": "https://support.world.org/hc/en-gb/articles/38808889982867-How-do-I-export-and-use-my-private-key",
+        "date": "unknown"
+      },
+      {
+        "title": "World Money explains how passkeys sign users in and unlock backups.",
+        "url": "https://support.world.org/hc/en-gb/articles/47092063653779-How-do-I-sign-in-to-my-account",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "The OP Labs migration plan is the case for Level 3 if World Chain adopts it."
+  },
+  {
+    "name": "Shibarium",
+    "ticker": "SHIB",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A network upgrade would need a new signing rule. No such proposal exists.",
+    "contractWorkaround": "Smart accounts can use the built-in P-256 check at 3,450 gas. A Solidity version costs about 330,000 gas.",
+    "summary": "Shibarium has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2023-08-16",
+        "event": "Shibarium launched its mainnet."
+      },
+      {
+        "date": "2024-12-03",
+        "event": "The Cancun upgrade enabled the P-256 verifier."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cointelegraph reports Shibarium's mainnet launch.",
+        "url": "https://cointelegraph.com/news/shiba-inu-shibarium-ethereum-l2-blockchain-goes-live-mainnet",
+        "date": "2023-08-16"
+      },
+      {
+        "title": "Shibarium confirms that the Cancun upgrade went live.",
+        "url": "https://x.com/ShibariumNet/status/1863924709823217874",
+        "date": "2024-12-03"
+      },
+      {
+        "title": "The Cancun Bor code enables the P-256 verifier.",
+        "url": "https://raw.githubusercontent.com/shibaone/bor/v1.3.7-bone/core/vm/contracts.go#L87-L104",
+        "date": "2024-12-02"
+      },
+      {
+        "title": "Bor sets the P-256 check at 3,450 gas.",
+        "url": "https://raw.githubusercontent.com/shibaone/bor/v1.3.7-bone/params/protocol_params.go",
+        "date": "2024-12-02"
+      },
+      {
+        "title": "Bor's transaction signer uses secp256k1 ECDSA.",
+        "url": "https://raw.githubusercontent.com/shibaone/bor/v1.3.7-bone/core/types/transaction_signing.go#L85",
+        "date": "2024-12-02"
+      },
+      {
+        "title": "Shibarium documents how its tools submit smart-account operations.",
+        "url": "https://docs.shib.io/build-tools/shib-paymaster",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "A standard passkey wallet is not confirmed on mainnet."
+  },
+  {
+    "name": "BitTorrent Chain",
+    "ticker": "BTT",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Accounts use secp256k1 ECDSA.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A protocol upgrade would need to add a new scheme.",
+    "contractWorkaround": "Smart accounts can use a Solidity verifier. A P-256 check costs about 330,000 gas.",
+    "summary": "BitTorrent Chain has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2021-12-12",
+        "event": "BitTorrent Chain launched its mainnet."
+      },
+      {
+        "date": "2026-06-12",
+        "event": "BitTorrent closed its bridge and kept block production running."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BitTorrent announces the mainnet launch date and BTT gas payments.",
+        "url": "https://bttc.zendesk.com/hc/en-us/articles/4409343014937-Launch-of-BTTC-Mainnet-and-BTT-Redenomination-Plan",
+        "date": "2021-12-06"
+      },
+      {
+        "title": "The explorer shows ongoing mainnet blocks and transactions.",
+        "url": "https://bttcscan.com/",
+        "date": "unknown"
+      },
+      {
+        "title": "BitTorrent confirms that the bridge closure leaves the chain running.",
+        "url": "https://x.com/BitTorrent/status/2065370911893598639",
+        "date": "2026-06-12"
+      },
+      {
+        "title": "The client recovers transaction senders from secp256k1 signatures.",
+        "url": "https://raw.githubusercontent.com/bttcprotocol/bttc/master/core/types/transaction_signing.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The October 2026 white paper describes the EVM and the roadmap.",
+        "url": "https://www.bittorrent.com/btt/btt-docs/BitTorrent_(BTT)_White_Paper_2026_Oct_EN.pdf",
+        "date": "unknown"
+      },
+      {
+        "title": "Daimo benchmarks P-256 verification in Solidity.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Its 2026 white paper plans network upgrades without a new signing scheme."
+  },
+  {
+    "name": "GateChain",
+    "ticker": "GT",
+    "level": 2,
+    "state": "None",
+    "currentSchemes": "Native GT accounts use Ed25519. EVM accounts use secp256k1 ECDSA.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "No new scheme is planned.",
+    "mechanism": "A consensus upgrade approved by node votes adds a scheme.",
+    "contractWorkaround": "Smart wallets can use a Solidity verifier. A P-256 check costs about 330,000 gas.",
+    "summary": "GateChain supports two native schemes and adds more by upgrade. It has no plan for another.",
+    "keyMilestones": [
+      {
+        "date": "2020-06-08",
+        "event": "GateChain launched its mainnet."
+      },
+      {
+        "date": "2021-03-11",
+        "event": "GateChain added its EVM module."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Gate confirms the mainnet launch, the Ethereum-compatible upgrade, and GT fees.",
+        "url": "https://gateio.medium.com/gatechain-evm-is-now-live-ddb7db771332",
+        "date": "2021-05-20"
+      },
+      {
+        "title": "The transaction API shows Ed25519 keys on GT transfers and vault accounts.",
+        "url": "https://www.gatechain.io/docs/api/http",
+        "date": "unknown"
+      },
+      {
+        "title": "The account guide lists normal, vault, and Ethereum-compatible accounts.",
+        "url": "https://www.gatechain.io/docs/getting-started/wallet/accounts",
+        "date": "2025-11-21"
+      },
+      {
+        "title": "The wallet guide identifies ECDSA on secp256k1 for Ethereum-compatible accounts.",
+        "url": "https://www.gatechain.io/docs/getting-started/wallet/create-wallet",
+        "date": "2025-11-21"
+      },
+      {
+        "title": "The node notices describe voting on upgrades and the EIP-7702 schedule.",
+        "url": "https://www.gatechain.io/docs/announcements",
+        "date": "unknown"
+      },
+      {
+        "title": "The account abstraction guide documents smart wallets on GateChain.",
+        "url": "https://www.gatechain.io/docs/tools/AccountAbstraction",
+        "date": "2026-03-20"
+      },
+      {
+        "title": "EIP-7702 keeps secp256k1 as the authority for account delegation.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7702",
+        "date": "2024-05-07"
+      },
+      {
+        "title": "Daimo reports the gas cost of its Solidity P-256 verifier.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "The two schemes belong to separate account types, which is the case for Level 3."
+  },
+  {
+    "name": "Morph",
+    "ticker": "BGB",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A network upgrade would need a new signing rule. No such proposal exists.",
+    "contractWorkaround": "Smart wallets can use the built-in P-256 check at 6,900 gas.",
+    "summary": "Morph has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2024-10",
+        "event": "Morph launched its mainnet."
+      },
+      {
+        "date": "2026-01-07",
+        "event": "Emerald enabled the P-256 verifier for contracts."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Morph announces its mainnet launch.",
+        "url": "https://x.com/MorphtL2/status/1851626131944026332",
+        "date": "2024-10-30"
+      },
+      {
+        "title": "Bitget assigns the BGB roadmap to the Morph Foundation.",
+        "url": "https://www.bitget.com/support/articles/12560603836781",
+        "date": "2025-09-02"
+      },
+      {
+        "title": "Morph lists BGB as a gas, governance, and settlement token.",
+        "url": "https://morph.network/tokenomics",
+        "date": "unknown"
+      },
+      {
+        "title": "The Morph client checks user transaction signatures with secp256k1.",
+        "url": "https://raw.githubusercontent.com/morph-l2/go-ethereum/morph-v2.2.7/core/types/transaction_signing.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The Viridian release sets the EIP-7702 activation date.",
+        "url": "https://github.com/morph-l2/go-ethereum/releases/tag/morph-v2.0.7",
+        "date": "unknown"
+      },
+      {
+        "title": "The Emerald release lists new contract functions and the mainnet schedule.",
+        "url": "https://github.com/morph-l2/go-ethereum/releases/tag/morph-v2.1.0",
+        "date": "2025-12-19"
+      },
+      {
+        "title": "The Morph client sets the P-256 verification fee in gas.",
+        "url": "https://raw.githubusercontent.com/morph-l2/go-ethereum/morph-v2.1.0/params/protocol_params.go",
+        "date": "unknown"
+      },
+      {
+        "title": "Morph documents how EIP-7702 preserves the existing key's control.",
+        "url": "https://docs.morph.network/docs/about-morph/eip7702",
+        "date": "unknown"
+      },
+      {
+        "title": "Morph lists its planned protocol upgrades.",
+        "url": "https://docs.morph.network/docs/about-morph/roadmap",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "EIP-7702 delegation keeps the original ECDSA key in control."
+  },
+  {
+    "name": "KuCoin Community Chain",
+    "ticker": "KCS",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Accounts use secp256k1 ECDSA.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A protocol upgrade would need to add a new scheme.",
+    "contractWorkaround": "Smart wallets can use a Solidity verifier. A P-256 check costs about 330,000 gas.",
+    "summary": "KuCoin Community Chain has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2021-06-16",
+        "event": "KuCoin Community Chain launched its mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "KuCoin announces the mainnet launch and native KCS fees.",
+        "url": "https://www.prnewswire.com/news-releases/mainnet-of-kucoin-community-chain-kcc-launched-to-promote-kcc-ecological-plan-301313638.html",
+        "date": "2021-06-16"
+      },
+      {
+        "title": "KuCoin describes the chain's origin, its use of KCS, and its future plans.",
+        "url": "https://www.kucoin.com/blog/th-the-kcc-ecosystem-a-new-era-of-growth-and-future-horizons",
+        "date": "2026-04-05"
+      },
+      {
+        "title": "The chain client uses secp256k1 to verify transaction senders.",
+        "url": "https://raw.githubusercontent.com/kcc-community/kcc/v1.4.8-stable/core/types/transaction_signing.go",
+        "date": "unknown"
+      },
+      {
+        "title": "The chain publishes its protocol proposals.",
+        "url": "https://github.com/kcc-community/KIPs",
+        "date": "unknown"
+      },
+      {
+        "title": "The developer guide shows how to deploy Solidity contracts.",
+        "url": "https://docs.kcc.io/developers/deploy-smart-contract/using-remix",
+        "date": "unknown"
+      },
+      {
+        "title": "KuCoin reports its web security test and outlines possible wallet research.",
+        "url": "https://www.kucoin.com/blog/en-kucoin-releases-post-quantum-cryptography-pqc-gateway-proof-of-concept",
+        "date": "2025-12-09"
+      },
+      {
+        "title": "Daimo reports the gas cost of its Solidity P-256 verifier.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "KuCoin's post-quantum test covered web connections only."
+  },
+  {
+    "name": "Quant Fusion",
+    "ticker": "QNT",
+    "level": null,
+    "state": "None",
+    "currentSchemes": "Accounts use secp256k1 ECDSA.",
+    "pqSchemes": "No new native scheme is planned.",
+    "pqShort": "Native signing still uses ECDSA.",
+    "mechanism": "A rollup upgrade would need to add a new scheme.",
+    "contractWorkaround": "Approved users can deploy a vault with a custom verifier. A Solidity P-256 check costs about 330,000 gas.",
+    "summary": "Quant Fusion has one native signature scheme and no plan to add another.",
+    "keyMilestones": [
+      {
+        "date": "2026-06-02",
+        "event": "Quant launched Fusion Rollup on mainnet."
+      },
+      {
+        "date": "2026-11-23",
+        "event": "Fusion opened to the public with identity checks."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Quant describes the planned role of QNT in Fusion staking.",
+        "url": "https://quant.network/use-cases/why-institutions-need-layer-2-5-and-why-we-built-it/",
+        "date": "2025-07-03"
+      },
+      {
+        "title": "Quant announces the Fusion Rollup mainnet launch.",
+        "url": "https://quant.network/news/a-new-category-of-infrastructure-the-fusion-rollup-is-live-on-mainnet/",
+        "date": "2026-06-02"
+      },
+      {
+        "title": "Quant opens public access and describes how users can hold assets.",
+        "url": "https://quant.network/news/quant-fusion-mainnet-is-now-open-for-public-access/",
+        "date": "2026-11-23"
+      },
+      {
+        "title": "The signing guide lists ECDSA on secp256k1 for Fusion.",
+        "url": "https://docs.overledger.dev/docs/signing",
+        "date": "2026-06-17"
+      },
+      {
+        "title": "The rollup guide explains the execution engine and contract deployment.",
+        "url": "https://docs.overledger.dev/docs/fusion-rollup",
+        "date": "2026-06-26"
+      },
+      {
+        "title": "The firewall guide documents authenticated access and contract permissions.",
+        "url": "https://docs.overledger.dev/docs/overledger-firewall",
+        "date": "2026-06-18"
+      },
+      {
+        "title": "Daimo reports the gas cost of its Solidity P-256 verifier.",
+        "url": "https://github.com/daimo-eth/p256-verifier",
+        "date": "unknown"
+      }
+    ],
+    "ratingNotes": "Access requires identity checks."
   }
 ]

@@ -20,5 +20,6 @@ Static React, TypeScript, Vite, and Tailwind site. Commands are in `package.json
 - Progress rates how far the ecosystem has come on its own roadmap toward that capability.
 - Back every rating with primary sources in the entry's `sources`. `scripts/check-data.mjs` enforces the minimum on build.
 - Re-rate every ecosystem under the current rules when a rule changes.
+- Include every blockchain in the CoinMarketCap top 100. Leave out tokens that have no chain of their own, such as stablecoins.
 - Keep each description field short and plain.
 - Update requests come in through GitHub issues.

@@ -86,6 +86,11 @@ function WhyItMatters() {
 
 const LEVELS: AgilityLevel[] = [1, 2, 3, null]
 
+// Some chains share a ticker (Ethereum and Base use ETH), so their chips show the name.
+const SHARED_TICKERS = new Set(
+  ecosystems.map((e) => e.ticker).filter((t, i, all) => all.indexOf(t) !== i),
+)
+
 // Level rows by progress columns. Each cell lists the ecosystems with that rating.
 function Chips({ lvl, state }: { lvl: AgilityLevel; state: ProgressState }) {
   const dot = LEVEL_INFO[levelKey(lvl)].dot
@@ -95,7 +100,7 @@ function Chips({ lvl, state }: { lvl: AgilityLevel; state: ProgressState }) {
         .filter((e) => e.level === lvl && e.state === state)
         .map((e) => (
           <span key={e.name} className={`rounded-md px-1.5 py-0.5 text-xs font-medium text-slate-950 ${dot}`} title={e.name}>
-            {e.ticker === 'ETH' && e.name !== 'Ethereum' ? e.name : e.ticker}
+            {SHARED_TICKERS.has(e.ticker) ? e.name : e.ticker}
           </span>
         ))}
     </div>
@@ -195,8 +200,9 @@ export default function App() {
           title="Major Ecosystems at a Glance"
           intro={
             <p>
-              Ratings cover how users secure their funds, based on public sources as of {RESEARCH_DATE}. Select a row
-              for details and sources.
+              Ratings cover how users secure their funds, based on public sources as of {RESEARCH_DATE}. The list
+              includes every blockchain in the CoinMarketCap top 100, plus other notable chains. Select a row for
+              details and sources.
             </p>
           }
         >
