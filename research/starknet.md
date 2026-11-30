@@ -1,0 +1,66 @@
+# Starknet
+
+## Rated Path
+
+The rated path is a transfer from a native account contract. The sequencer runs the account's `__validate__` function before `__execute__` can spend the funds. This is the normal transaction path, not a separate vault.
+
+## Approach
+
+The account code chooses how to check signatures. Accounts can use STARK-curve ECDSA or use system calls for secp256k1 and P-256. A protocol upgrade can add fast system calls. An account can also use its own Cairo verifier without an upgrade if the code fits the declaration and validation limits. An OpenZeppelin Falcon-512 account demonstrated this on mainnet.
+
+## Why This Level
+
+The built-in path meets the Level 2 rule: users can choose among several schemes, and new built-in operations need a protocol upgrade. The strongest case for Level 1 is that the same native path can run custom verification without permission. A Falcon-512 demonstration shows that one custom scheme can spend funds. A prepared-key ML-DSA-44 benchmark also fits the validation gas cap, but the measured SLH-DSA-SHAKE-128s verifier does not. These tests do not establish practical costs for arbitrary schemes.
+
+## Evidence
+
+> Starknet's account structure is inspired by Ethereum's EIP-4337 where smart contract accounts with arbitrary verification logic are used instead of EOAs.
+
+Source: [Starknet Accounts](https://docs.starknet.io/learn/protocol/accounts), accessed 2026-11-30.
+
+> You cannot use more than 100,000,000 gas
+
+Source: [Starknet Account Validation Limits](https://docs.starknet.io/learn/protocol/accounts#limitations), accessed 2026-11-30.
+
+> Support for `secp256r1` syscalls in the Starknet OS.
+
+Source: [Starknet Version Notes](https://docs.starknet.io/learn/cheatsheets/version-notes), accessed 2026-11-30.
+
+> Programmable account validation lets a new account implementation adopt a post-quantum signature verifier without a breaking protocol change.
+
+Source: [StarkWare Account Migration Register](https://quantum.starkware.co/roadmap?record=R2#surface-reader), accessed 2026-11-30.
+
+> An account running OpenZeppelin's experimental Falcon512ShakeDirectAccount implementation sent 0.01 STRK in a successful Starknet Mainnet transaction.
+
+Source: [StarkWare Falcon-512 Account Record](https://quantum.starkware.co/roadmap?record=R2#surface-reader), accessed 2026-11-30.
+
+## Sources
+
+- [Starknet Accounts](https://docs.starknet.io/learn/protocol/accounts): Explains native validation, deployment, and the limits on account code.
+- [Starknet Version Notes](https://docs.starknet.io/learn/cheatsheets/version-notes): Records the protocol upgrade that added P-256 operations.
+- [Cairo ECDSA Reference](https://docs.starknet.io/build/corelib/core-starknet-secp256_trait): Describes the secp256k1 and P-256 operations available to account code.
+- [Braavos Hardware Signer](https://braavos.app/hardware-signer-innovative-security-feature-for-crypto-wallets/): Describes a P-256 wallet and its separate recovery rule.
+- [OpenZeppelin Cairo Accounts](https://docs.openzeppelin.com/contracts-cairo/4.x/accounts): Describes the different account implementations and their signing rules.
+- [OpenZeppelin STARK Account Source](https://raw.githubusercontent.com/OpenZeppelin/cairo-contracts/v4.0.1/packages/account/src/account.cairo): Shows STARK-curve verification in native account validation.
+- [OpenZeppelin Ethereum-Key Account Source](https://raw.githubusercontent.com/OpenZeppelin/cairo-contracts/v4.0.1/packages/account/src/eth_account.cairo): Shows Ethereum-key verification in native account validation.
+- [StarkWare Falcon-512 Account Record](https://quantum.starkware.co/roadmap?record=R2#surface-reader): Identifies the mainnet demonstration and states its limits.
+- [OpenZeppelin Cairo v4.1.0-rc.0](https://github.com/OpenZeppelin/cairo-contracts/releases/tag/v4.1.0-rc.0): Lists Falcon-512 verifiers and account presets.
+- [StarkWare Post-Quantum Signature Benchmarks](https://quantum.starkware.co/research/post-quantum-signatures): Reports gas measurements for Cairo implementations of Falcon, ML-DSA, and SLH-DSA.
+- [Hybrid Account Benchmarks](https://github.com/0xjuno/starknet-pq-account/blob/main/bench/pf04/README.md): Separates local validation measurements from full Sepolia transactions and shows why declaration size matters. See also the [raw file](https://raw.githubusercontent.com/0xjuno/starknet-pq-account/main/bench/pf04/README.md).
+- [Provably Fast ML-DSA-44 Benchmark](https://postquantum.provably.fast/mldsa#in-an-account): Reports validation and setup costs when the account stores work specific to its public key.
+- [Provably Fast SLH-DSA-128s Benchmark](https://postquantum.provably.fast/slhdsa): Compares the SHAKE-128s verifier cost with the account validation cap.
+
+## Watch List
+
+- [Starknet Version Notes](https://docs.starknet.io/learn/cheatsheets/version-notes): Check release entries for new verification operations and validation rules.
+- [Starknet Improvement Proposals](https://github.com/starknet-io/SNIPs/tree/main/SNIPS): Check new proposals for account validation and key migration standards.
+- [OpenZeppelin Cairo Releases](https://github.com/OpenZeppelin/cairo-contracts/releases): Look for stable account presets, audit links, and new verifier schemes.
+- [StarkWare Account Migration Register](https://quantum.starkware.co/roadmap?surface=accounts#surface-reader): Check account records for audited implementations, mainnet migrations, and wallet support.
+- [Sequencer Resource Constants](https://github.com/starkware-libs/sequencer/tree/main/crates/blockifier/resources): Compare each version's validation and class limits.
+
+## Open Questions
+
+- What are the full declaration and transfer costs for audited custom verifiers compared with the same transfer from a built-in signer?
+- Can a full mainnet spend confirm the prepared-key ML-DSA-44 measurement? The prepared-key benchmark contradicts the claim that ML-DSA-44 necessarily exceeds the validation limit.
+- Can SLH-DSA-SHAKE-128s fit the validation limit without a cheaper protocol operation?
+- Is there an audited migration that keeps the existing address and can remove the legacy signing path?
