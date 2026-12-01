@@ -49,15 +49,14 @@ function LevelDistribution() {
           ) : null,
         )}
       </div>
-      <ul className="mt-3 flex flex-nowrap gap-x-2.5 whitespace-nowrap text-xs text-slate-400 sm:gap-x-4 sm:text-sm">
+      <ul className="mt-3 flex flex-nowrap gap-x-1.5 whitespace-nowrap text-xs sm:gap-x-2 sm:text-sm">
         {keys.map((k, i) => (
-          <li key={k} className="flex shrink-0 items-center gap-1.5">
-            <span
-              className={`min-w-6 rounded-full px-1.5 py-px text-center font-semibold tabular-nums ring-1 ring-inset ${LEVEL_INFO[k].badge}`}
-            >
-              {counts[i]}
-            </span>
+          <li
+            key={k}
+            className={`flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 ring-1 ring-inset sm:px-2.5 ${LEVEL_INFO[k].badge}`}
+          >
             {LEVEL_INFO[k].label}
+            <span className="font-semibold tabular-nums text-white">{counts[i]}</span>
           </li>
         ))}
       </ul>
