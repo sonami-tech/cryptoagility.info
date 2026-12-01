@@ -228,26 +228,27 @@ export function StatusTable() {
                 <Fragment key={e.name}>
                   <tr
                     onClick={() => setOpen(isOpen ? null : e.name)}
-                    className="grid cursor-pointer grid-cols-[1fr_auto] gap-x-3 gap-y-2 border-b border-slate-800/70 px-4 py-3 transition hover:bg-slate-800/40 md:table-row md:p-0"
+                    className="grid cursor-pointer grid-cols-[auto_1fr_auto] gap-x-2 gap-y-2 border-b border-slate-800/70 px-4 py-3 transition hover:bg-slate-800/40 md:table-row md:p-0"
                   >
-                    <td className="md:px-4 md:py-3">
+                    <td className="col-span-2 md:px-4 md:py-3">
                       <div className="font-semibold text-slate-100">{e.name}</div>
                       <div className="text-xs text-slate-500">{e.ticker}</div>
                     </td>
-                    <td className="col-start-1 flex flex-wrap items-center gap-2 md:table-cell md:px-4 md:py-3">
+                    <td className="col-start-1 flex items-center md:table-cell md:px-4 md:py-3">
                       <LevelBadge level={e.level} />
                       <div className="hidden text-xs text-slate-500 md:mt-1 md:block">{LEVEL_INFO[levelKey(e.level)].short}</div>
                     </td>
-                    <td className="col-start-1 flex items-center gap-3 md:table-cell md:px-4 md:py-3">
+                    <td className="col-start-2 flex items-center md:table-cell md:px-4 md:py-3">
                       <StateBadge state={e.state} />
-                      <div className="md:mt-2">
+                      {/* Phones show only the badge so level and progress fit on one line. */}
+                      <div className="hidden md:mt-2 md:block">
                         <ProgressMeter state={e.state} />
                       </div>
                     </td>
-                    <td className="col-start-1 text-slate-300 md:table-cell md:px-4 md:py-3">
+                    <td className="col-span-3 text-slate-300 md:table-cell md:px-4 md:py-3">
                       {e.pqShort}
                     </td>
-                    <td className="col-start-2 row-start-1 text-right md:table-cell md:px-4 md:py-3">
+                    <td className="col-start-3 row-start-1 text-right md:table-cell md:px-4 md:py-3">
                       <button
                         type="button"
                         aria-expanded={isOpen}

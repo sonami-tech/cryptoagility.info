@@ -18,8 +18,9 @@ export function LevelBadge({ level }: { level: AgilityLevel }) {
 export function StateBadge({ state }: { state: ProgressState }) {
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${STATE_INFO[state].badge}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${STATE_INFO[state].badge}`}
     >
+      <span className={`h-2 w-2 rounded-full ${STATE_INFO[state].bar}`} />
       {state}
     </span>
   )
