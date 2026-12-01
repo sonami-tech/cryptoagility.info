@@ -132,12 +132,12 @@ export default function App() {
 
         <Section
           id="status"
-          title="Major Ecosystems at a Glance"
+          title="Ecosystems at a Glance"
           intro={
             <p>
-              Ratings cover how users secure their funds, based on public sources as of {RESEARCH_DATE}. The list
-              includes every blockchain in the CoinMarketCap top 100, plus other notable chains. Select a row for
-              details and sources.
+              Ratings show how easily each chain can switch its cryptography, based on public sources as of{' '}
+              {RESEARCH_DATE}. The list includes every blockchain in the CoinMarketCap top 100, plus other notable
+              chains.
             </p>
           }
         >
