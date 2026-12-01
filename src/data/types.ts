@@ -1,5 +1,5 @@
 export const PROGRESS_STATES = [
-  'No Plan',
+  'No Public Plan',
   'Planned',
   'In Development',
   'Partially Live',

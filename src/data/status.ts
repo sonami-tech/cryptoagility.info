@@ -50,8 +50,8 @@ export const STATE_INFO: Record<
   ProgressState,
   { short: string; badge: string; bar: string; description: string }
 > = {
-  'No Plan': {
-    short: 'No Plan',
+  'No Public Plan': {
+    short: 'No Public Plan',
     badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/40',
     bar: 'bg-slate-500',
     description: 'No roadmap or work toward adding new schemes is publicly visible.',
