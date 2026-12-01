@@ -191,7 +191,7 @@ export function StatusTable() {
 
       <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
         <table className="w-full text-left text-sm">
-          <thead className="hidden border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 md:table-header-group">
+          <thead className="hidden border-b border-slate-800 text-xs whitespace-nowrap uppercase tracking-wider text-slate-400 md:table-header-group">
             <tr>
               {SORT_COLUMNS.map((c) => {
                 const active = sort.key === c.key
