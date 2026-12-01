@@ -39,10 +39,10 @@ export function Hero() {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.18),transparent)]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-6xl">
-            Every Algorithm Breaks.{' '}
-            <span className="bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
-              Can Your Chain Switch?
+          <h1 className="text-[clamp(1.5rem,7vw,3rem)] font-extrabold tracking-tight whitespace-nowrap text-white md:text-[clamp(1.75rem,3.8vw,2.75rem)]">
+            <span className="block">Cryptography Breaks.</span>
+            <span className="block bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+              Can Your Chain Adapt?
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-slate-300">

@@ -165,7 +165,7 @@ export default function App() {
       <footer className="border-t border-slate-800">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Something out of date?{' '}
+            Something out of date? Missing your favorite chain?{' '}
             <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
               Request an update
             </a>

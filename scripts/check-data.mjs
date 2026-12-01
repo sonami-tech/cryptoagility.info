@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const MIN_SOURCES = 3
-const STATES = ['None', 'Planned', 'In Development', 'Partially Live', 'Fully Operational', 'Mature']
+const STATES = ['No Plan', 'Planned', 'In Development', 'Partially Live', 'Fully Operational', 'Mature']
 // research/ files that are not about one ecosystem.
 const SHARED_RESEARCH = ['README.md', 'precedents.md', 'upstream.md', 'excluded.md']
 const data = JSON.parse(readFileSync(new URL('../src/data/ecosystems.json', import.meta.url), 'utf8'))
