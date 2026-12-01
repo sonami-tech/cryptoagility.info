@@ -1,12 +1,10 @@
-import { Halo } from './Halo'
-import { Molt } from './Molt'
-import { Shackles } from './Shackles'
+import { HALO, HALO_LITE, MOLT } from './configs'
+import { Rings } from './Rings'
 
-// Temporary: pick a demo with ?anim=molt|molt-halo|shackles while the owner compares them.
-const DEMOS = { molt: Molt, 'molt-halo': Halo, shackles: Shackles }
+// Temporary: pick a demo with ?anim=molt|molt-halo|molt-halo-lite while the owner compares them.
+const DEMOS = { molt: MOLT, 'molt-halo': HALO, 'molt-halo-lite': HALO_LITE }
 
 export function HeroAnimationPreview() {
   const choice = new URLSearchParams(window.location.search).get('anim')
-  const Demo = DEMOS[choice as keyof typeof DEMOS] ?? Molt
-  return <Demo />
+  return <Rings cfg={DEMOS[choice as keyof typeof DEMOS] ?? MOLT} />
 }
