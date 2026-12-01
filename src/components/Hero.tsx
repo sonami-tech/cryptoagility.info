@@ -49,12 +49,15 @@ function LevelDistribution() {
           ) : null,
         )}
       </div>
-      <ul className="mt-3 flex flex-nowrap gap-x-3 whitespace-nowrap text-xs text-slate-400 sm:gap-x-5 sm:text-sm">
+      <ul className="mt-3 flex flex-nowrap gap-x-2.5 whitespace-nowrap text-xs text-slate-400 sm:gap-x-4 sm:text-sm">
         {keys.map((k, i) => (
-          <li key={k} className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <span className={`h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5 ${LEVEL_INFO[k].dot}`} />
+          <li key={k} className="flex shrink-0 items-center gap-1.5">
+            <span
+              className={`min-w-6 rounded-full px-1.5 py-px text-center font-semibold tabular-nums ring-1 ring-inset ${LEVEL_INFO[k].badge}`}
+            >
+              {counts[i]}
+            </span>
             {LEVEL_INFO[k].label}
-            <span className="font-semibold text-slate-200">{counts[i]}</span>
           </li>
         ))}
       </ul>
@@ -86,24 +89,27 @@ export function Hero() {
           <div className="mt-8">
             <LevelDistribution />
           </div>
+          {/* The two section links stay together; the main action wraps below them when space runs out. */}
           <div className="mt-8 flex flex-wrap gap-2">
+            <div className="flex gap-2">
+              <a
+                href="#why"
+                className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
+              >
+                Why It Matters
+              </a>
+              <a
+                href="#ratings"
+                className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
+              >
+                How to Read
+              </a>
+            </div>
             <a
               href="#status"
               className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-300"
             >
               Compare Ecosystems <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              href="#why"
-              className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
-            >
-              Why It Matters
-            </a>
-            <a
-              href="#ratings"
-              className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
-            >
-              How to Read
             </a>
           </div>
         </div>
