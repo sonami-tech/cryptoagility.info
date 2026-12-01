@@ -2,17 +2,34 @@
 
 ## Rated Path
 
-Ordinary C-Chain accounts hold funds, and validators accept a transaction from such an account only with a secp256k1 ECDSA signature. This is the default path for user funds, so it is the rated path. ERC-4337 smart accounts can run other verification code, but they are a contract workaround and are not rated. The X-Chain and P-Chain use separate address and signature rules and are not part of this rating.
+A native C-Chain transaction uses secp256k1 ECDSA to recover the account that sends AVAX and pays gas. The X-Chain, P-Chain, and contract wallets have separate rules.
 
 ## Approach
 
-The C-Chain runs the EVM with the Ethereum transaction rules, so it has one native signature scheme. A new scheme would need an Avalanche Community Proposal (ACP) and a coordinated network upgrade. No active ACP proposes a new transaction signature scheme. A submission for Falcon and Dilithium verifiers was closed without merge because it did not follow the ACP process. Granite added a P-256 verifier for contracts, and Helicon did not change transaction signing. ACP-209 would add EIP-7702-style code delegation, but its status is Proposed, and the original ECDSA key would still sign the delegation.
+Ava Labs founder Emin Gün Sirer publicly discussed a hash-based fallback for Avalanche if ECDSA fails. The discussion is about protecting balances, but it gives no C-Chain design or roadmap. Granite's P-256 check serves contracts. ACP-209 proposes code delegation and keeps the original ECDSA key in control.
 
 ## Why This Level
 
-The design meets None: the protocol has one fixed scheme and no official migration plan. The strongest case for Level 3 is that Ava Labs leaders have spoken in public about lattice and hash-based research and a possible backup scheme, but no ACP, roadmap, or client code records it. Contract wallets can verify any scheme in Solidity, but an ML-DSA-44 check costs about 1.2 million gas, about 58 times a basic 21,000-gas transfer, which is not practical cost, so this is not Level 1.
+Level 3 fits. The first rule to redesign is how a native transaction identifies and authorizes the sender that spends AVAX and pays gas. The client derives that sender from a secp256k1 signature. A fallback needs a native account authorization rule that accepts the new signer and excludes ECDSA for protected funds. The strongest case for None is that the discussion covers Avalanche as a whole and the separate Falcon and Dilithium precompile submission closed without merge. Sirer's public discussion of a backup for ECDSA balances is enough for Level 3.
 
 ## Evidence
+
+> That's an approach that we will be exploring for Avalanche.
+
+Source: [Emin Gün Sirer on ECDSA Fallbacks](https://x.com/el33th4xor/status/2108605573704905071), accessed 2026-11-30.
+
+> we have an active group exploring hash-based alternatives to ECDSA.
+
+Source: [Emin Gün Sirer on ECDSA Fallbacks](https://x.com/el33th4xor/status/2108605573704905071), accessed 2026-11-30.
+
+> Sender returns the address derived from the signature (V, R, S) using secp256k1
+
+Source: [Avalanche libevm Transaction Signing](https://raw.githubusercontent.com/ava-labs/libevm/v1.13.14-0.3.0.release/core/types/transaction_signing.go), accessed 2026-11-30.
+
+> signer.balance -= transaction.gas_limit * effective_gas_price
+
+Source: [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), accessed 2026-11-30.
+
 
 > They use the Ethereum cryptography of that release: Keccak-256 hashing, secp256k1 ECDSA transaction signatures and the Cancun precompiles at addresses 0x01 to 0x0a.
 
@@ -31,6 +48,10 @@ Source: [ACPs Pull Request 278](https://github.com/avalanche-foundation/ACPs/pul
 Source: [ACP-209](https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/209-eip7702-style-account-abstraction/README.md#backwards-compatibility), accessed 2026-11-30.
 
 ## Sources
+
+- [Emin Gün Sirer on ECDSA Fallbacks](https://x.com/el33th4xor/status/2108605573704905071): Discusses a backup scheme for Avalanche and hash-based alternatives to ECDSA.
+- [Avalanche libevm Transaction Signing](https://raw.githubusercontent.com/ava-labs/libevm/v1.13.14-0.3.0.release/core/types/transaction_signing.go): Shows how the client derives the native sender from a secp256k1 signature.
+- [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559): Shows that the native signer pays for both the transfer and gas.
 
 - [Cryptographic Primitives](https://docs.avax.network/docs/rpcs/other/standards/cryptographic-primitives): Documents secp256k1 ECDSA transaction signatures on the C-Chain and the P-256 verifier since Granite.
 - [ACP-204](https://docs.avax.network/docs/acps/204-precompile-secp256r1): Specifies the P-256 contract verifier at 6,900 gas and the need for a network upgrade.
@@ -57,6 +78,6 @@ Source: [ACP-209](https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/20
 ## Open Questions
 
 - The lattice cryptography pull request that Emin Gün Sirer mentioned has not been found in the public AvalancheGo or ACP repositories. If it exists, it may count as work toward a new scheme.
-- Ava Labs has reported internal hash-based research only through press coverage. A primary source would be needed before this counts as a plan.
+- Will the Avalanche-wide fallback research specify how C-Chain accounts spend and pay gas without ECDSA?
 - Will ACP-209 get a reference implementation and an activation fork? The proposal needs a separate network upgrade and does not change the signature scheme.
 - The Avalanche forum thread for the closed Falcon and Dilithium proposal did not load, so its later discussion could not be checked.

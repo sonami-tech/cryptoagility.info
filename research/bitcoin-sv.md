@@ -1,15 +1,26 @@
 # Bitcoin SV
 
 ## Rated Path
-Ordinary BSV payments spend transaction outputs locked to a secp256k1 ECDSA key. The locking script sets the rules for spending each output.
+
+A BSV user's locking script controls the output that funds a payment and its fee. Ordinary payments use Script's built-in secp256k1 ECDSA check.
 
 ## Approach
-A new built-in signature check would require a change to consensus rules. Chronicle changed which transaction digest a signature can cover and expanded Script. It did not add a new signature scheme.
+
+Chronicle changed the transaction digest that a signature can cover and expanded Script. The built-in check still verifies secp256k1 signatures. Another built-in scheme would need a consensus change. Users can already compose other checks in a locking script.
 
 ## Why This Level
-None fits the ordinary payment path: it has one built-in scheme and no official migration plan in the protocol sources. Custom Script locks are the strongest case for Level 1. An 8,451-byte mainnet spend used a one-time WOTS-16 signature with an ECDSA check. A local ML-DSA-44 payment took 508,700 bytes and used raised node policy limits. These examples show that costs vary by scheme and leave practical use of arbitrary schemes unproven.
+
+None fits because the protocol sources show no native signature migration. The strongest case for Level 1 is a custom Script lock. A local ML-DSA-44 payment took 508,700 bytes and used raised node policy limits. The 8,451-byte mainnet WOTS-16 spend used a one-time key and retained an ECDSA check. These examples leave practical arbitrary verification under ordinary limits unproven.
 
 ## Evidence
+> a locking script that sets the condition under which the output may later be spent.
+
+Source: [Bitcoin SV Transaction Specification](https://protocol.bsvblockchain.org/specification/transactions), accessed 2026-11-30.
+
+> Amount nTxFee = nValueIn - tx.GetValueOut();
+
+Source: [Bitcoin SV Node Transaction Validation](https://raw.githubusercontent.com/bitcoin-sv/bitcoin-sv/879fc8b42168dd0e608dafd51b39c6dabad37d4d/src/validation.cpp), accessed 2026-11-30.
+
 > Note that the secp256k1 elliptic curve is used for the verification with the given public key.
 
 Source: [OP_CHECKSIG](https://hub.bsvblockchain.org/wiki/bitcoin-script-and-opcodes/script/op-checksig), accessed 2026-11-30.
@@ -23,6 +34,8 @@ Source: [Bitcoin SV Node v1.2.0 Release Notes](https://github.com/bitcoin-sv/bit
 Source: [4thGraph ML-DSA-44 Test Report](https://github.com/linzhm/4thGraph/blob/main/projects/ml-dsa/README.md#use-cases-and-trade-offs), accessed 2026-11-30.
 
 ## Sources
+- [Bitcoin SV Transaction Specification](https://protocol.bsvblockchain.org/specification/transactions): Defines the output spend rule and distinguishes policy limits from consensus limits.
+- [Bitcoin SV Node Transaction Validation](https://raw.githubusercontent.com/bitcoin-sv/bitcoin-sv/879fc8b42168dd0e608dafd51b39c6dabad37d4d/src/validation.cpp): Calculates the fee from the difference between input and output values.
 - [OP_CHECKSIG](https://hub.bsvblockchain.org/wiki/bitcoin-script-and-opcodes/script/op-checksig): Describes the built-in signature check.
 - [Bitcoin SV Node v1.2.0 Release Notes](https://github.com/bitcoin-sv/bitcoin-sv/releases/tag/v1.2.0): Describes the restored digest and Script changes.
 - [Protocol Upgrade History](https://protocol.bsvblockchain.org/specification/upgrade-history): Separates consensus rules from relay policy and records the scope of Chronicle.

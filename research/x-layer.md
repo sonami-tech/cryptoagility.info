@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an ordinary account spending OKB on X Layer. The execution rules use secp256k1 ECDSA to authenticate the sender of a user-signed transaction.
+The rated path is an ordinary account spending OKB and paying fees on X Layer. The execution rules use secp256k1 ECDSA to authenticate the sender of a user-signed transaction.
 
 ## Approach
 
-RIP-7212 provides a built-in P-256 verifier that smart wallets can call for passkeys. OKX reported a 3,450 gas charge for its RIP-7212 configuration. Safe documents a Solidity fallback, and Daimo reports about 330,000 gas for its Solidity verifier. OKX Pay uses a wallet that requires both the user and OKX to authorize a payment.
+The RIP-7212 P-256 verifier lets smart wallets check passkeys during contract execution. It does not change native sender recovery. X Layer uses the OP Stack and sets its own fork schedule. The OP Labs migration roadmap is subject to governance approval, and the reviewed X Layer sources do not commit to it.
 
 ## Why This Level
 
-None fits because native sender validation has one fixed scheme and the reviewed sources show no official migration plan. Passkey wallets are the strongest case for Level 2 because they use a second scheme with a built-in verifier. The verifier checks a smart wallet's authorization during execution and leaves the native sender rule unchanged.
+None applies. No public plan or core discussion for a new native signer on X Layer was found. The best case for Level 2 is the built-in passkey verifier, but it is not a native sender verifier. The best case for Level 3 is the OP Labs roadmap, but using the OP Stack does not establish that X Layer will adopt that roadmap.
 
 ## Evidence
 
@@ -26,6 +26,14 @@ Source: [OKX RIP-7212 Guide](https://www.okx.com/learn/revolutionizing-x-layer-w
 
 Source: [OKX Pay Product Disclosure](https://www.okx.com/help/okx-pay-product-disclosure-statement), accessed 2026-11-30.
 
+> on OP Mainnet and across OP Stack chains, subject to governance approval.
+
+Source: [OP Labs Post-Quantum Roadmap](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain), accessed 2026-11-30.
+
+> X Layer also introduces a custom hardfork named Jovian, corresponding to OP Stack Network Upgrade 17.
+
+Source: [OKX Execution Architecture](https://www.okx.com/en-us/learn/from-geth-to-reth), accessed 2026-11-30.
+
 ## Sources
 
 - [X Layer Network Information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information): The guide identifies OKB as the native currency.
@@ -36,6 +44,7 @@ Source: [OKX Pay Product Disclosure](https://www.okx.com/help/okx-pay-product-di
 - [OKX Pay Product Disclosure](https://www.okx.com/help/okx-pay-product-disclosure-statement): The disclosure describes the wallet's co-signature rule.
 - [Safe Passkey Guide](https://docs.safe.global/advanced/passkeys/passkeys-safe): Safe explains verification with a built-in check or a contract fallback.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Daimo reports a gas benchmark for P-256 verification in Solidity.
+- [OP Labs Post-Quantum Roadmap](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain): Describes the proposed migration for OP Stack chains, subject to governance approval.
 
 ## Watch List
 

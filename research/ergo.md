@@ -2,15 +2,17 @@
 
 ## Rated Path
 
-The rated path is the ErgoTree condition that locks a box containing native ERG. A spender submits a proof that satisfies that condition. The condition can use either a discrete logarithm proof or a Diffie-Hellman tuple proof.
+The rated path is the ErgoTree script that locks a box containing native ERG. A transaction must satisfy each input box's script. It can pay the fee from the same input through the usual fee output, with no separate fee signer.
 
 ## Approach
 
-`proveDlog` checks knowledge of one discrete logarithm. `proveDHTuple` checks that two group relations share the same secret. Both are native Sigma proof types. Sigma 6 established a precedent for adding built-in methods by miner-voted soft fork. Users opt in by locking funds to an output that uses the new method.
+ErgoTree can use a built-in verifier in a box's own spend script. Sigma 6 added built-in methods through the normal miner-voted soft fork. The published SLH-DSA design sketch proposes adding a verifier by the same method. A user could lock an ordinary box with that check as its only spend rule.
 
 ## Why This Level
 
-This meets Level 2 when distinct native spend proof types count. Both are supported by the protocol, and adding a built-in verifier requires a network rule change. The strongest case for Level 3 counts algorithm families: both native proofs use the same curve and belong to the Schnorr family. Hash-based test spends show how scripts could extend that family without a fork. The measured SLH-DSA devnet example used about 15 times the execution cost of its simple reference spend, and the built-in savings were modeled. That result alone does not establish the practical general path required for Level 1.
+Level 2 fits because the verifier would reuse the rule that each input box's ErgoTree script authorizes the spend and the same inputs fund the fee output. The SLH-DSA devnet spend shows the rule in use without a classical signature. Sigma 6 shows how to activate a built-in method without changing the box or fee model. The soft-fork process takes 65,536 blocks, about 91 days at the target rate, but it does not impose a fixed minimum in calendar time.
+
+The strongest case for Level 1 is the direct script check. The SLH-DSA example cost about 15 times a basic spend. The estimate for a built-in check is not a measurement of that check on-chain.
 
 ## Evidence
 
@@ -26,6 +28,18 @@ Source: [Sigma Rust PR 315](https://github.com/ergoplatform/sigma-rust/pull/315)
 
 Source: [Sigma 6](https://docs.ergoplatform.com/dev/protocol/sigma-6/), accessed 2026-11-30.
 
+> a new verification method behind a new ErgoTree version, as 6.0’s methods were added
+
+Source: [SLH-DSA Devnet Spend, Section 4](https://ergoforum.org/t/slh-dsa-verifies-in-ergoscript-today-at-about-200-000-cost-what-would-a-native-post-quantum-method-need-with-the-quantum-day-vault-and-a-rotating-key-receive-address-built-on-a-devnet/5372#p-10911-h-4-interpretation-is-the-cost-and-the-ask-4), accessed 2026-11-30.
+
+> requiring a separate output to a specific address for fees.
+
+Source: [Transaction Fees](https://docs.ergoplatform.com/dev/protocol/tx/min-fee/), accessed 2026-11-30.
+
+> Following a successful vote, the network enters an activation phase that lasts for 32 epochs.
+
+Source: [Ergo Soft Forks](https://docs.ergoplatform.com/mining/gov/soft-fork/), accessed 2026-11-30.
+
 ## Sources
 - [Schnorr Signatures](https://docs.ergoplatform.com/dev/scs/sigma/schnorr/): Explains the standard discrete logarithm proof.
 - [Diffie-Hellman Tuple Proof](https://docs.ergoplatform.com/dev/scs/sigma/diffie/): Explains the separate proof and its uses in spend conditions.
@@ -34,6 +48,9 @@ Source: [Sigma 6](https://docs.ergoplatform.com/dev/protocol/sigma-6/), accessed
 - [Sigma 6](https://docs.ergoplatform.com/dev/protocol/sigma-6/): Describes new methods and the soft-fork activation process.
 - [Hash-Based Testnet Spend](https://ergoforum.org/t/post-quantum-readiness-on-ergo-measured-exposure-a-no-fork-hash-based-spend-and-what-it-costs/5369): Reports a one-time hash signature experiment and its cost.
 - [SLH-DSA Devnet Spend](https://ergoforum.org/t/slh-dsa-verifies-in-ergoscript-today-at-about-200-000-cost-what-would-a-native-post-quantum-method-need-with-the-quantum-day-vault-and-a-rotating-key-receive-address-built-on-a-devnet/5372): Measures a script spend and models a built-in verifier.
+- [Transaction Fees](https://docs.ergoplatform.com/dev/protocol/tx/min-fee/): Describes the fee output in an ordinary transaction.
+- [Ergo Soft Forks](https://docs.ergoplatform.com/mining/gov/soft-fork/): Defines the voting and activation periods in blocks.
+- [Reference Node Configuration](https://raw.githubusercontent.com/ergoplatform/ergo/v6.0.0/src/main/resources/application.conf): Gives the two-minute target interval and the voting and activation settings used by Sigma 6.
 
 ## Watch List
 - [Ergo Improvement Proposals](https://github.com/ergoplatform/eips): Check proposed changes for a native post-quantum verifier and its activation rules.

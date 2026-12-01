@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-Ordinary transactions from key-controlled accounts authorize transfers with secp256k1 ECDSA. This is the signature rule the network applies to the transaction sender. A contract account can apply its own rules to the funds it holds.
+The rated path is an ordinary base-layer transfer of ETH on Unichain. The protocol recovers the sender from a secp256k1 ECDSA signature and charges that sender for gas. A contract wallet can check a different signature, but that does not authorize the outer transaction.
 
 ## Approach
 
-A new native signing rule requires an OP Stack hard fork. OP Labs proposes moving users to smart accounts that check post-quantum signatures, then retiring raw ECDSA transactions through a coordinated upgrade subject to governance approval. The proposal allows EIP-7702 or a future account abstraction standard for the migration. EIP-7702 itself still uses the original ECDSA key to authorize delegation.
+Unichain follows Superchain upgrades. OP Labs proposes first moving users to smart accounts, then changing the protocol to retire raw ECDSA transactions. An OP Stack design draft proposes a new account abstraction transaction with its own sender and payer authorization.
 
 ## Why This Level
 
-Level 3 fits one native scheme and a migration path that requires a fork. Optimism Governance and the Security Council govern Unichain contract upgrades, which connects Unichain to the OP Labs plan. The strongest case for Level 2 is that Safe and Calibur can use P-256 or WebAuthn to authorize wallet actions. The built-in P-256 check runs in contract execution. Ordinary transactions still use the protocol's ECDSA rule.
+Level 3 fits because the first rule that needs a new design is native transaction authorization. The OP Stack draft introduces a new transaction type with separate sender and payer checks. The strongest case for Level 2 is that Safe and Calibur support passkeys, but the P-256 verifier serves contracts only. EIP-7702 delegation also leaves the original ECDSA key in control.
 
 ## Evidence
 
@@ -26,6 +26,18 @@ Source: [Unichain OP Enterprise Announcement](https://blog.uniswap.org/unichain-
 
 Source: [OP Stack Precompile Specification](https://specs.optimism.io/protocol/precompiles.html), accessed 2026-11-30.
 
+> the new AA transaction type
+
+Source: [OP Stack Account Abstraction Design Draft](https://raw.githubusercontent.com/ethereum-optimism/design-docs/472f2c909c865f35a44462cb3683fba37688d704/protocol/adopt-eip-8130-on-op-stack.md), accessed 2026-11-30.
+
+> superchain_time = 0
+
+Source: [Unichain Mainnet Registry](https://raw.githubusercontent.com/ethereum-optimism/superchain-registry/main/superchain/configs/mainnet/unichain.toml), accessed 2026-11-30.
+
+> This fee is charged from the L2 transaction-sender ETH balance, and collected into the L1 Fee Vault.
+
+Source: [OP Stack Execution Fees](https://specs.optimism.io/protocol/exec-engine.html#l1-cost-fees-l1-fee-vault), accessed 2026-11-30.
+
 ## Sources
 
 - [Unichain Mainnet Announcement](https://blog.uniswap.org/unichain-mainnet-is-here): Uniswap Labs describes Unichain and its OP Stack foundation.
@@ -40,6 +52,8 @@ Source: [OP Stack Precompile Specification](https://specs.optimism.io/protocol/p
 - [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702): The specification defines delegation authorized by the original account key.
 - [OP Labs Post-Quantum Roadmap](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain): OP Labs proposes smart-account migration followed by a protocol change for participating chains.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Daimo measures the cost of a Solidity P-256 signature check separately from a full wallet operation.
+- [OP Stack Account Abstraction Design Draft](https://raw.githubusercontent.com/ethereum-optimism/design-docs/472f2c909c865f35a44462cb3683fba37688d704/protocol/adopt-eip-8130-on-op-stack.md): Describes a new transaction type and its sender and payer validation rules.
+- [OP Stack Execution Fees](https://specs.optimism.io/protocol/exec-engine.html#fees): Specifies the existing fee rules for sequenced transactions.
 
 ## Watch List
 

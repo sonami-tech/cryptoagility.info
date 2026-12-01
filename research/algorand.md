@@ -1,15 +1,15 @@
 # Algorand
 
 ## Rated Path
-The rated path is the native account. A transaction is authorized by an Ed25519 `sig`, an Ed25519 `msig`, a LogicSig, or a post-quantum `pqsig`. Existing accounts can rekey to a post-quantum address and keep their own address. This path is rated because it holds user funds and the protocol checks the signature scheme directly.
+The rated path is a native ALGO payment signed through `pqsig`. A user can fund an off-curve Falcon account directly or set it as the authorized address of an existing account. Only the Falcon key can authorize a payment while that rekey is in effect. The account pays the fee as part of the payment.
 
 ## Approach
-Algorand adds a signature scheme through a consensus upgrade. The `pqsig` field is a generic envelope with a scheme identifier, and each scheme in its registry is turned on by consensus parameters with its own fee. The v42 upgrade turned on Falcon-1024. After an upgrade, a user creates a key for the new scheme and rekeys the account to the new post-quantum address, so funds do not move. Falcon-512, an ML-DSA opcode, and more account schemes are in the node code but are not enabled.
+The v42 upgrade added native Falcon-1024 and the `pqsig` envelope. The envelope carries a scheme identifier, a salt, a public key, and a signature. The protocol sets an enable flag and a fee contribution per scheme. Users can opt in with a new key or the existing rekey rule.
 
 ## Why This Level
-Algorand meets the Level 2 rule. The protocol supports Ed25519 and Falcon-1024 accounts, a new scheme needs a voted consensus upgrade, and users then opt in by rekeying.
+Level 2 reuses the live `pqsig` signature envelope, the authorized-address check, and the base fee plus a per-scheme charge. The account guide documents the registry and reserves an identifier for Falcon-512. Another registry entry does not need a new transaction format. The v42 release and consensus table show that the normal upgrade process can switch a scheme on.
 
-The strongest case for Level 1 is a LogicSig account. Any user can fund an address that a TEAL program controls. The built-in Falcon-1024 check costs 1,700 of the 20,000 LogicSig budget, but it was added by consensus upgrade. There is no evidence that users can build arbitrary new verifiers from general instructions within that budget.
+The strongest case for Level 1 is a user-written LogicSig. The cheap Falcon check is a built-in instruction added by upgrade. There is no evidence that arbitrary verifiers fit the LogicSig budget at practical cost.
 
 ## Evidence
 > the protocol maintains a registry of schemes, each individually gated by consensus parameters with its own fee contribution.
@@ -28,6 +28,10 @@ Source: [go-algorand v5.0.0-stable release](https://github.com/algorand/go-algor
 
 Source: [go-algorand v5.1.1-stable release, Not Yet Enabled section](https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable), accessed 2026-11-30.
 
+> `v42.EnablePQSchemeFalcon1024 = true`
+
+Source: [go-algorand v5.0.0 Consensus Parameters](https://raw.githubusercontent.com/algorand/go-algorand/v5.0.0-stable/config/consensus.go#L1531-L1555), accessed 2026-11-30.
+
 ## Sources
 - [Algorand Developer Portal: Post-Quantum Accounts](https://dev.algorand.co/concepts/accounts/post-quantum/): Describes the `pqsig` envelope, the scheme registry, Falcon-1024 as the only enabled scheme, Falcon-512 as reserved, rekeying as the migration path, the 3,000 µAlgo minimum fee, and the lack of post-quantum native multisig.
 - [Algorand Post-Quantum Cryptography Roadmap](https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap): Lists native Falcon accounts, multi-scheme support, hybrid accounts, post-quantum multisig, Falcon-512, hardware wallet work, and consensus research. A footnote states that native accounts went live on mainnet with v5.0.0.
@@ -38,6 +42,7 @@ Source: [go-algorand v5.1.1-stable release, Not Yet Enabled section](https://git
 - [go-algorand v5.0.0-stable release](https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable): The consensus upgrade release that added native Falcon-1024 accounts, delegated post-quantum LogicSigs, and `algokey pq` commands.
 - [go-algorand v5.1.1-stable release](https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable): Lists Falcon-512, `mldsa_verify`, a LogicSig post-quantum scheme, and hashed Ed25519 accounts as not yet enabled, and contains no protocol upgrade.
 - [go-algorand consensus versions](https://github.com/algorand/go-algorand/blob/master/protocol/consensus.go): Defines v42 as the version that enables Falcon-1024 signatures.
+- [go-algorand v5.0.0 Consensus Parameters](https://raw.githubusercontent.com/algorand/go-algorand/v5.0.0-stable/config/consensus.go#L1531-L1555): Shows the Falcon-1024 switch and the standard upgrade from v41 to v42.
 
 ## Watch List
 - [go-algorand releases](https://github.com/algorand/go-algorand/releases): Look for a consensus upgrade that moves Falcon-512, `mldsa_verify`, or new `pqsig` schemes out of the Not Yet Enabled section. Check the release feed at `https://github.com/algorand/go-algorand/releases.atom`.

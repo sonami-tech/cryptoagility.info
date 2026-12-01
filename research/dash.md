@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is a Dash Core payment. A wallet spends DASH by satisfying the locking script on a Core transaction output. Ordinary payment signature checks use secp256k1 ECDSA. Dash Platform identities and shielded balances follow separate rules.
+The rated path is a Dash Core output that holds native DASH. Ordinary payments use a locking script that checks a secp256k1 ECDSA signature. Dash Platform identity keys and shielded credits do not authorize Core outputs.
 
 ## Approach
 
-Dash Core defines the signature checks available in Script. DIP-20 added operations, including a check for signatures on data that uses secp256k1. The Core client caps Script elements at 520 bytes and non-push operations at 201 per script. A new built-in payment signature scheme would require a change to Core validation rules.
+Dash Core defines the available signature checks. DIP-20 added a check for signed data that still uses secp256k1 ECDSA. Core pull request 8089 prototypes Schnorr spends through Taproot. It defines a new output and carries Taproot spend data in `scriptSig`.
 
 ## Why This Level
 
-None fits because Core payments use one fixed signature scheme and the reviewed sources show no official migration plan for them. Script can combine checks within its limits, but the sources show no practical way to add arbitrary signature schemes on this path. Platform is the strongest case for a higher level. Its shielded spends use RedPallas, and pull request 6354 proposes ML-DSA-65 keys for Platform identities. These are Platform validation rules. Withdrawals to Core payment addresses remain subject to Core rules.
+Level 3 starts at the rule that interprets a Core output's spend condition. Pull request 8089 gives Pay-to-Taproot its own output rule, with a key path and a script path that proves inclusion in a committed tree. This changes what the output commits to. The strongest case for None is that the prototype is experimental and has no release commitment. It still qualifies as public Core developer work.
 
 ## Evidence
 
@@ -22,6 +22,10 @@ Source: [Dash Core Transaction Guide](https://docs.dash.org/en/stable/docs/core/
 
 Source: [Dash Platform Pull Request 6354](https://github.com/dashpay/platform/pull/6354#issue-6639075205), accessed 2026-11-30.
 
+> `VerifyScript` dispatches on `IsPayToTaproot()` before any legacy evaluation
+
+Source: [Dash Core Taproot Prototype](https://github.com/dashpay/dash/pull/8089), accessed 2026-11-30.
+
 ## Sources
 
 - [Dash Core Transaction Guide](https://docs.dash.org/en/stable/docs/core/guide/transactions.html): The guide describes Core payment scripts and secp256k1 signatures.
@@ -30,6 +34,8 @@ Source: [Dash Platform Pull Request 6354](https://github.com/dashpay/platform/pu
 - [Dash Roadmap](https://www.dash.org/roadmap/): The roadmap separates Core payment work from Platform upgrades.
 - [Dash Platform Shielded Pool](https://docs.dash.org/projects/platform/en/latest/docs/protocol-ref/shielded-pool.html): The specification describes RedPallas spends and withdrawals to Core addresses.
 - [Dash Platform Pull Request 6354](https://github.com/dashpay/platform/pull/6354): The proposal specifies ML-DSA-65 keys for Platform identity state transitions.
+- [Dash Core Taproot Prototype](https://github.com/dashpay/dash/pull/8089): Describes the new output and spend rules for Schnorr.
+- [Dash Core Group](https://www.dash.org/dcg/): Lists the author of the Taproot prototype as a Core developer.
 
 ## Watch List
 

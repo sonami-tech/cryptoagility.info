@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The BitTorrent Chain execution client uses secp256k1 ECDSA to recover the sender of an ordinary transaction. This is the native signing path for transfers on BitTorrent Chain. The Delivery Chain handles consensus and checkpoints. Bridge operations are a separate path for cross-chain transfers.
+The rated path is a native BTT transfer on the execution chain. The client recovers the sender from a secp256k1 ECDSA signature and charges that sender for gas. Delivery Chain checkpoints and bridge signatures are out of scope.
 
 ## Approach
 
-Adding a native scheme requires an upgrade to the transaction rules. The execution layer supports EVM contracts, so a separate contract wallet can apply a Solidity verifier to its own funds. A benchmark for a single P-256 check measures only one part of that wallet's cost.
+A new native scheme would need to change sender recovery. Contracts can apply a custom verifier to funds they hold, but they do not change how the execution client identifies the sender that pays for gas.
 
 ## Why This Level
 
-The None rule fits one fixed native scheme and no official migration plan. The strongest case for Level 3 is that the white paper describes a roadmap for protocol upgrades. Its upgrade topics do not specify a migration for the user transaction signing rule.
+None fits. The first rule that would need a new design is sender recovery, and the public white paper and client releases show no plan, work, or official discussion about adding another scheme to it. The strongest case for Level 3 is the white paper’s process for protocol upgrades, but it does not propose a new native signing rule.
 
 ## Evidence
 
@@ -22,6 +22,10 @@ Source: [BitTorrent Chain Transaction Signer](https://raw.githubusercontent.com/
 
 Source: [BTTC Execution Layer Guide](https://doc.bt.io/docs/validator/core-components/bttc-layer), accessed 2026-11-30.
 
+> st.state.SubBalance(st.msg.From(), mgval)
+
+Source: [BitTorrent Chain Gas Debit Code](https://raw.githubusercontent.com/bttcprotocol/bttc/d7cf007ce7983cffbf1f4a1ff55637b4860ae630/core/state_transition.go#L192-L211), accessed 2026-11-30.
+
 ## Sources
 
 - [BTTC Mainnet and BTT Redenomination](https://bttc.zendesk.com/hc/en-us/articles/4409343014937-Launch-of-BTTC-Mainnet-and-BTT-Redenomination-Plan): BitTorrent identifies BTT as the gas token for the execution chain.
@@ -31,6 +35,7 @@ Source: [BTTC Execution Layer Guide](https://doc.bt.io/docs/validator/core-compo
 - [BitTorrent White Paper](https://www.bittorrent.com/btt/btt-docs/BitTorrent_(BTT)_White_Paper_2026_Oct_EN.pdf): The architecture and roadmap sections separate transaction execution, checkpoints, bridging, and protocol upgrades.
 - [BTTC Execution Layer Guide](https://doc.bt.io/docs/validator/core-components/bttc-layer): The validator guide describes the EVM execution layer.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Daimo reports the gas cost of its Solidity signature check.
+- [BitTorrent Chain Gas Debit Code](https://raw.githubusercontent.com/bttcprotocol/bttc/d7cf007ce7983cffbf1f4a1ff55637b4860ae630/core/state_transition.go): Debits gas from the transaction sender.
 
 ## Watch List
 

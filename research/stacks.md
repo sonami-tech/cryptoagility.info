@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is a standard Stacks account spending STX. SIP-005 defines native authorization for single-key and multisignature accounts using secp256k1 ECDSA. A smart contract can control its own funds, with a standard account submitting the transaction.
+The rated path is a standard account spending STX. SIP-005 defines an origin spending condition and a second spending condition when a sponsor pays. Both use recoverable secp256k1 ECDSA signatures.
 
 ## Approach
 
-The Satoshi Upgrades roadmap calls for a post-quantum transition through Stacks governance. A new native account signature rule requires a protocol upgrade. Clarity supplies P-256 and Ed25519 checks for contracts. Stacks Labs also demonstrated a Lamport-signed sBTC withdrawal from a Clarity vault on mainnet. A separate Stacks account paid the fee. The vault controls the sBTC it holds, while custody of the underlying BTC follows Bitcoin's rules.
+The Satoshi Upgrades roadmap calls for a post-quantum transition through Stacks governance. The Clarity P-256 and Ed25519 checks do not change standard account authorization. The Stacks Labs Lamport demo authorized an sBTC withdrawal from a contract, while a separate standard account submitted it and paid the fee.
 
 ## Why This Level
 
-Level 3 fits because standard accounts have one signature scheme and the roadmap gives an upgrade path. Built-in P-256 and Ed25519 checks are the strongest case for Level 2. They serve Clarity contracts and leave standard account authorization unchanged. The Lamport demo tests a contract authorization rule, while the native transition requires changes to the rules for standard accounts.
+Level 3 applies. The first rule that needs a new design is standard account authorization. SIP-005 derives the keys used to check the spending condition from recoverable ECDSA signatures. The roadmap does not specify a replacement that can reuse this recovery rule for the origin or sponsor. The built-in Clarity verifiers make the strongest case for Level 2, but those checks cannot authorize a native transaction or its fee.
 
 ## Evidence
 
@@ -29,6 +29,10 @@ Source: [Satoshi Upgrades Roadmap](https://www.stacks.co/blog/what-are-the-satos
 > A separate Stacks account submits the message and pays the transaction fee.
 
 Source: [Stacks Labs sBTC Transfer Report](https://www.stacks.co/blog/the-first-post-quantum-sbtc-transfer-on-stacks-mainnet), accessed 2026-11-30.
+
+> A 65-byte **recoverable ECDSA signature**, which contains a signature and metadata for a secp256k1 signature.
+
+Source: [SIP-005 Spending Condition](https://github.com/stacksgov/sips/blob/main/sips/sip-005/sip-005-blocks-and-transactions.md#transaction-authorization), accessed 2026-11-30.
 
 ## Sources
 

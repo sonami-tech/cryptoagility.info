@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is a signed native PI payment from a Pi mainnet account. The official SDK guide shows the transaction and signature format for sending PI from an account that holds the key.
+The rated path is a Pi mainnet account that signs a native PI payment. Pi's SDK guide uses Stellar-format Ed25519 keys for the signed transaction.
 
 ## Approach
 
-Pi's payment guide builds a Stellar-format transaction and signs it with a Stellar key pair. The key implementation uses Ed25519. Adding a different native signer would require a protocol change. PiRC2 defines recurring payment allowances through an application contract. That interface does not define a new way to sign ordinary account payments.
+Pi Core publishes a node build that uses Stellar Core. A new scheme on the rated path needs a native signer that can authorize the payment and its fees. PiRC2 defines application payment allowances, not a transaction signer.
 
 ## Why This Level
 
-Level None fits because the documented native account path has one signing scheme and no official migration plan. The strongest case for a higher level is the contract work associated with protocol upgrades. Testnet subscriptions demonstrate a specific payment feature. They do not show that a user can replace the native mainnet signer or use a custom verifier to control an ordinary PI balance.
+None fits because the reviewed Pi sources do not show a plan or official discussion for a new native signer. Pi Testnet reported Protocol 30 at the source check. Stellar's work on that protocol is the strongest case for a higher level. CAP-87 adds ML-DSA for contracts and leaves transaction signatures on Ed25519. Pi has not documented adopting Stellar's separate native signer plan.
 
 ## Evidence
 
@@ -26,6 +26,18 @@ Source: [Pi SDK Integration Guide](https://raw.githubusercontent.com/pi-apps/pi-
 
 Source: [Stellar Keypair Implementation](https://raw.githubusercontent.com/stellar/js-stellar-base/master/src/keypair.js), accessed 2026-11-30.
 
+> `ARG CORE_REPO=https://github.com/stellar/stellar-core.git`
+
+Source: [Pi Core Team Node Build](https://github.com/PiCoreTeam/pi-node-docker/blob/organization-mainnet/Dockerfile.core#L13), accessed 2026-11-30.
+
+> `"current_protocol_version": 30,`
+
+Source: [Pi Testnet Network Metadata](https://api.testnet.minepi.com/), accessed 2026-11-30.
+
+> This proposal deliberately covers contract-level signature verification only.
+
+Source: [Stellar CAP-87: ML-DSA Verification](https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0087.md), accessed 2026-11-30.
+
 ## Sources
 
 - [Pi Open Network Announcement](https://minepi.com/blog/open-network-launch-date/): Identifies the mainnet and explains its external connectivity.
@@ -35,6 +47,10 @@ Source: [Stellar Keypair Implementation](https://raw.githubusercontent.com/stell
 - [Pi Desktop Protocol Update](https://minepi.com/blog/solohost-pi-desktop-0-6-4/): Records the mainnet upgrade to Protocol 28.
 - [Pi Ecosystem Summit Recap](https://minepi.com/blog/ecosystem-summit-recap/): Describes subscriptions on testnet.
 - [PiRC2 Subscription Contract API](https://raw.githubusercontent.com/PiNetwork/PiRC/main/PiRC2/ReadMe.md): Defines the application interface for recurring payments.
+- [Pi Core Team Node Build](https://github.com/PiCoreTeam/pi-node-docker/blob/organization-mainnet/Dockerfile.core): Shows where the Pi node build gets Stellar Core.
+- [Pi Testnet Network Metadata](https://api.testnet.minepi.com/): Reports Testnet protocol and node versions.
+- [Stellar CAP-87: ML-DSA Verification](https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0087.md): Limits the added checks to contracts and leaves the network signature scheme unchanged.
+- [Stellar Quantum Preparedness Plan](https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan): Separates contract verifiers from the proposed native signer work.
 
 ## Watch List
 

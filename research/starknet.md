@@ -2,15 +2,17 @@
 
 ## Rated Path
 
-The rated path is a transfer from a native account contract. The sequencer runs the account's `__validate__` function before `__execute__` can spend the funds. This is the normal transaction path, not a separate vault.
+The rated path is a native `INVOKE` from an account that holds STRK. The sequencer runs the account’s `__validate__` before `__execute__`. The protocol charges the fee to that account, so no separate wallet or signature is required.
 
 ## Approach
 
-The account code chooses how to check signatures. Accounts can use STARK-curve ECDSA or use system calls for secp256k1 and P-256. A protocol upgrade can add fast system calls. An account can also use its own Cairo verifier without an upgrade if the code fits the declaration and validation limits. An OpenZeppelin Falcon-512 account demonstrated this on mainnet.
+The account code selects the verifier. Starknet v0.12.3 added P-256 operations that account code can call during validation. Argent’s account can use a P-256 passkey as its sole owner, with no Stark signer or guardian. An account can also use its own Cairo verifier if it fits the declaration and validation limits.
 
 ## Why This Level
 
-The built-in path meets the Level 2 rule: users can choose among several schemes, and new built-in operations need a protocol upgrade. The strongest case for Level 1 is that the same native path can run custom verification without permission. A Falcon-512 demonstration shows that one custom scheme can spend funds. A prepared-key ML-DSA-44 benchmark also fits the validation gas cap, but the measured SLH-DSA-SHAKE-128s verifier does not. These tests do not establish practical costs for arbitrary schemes.
+Level 2 reuses native `INVOKE` validation through `__validate__` and the standard fee debit from the submitting account. The version notes record the P-256 upgrade. The Argent account code and example show a passkey-only setup under the same rules.
+
+The strongest case for Level 1 is that any user can deploy Cairo verifier code. A Falcon-512 account sent STRK on mainnet, but the Falcon benchmark is much more costly than a basic transfer. A prepared-key ML-DSA-44 verifier fits the validation limit, while the measured SLH-DSA-SHAKE-128s verifier does not. The evidence does not show practical cost for arbitrary schemes.
 
 ## Evidence
 
@@ -34,6 +36,14 @@ Source: [StarkWare Account Migration Register](https://quantum.starkware.co/road
 
 Source: [StarkWare Falcon-512 Account Record](https://quantum.starkware.co/roadmap?record=R2#surface-reader), accessed 2026-11-30.
 
+> The fee for a transaction is charged atomically with the transaction execution on L2
+
+Source: [Starknet Fees](https://docs.starknet.io/learn/protocol/fees), accessed 2026-11-30.
+
+> `guardian: new CairoOption(CairoOptionVariant.None),`
+
+Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/examples/webauthn/src/lib/poc.ts#L128-L146), accessed 2026-11-30.
+
 ## Sources
 
 - [Starknet Accounts](https://docs.starknet.io/learn/protocol/accounts): Explains native validation, deployment, and the limits on account code.
@@ -49,6 +59,10 @@ Source: [StarkWare Falcon-512 Account Record](https://quantum.starkware.co/roadm
 - [Hybrid Account Benchmarks](https://github.com/0xjuno/starknet-pq-account/blob/main/bench/pf04/README.md): Separates local validation measurements from full Sepolia transactions and shows why declaration size matters. See also the [raw file](https://raw.githubusercontent.com/0xjuno/starknet-pq-account/main/bench/pf04/README.md).
 - [Provably Fast ML-DSA-44 Benchmark](https://postquantum.provably.fast/mldsa#in-an-account): Reports validation and setup costs when the account stores work specific to its public key.
 - [Provably Fast SLH-DSA-128s Benchmark](https://postquantum.provably.fast/slhdsa): Compares the SHAKE-128s verifier cost with the account validation cap.
+- [Starknet Fees](https://docs.starknet.io/learn/protocol/fees): Describes the native fee debit from the submitting account.
+- [Argent Signer Types](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/docs/signers_and_signatures.md): Lists P-256 and WebAuthn as account signer types.
+- [Argent Passkey Account Example](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/examples/webauthn/src/lib/poc.ts#L128-L146): Sets a WebAuthn owner and no guardian.
+- [Argent Account Deployments](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/deployments/account.txt): Lists the account class on mainnet.
 
 ## Watch List
 

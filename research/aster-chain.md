@@ -1,13 +1,16 @@
 # Aster Chain
 
 ## Rated Path
-The rated path is wallet authorization to move balances held on Aster Chain. The API documents secp256k1 ECDSA for EVM wallets and Ed25519 for Solana wallets. Restricted trading agents and validator signatures on the bridge are separate.
+
+The rated path is user authorization to move funds held on Aster Chain. The public APIs describe signatures on balance movement requests. Trading agents and bridge validator signatures do not establish the user spend rule.
 
 ## Approach
-Aster exposes fixed signing choices for wallet-authorized balance moves. Adding another choice would require Aster to update the rules that verify these requests. The public API does not show whether validators or an API gateway run the user signature check.
+
+The asset migration API accepts EVM and Solana wallet signatures. The direct chain transfer API documents EIP-712 signatures. The core chain code is not public, and the API does not show whether validators or a gateway check either signature.
 
 ## Why This Level
-Level 2 fits if the two wallet schemes are verified by the chain for fund movement. Users opt into one of the supported wallet types rather than add a verifier of their own. The strongest case against Level 2 is that the API proves only that Aster accepts both signatures at the service boundary, not that both are part of consensus.
+
+Level 2 remains unresolved. The candidate reused rule is wallet authorization of a balance move under the existing fee rules. The API shows two schemes for asset migration, but it does not establish that both are exclusive on-chain spend rules or that the same rules and upgrade process could enable a third. The current level is retained until the native verification path is observable.
 
 ## Evidence
 > EIP-712 for EVM addresses, Ed25519 for Solana addresses
@@ -21,6 +24,10 @@ Source: [Aster Sub-Account Fund Management](https://docs.asterdex.com/trading/su
 > Core chain contracts and RPC infrastructure will not be open-sourced at the moment
 
 Source: [Aster Chain Overview](https://docs.asterdex.com/aster-chain/overview), accessed 2026-11-30.
+
+> EIP-712 signature, signed with the `user` account's wallet private key
+
+Source: [Aster Chain Transfer and Withdrawal API](https://asterdex.github.io/aster-api-website/aster-chain/endpoints/), accessed 2026-11-30.
 
 ## Sources
 - [Aster Chain Launch](https://x.com/Aster_DEX/status/2033894753520275508): Announces Aster Chain trading and settlement.

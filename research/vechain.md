@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an ordinary account spending VET on VeChainThor. The client recovers the transaction origin from a secp256k1 ECDSA signature. Fee delegation uses a separate signature in the same scheme.
+The rated path is an ordinary VeChainThor account spending VET. Thor recovers the transaction origin from a secp256k1 ECDSA signature. If the transaction uses a fee delegator signature, Thor recovers that signer the same way.
 
 ## Approach
 
-Interstellar added the EIP-7951 P-256 verifier and BLS12-381 operations for contracts. VIP-255 specifies 6,900 gas for a P-256 check. VeChain's account abstraction guide describes smart contract wallets. These wallets can set their own authorization rules for the funds they hold.
+Interstellar added a built-in P-256 check for contracts. Smart contract wallets can use it for their own authorization rules. It does not change how Thor validates the native transaction origin or fee delegator.
 
 ## Why This Level
 
-None fits because the native origin has one fixed scheme and the reviewed sources show no official migration plan. The strongest case for Level 2 is the built-in P-256 verifier, which makes passkey checks available to smart wallets. It leaves origin and fee-delegation validation unchanged. The roadmap's wallet and EVM compatibility work does not specify a new signature scheme for those paths.
+None fits. The first rule a new native scheme would have to change is how Thor derives the origin from the signature, and the sources show no official work or discussion about changing it for another scheme. The strongest case for Level 2 is the P-256 check in VIP-255, but that check is for contracts. The planned work on Ethereum transaction compatibility does not specify a new signer.
 
 ## Evidence
 
@@ -21,6 +21,10 @@ Source: [VeChain SDK Cryptography](https://docs.vechain.org/developer-resources/
 > Ethereum transaction equivalence is not part of this upgrade and is deferred to a future network upgrade, to be specified in its own VIP.
 
 Source: [VIP-255](https://raw.githubusercontent.com/vechain/VIPs/master/vips/VIP-255.md), accessed 2026-11-30.
+
+> pub, err := crypto.SigToPub(t.SigningHash().Bytes(), t.body.signature()[:65])
+
+Source: [Thor v2.5.0 Transaction Code](https://raw.githubusercontent.com/vechain/thor/v2.5.0/tx/transaction.go), accessed 2026-11-30.
 
 ## Sources
 

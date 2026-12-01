@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-Implicit accounts are the standard way to hold and spend tez. The address prefix selects Ed25519, secp256k1 ECDSA, P-256 ECDSA, or BLS12-381. This path rates the signature that authorizes an account's own transactions, not the signature checks a contract can perform.
+The rated path is an implicit account sending tez. The source account signs the manager operation and pays its fee from the same balance. The address prefix selects the key type. Contract signature checks do not change the manager that signs and pays.
 
 ## Approach
 
-An on-chain vote can add or enable an implicit account type. Users opt in by moving tez to an address of that type. Mumbai added the `tz4` BLS account type. Ushuaia put the `tz5` ML-DSA-44 account type behind a flag. The account flag is separate from the Michelson `CHECK_SIGNATURE` path.
+The standing amendment process can add a key type and address prefix. Mumbai added `tz4` for BLS12-381. Ushuaia added `tz5` for ML-DSA-44 behind an account flag. A user opts in by moving tez to the address for the new key. The `tz5` account flag is separate from the Michelson signature check.
 
 ## Why This Level
 
-Level 2 applies because the protocol supports several schemes and users can choose among them. A new native scheme needs an amendment. A Michelson contract can hold tez behind its own check, which is the strongest case for Level 1. The built-in ML-DSA-44 verifier is not a user-supplied scheme, and practical cost for arbitrary software verifiers is not established.
+Level 2 applies. Mumbai’s `tz4` and Ushuaia’s `tz5` reuse the manager-operation rule: the same source account authorizes the transfer with its own key and pays the fee. The prefix selects the verifier and does not change that rule. The Mumbai activation and the `tz5` transfer on Quantumnet show the path with no older-scheme signature. Level 3 is the strongest alternative if a new prefix is treated as a new account model. The Octez rules show that the prefix only selects the key type on this spending path.
 
 ## Evidence
 
@@ -30,8 +30,13 @@ Source: [Octez Amendment and Voting Process](https://octez.tezos.com/docs/active
 
 Source: [Introducing Quantumnet](https://spotlight.tezos.com/introducing-quantumnet/#from-tz5-to-quantumnet), accessed 2026-11-30.
 
+> A manager operation is issued by a single manager account which signs the operation and pays the fees to the baker for its inclusion in a block.
+
+Source: [Octez Manager Operations](https://octez.tezos.com/docs/active/blocks_ops.html#manager-operations), accessed 2026-11-30.
+
 ## Sources
 
+- [Octez Manager Operations](https://octez.tezos.com/docs/active/blocks_ops.html#manager-operations): The same source account signs the operation and pays its fee.
 - [Octez Accounts and Addresses](https://octez.tezos.com/docs/active/accounts.html): Maps address prefixes to signatures and distinguishes implicit accounts from contracts.
 - [Octez Amendment and Voting Process](https://octez.tezos.com/docs/active/voting.html): Explains how delegate votes activate amendments.
 - [Mumbai Activation Announcement](https://research-development.nomadic-labs.com/Mumbai-is-live.html): Records the activation of the Mumbai amendment.

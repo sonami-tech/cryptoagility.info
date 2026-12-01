@@ -2,15 +2,17 @@
 
 ## Rated Path
 
-The rated path is the lock on an output that holds native ALPH. A user can choose a key-based output with a signature scheme or a script hash output with a custom spend rule.
+The rated path is a native ALPH transfer from a pay-to-public-key (P2PK) output, the typed single-key path added by Danube. A script hash output can use a custom spend rule instead, but its practical cost for an arbitrary verifier is not established.
 
 ## Approach
 
-Leman added Schnorr alongside secp256k1 ECDSA. Danube added typed key outputs that support P-256, Ed25519, and WebAuthn passkeys. WebAuthn uses P-256 with extra checks on the signed data. The node enforces each output's key type. A consensus upgrade adds new types, and users opt in by moving funds to an output with the chosen type.
+Danube added the P2PK output model alongside older locks. Its key type selects secp256k1, P-256, Ed25519, or WebAuthn. A new type can use the same P2PK lock and signature list, with its own key and signature encoding and gas charge. Alephium activates consensus changes through versioned node upgrades with a network timestamp.
 
 ## Why This Level
 
-This meets Level 2. Native outputs support multiple schemes, and new built-in key types require consensus changes. The strongest case for Level 1 is a script hash output that can make a custom verifier the sole spend rule. The published gas schedule and size limits do not establish that a full arbitrary verifier can spend ALPH at practical cost.
+Level 2 applies. The reused rule is that a P2PK output spends only under the verifier selected by its stored key type, and gas is paid from the transaction inputs. The tagged node code dispatches on that type and has no fallback to secp256k1. Danube’s introduction of P2PK itself was a new output model, but the live P2PK rule can take another type without a new output model.
+
+The strongest case for Level 1 is a script hash output with a custom verifier as its only lock. The published limits and gas schedule do not show a practical arbitrary-verifier spend.
 
 ## Evidence
 
@@ -22,6 +24,18 @@ Source: [Alephium Address Types](https://docs.alephium.org/dapps/concepts/addres
 
 Source: [Danube Upgrade FAQ](https://alephium.org/news/post/danube-upgrade-everything-you-need-to-know-faq/), accessed 2026-11-30.
 
+> checkSignature(txEnv, preImage, gasRemaining, lock.publicKey)
+
+Source: [Typed Key and Script Validation](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/flow/src/main/scala/org/alephium/flow/validation/TxValidation.scala), accessed 2026-11-30.
+
+> allOutSum <- outputSum.add(tx.gasFeeUnsafe)
+
+Source: [Typed Key and Script Validation](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/flow/src/main/scala/org/alephium/flow/validation/TxValidation.scala), accessed 2026-11-30.
+
+> if (timeStamp >= danubeHardForkTimestamp) {
+
+Source: [Network Upgrade Selection](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/config/NetworkConfig.scala), accessed 2026-11-30.
+
 ## Sources
 - [Leman Network Upgrade](https://alephium.org/news/post/the-leman-network-upgrade-is-live-f52c89b7dd6a/): Describes native Schnorr support and its browser wallet integration.
 - [Danube Upgrade FAQ](https://alephium.org/news/post/danube-upgrade-everything-you-need-to-know-faq/): Explains passkeys and separates node, SDK, and wallet support.
@@ -31,6 +45,9 @@ Source: [Danube Upgrade FAQ](https://alephium.org/news/post/danube-upgrade-every
 - [Node Gas Schedule](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/vm/GasSchedule.scala): Defines gas costs for signature and hash instructions.
 - [Protocol Limits](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/model/package.scala): Defines transaction and script limits.
 - [Alephium FAQ](https://docs.alephium.org/frequently-asked-questions): Describes the option to upgrade signing rules.
+- [Public Key Type Encoding](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/vm/PublicKeyLike.scala): Shows that the type byte selects a key encoding within the same lock.
+- [WebAuthn Signature Encoding](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/vm/WebAuthn.scala): Shows that a variable-size proof can already use the existing list of signature chunks.
+- [Network Upgrade Selection](https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/config/NetworkConfig.scala): Uses the same timestamp method for Leman, Rhone, and Danube.
 
 ## Watch List
 - [Alephium Roadmap](https://alephium.org/roadmap/): Check passkey milestones for coverage in official wallets and applications.

@@ -1,13 +1,15 @@
 # Sei
 
 ## Rated Path
-The rated path is a native user transaction that moves funds. Ordinary EVM accounts use secp256k1 ECDSA. The legacy Cosmos signature checks allow P-256 and sr25519 keys. The EVM P-256 verifier serves contracts.
+The rated path is a legacy Cosmos bank send of native SEI. The signer can pay the fee with the same Cosmos account. The path does not require an EVM account. Ordinary EVM transactions use secp256k1 ECDSA.
 
 ## Approach
-A protocol upgrade adds native signing schemes. SIP-5 specifies ML-DSA-44 key binding and a new EVM transaction type. The design keeps existing addresses and lets governance set a cutoff for classical EVM signatures.
+The Cosmos signer field carries a typed public key that must match the account address. The node registers and verifies P-256 and Sr25519 keys through the standard Cosmos path. SIP-3 proposes removing that path. SIP-5 proposes a separate ML-DSA-44 design for EVM accounts, with key bindings, new transaction types, and a way to turn off classical signing.
 
 ## Why This Level
-Level 2 fits while native Cosmos transactions can use the extra schemes. SIP-3 is the strongest case for Level 3: if the Cosmos path closes before SIP-5 adds another native scheme, EVM accounts have one fixed scheme and an upgrade path. Contract verification alone does not show practical cost for arbitrary schemes. A Fireblocks Labs EVM benchmark for one ML-DSA-44 check is about 1.23 million gas before transaction costs.
+Level 2 reuses the live Cosmos signer field, bank-send message, and fee debit. Sei v6.8.0 decodes P-256 and Sr25519 in the same signer field, checks the stored key, and charges fees through the same Cosmos handler. A new key type can use that path through a normal node upgrade.
+
+The strongest case for Level 3 is the EVM-only design in SIP-3. If native Cosmos sends close, SIP-5’s new EVM transaction format is the first change needed for the proposed scheme. The P-256 precompile is not part of native EVM sender validation.
 
 ## Evidence
 > Every EVM account is secured by ECDSA over the secp256k1 curve.
@@ -26,6 +28,14 @@ Source: [SIP-5](https://raw.githubusercontent.com/sei-protocol/sips/676d79f7cf8d
 
 Source: [SIP-3](https://raw.githubusercontent.com/sei-protocol/sips/main/sips/sip-3.md), accessed 2026-11-30.
 
+> `pubKey does not match signer address %s with signer index: %d`
+
+Source: [Sei Cosmos Signer Checks](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/app/ante/cosmos_checktx.go#L201-L209), accessed 2026-11-30.
+
+> `if err := ChargeFees(ctx, tx, accountKeeper, bankKeeper, pk); err != nil {`
+
+Source: [Sei Cosmos Transaction Execution](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/app/ante/cosmos_delivertx.go#L44-L62), accessed 2026-11-30.
+
 ## Sources
 - [Network Guide](https://docs.sei.io/learn/dev-chains): Identifies Sei mainnet.
 - [Sei Labs SIP-5 Explanation](https://www.seilabs.io/research/sip-5-a-post-quantum-upgrade-path-for-sei): Explains the proposed account migration.
@@ -39,6 +49,10 @@ Source: [SIP-3](https://raw.githubusercontent.com/sei-protocol/sips/main/sips/si
 - [Legacy Cosmos Key Codec](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/sei-cosmos/crypto/codec/proto.go): Registers P-256 and sr25519 for decoding.
 - [Legacy Cosmos Signature Checks](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/sei-cosmos/x/auth/ante/sigverify.go): Lists accepted key types in the legacy verifier.
 - [Fireblocks Labs ML-DSA Benchmark](https://raw.githubusercontent.com/fireblocks-labs/evm-ml-dsa-verifier/main/README.md): Measures Solidity verification, not a Sei payment.
+- [Sei Cosmos Signer Checks](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/app/ante/cosmos_checktx.go): Checks the key against the signer address and calls the shared key verification code.
+- [Sei Cosmos Transaction Execution](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/app/ante/cosmos_delivertx.go): Runs the Cosmos signer and fee checks before executing the transaction.
+- [Sei Bank Send Handler](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/sei-cosmos/x/bank/keeper/msg_server.go#L26-L48): Shows the native bank send used by the rated path.
+- [Sei SIP-03 Migration Guide](https://docs.sei.io/learn/sip-03-exchange-migration): Documents native Cosmos transfers and distinguishes them from disabled IBC transfers.
 
 ## Watch List
 - [Sei Improvement Proposals](https://github.com/sei-protocol/sips/tree/main/sips): Check for changes to SIP-3, SIP-5, and later signing specifications.
@@ -47,5 +61,5 @@ Source: [SIP-3](https://raw.githubusercontent.com/sei-protocol/sips/main/sips/si
 - [Sei Governance](https://seistream.app/proposals): Check for votes that change legacy transaction support or set signing activation heights.
 
 ## Open Questions
-- Which legacy key types can still authorize a mainnet spend, and which upgrade will end that path?
+- Which upgrade will end native Cosmos bank sends under SIP-3?
 - Is there active work on an implementation or a test network for SIP-5, beyond the published draft specification?

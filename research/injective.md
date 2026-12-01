@@ -1,13 +1,13 @@
 # Injective
 
 ## Rated Path
-The rated path is a native transaction that moves user funds. The default wallet uses Ethereum-style secp256k1 ECDSA. The published Cosmos transaction handler also accepts Ed25519 account keys. Validator keys and contract checks are separate.
+The rated path is an ordinary Cosmos SDK transaction that moves native INJ. The wallet guide documents Ethereum-style secp256k1 ECDSA for user accounts. The earlier public node code also permits Ed25519 in the Cosmos handler. Validator signatures and EVM contract checks are separate.
 
 ## Approach
-The node recognizes specific key types on the native Cosmos path. A new native scheme needs a network upgrade. An EVM smart account can instead check a signature in contract code. The Daimo reference P-256 verifier costs about 330,000 gas for the check alone.
+In the published v1.20.0 handler, the normal Cosmos path checks the account’s public key, charges verification gas by key type, and uses the same fee deduction for each type. Injective stopped publishing node source before the v1.21.0 upgrade. Its quantum infrastructure announcement does not specify ordinary user signing.
 
 ## Why This Level
-Level 2 fits the published node design: more than one account scheme is accepted, but adding one requires an upgrade. The wallet guide describes only the default secp256k1 scheme. A practical smart-account spend with an arbitrary verifier would make the case for Level 1.
+Level 2 is retained but not confirmed. The candidate reused rule is that the account’s registered key authorizes an ordinary Cosmos transaction and the same fee rule applies, as shown by the published handler. The deployed handler is not public, and no live Ed25519-only spend that pays its own fee was verified. The strongest case for None is that public wallet docs show only secp256k1 and the infrastructure announcement gives no native signing design.
 
 ## Evidence
 > Injective defines its custom `Account` type that uses Ethereum's ECDSA secp256k1 curve for keys.
@@ -17,6 +17,14 @@ Source: [Injective Account Guide](https://docs.injective.network/defi/wallet/acc
 > case *ed25519.PubKey:
 
 Source: [Injective Core Transaction Handler](https://raw.githubusercontent.com/InjectiveFoundation/injective-core/v1.20.0/injective-chain/app/ante/ante.go), accessed 2026-11-30.
+
+> authante.NewSigGasConsumeDecorator(ak, DefaultSigVerificationGasConsumer),
+
+Source: [Injective Core Transaction Handler](https://raw.githubusercontent.com/InjectiveFoundation/injective-core/v1.20.0/injective-chain/app/ante/ante.go), accessed 2026-11-30.
+
+> Starting from `09-09-2026` source code will no longer be published.
+
+Source: [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936), accessed 2026-11-30.
 
 ## Sources
 - [Injective Account Guide](https://docs.injective.network/defi/wallet/accounts): Identifies the wallet default and separates user and validator keys.
@@ -29,6 +37,7 @@ Source: [Injective Core Transaction Handler](https://raw.githubusercontent.com/I
 - [Quantum-Resistant Infrastructure Announcement](https://x.com/injective/status/2109620612054253814): Announces work without specifying user signing.
 - [EVM Equivalence](https://docs.injective.network/developers-evm/evm-equivalence.md): Lists gas units for smart-account setup and ordinary transfers.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Gives the software verification benchmark, not a full Injective payment cost.
+- [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936): States that Injective no longer publishes the node source.
 
 ## Watch List
 - [Injective Core Releases](https://github.com/InjectiveFoundation/injective-core/releases): Check release notes for native key types and signature verification changes.

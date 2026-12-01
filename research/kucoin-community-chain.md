@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The KCC client uses secp256k1 ECDSA to recover the sender of an ordinary transaction. This is the chain's native rule for authorizing transfers from key-controlled accounts.
+The rated path is an ordinary KCC account spending KCS and paying its own fees. The client recovers the sender from a secp256k1 ECDSA signature.
 
 ## Approach
 
-A new native scheme requires an upgrade to the KCC transaction rules. Developers can deploy Solidity wallets that use a custom verifier to control their own funds. The gas cost of a single signature check covers only part of the cost of a complete transfer.
+A new native scheme would require KCC to change its sender authorization rule. A Solidity wallet can use a custom verifier for contract funds, but it does not change how the chain verifies the sender of a fee-paying transaction.
 
 ## Why This Level
 
-The None rule fits one fixed native scheme and no official migration plan. The strongest case for Level 3 is KuCoin's post-quantum security research and its mention of future wallet work. The published test covers HTTPS connections to the exchange. The KCC proposals and roadmap do not describe a migration for native signing.
+None applies. The reviewed KCC proposals, client releases, and roadmap show no work or core discussion of a different native signer. The best case for Level 3 is KuCoin’s post-quantum gateway test and mention of possible wallet work. The test covered exchange HTTPS connections, and the announcement did not propose changing KCC’s spend rule.
 
 ## Evidence
 

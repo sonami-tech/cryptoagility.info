@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is a contract account that holds native XLM through the Stellar Asset Contract. A debit from its balance requires the contract account's authorization. Another account can sign and submit the transaction envelope without gaining authority over that balance.
+The rated path is a classic account spending its own XLM and paying its own fee. The account authorizes the transaction envelope with its weighted signers. A Soroban account can hold XLM and require ML-DSA for a debit, but its contract signature cannot authorize the envelope or the fee.
 
 ## Approach
 
-Classic accounts use Ed25519. Contract accounts define their own authorization and can call host verifiers such as P-256 and ML-DSA. CAP-87 defines ML-DSA-44, ML-DSA-65, and ML-DSA-87 for contracts. Validators adopt new host verification rules by protocol upgrade. Wallets opt in by using a contract account that checks the selected scheme.
+The Stellar Development Foundation plans to add a classic signer type through a validator-approved upgrade. A user would add the signer with `SetOptions`, give it enough weight to authorize a spend, and set the Ed25519 master key weight to zero. Classic transactions charge fees to the source account by default. A fee-bump transaction uses the same weighted signature checker for a separate fee payer.
 
 ## Why This Level
 
-This meets Level 2. The native XLM path supports more than one built-in scheme, and each new host verifier needs a protocol upgrade. The strongest case for a different level is Level 3 if only classic accounts count. They have a fixed signature scheme and a separate migration path. Contract accounts also control native XLM, so that scope is too narrow. Contracts can run custom verifiers, but a guest verification benchmark alone does not establish a practical Level 1 spending path.
+Level 2 applies to the classic path. The foundation’s plan reuses the account’s signer-weight rule for transaction authorization without changing who pays the fee. Stellar Core already checks signers by type and excludes a master key with zero weight. CAP-40 added a signer type to this checker through a normal upgrade. CAP-87 is not the reason for Level 2 because its verifier is for contracts only. Level 3 is the strongest alternative if the final classic signer spec changes more than the verifier, key encoding, or signature size limit. The current envelope signature field is limited to 64 bytes.
 
 ## Evidence
 
@@ -30,7 +30,29 @@ Source: [CAP-87: ML-DSA Verification](https://raw.githubusercontent.com/stellar/
 
 Source: [Protocol 30 Upgrade Guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide), accessed 2026-11-30.
 
+> No new account type, no address change, no balance migration.
+
+Source: [Quantum Preparedness Plan](https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan), accessed 2026-11-30.
+
+> This proposal makes no structural changes to transaction envelopes
+
+Source: [CAP-40: Ed25519 Signed Payload Signers](https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0040.md), accessed 2026-11-30.
+
+> return getSourceID();
+
+Source: [Stellar Core 30 Transaction Fee Source](https://github.com/stellar/stellar-core/blob/v30.0.0/src/transactions/TransactionFrame.cpp#L211-L215), accessed 2026-11-30.
+
+> typedef opaque Signature<64>;
+
+Source: [Stellar XDR Signature Encoding](https://raw.githubusercontent.com/stellar/stellar-xdr/579a90b2654e3811e8b672e128a5e094c7325b27/Stellar-types.x), accessed 2026-11-30.
+
 ## Sources
+
+- [CAP-40: Ed25519 Signed Payload Signers](https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0040.md): Shows a prior addition of a signer type to the classic checker, not a new signature algorithm.
+- [Stellar Core 30 Classic Transaction Rules](https://github.com/stellar/stellar-core/blob/v30.0.0/src/transactions/TransactionFrame.cpp): Shows source-account fees and how the master key enters the signer list only when its weight is not zero.
+- [Stellar Core 30 Signature Checker](https://github.com/stellar/stellar-core/blob/v30.0.0/src/transactions/SignatureChecker.cpp): Groups signatures by signer type and checks that valid signers meet the required weight.
+- [Stellar Core 30 Fee-Bump Rules](https://github.com/stellar/stellar-core/blob/v30.0.0/src/transactions/FeeBumpTransactionFrame.cpp): Shows that a separate fee payer uses the same weighted signature checker.
+- [Stellar XDR Signature Encoding](https://raw.githubusercontent.com/stellar/stellar-xdr/579a90b2654e3811e8b672e128a5e094c7325b27/Stellar-types.x): Gives the current envelope signature size limit.
 - [Quantum Preparedness Plan](https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan): Separates contract account and classic signer migration.
 - [CAP-87: ML-DSA Verification](https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0087.md): Specifies three contract-level verifiers.
 - [Protocol 30 Upgrade Guide](https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide): Explains protocol activation and the scope of ML-DSA support.
@@ -47,4 +69,6 @@ Source: [Protocol 30 Upgrade Guide](https://stellar.org/blog/developers/bell-pro
 - [Quantum Preparedness Plan](https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan): Check for changes to the classic account migration path.
 
 ## Open Questions
+
+- Will the classic signer proposal keep the same envelope and fee rules apart from signature encoding and limits?
 - What are the resource costs and limits for a complete native XLM spend using a guest verifier and a separate envelope signer?

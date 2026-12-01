@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The Litecoin base layer secures LTC in transaction outputs. Standard older outputs use ECDSA. Taproot outputs support Schnorr. Both algorithms use secp256k1. This rating covers base-layer spend rules, not experimental wallets on other layers.
+The rated path is a base-layer transaction that spends LTC from outputs. Older key-based outputs use ECDSA. Taproot outputs can use a Schnorr key path or a committed script. The inputs fund both the transfer and its fee.
 
 ## Approach
 
-Taproot shows how a soft fork can add a signature check while preserving older spend rules. Users opt in by receiving funds in the new output type. A Litecoin Core maintainer pointed to Bitcoin's work as a guide for post-quantum signatures. MWEB switch commitments protect transaction amounts. They leave the base-layer signature rules in place.
+Taproot added Schnorr with a new witness output that commits to a tweaked public key and can include a script tree. A Litecoin Core maintainer said Litecoin would follow Bitcoin's lead on post-quantum signing. Bitcoin's BIP 360 illustrates a script-only output with a different commitment, but it does not add a signing scheme or specify an upgrade for Litecoin.
 
 ## Why This Level
 
-Level 2 applies because Litecoin users can choose between two native signature schemes, and a new native check needs an upgrade. The strongest case for Level 3 is that both schemes depend on the same curve. They still have distinct consensus verification rules, so the shared curve does not make them one scheme.
+Level 3 fits because the first rule that needs a new design on the documented Taproot route is how an output commits to its spend condition. Litecoin Core shows that Taproot added a tweaked-key output, not just a new verifier for an existing output. Tapscript has a hook for new key types, the strongest case for Level 2, but Taproot still accepts a Schnorr key-path spend. A BIP 360-style design would replace that commitment with a script-tree root. No Litecoin proposal shows a verifier-only addition on a live output that rejects the old scheme.
 
 ## Evidence
 
@@ -26,6 +26,22 @@ Source: [Litecoin Core ECDSA Verification](https://raw.githubusercontent.com/lit
 
 Source: [Litecoin Core Maintainer Reply](https://github.com/litecoin-project/litecoin/issues/1009#issuecomment-2712867717), accessed 2026-11-30.
 
+> Key path spending (stack size is 1 after removing optional annex)
+
+Source: [Litecoin Core Taproot Interpreter](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/script/interpreter.cpp#L1885-L1915), accessed 2026-11-30.
+
+> New public key version softforks should be defined before this `else` block.
+
+Source: [Litecoin Core Tapscript Interpreter](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/script/interpreter.cpp#L391-L406), accessed 2026-11-30.
+
+> P2MR outputs commit to the Merkle root of a script tree without committing to an internal key.
+
+Source: [Bitcoin BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki#design), accessed 2026-11-30.
+
+> CAmount txfee_aux = nValueIn - value_out;
+
+Source: [Litecoin Core Fee Check](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/consensus/tx_verify.cpp), accessed 2026-11-30.
+
 ## Sources
 
 - [Litecoin Foundation Taproot Announcement](https://litecoin.com/news/taproot-is-now-available-on-litecoin-via-v0-21-1rc1-release-candidate): Describes Taproot and its signaling method.
@@ -35,6 +51,9 @@ Source: [Litecoin Core Maintainer Reply](https://github.com/litecoin-project/lit
 - [Litecoin Core Maintainer Reply](https://github.com/litecoin-project/litecoin/issues/1009#issuecomment-2712867717): Rejects a direct NTRU switch and points to Bitcoin's work.
 - [Litecoin Foundation Interview Post](https://x.com/LTCFoundation/status/2126081929237901607): Shares Charlie Lee's suggestion that Litecoin could adopt a future upgrade early, without naming a scheme or activation plan.
 - [LIP 3](https://raw.githubusercontent.com/litecoin-project/lips/master/lip-0003.mediawiki): Describes MWEB switch commitments, which protect amounts rather than authorize base-layer spends.
+- [Litecoin Core Script Interpreter](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/script/interpreter.cpp): Defines the Taproot output commitment, its key path, and the Tapscript extension hook.
+- [Litecoin Core Fee Check](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/consensus/tx_verify.cpp): Calculates the base-layer fee from input and output values.
+- [Bitcoin BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki): Defines a script-only output that changes the Taproot commitment.
 
 ## Watch List
 

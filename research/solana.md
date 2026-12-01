@@ -1,15 +1,13 @@
 # Solana
 
 ## Rated Path
-The rated path is the native transaction signer. Every account that signs a transaction, including the fee payer, must provide an Ed25519 signature. Programs can hold SOL behind other checks, but those programs cannot pay fees, so the native signer still secures user funds.
+The rated path is a native SOL transfer. The protocol uses an Ed25519 public key as the signer address. The first signer also pays the fee. A program vault can hold SOL but cannot pay transaction fees.
 
 ## Approach
-Solana has one native signer scheme. Programs can call built-in Ed25519, secp256k1, and P-256 checks, and they can run custom verifiers such as Falcon-512 or Winternitz in program code. A new native signer needs a protocol change that adds a new signer type and address versioning. The published plan keeps researching Falcon, then adds a post-quantum scheme for new wallets, and then migrates existing wallets. Anza prototyped a seed proof that lets an existing Ed25519 account bind a new post-quantum key and keep its address.
+The Solana Foundation proposes adding a post-quantum signer for new wallets before migrating existing wallets. Anza proposes using a public-key hash as the address for new accounts and has prototyped a proof that binds a new key to an existing address.
 
 ## Why This Level
-Solana meets the Level 3 rule. The protocol has one fixed transaction signer scheme, a new algorithm needs a protocol change, and an official migration plan exists. The built-in secp256k1 and P-256 checks are program instructions, not transaction signers, so they do not make the native path multi-scheme.
-
-The strongest case for a different level is Level 1. Any user can deploy a program vault with a custom verifier, and a Falcon-512 check costs about 175,000 compute units against a 1,400,000 compute unit transaction limit. But a vault cannot pay fees, and every transaction still needs an Ed25519 fee payer. Winternitz vaults also run as apps with one-time keys. So program vaults do not secure the whole account path with the new scheme.
+Level 3 fits. The first rule that needs a new design is how a signer address authorizes a spend. SIMD-0385 verifies each signature against the public key in the address list. Anza’s proposal uses a hash there instead, so native validation must bind the address to a separate key before that key can spend or pay fees. The strongest case for Level 2 is the larger v1 transaction, but it still specifies Ed25519 signatures. Program vaults cannot pay the fee without an Ed25519 signer.
 
 ## Evidence
 > Accounts are currently indexed by a Ed25519 public key and the private key associated with that public key can be used to authorize transactions.
@@ -27,6 +25,14 @@ Source: [Anza: Securing Solana Against a Powerful Quantum Adversary](https://www
 > If quantum becomes a credible threat, adopt a post-quantum scheme for new wallets
 
 Source: [Solana Foundation: Solana’s Quantum Readiness (source file)](https://raw.githubusercontent.com/solana-foundation/solana-com/69ba2cf91c5db558641ba6e3702bf5a5d38f8e85/apps/media/content/posts/quantum-readiness.mdx), accessed 2026-11-30.
+
+> we should index these new post-quantum accounts by public key hash rather than public key.
+
+Source: [Anza: Securing Solana Against a Powerful Quantum Adversary](https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary), accessed 2026-11-30.
+
+> consisting of a 64-byte Ed25519 signature.
+
+Source: [SIMD-0385: Transaction V1 Format](https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/7a56bc9241056930caa2312bf0c8790a6799bccf/proposals/0385-transaction-v1.md#signatures), accessed 2026-11-30.
 
 ## Sources
 - [Anza: Securing Solana Against a Powerful Quantum Adversary](https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary): Ed25519 account model, the native migration checklist, the seed proof, and why program vaults cannot replace a protocol change.

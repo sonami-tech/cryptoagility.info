@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rating covers how users spend ZEC from transparent outputs and shielded pools. Standard transparent signature checks use ECDSA. Sapling uses RedJubjub. Ironwood and legacy Orchard spends use RedPallas. Ironwood accepts new Orchard-protocol payments. The original Orchard pool allows withdrawals and blocks payments to other addresses.
+The rated paths are transparent ZEC outputs and shielded notes. Standard transparent signature checks use ECDSA. Sapling uses RedJubjub, and Orchard and Ironwood use RedPallas. In each case the rules for spending the output or note determine which signature is valid.
 
 ## Approach
 
-A network upgrade can add a verifier and a new output type or pool. Wallets opt in by using the corresponding receiver. A Unified Address can contain several receiver types, and the sending wallet selects a supported type. The Zakura proposal uses SLH-DSA for dedicated transparent outputs. Ironwood prepares shielded notes for later recovery without changing their ordinary spend signature.
+The Zakura prototype adds a transparent output that commits to a spending script and identifies the SLH-DSA scheme in the output. Nodes would check the new output format when it is created. A Unified Address can advertise a receiver for the new output. Ironwood prepares shielded notes for later recovery without changing the ordinary spend signature.
 
 ## Why This Level
 
-Level 2 applies because nodes enforce distinct signature schemes, users can select supported spend paths through their receivers, and new native schemes need a network upgrade. The strongest case for Level 3 is that a user cannot swap the signer in place within an existing pool. That limitation does not remove the distinct choices across the protocol. Unified Addresses help wallets select a path but do not let users install a verifier.
+Level 3 fits. The first rule that needs a new design is how a transparent output commits to its spend condition. Zakura’s prototype adds a new output with its own script commitment and validation rules, not just a key selector. The strongest case for Level 2 is that wallets already choose among receivers and the prototype reuses the fee rule. Neither makes the new commitment or spend rule part of the live protocol.
 
 ## Evidence
 
@@ -29,6 +29,14 @@ Source: [NU8 Upgrade Discussion](https://forum.zcashcommunity.com/t/vision-for-j
 > The *Ironwood pool* is created at NU6.3 activation; from that point onward, every *Ironwood-pool* output note uses the quantum-recoverable note plaintext format (lead byte `0x03`) defined in ZIP 2005.
 
 Source: [ZIP 258](https://zips.z.cash/zip-0258#zip2005activation), accessed 2026-11-30.
+
+> a byte naming the output format, a byte naming the signature scheme within it, and a thirty-two-byte commitment to the script that may spend it.
+
+Source: [Zakura Transparent Output Prototype](https://github.com/zakura-core/common/pull/724#issue-6277755031), accessed 2026-11-30.
+
+> Fees use the existing size rule
+
+Source: [Zakura Transparent Output Prototype](https://github.com/zakura-core/common/pull/724#issue-6277755031), accessed 2026-11-30.
 
 ## Sources
 
@@ -53,5 +61,5 @@ Source: [ZIP 258](https://zips.z.cash/zip-0258#zip2005activation), accessed 2026
 
 ## Open Questions
 
-- Progress conflict: NU6.3 deployed ZIP 2005 on mainnet. Its recoverable Ironwood notes meet the Partially Live rule because they are a deployed step in the post-quantum roadmap. Recovery itself needs a separate upgrade. When will that upgrade specify the new spend rule?
+- When will a recovery proposal specify the new spend rule for the Ironwood notes defined in ZIP 2005?
 - Which SLH-DSA variants will the consensus proposal specify? How will wallets identify and redeem recoverable Ironwood notes?

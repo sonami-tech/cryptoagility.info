@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an account-signed bank send of native CRO on Cronos POS. This chain issues CRO and has its own account format. Cronos EVM and validator signatures are separate paths.
+The rated path is a bank send of native CRO on Cronos POS. A user can sign and pay the fee with the sending account. Validator signatures and Cronos EVM are separate.
 
 ## Approach
 
-CRO accounts can use secp256k1 or P-256 ECDSA. The Draco II upgrade added P-256 after a governance vote. The protocol validates the key stored for the sending account. An upgrade is needed to add another key type. The v9 ML-DSA change applies to cross-chain headers and leaves user signing rules unchanged.
+The governance-approved Draco II upgrade added P-256 as a user key. P-256 derives a different address, but the same account and bank-send rules apply. The v9 ML-DSA change verifies cross-chain headers, not user transactions.
 
 ## Why This Level
 
-Level 2 fits because one protocol accepts more than one account signing scheme and users can opt into the installed types. Level 3 would fit a chain with one fixed scheme and a migration plan. The mainnet addition of P-256 puts Cronos POS beyond that case. The account path still uses a protocol-defined set of verifiers.
+Level 2 fits. Draco II reused the rule that verifies a bank send with the account’s stored key and lets the first signer pay the fee. The upgrade proposal and SDK code show that P-256 added a key type and verification charge to that path. The strongest case for Level 3 is that the same upgrade added optional fee grants, but a P-256 account does not need a grant or a secp256k1 signer to spend.
 
 ## Evidence
 
@@ -21,6 +21,18 @@ Source: [Cronos POS Chain ID and Key Types](https://docs.cronos-pos.org/for-user
 > The public key and other data that are required for proper transaction validation are stored in an `Account` object.
 
 Source: [Cronos POS Chain ID and Key Types](https://docs.cronos-pos.org/for-users/wallets/chain-id), accessed 2026-11-30.
+
+> case *secp256r1.PubKey:
+
+Source: [Cosmos SDK 0.44.4 Transaction Signature Checks](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.44.4/x/auth/ante/sigverify.go#L391-L402), accessed 2026-11-30.
+
+> // use first signer as default if no payer specified
+
+Source: [Cosmos SDK 0.44.4 Transaction Builder](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.44.4/x/auth/tx/builder.go#L134-L145), accessed 2026-11-30.
+
+> New module [x/feegrant](https://docs.cosmos.network/master/modules/feegrant/): One can authorize allowance for paying for transaction fees from a different account
+
+Source: [Draco II Proposal](https://github.com/crypto-org-chain/chain-main/discussions/641#discussion-3547526), accessed 2026-11-30.
 
 ## Sources
 
@@ -33,6 +45,9 @@ Source: [Cronos POS Chain ID and Key Types](https://docs.cronos-pos.org/for-user
 - [Cronos POS v8 Dependencies](https://raw.githubusercontent.com/crypto-org-chain/chain-main/v8.0.1/go.mod): Pins the SDK used by the release.
 - [Pinned Cosmos SDK Signature Checks](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/74750d6b782e/x/auth/ante/sigverify.go): Includes Ed25519 in the gas check. This alone does not establish account-level use.
 - [Cronos POS v9 Cross-Chain Verification Change](https://github.com/crypto-org-chain/chain-main/pull/1328): Limits the ML-DSA change to cross-chain header verification.
+- [Draco II Application Code](https://raw.githubusercontent.com/crypto-org-chain/chain-main/v3.3.2/app/app.go): Uses the SDK’s standard account and bank transaction checks.
+- [Cosmos SDK 0.44.4 Transaction Signature Checks](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.44.4/x/auth/ante/sigverify.go): Checks that the key matches the signer address and meters P-256 verification.
+- [Cosmos SDK 0.44.4 Transaction Builder](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.44.4/x/auth/tx/builder.go): Defaults to the first signer for fee payment.
 
 ## Watch List
 
@@ -43,5 +58,4 @@ Source: [Cronos POS Chain ID and Key Types](https://docs.cronos-pos.org/for-user
 
 ## Open Questions
 
-- Progress contradiction: Draco II added a new user signing scheme on mainnet. This conflicts with the definition of no roadmap or work. The lack of a newer public wallet roadmap is a separate point.
 - What confirmed mainnet sends show sustained use of P-256? Can a native CRO bank send use Ed25519 end to end? The SDK gas check lists it, while the key reference assigns it to consensus.

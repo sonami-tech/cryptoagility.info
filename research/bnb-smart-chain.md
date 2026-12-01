@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-Ordinary BSC accounts hold funds, and validators accept a transaction from such an account only with a secp256k1 ECDSA signature. This is the default path for user funds, so it is the rated path. EIP-7702 delegation from Pascal and ERC-4337 smart accounts can run other verification code, but the original ECDSA key still controls a delegated account. Contract wallets are a separate workaround and are not rated.
+The rated path is an ordinary BSC account spending BNB and paying its own fees. Validators authenticate those transactions with secp256k1 ECDSA. EIP-7702 delegation leaves control with the original ECDSA key. ERC-4337 smart wallets are a separate contract path.
 
 ## Approach
 
-BSC has one native transaction signature scheme. The BEP-713 draft roadmap puts post-quantum account signatures in its second phase. That phase needs a hard fork and adds an opt-in, address-preserving transaction path: an account binds a post-quantum key with its existing ECDSA key. An earlier phase would add an algorithm registry and versioned signature formats, so later schemes can be added without a new format break. A closed proof-of-concept client change tested an ML-DSA-44 transaction type with a key registry. Separate drafts propose ML-DSA-44, SLH-DSA, and Falcon verifiers for contracts. Each new scheme still needs a hard fork and a governance process.
+BEP-713 Phase 2 proposes a new transaction type and a rule that binds a post-quantum key to an existing account. The holder would use the old key once to bind the new key, then could require the new key. The client prototype tested an ML-DSA-44 transaction type with a key registry. Separate proposals add verifiers that only contracts can call.
 
 ## Why This Level
 
-The design meets Level 3: mainnet has one fixed native scheme, a new algorithm needs a hard fork, and a draft migration roadmap exists. The strongest case for Level 2 is that the roadmap plans a registry and opt-in post-quantum accounts alongside ECDSA, but none of this is specified in a Standards BEP or active on any public network. The strongest case for None is that BEP-713 is still an unmerged draft. Contract wallets can verify any scheme in Solidity, but an ML-DSA-44 check costs about 1.2 million gas, about 58 times a basic 21,000-gas transfer, which is not practical cost, so this is not Level 1.
+Level 3 applies. The first missing rule is a native transaction format that can authorize a BNB spend and its fee without ECDSA. BEP-713 calls for a new transaction type and account key binding, not just another verifier in the live format. The best case for Level 2 is the draft algorithm registry and versioned signatures. Those drafts do not supply the missing live spend rule. Contract verification does not meet Level 1: the reported Solidity ML-DSA-44 check alone costs about 1.2 million gas, about 58 times a basic transfer.
 
 ## Evidence
 
@@ -29,6 +29,14 @@ Source: [BSC Post-Quantum Cryptography Migration Report](https://www.bnbchain.or
 > Smart contracts can adopt post-quantum signatures, but verifying them in EVM bytecode is expensive.
 
 Source: [BEP-736 Draft at Commit 22dab0f](https://github.com/bnb-chain/BEPs/blob/22dab0ff0999e3831e61054428a133ec52dacae2/BEPs/BEP-736.md), accessed 2026-11-30.
+
+> Address-preserving account key binding
+
+Source: [BEP-713 Draft at Commit 34ea75d](https://github.com/bnb-chain/BEPs/blob/34ea75d01c25230f5e777fd4b24d03ba23675d23/BEPs/BEP-713.md), accessed 2026-11-30.
+
+> Post-quantum transaction type
+
+Source: [BEP-713 Draft at Commit 34ea75d](https://github.com/bnb-chain/BEPs/blob/34ea75d01c25230f5e777fd4b24d03ba23675d23/BEPs/BEP-713.md), accessed 2026-11-30.
 
 ## Sources
 

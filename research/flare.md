@@ -2,15 +2,17 @@
 
 ## Rated Path
 
-The rated path is an ordinary account spending FLR. Flare follows Ethereum's account model and authenticates the sender of ordinary transactions with secp256k1 ECDSA.
+The rated path is an ordinary account spending FLR and paying its transaction fee. Flare uses Ethereum-style transaction sender validation with secp256k1 ECDSA.
 
 ## Approach
 
-Granite includes a built-in P-256 signature verifier for contracts. ACP-204 specifies a charge of 6,900 gas. Flare Research describes a separate design that would change the EVM transaction format to combine a classical signature and a Dilithium signature.
+Granite added the ACP-204 P-256 verifier for contracts. That verifier does not change how the protocol identifies the sender. Flare Research published a design for a new EVM transaction type that carries both ECDSA and Dilithium signatures.
 
 ## Why This Level
 
-None fits because the native path has one fixed scheme and the reviewed network proposals show no migration plan. The strongest case for Level 3 is the hybrid transaction design. It is research without a Flare rollout commitment. P-256 also gives smart wallets a built-in check, while native sender validation still uses secp256k1.
+Level 3 fits. The first rule that needs a new design is the native transaction format. Flare Research specifies a new type that adds a Dilithium signature alongside ECDSA. The hybrid design does not show a send with the new scheme alone. The P-256 precompile does not change native spending or fee authorization.
+
+The strongest case for None is the lack of a Flare rollout proposal. Flare lists the paper in its official research, so it counts as public work on the rated path even without a plan to deploy it.
 
 ## Evidence
 
@@ -26,6 +28,14 @@ Source: [ACP-204](https://raw.githubusercontent.com/avalanche-foundation/ACPs/ma
 
 Source: [Flare Research Hybrid Signature Paper](https://dev.flare.network/pdf/whitepapers/20220722-HybridPostQuantumDigitalSignatureSchemeForTheEthereumVirtualMachine.pdf), accessed 2026-11-30.
 
+> Specifically, we introduce a new transaction type
+
+Source: [Flare Research Hybrid Signature Paper](https://dev.flare.network/pdf/whitepapers/20220722-HybridPostQuantumDigitalSignatureSchemeForTheEthereumVirtualMachine.pdf), accessed 2026-11-30.
+
+> A hybrid post-quantum digital signature scheme for the EVM
+
+Source: [Flare Whitepapers](https://flare.network/whitepapers), accessed 2026-11-30.
+
 ## Sources
 
 - [Flare Network Overview](https://dev.flare.network/network/overview): The guide describes Flare's Ethereum-compatible transaction and address formats.
@@ -37,6 +47,7 @@ Source: [Flare Research Hybrid Signature Paper](https://dev.flare.network/pdf/wh
 - [Flare Network Proposals](https://proposals.flare.network/): The governance index lists network proposals and their scope.
 - [Safe Passkey Guide](https://docs.safe.global/advanced/passkeys/passkeys-safe): Safe explains how a smart wallet can use a built-in P-256 verifier.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Daimo reports a gas benchmark for P-256 verification in Solidity.
+- [Flare Whitepapers](https://flare.network/whitepapers): Lists the hybrid native-transaction design as official Flare research.
 
 ## Watch List
 

@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-Standard Mina payments and transaction fee payers use Schnorr signatures over Pallas. This is the native payment path. A zkApp can hold MINA behind a proof, but this does not replace the fee payer's native signature.
+The rated path is a native MINA payment. Standard payments use Schnorr over Pallas. A zkApp can hold MINA behind a proof, but MIP-4 still requires a native signature for the transaction fee payer.
 
 ## Approach
 
-A native signature change would require a consensus upgrade. The roadmap's quantum-resistance goal covers the proof system, not the native payment signature. A zkApp can require a proof that it checked a custom signature. The user generates that proof off-chain, and Mina checks it against the account's verification key.
+A proof wallet such as MinAA can check a different signature off-chain and use the result to authorize the spend on-chain. The protocol still requires a Schnorr fee signature. The Mina roadmap lists account abstraction and key changes. Core pull request 11649 tried proof-based fee payment but closed without a merge. The roadmap's separate quantum-resistance item covers the proof system.
 
 ## Why This Level
 
-The Level None rule applies to native payments: there is one fixed signature scheme and no identified official plan to migrate it. The strongest case for Level 3 is that users could move funds to a proof-authorized zkApp. MinAA illustrates that option as an application wallet. It leaves the native signer and fee-payer rules in place. A proof wallet also raises a case for Level 1. The ECDSA circuit shows that a custom check can work, while the full proving cost for arbitrary schemes remains unmeasured.
+Level 3 starts at the fee-payer authorization rule. MIP-4 requires a signature there even when a proof authorizes a spend. Pull request 11649 shows the protocol change needed to let a proof wallet pay its own fees. The case for None is that the prototype was closed and the roadmap names no replacement native signature scheme. The fee authorization prototype and the account abstraction roadmap establish public work on that path.
 
 ## Evidence
 
@@ -27,6 +27,23 @@ Source: [o1Labs zkApp Permissions](https://docs.o1labs.org/o1js/zkapps/permissio
 
 Source: [Berkeley Network Upgrade](https://docs.minaprotocol.com/network-upgrades/berkeley#new-transaction-model), accessed 2026-11-30.
 
+> The fee payer's account update contains:
+> - a signature
+
+Source: [MIP-4: Add zkApps to the Protocol](https://github.com/MinaProtocol/MIPs/blob/main/MIPS/mip-0004-zkapps.md#L105-L106), accessed 2026-11-30.
+
+> This PR adds the ability to pay fees using a proof as authorisation.
+
+Source: [Mina Core Proof-Based Fee Payment](https://github.com/MinaProtocol/mina/pull/11649), accessed 2026-11-30.
+
+> Stale, and not targeted for the upcoming release. Closing.
+
+Source: [Closure of the Mina Fee-Payment Prototype](https://github.com/MinaProtocol/mina/pull/11649#issuecomment-1718257840), accessed 2026-11-30.
+
+> the ability to change keys without changing wallets.
+
+Source: [Mina Roadmap](https://minaprotocol.com/mina-roadmap), accessed 2026-11-30.
+
 ## Sources
 
 - [Mina Schnorr Signature Specification](https://raw.githubusercontent.com/MinaProtocol/mina/develop/docs/specs/signatures/description.md): Specifies Schnorr over Pallas.
@@ -41,6 +58,8 @@ Source: [Berkeley Network Upgrade](https://docs.minaprotocol.com/network-upgrade
 - [MinAA Wallet Prototype](https://github.com/zkzoomer/minaa): Provides example contract code for custom signature checks.
 - [Mina Proof Systems Repository](https://github.com/o1-labs/proof-systems): Documents the proof-system libraries separately from native payment authorization.
 - [Mina 4.0.4 Release](https://github.com/MinaProtocol/mina/releases/tag/4.0.4): Describes a block-state check, not a signature migration.
+- [MIP-4: Add zkApps to the Protocol](https://raw.githubusercontent.com/MinaProtocol/MIPs/main/MIPS/mip-0004-zkapps.md): Defines a signed fee payer and separate proof-authorized account updates.
+- [Mina Core Pull Request 11649](https://github.com/MinaProtocol/mina/pull/11649): Records the prototype for proof-authorized fees and its closure without a merge.
 
 ## Watch List
 

@@ -1,13 +1,13 @@
 # Stable
 
 ## Rated Path
-The rated path is a standard EVM payment from a user account. It uses secp256k1 ECDSA. EIP-7702 lets the account run contract code, but the original key still controls delegation.
+The documented user path is a standard Ethereum account that sends transactions and pays gas in USDT0. It uses secp256k1 ECDSA. Stable exposes bank operations through a contract interface, but the reviewed sources do not establish a separate non-EVM user signer.
 
 ## Approach
-A new native signature scheme would require a network upgrade. A separate smart wallet can hold and transfer funds under contract-defined rules. Stable exposes a built-in P-256 verifier for contracts. The documented Safe passkey setup points to Daimo's Solidity verifier, which costs about 330,000 gas for the check alone.
+EIP-7702 lets an account run delegated code without removing the original signing key. Separate smart wallets can use P-256. To include the wallet call, the EVM still requires a fee-paying transaction signed under its existing rules.
 
 ## Why This Level
-None fits the ordinary transaction path: one native scheme and no migration plan in the technical roadmap. A separate contract wallet gives the strongest case for Level 1. A working passkey owner shows support for one curve, not practical deployment and use of arbitrary signature schemes.
+None fits the documented EVM path. Stable's roadmap does not identify a new native signer. The strongest case for Level 2 is P-256, but the built-in verifier is for contracts and does not authorize a native sender. Stable distributes node binaries rather than buildable source, so an alternate native Cosmos signer could not be verified.
 
 ## Evidence
 > EIP-7702 does not introduce a new signing scheme.
@@ -22,6 +22,14 @@ Source: [Stable Wallets: Safe](https://docs.stable.xyz/en/reference/wallets#safe
 
 Source: [Cosmos EVM P-256 Reference](https://docs.cosmos.network/evm/next/documentation/smart-contracts/precompiles/p256), accessed 2026-11-30.
 
+> An account on Stable is a standard Ethereum EOA
+
+Source: [Stable Accounts Overview](https://docs.stable.xyz/en/explanation/accounts-overview), accessed 2026-11-30.
+
+> Stable does not currently support building from source.
+
+Source: [Stable Node Installation](https://docs.stable.xyz/en/how-to/install-node#installation-method), accessed 2026-11-30.
+
 ## Sources
 - [Stable Mainnet Launch](https://blog.stable.xyz/the-payment-rail-for-stablecoins-now-live): Describes Stable's payment chain.
 - [Mainnet EVM Parameters](https://stable-rest.publicnode.com/cosmos/evm/vm/v1/params): Lists permissionless contract creation and the active P-256 precompile address.
@@ -32,6 +40,8 @@ Source: [Cosmos EVM P-256 Reference](https://docs.cosmos.network/evm/next/docume
 - [Stable Technical Roadmap](https://docs.stable.xyz/en/explanation/technical-roadmap): Lists planned changes to the chain.
 - [Stable Network Upgrades](https://docs.stable.xyz/en/reference/network-upgrades): Describes coordinated changes to transaction rules.
 - [Stable Bank Module](https://docs.stable.xyz/en/explanation/bank-module): Explains how contracts can move native assets through the bank precompile.
+- [Stable Accounts Overview](https://docs.stable.xyz/en/explanation/accounts-overview): Defines the standard Ethereum user account and gas asset.
+- [Stable Node Installation](https://docs.stable.xyz/en/how-to/install-node#installation-method): Documents binary distribution and the lack of a supported source build.
 
 ## Watch List
 - [Stable Network Upgrades](https://docs.stable.xyz/en/reference/network-upgrades): Check release notes for new native signers or transaction types.
@@ -40,5 +50,6 @@ Source: [Cosmos EVM P-256 Reference](https://docs.cosmos.network/evm/next/docume
 - [Mainnet EVM Parameters](https://stable-rest.publicnode.com/cosmos/evm/vm/v1/params): Compare the JSON list of active precompiles and contract permissions.
 
 ## Open Questions
+- Does the deployed node accept a non-EVM payment and fee authorized only by a different key type?
 - What does a full payment from a contract wallet with a custom verifier cost, including deployment and execution?
 - Can any non-EVM transaction path move ordinary user funds with a different key type?

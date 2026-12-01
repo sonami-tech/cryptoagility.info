@@ -1,15 +1,15 @@
 # NEAR
 
 ## Rated Path
-The rated path is a native transfer signed by a full-access key. The protocol checks the signature against an access key on the account. This rates direct authorization of user funds, not a contract that a separate signer calls.
+The rated path is an ordinary NEAR transfer signed by a full-access key registered to the sending account. The sending account pays the fees. Contracts that a separate signer calls do not change this path.
 
 ## Approach
-NEAR adds a signature scheme through a protocol upgrade that adds a new key type. After the upgrade, a user adds a key of the new type to an existing account and deletes the old keys, so the account name and funds stay in place. ML-DSA-65 was added this way as a third scheme next to Ed25519 and secp256k1. A later upgrade added universal accounts that can start with ML-DSA-65 keys, and a contract host function that verifies ML-DSA-65 signatures. Validator keys remain Ed25519 only.
+NEP-645 added ML-DSA-65 to the existing access-key model. A user can add an ML-DSA-65 key and remove all older keys without moving the funds. The upgrade added key and signature encoding, hashed key storage, size accounting, and a verification gas charge. It used NEAR’s ordinary protocol-version vote. A later upgrade added universal accounts and a contract verifier, neither of which is needed for an existing account to switch keys.
 
 ## Why This Level
-NEAR meets the Level 2 rule. The protocol supports more than one scheme, a new scheme needs a protocol upgrade that validators vote in, and users then opt in by adding a key. Users cannot add a scheme to the native key list without an upgrade.
+Level 2 applies. The reused rule is that a registered full-access key authorizes the existing transfer and its fee comes from the sender. NEP-645 specifies the same signed transaction and access-key lookup with a new key type and an added gas charge. After deletion, an old key is no longer authorized.
 
-The strongest case for Level 1 is a contract-controlled account. A user can remove all keys and let a contract with a custom verifier control the funds. A historical benchmark measured verification in guest Wasm code at about 21 to 26 times slower than native code, so cost is a concern. Such a contract also runs only when a transaction signed by a native key calls it. The roadmap lists External Contract Calls, which would let contracts accept transactions with their own verification logic. If that ships, the Level 1 case needs a new review.
+The strongest case for Level 1 is a code-only account with a custom verifier. It still needs an outer native signer, and a historical Wasm benchmark does not establish practical cost.
 
 ## Evidence
 > a user concerned about the quantum threat can add an ML-DSA-65 access key to their account now. This requires no change to how accounts are created and no migration of existing state.
@@ -32,6 +32,14 @@ Source: [Preparing NEAR for the Quantum Computing Era](https://www.near.org/blog
 
 Source: [nearcore 2.14.0 release](https://github.com/near/nearcore/releases/tag/2.14.0), accessed 2026-11-30.
 
+> The additional verification cost is paid by the signers who incur it; classical-scheme users pay nothing extra.
+
+Source: [NEP-645: ML-DSA-65 Post-Quantum Transaction Signatures](https://raw.githubusercontent.com/near/NEPs/master/neps/nep-0645.md), accessed 2026-11-30.
+
+> If voting succeeds in one epoch, the protocol upgrade to version 86 is expected to happen 7-14 hours after the voting epoch ends.
+
+Source: [nearcore 2.13.0 release](https://github.com/near/nearcore/releases/tag/2.13.0), accessed 2026-11-30.
+
 ## Sources
 - [Preparing NEAR for the Quantum Computing Era](https://www.near.org/blog/making-near-protocol-post-quantum-safe): The account model uses rotatable access keys, multiple schemes make another feasible, and hardware wallets need further work.
 - [NEP-645: ML-DSA-65 Post-Quantum Transaction Signatures](https://raw.githubusercontent.com/near/NEPs/master/neps/nep-0645.md): Specifies ML-DSA-65 access keys and transaction signatures, the extra 100 Ggas verification fee, hashed on-trie keys, and the out-of-scope items such as validator keys.
@@ -47,6 +55,7 @@ Source: [nearcore 2.14.0 release](https://github.com/near/nearcore/releases/tag/
 - [NEAR Roadmap: Underway](https://roadmap.near.org/underway): Lists Post-Quantum Accounts & Host Functions, Universal Implicit Accounts, and External Contract Calls as active work.
 - [NEAR Mobile 4.1: Post-Quantum Vaults](https://www.nearmobile.app/blog/near-mobile-4-1-post-quantum-vaults): A wallet signs with ML-DSA-65 in new vault accounts, existing accounts cannot convert, and Ledger support is still in progress.
 - [NEP-364 (pinned)](https://raw.githubusercontent.com/near/NEPs/56d08f0058a5f18f4b954bd6131a6e295c00cf80/neps/nep-0364.md): Records that guest Wasm signature verification ran 20.75 to 25.64 times slower than native code.
+- [nearcore 2.13.0 Transaction Verifier](https://raw.githubusercontent.com/near/nearcore/2.13.0/runtime/runtime/src/verifier.rs): Looks up the registered key on the sender’s account and charges that account for a direct transfer.
 
 ## Watch List
 - [nearcore releases](https://github.com/near/nearcore/releases): Look for new key types, new signature host functions, and changes to ML-DSA-65 fees. Check the release feed at `https://github.com/near/nearcore/releases.atom`.

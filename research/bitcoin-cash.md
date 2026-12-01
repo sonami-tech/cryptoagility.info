@@ -2,15 +2,17 @@
 
 ## Rated Path
 
-Base-layer scripts control Bitcoin Cash outputs. Standard signature checks accept ECDSA or Schnorr over secp256k1. This rating covers the rules that nodes enforce when users spend those outputs.
+The rated path is an ordinary Bitcoin Cash output locked to a public-key hash. The spend must reveal the matching key and pass `OP_CHECKSIG`. The signed transaction pays the fee from its inputs. It does not need a separate fee payer.
 
 ## Approach
 
-The network added Schnorr by changing existing signature checks. A later upgrade extended it to multisignature spends. The proposed registry also reuses existing checks: a type byte in the public key selects the verifier. A hybrid key requires both signatures to pass. The authors propose starting with SLH-DSA and hybrid signatures. Adding the registry or a later scheme requires a network upgrade.
+Bitcoin Cash added Schnorr to the existing signature checks. Schnorr uses the same secp256k1 public keys as ECDSA, so that upgrade did not create a Schnorr-only output. CHIP-2026-06 proposes a type byte that selects the verifier for a new key. The ordinary output still commits to the hash of the complete key, including that byte, so a legacy signature alone cannot spend an output locked to a post-quantum key. The proposal reuses the existing transaction format and fee rules.
 
 ## Why This Level
 
-Level 2 applies because the protocol accepts more than one scheme and users can choose which one to use. A shared curve does not make ECDSA and Schnorr one scheme. The strongest case for Level 1 is the Quantumroot vault. Its one-time hash signatures can control funds through Script, but one construction does not show that users can deploy arbitrary verifiers within practical Script limits.
+Level 3 fits because the standing CHIP process has six months from lock-in to mainnet activation. A faster release would need an exception to that process. The signature draft mentions early activation, but does not name an established way to skip the lock-in window.
+
+The strongest case for Level 2 is the technical design. The first rule to change is how `OP_CHECKSIG` selects a verifier from the key bytes, not how the output commits to the key or how a spend pays its fee. The draft and prototype show that the scheme itself is a plug-in. The activation delay is what keeps it at Level 3. Quantumroot’s one-time signatures do not show that Script can run arbitrary verifiers at practical cost.
 
 ## Evidence
 
@@ -23,6 +25,18 @@ Source: [Bitcoin Cash Schnorr Upgrade Specification](https://upgradespecs.bitcoi
 Source: [Post-Quantum and Hybrid Signatures Draft](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/raw/master/README.md), accessed 2026-11-30.
 
 > Adding a scheme is and will remain a consensus change; each new scheme needs its own upgrade and a case for it.
+
+Source: [Post-Quantum and Hybrid Signatures Draft](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/raw/master/README.md), accessed 2026-11-30.
+
+> No new address type or output type is introduced.
+
+Source: [Post-Quantum and Hybrid Signatures Draft](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/raw/master/README.md), accessed 2026-11-30.
+
+> It also provides a six-month deployment period from lock-in to network-wide activation
+
+Source: [Cash Improvement Proposal Process](https://gitlab.com/im_uname/cash-improvement-proposals/-/raw/b9214b19/CHIPs.md), accessed 2026-11-30.
+
+> Activation follows the established BCH pattern.
 
 Source: [Post-Quantum and Hybrid Signatures Draft](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/raw/master/README.md), accessed 2026-11-30.
 
@@ -39,6 +53,8 @@ Source: [Post-Quantum and Hybrid Signatures Draft](https://gitlab.com/mainnet-pa
 - [Quantumroot Chipnet Report](https://blog.bitjson.com/quantumroot-on-chipnet/): Records test spends and gives their standard Schnorr comparison.
 - [Layla Upgrade Specification](https://upgradespecs.bitcoincashnode.org/2026-05-15-upgrade/): Lists the activated Script features used by the vault design.
 - [OPTN Wallet Quantumroot Tooling](https://github.com/OPTNLabs/OPTNWallet/pull/58): Distinguishes signing tools from support for spending the vault outputs.
+- [Cash Improvement Proposal Process](https://gitlab.com/im_uname/cash-improvement-proposals/-/raw/b9214b19/CHIPs.md): Defines the November lock-in and May activation in the standing process.
+- [Post-Quantum and Hybrid Signatures Draft, Deployment](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/raw/master/README.md#deployment): Specifies the normal activation method and mentions a possible off-cycle release.
 
 ## Watch List
 

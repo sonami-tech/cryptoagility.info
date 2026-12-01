@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an ordinary OP Mainnet transaction from an externally owned account. A secp256k1 ECDSA signature authorizes it. This is the default path that secures most user funds. Contracts can call a built-in P-256 verifier, and EIP-7702 lets an account delegate to contract code. These options do not replace the ECDSA key that signs native transactions.
+The rated path is a native OP Mainnet transaction that spends ETH and pays gas from its sending account. The protocol identifies that sender from a secp256k1 ECDSA signature. EIP-7702 delegation does not remove the original key’s authority.
 
 ## Approach
 
-OP Labs plans to add new schemes through OP Stack hard forks that governance approves. Its roadmap has users delegate their accounts to smart accounts that verify post-quantum signatures, and later ends raw ECDSA account transactions. It has not chosen a post-quantum scheme. A separate design proposal would adopt EIP-8130 in a named hard fork, with native P-256 and passkey verifiers. That proposal has no fork or schedule, and its client switches closed without merging.
+OP Labs proposes moving users to post-quantum smart accounts and later retiring raw ECDSA transactions. A separate OP Stack draft proposes a new account abstraction transaction type and account configuration rules, with P-256 and passkeys among the first verifiers. Governance would approve the upgrade.
 
 ## Why This Level
 
-The design meets the Level 3 rule. The protocol has one fixed native scheme, a new algorithm needs a hard fork, and OP Labs has published a migration plan. The strongest case for Level 1 is the contract wallet path. Anyone can deploy an ERC-4337 wallet with a custom verifier, and a hash-based proof wallet has run on OP Mainnet. Its live bundle used about 11 million gas, so the cost is not practical. The strongest case for Level 2 is the EIP-8130 proposal, which would add native P-256 and passkey verifiers. It is not scheduled or built into the clients.
+Level 3 fits. The first rule that needs a new design is native sender authorization. The OP Stack draft replaces sender recovery on its new transaction path with an account configuration check and adds payer authorization. The roadmap’s delegation path also needs protocol changes to remove the original key’s authority. The strongest case for Level 2 is the built-in P-256 check, but only contracts can call it. A custom contract wallet does not meet Level 1: one OP Mainnet proof-based wallet used about 11 million gas for a bundle.
 
 ## Evidence
 
@@ -34,8 +34,17 @@ Source: [Adopt EIP-8130 on the OP Stack, Design Doc Patch](https://patch-diff.gi
 
 Source: [Optimism PR 22023: EIP-8130 Fork Toggles](https://github.com/ethereum-optimism/optimism/pull/22023), accessed 2026-11-30.
 
+> the new AA transaction type
+
+Source: [Adopt EIP-8130 on the OP Stack, Design Doc Patch](https://patch-diff.githubusercontent.com/raw/ethereum-optimism/design-docs/pull/378.patch), accessed 2026-11-30.
+
+> Let `authority = ecrecover(msg, y_parity, r, s)`.
+
+Source: [EIP-7702: Set Code for EOAs](https://eips.ethereum.org/EIPS/eip-7702#behavior), accessed 2026-11-30.
+
 ## Sources
 
+- [EIP-7702: Set Code for EOAs](https://eips.ethereum.org/EIPS/eip-7702): Defines how the original ECDSA key can set or clear delegation.
 - [A Post-Quantum Roadmap for OP Stack Chains](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain): States the ten-year plan to retire ECDSA accounts, the hard-fork rollout, and that no scheme is chosen.
 - [Adopt EIP-8130 on the OP Stack, Design Doc Patch](https://patch-diff.githubusercontent.com/raw/ethereum-optimism/design-docs/pull/378.patch): Specifies the proposed hard-fork adoption and the initial verifier set of secp256k1, P-256, WebAuthn passkeys, and Delegate. See also the [pinned file](https://github.com/ethereum-optimism/design-docs/blob/472f2c909c865f35a44462cb3683fba37688d704/protocol/adopt-eip-8130-on-op-stack.md).
 - [Design Docs PR 378](https://github.com/ethereum-optimism/design-docs/pull/378): Records the review of the adoption proposal, which is still open and unmerged.

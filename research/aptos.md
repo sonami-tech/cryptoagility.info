@@ -1,15 +1,13 @@
 # Aptos
 
 ## Rated Path
-The rated path is the native account with an authentication key. Users hold APT in accounts whose authentication key commits to one or more public keys, and validators check the transaction signature against that key with native authenticators. This path is rated because it directly authorizes user transfers, and the protocol defines which schemes it accepts.
+The rated path is a native Aptos account that holds APT under one authentication key. A `SingleKey` account can authorize a payment and pay its own fees with one signature. It does not need a separate fee payer.
 
 ## Approach
-Aptos adds a signature scheme by adding a new public key and signature variant to its general authenticators, then turning it on with an on-chain feature flag that governance controls. The SingleKey and MultiKey authenticators already accept Ed25519, secp256k1, P-256 passkeys, and Keyless proofs, and a MultiKey account can mix these schemes in a threshold. SLH-DSA-SHA2-128s was added this way behind feature flag 107, with its own gas charge. After a flag is on, an owner rotates the account's authentication key to the new key, and the account address stays the same. A separate account abstraction feature lets an account run its own Move authentication function, but that feature has its own governance flag.
+Aptos adds a verifier and key and signature variants to its existing native authenticators. AIP-66 put P-256 passkeys into `SingleKey` and `MultiKey`. AIP-137 follows that pattern for SLH-DSA and adds a verification charge. Governance uses the existing feature flag system to turn a scheme on. Owners can rotate the authentication key without changing the address.
 
 ## Why This Level
-Aptos meets the Level 2 rule. The protocol supports more than one native scheme, a new scheme needs a code upgrade and a governance feature flag, and users then opt in by rotating their key or creating a new account.
-
-The strongest case for Level 1 is account abstraction. AIP-104 lets any account authenticate through Move code that the user deploys, so a user could add a scheme without a vote. This path depends on the `ACCOUNT_ABSTRACTION` feature flag, which governance must turn on for each network, and the gas for the authentication function has a fixed cap. The derivable variant needs governance to register each authentication function. No cost data exists for a post-quantum verifier written in Move, so practical cost is not shown.
+Level 2 reuses the stored authentication-key check and the rule that the sender pays when there is no separate fee payer. AIP-66 uses the AIP-55 authenticator with a new P-256 key and signature variant. It shows how a passkey alone can authorize an APT transfer. On a P-256-only account, the stored authentication key does not match an old Ed25519 key. The SLH-DSA code adds another variant to the same path. The strongest case for Level 1 is user-written Move authentication, but public mainnet use at practical cost is not established. The derivable variant requires governance to register the verifier.
 
 ## Evidence
 > New cryptographic algorithms can be added by updating `AnyPublicKey` and `AnySignature`.
@@ -28,6 +26,14 @@ Source: [aptos_features.rs (pinned)](https://raw.githubusercontent.com/aptos-lab
 
 Source: [Aptos Docs: Rotating an Authentication Key](https://aptos.dev/build/guides/key-rotation), accessed 2026-11-30.
 
+> The transaction (with the passkey signature and public key) is successfully submitted to the Aptos blockchain, and the APT is transferred to Bob's account.
+
+Source: [AIP-66: Passkey Accounts](https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-066-passkey-accounts.md), accessed 2026-11-30.
+
+> If there is no fee_payer, fee_payer = sender
+
+Source: [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/blob/c7f8af62af80bedbf5b4824095fab0be29f9587c/aptos-move/framework/aptos-framework/sources/transaction_validation.move#L664), accessed 2026-11-30.
+
 ## Sources
 - [AIP-55: MultiKey accounts](https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-055-multikey-accounts.md): Defines the SingleKey and MultiKey authenticators, the `AnyPublicKey` and `AnySignature` enums, and K-of-N accounts that mix key types. A [pinned copy](https://raw.githubusercontent.com/aptos-foundation/AIPs/198fb8341291ec3b657ec034ba6c48edbc41358f/aips/aip-055-multikey-accounts.md) holds the quoted text.
 - [AIP-66: Passkey Accounts](https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-066-passkey-accounts.md): Adds P-256 WebAuthn signatures as new `AnySignature` and `AnyPublicKey` variants for SingleKey and MultiKey accounts.
@@ -43,6 +49,7 @@ Source: [Aptos Docs: Rotating an Authentication Key](https://aptos.dev/build/gui
 - [Testnet feature bitmap](https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features): On the access date, bit 107 was clear and bit 85 was clear.
 - [Devnet feature bitmap](https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features): On the access date, bit 107 was set and bit 85 was set.
 - [Mainnet gas schedule](https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::gas_schedule::GasScheduleV2): Lists the `txn.slh_dsa_sha2_128s.base` charge, the `txn.max_transaction_size_in_bytes` limit, and the `txn.max_aa_gas` cap for account abstraction.
+- [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/blob/c7f8af62af80bedbf5b4824095fab0be29f9587c/aptos-move/framework/aptos-framework/sources/transaction_validation.move): Checks the transaction authentication key against the stored key and uses the sender as the default fee payer.
 
 ## Watch List
 - [Aptos AIPs folder](https://github.com/aptos-foundation/AIPs/tree/main/aips): Look for new signature scheme AIPs, such as ML-DSA or Falcon, and status changes to AIP-137 and AIP-104. Check the commit feed at `https://github.com/aptos-foundation/AIPs/commits/main.atom`.

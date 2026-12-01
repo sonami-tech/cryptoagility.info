@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-XRP payments draw on native mainnet accounts. The rated path is the signature that authorizes those payments. Sidechains have separate transaction rules, and Smart Escrows specify conditions for releasing escrowed funds.
+The rated path is a mainnet Payment that spends XRP and pays the fee from the sending account. The ledger checks the signing key against the account’s master key, regular key, or signer list. Sidechains and escrow release conditions are separate.
 
 ## Approach
 
-Accounts can use Ed25519 or secp256k1 ECDSA. Users can replace a regular key without moving XRP to a new account. The master key is fixed but can be disabled. The draft ML-DSA-44 design uses the same account model and gates the new scheme behind the `Quantum` amendment. An amendment needs sustained validator support to take effect.
+The draft `Quantum` amendment adds ML-DSA-44 to the existing signature verifier. The key and signature fit the existing variable-length fields. A user can fund a new address derived from the new master key. To keep an existing address, a user can replace the regular key, disable the classical master key, and remove any signer list that still permits a classical spend.
 
 ## Why This Level
 
-This meets Level 2. The ledger accepts more than one account signature scheme, and a network amendment must add a new scheme before users can choose it. The strongest case for Level 1 is programmable escrow. It can control an escrow release, but it does not replace native payment signatures with arbitrary schemes.
+Level 2 fits. The draft reuses the rule that checks which key can authorize the same Payment that debits XRP and its fee from the sending account. Section 3.18 keeps the same address derivation and transaction fields, and the standing amendment process activates the new verifier. The strongest case for Level 3 is the much larger key and signature, but the existing encoding already carries both.
 
 ## Evidence
 
@@ -30,7 +30,24 @@ Source: [Amendments](https://xrpl.org/docs/concepts/networks-and-servers/amendme
 
 Source: [XRP Ledger Standards Discussion 295](https://github.com/XRPLF/XRPL-Standards/discussions/295), accessed 2026-11-30.
 
+> No codec change is required to carry a dilithium `SigningPubKey` (1312 bytes, 2-byte VL) or `TxnSignature` (up to 2420 bytes, 2-byte VL).
+
+Source: [XRP Ledger Standards Discussion 295, Section 3.18.2](https://github.com/XRPLF/XRPL-Standards/discussions/295#discussion-8555001), accessed 2026-11-30.
+
+> You cannot change or remove the master key pair, but you can disable it.
+
+Source: [Cryptographic Keys](https://xrpl.org/docs/concepts/accounts/cryptographic-keys), accessed 2026-11-30.
+
+> The transaction cost is only debited from the sender's XRP balance when the transaction actually becomes included in a validated ledger.
+
+Source: [Transaction Cost](https://xrpl.org/docs/concepts/transactions/transaction-cost), accessed 2026-11-30.
+
+> Create, replace, or remove a list of signers that can be used to multi-sign a transaction.
+
+Source: [SignerListSet](https://xrpl.org/docs/references/protocol/transactions/types/signerlistset), accessed 2026-11-30.
+
 ## Sources
+- [SignerListSet](https://xrpl.org/docs/references/protocol/transactions/types/signerlistset): Specifies how to remove an account’s signer list.
 - [Cryptographic Keys](https://xrpl.org/docs/concepts/accounts/cryptographic-keys): Lists the native schemes and explains master and regular keys.
 - [Amendments](https://xrpl.org/docs/concepts/networks-and-servers/amendments): Defines voting and activation rules.
 - [XRP Ledger Standards Discussion 295](https://github.com/XRPLF/XRPL-Standards/discussions/295): Defines the draft account signing rules and links to implementation branches.
@@ -38,6 +55,7 @@ Source: [XRP Ledger Standards Discussion 295](https://github.com/XRPLF/XRPL-Stan
 - [Known Amendments](https://xrpl.org/resources/known-amendments): Lists mainnet amendments and their activation status.
 - [XRP Ledger Sidechains](https://xrpl.org/docs/concepts/xrpl-sidechains): Explains how separate chains can use different rules.
 - [XLS-0100: Smart Escrows](https://xls.xrpl.org/xls/XLS-0100-smart-escrows.html): Defines conditions for escrow release.
+- [Transaction Cost](https://xrpl.org/docs/concepts/transactions/transaction-cost): Explains that the sending account pays the XRP fee.
 
 ## Watch List
 - [XRP Ledger Standards Discussion 295](https://github.com/XRPLF/XRPL-Standards/discussions/295): Read revisions for changes to key encoding, rotation, or multisigning.

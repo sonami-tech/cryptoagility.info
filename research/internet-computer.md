@@ -1,15 +1,15 @@
 # Internet Computer
 
 ## Rated Path
-The rated path is the signed ingress request that a user sends to the ICP ledger canister to move funds from the user's principal. The protocol checks the request signature against one of its supported schemes. These are Ed25519, ECDSA on P-256 or secp256k1, WebAuthn (ECDSA P-256, RSA PKCS#1 v1.5, or Ed25519), and canister signatures. A self-authenticating principal is the hash of one public key, so a new key type gives a new principal. Internet Identity principals come from canister signatures and stay the same when the user adds or removes devices. This path is rated because it directly authorizes ledger transfers from a user principal. Canister custody is covered as the alternative path.
+The rated path is a signed request to the ICP ledger to transfer funds from the calling principal. A direct signer uses a principal derived from the encoded public key. The ledger uses that principal as the account owner and charges the fee to the sending account. Internet Identity instead uses a canister-signed principal and delegates to user devices.
 
 ## Approach
-The protocol adds a new request signature scheme by a change to the interface specification and a replica upgrade that the Network Nervous System (NNS) approves. The interface changelog shows this pattern for secp256k1 ECDSA, RSA for WebAuthn, and Ed25519 for WebAuthn. After the upgrade, a user can create a key of the new type and move funds to the new principal. An Internet Identity user can instead add a device of the new type and keep the same principal. A canister can also hold ICP and run its own signature check in WebAssembly. It can do this with no controllers and accept anonymous calls, so no protocol change is needed for that path.
+The replica selects a verifier from the public key in the existing request envelope. The interface changelog records the addition of secp256k1 ECDSA and RSA for WebAuthn. A user can move funds to a principal tied to a key of the added type. The Network Nervous System elects and deploys replica releases through its normal upgrade process.
 
 ## Why This Level
-Internet Computer meets the Level 2 rule. The protocol supports several user signature schemes, and new schemes arrive through an NNS-approved upgrade. Users then opt in with a new key or a new Internet Identity device.
+Level 2 fits because the protocol reuses the signed-request rule that binds the encoded public key to the sender principal and lets that principal spend and pay fees from its ledger account. The HTTPS specification and changelog show that secp256k1 and WebAuthn RSA use this same rule. A principal derived from one scheme's encoded key does not accept another scheme as a fallback.
 
-The strongest case for Level 1 is the canister path. Any user can deploy a canister with an ML-DSA-44 verifier, remove all controllers, and have it transfer its own ICP after a valid signature arrives in an anonymous call. A community benchmark reports 3,806,359 instructions for one ML-DSA-44 verification. This is far below the 40 billion instruction limit for an update call. At 1 cycle per Wasm32 instruction plus a 5 million cycle base fee, the canister pays the cost and the user does not. The verifier was a research plugin with no audit, and no end-to-end spend from such a canister appears in the sources. The level stays at Level 2 until a full spend at practical cost is shown, but this is a strong case to review.
+The strongest case for Level 1 is a controllerless canister that checks a custom signature on an anonymous call and holds and transfers its own ICP. A prototype measured about 3.8 million instructions for one ML-DSA-44 verification. There is no matched native cost or full spend measurement.
 
 ## Evidence
 > The IC supports multiple signature schemes, with details given in the following subsections.
@@ -28,6 +28,22 @@ Source: [IC interface specification](https://docs.internetcomputer.org/reference
 
 Source: [Trust in canisters](https://docs.internetcomputer.org/guides/canister-management/trust-in-canisters/), accessed 2026-11-30.
 
+> Public key used to authenticate this request.
+
+Source: [HTTPS Interface](https://docs.internetcomputer.org/references/ic-interface-spec/https-interface/), accessed 2026-11-30.
+
+> Support RSA PKCS#1 v1.5 signatures in web authentication
+
+Source: [IC Interface Spec Changelog, 0.18.1](https://docs.internetcomputer.org/references/ic-interface-spec/changelog/#0_18_1), accessed 2026-11-30.
+
+> Only elected versions can be deployed to subnets.
+
+Source: [NNS Proposal Types](https://docs.internetcomputer.org/references/nns-proposal-types/#topic-icosversionelection), accessed 2026-11-30.
+
+> The caller pays `fee` tokens for the transfer.
+
+Source: [ICRC-1 Transfer Rule](https://github.com/dfinity/ICRC-1/tree/main/standards/ICRC-1#icrc1_transfer), accessed 2026-11-30.
+
 ## Sources
 - [IC interface specification](https://docs.internetcomputer.org/references/ic-interface-spec/): Lists the supported signature schemes (Ed25519, ECDSA on P-256 and secp256k1, WebAuthn, and canister signatures). It also defines self-authenticating and anonymous principals.
 - [HTTPS interface](https://docs.internetcomputer.org/references/ic-interface-spec/https-interface/): Defines the request envelope, which must carry a public key from a supported scheme, and the delegation chains between keys.
@@ -40,6 +56,8 @@ Source: [Trust in canisters](https://docs.internetcomputer.org/guides/canister-m
 - [Cycle costs](https://docs.internetcomputer.org/references/cycle-costs/): Gives the 5 million cycle base fee per update message, 1 cycle per Wasm32 instruction, and ingress fees that the receiving canister pays.
 - [Motoko compiler plugins for fast computation](https://forum.dfinity.org/t/motoko-compiler-plugins-for-fast-computation/76041): A community thread that reports 3,806,359 instructions for one ML-DSA-44 verification in a research plugin with no audit.
 - [What is ICP's post-quantum migration plan](https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099): A community question that asks for a migration plan, including user signatures. It had no official DFINITY answer when checked.
+- [NNS Proposal Types](https://docs.internetcomputer.org/references/nns-proposal-types/): Defines the standing replica version election and deployment processes.
+- [ICRC-1 Transfer Rule](https://github.com/dfinity/ICRC-1/tree/main/standards/ICRC-1#icrc1_transfer): Defines the sending account and the fee paid by the caller.
 
 ## Watch List
 - [IC interface spec changelog commits feed](https://github.com/dfinity/developer-docs/commits/main/docs/references/ic-interface-spec/changelog.md.atom): Look for a new entry that adds a user signature scheme, such as ML-DSA, to the signatures section. Check the Atom feed for new commits.

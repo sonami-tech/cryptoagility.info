@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an ordinary account sending native M on MemeCore. The node recovers the sender from the transaction signature and debits that account.
+The rated path is a native M transfer from an ordinary account. The node uses the secp256k1 ECDSA signature to recover the sender. The same account pays the fee.
 
 ## Approach
 
-The client uses secp256k1 ECDSA to authenticate native transactions. A hard fork would be needed to add another native signing scheme. CanPraTree added BLS operations for contracts and EIP-7702 delegation for existing accounts. The original ECDSA key retains the authority to replace or clear a delegation.
+A native alternative would need a protocol change to sender recovery. CanPraTree added BLS operations for contracts and EIP-7702 delegation. A delegated account still accepts the original ECDSA key as its authority.
 
 ## Why This Level
 
-Level None fits because the native sender uses one scheme and the published upgrade record gives no official migration to another. CanPraTree is the strongest case for Level 3, but its delegation rules still rely on ECDSA for the account's root authority. A separate smart wallet can hold M and check a different scheme. An experimental Falcon-512 check on a reference EVM costs about 500,000 gas including transaction overhead. That benchmark does not measure a MemeCore withdrawal or alter its native account rules.
+Level None applies. The published upgrades do not show core work or discussion on a new signer for native transfers. CanPraTree is the strongest case for a different level, but its BLS checks serve contracts and its delegation leaves the old key in control. A separate contract wallet can hold M, but the Falcon-512 benchmark of about 500,000 gas measures a reference EVM, not a practical MemeCore spend.
 
 ## Evidence
 
@@ -22,7 +22,13 @@ Source: [Go-MemeCore Transaction Signing](https://raw.githubusercontent.com/meme
 
 Source: [MemeCore Hard Forks](https://docs.memecore.com/support/hardforks), accessed 2026-11-30.
 
+> st.state.SubBalance(st.msg.From, mgvalU256, tracing.BalanceDecreaseGasBuy)
+
+Source: [Go-MemeCore State Transition](https://raw.githubusercontent.com/memecore-foundation/Go-MemeCore/master/core/state_transition.go), accessed 2026-11-30.
+
 ## Sources
+
+- [Go-MemeCore State Transition](https://raw.githubusercontent.com/memecore-foundation/Go-MemeCore/master/core/state_transition.go): Shows that gas is paid from the sender’s balance.
 
 - [MemeCore Hard Forks](https://docs.memecore.com/support/hardforks): Lists CanPraTree delegation and BLS contract operations.
 - [Connect to MemeCore](https://docs.memecore.com/memecore/connect-to-memecore): Identifies M as the network currency.

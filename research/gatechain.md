@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-GateChain has two native paths for spending GT on its base chain. The native transfer and vault API shows Ed25519 keys. Ethereum-compatible accounts use secp256k1 ECDSA. Users choose a path by choosing the account and wallet type.
+The rated path is a base-layer transfer of GT. The native API shows Ed25519 on standard transfers. The wallet guide documents secp256k1 and says an Ethereum wallet can submit EIP-712 signatures inside native Cosmos transactions. GateLayer is a separate chain and is not rated here.
 
 ## Approach
 
-Adding a native scheme requires a consensus upgrade. GateChain's node notices describe an upgrade vote when nodes use the new binary to build blocks. EVM smart wallets can enforce their own signing rules for funds they hold. EIP-7702 delegation still requires authorization from the original ECDSA key.
+GateChain added its EVM module in the Meteora upgrade. The public client SDK puts a typed public key in the standard transaction signature and identifies the first signer as the fee payer. GateChain documents an upgrade vote when nodes start using the new binary to make blocks.
 
 ## Why This Level
 
-Level 2 fits because the protocol supports two schemes that users can choose between and adds new rules by upgrade. The strongest case for a single-scheme rating is that each account type has a fixed scheme and the Ed25519 evidence comes from older API examples. The level rule applies to choices across the protocol. If modern nodes had dropped Ed25519, Level 3 would require a migration plan for the remaining scheme.
+Level 2 is unresolved. The candidate reused rule is that a standard GT transfer checks the message signer’s typed key and charges the first signer for fees. The wallet guide and SDK show a shared envelope, but they do not show that the node uses the same spend and fee checks for both key types. The official node repository supplies compiled binaries. The strongest case against Level 2 is that Meteora added a separate EVM account path, and the EIP-712 wrapper could still use separate validation. Keep the existing level pending node-side evidence.
 
 ## Evidence
 
@@ -30,8 +30,22 @@ Source: [GateChain Wallet Guide](https://www.gatechain.io/docs/getting-started/w
 
 Source: [GateChain Node Notices](https://www.gatechain.io/docs/announcements), accessed 2026-11-30.
 
+> Packing the transaction into a native Cosmos transaction (including the signature), and broadcasting the transaction to the chain
+
+Source: [GateChain Wallet Guide](https://www.gatechain.io/docs/getting-started/wallet/create-wallet), accessed 2026-11-30.
+
+> NOTE: the first signature is the fee payer (Signatures must not be nil).
+
+Source: [GateChain SDK Standard Transaction](https://raw.githubusercontent.com/gatechain/gatechainsdk/main/gatechain/auth/stdtx.go), accessed 2026-11-30.
+
+> We use the repository to store historical versions of the compiled node binary file for the time being.
+
+Source: [GateChain Node Binaries](https://github.com/gatechain/node-binary#manual-installation), accessed 2026-11-30.
+
 ## Sources
 
+- [GateChain SDK Standard Transaction](https://raw.githubusercontent.com/gatechain/gatechainsdk/main/gatechain/auth/stdtx.go): Shows the typed public key and the first-signature fee rule in the client SDK.
+- [GateChain Node Binaries](https://github.com/gatechain/node-binary): Provides node binaries and configuration, not consensus validation source.
 - [GateChain EVM Announcement](https://gateio.medium.com/gatechain-evm-is-now-live-ddb7db771332): Gate describes the Ethereum-compatible module and GT fees on the base chain.
 - [GateChain HTTP API](https://www.gatechain.io/docs/api/http): The API gives Ed25519 examples for native transfers and vault operations.
 - [GateChain Account Types](https://www.gatechain.io/docs/getting-started/wallet/accounts): The guide distinguishes normal, vault, and Ethereum-compatible accounts.
@@ -50,4 +64,5 @@ Source: [GateChain Node Notices](https://www.gatechain.io/docs/announcements), a
 
 ## Open Questions
 
+- Does the node use the same signer and fee checks for Ed25519 transfers and secp256k1 signatures packed into native transactions?
 - Which supported mainnet node versions accept a native Ed25519 transfer, and are there recent mainnet examples to confirm it?

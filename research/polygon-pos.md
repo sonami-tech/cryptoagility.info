@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is a transfer from a native externally owned account (EOA). The Bor client accepts the transaction only with a valid secp256k1 ECDSA signature from the account key. This is the default path for user funds. Contract wallets, such as ERC-4337 accounts, are optional. An EOA that delegates code under EIP-7702 still depends on its secp256k1 key, because that key signs the delegation and can send transactions.
+The rated path is a native POL transfer from an externally owned account. Bor uses secp256k1 ECDSA to recover the sender. EIP-7702 lets an account delegate to code, but the original key can still spend.
 
 ## Approach
 
-Polygon PoS can add built-in verifiers by hard fork. The Napoli hard fork added a P-256 verifier (PIP-27) for contracts. Bor PR #2516 proposes ML-DSA-65 and SLH-DSA-SHA2-128s verifiers for contracts and calls for a separate activation fork. It does not change native transaction signatures. Contract wallets can implement custom verification in Solidity.
+Napoli activated the P-256 precompile for contracts. Bor PR #2516 proposes ML-DSA-65 and SLH-DSA-SHA2-128s precompiles without changing native signing. Polygon has discussed native account abstraction designs, but the proposed network upgrade in that discussion was for batching and fee sponsorship, not replacing the sender key.
 
 ## Why This Level
 
-Level 3 fits the fixed native signing rule and the need for a hard fork. The Bor draft outlines a fork path for adding verifiers, but only to contracts. None is the strongest alternative because the draft is not a migration plan for the rated native account path. P-256 does not make that path Level 2. Contract wallets can deploy a custom verifier without permission, but one published Solidity ML-DSA-44 check costs more than one million gas before wallet overhead. This does not establish Level 1.
+None applies. No public Polygon plan or core work was found to let a user spend POL natively with a different scheme alone. The first rule that would need a new design is Bor’s ECDSA-only sender check. The strongest case for Level 3 is Polygon’s discussion of RIP-7560 and the Bor draft verifiers. The Polygon proposal under discussion kept the EOA path, and the draft verifiers are for contracts. Neither gives a Polygon migration path to a new native signer.
 
 ## Evidence
 
@@ -34,9 +34,17 @@ Source: [EIP-7702: Set Code for EOAs](https://eips.ethereum.org/EIPS/eip-7702), 
 
 Source: [Fireblocks EVM ML-DSA Verifier](https://github.com/fireblocks-labs/evm-ml-dsa-verifier), accessed 2026-11-30.
 
+> Sender returns the address derived from the signature (V, R, S) using secp256k1
+
+Source: [Bor v2.11.2 Transaction Signing](https://raw.githubusercontent.com/0xPolygon/bor/v2.11.2/core/types/transaction_signing.go), accessed 2026-11-30.
+
+> But like I mentioned, the first step is about enhancing EOA functionality only.
+
+Source: [Polygon Account Abstraction Proposals Comparison](https://forum.polygon.technology/t/account-abstraction-proposals-comparison/13595/5), accessed 2026-11-30.
+
 ## Sources
 
-- [Bor Transaction Signing](https://raw.githubusercontent.com/0xPolygon/bor/develop/core/types/transaction_signing.go): Shows how Bor derives the native transaction sender from the secp256k1 signature.
+- [Bor v2.11.2 Transaction Signing](https://raw.githubusercontent.com/0xPolygon/bor/v2.11.2/core/types/transaction_signing.go): Shows how Bor derives the native transaction sender from the secp256k1 signature.
 - [PIP-27: Precompiled for secp256r1 Curve Support](https://forum.polygon.technology/t/pip-27-precompiled-for-secp256r1-curve-support/13049): Specifies the P-256 verifier for contracts and records its mainnet activation in Napoli.
 - [PIP-33: Napoli Hardfork](https://github.com/maticnetwork/Polygon-Improvement-Proposals/blob/main/PIPs/PIP-33.md): Lists PIP-27 in the Napoli fork and gives the activation blocks.
 - [Erigon v2.58.2 Release](https://forum.polygon.technology/t/erigon-v2-58-2-release/13640): Records the Napoli mainnet schedule and block number.
@@ -50,6 +58,7 @@ Source: [Fireblocks EVM ML-DSA Verifier](https://github.com/fireblocks-labs/evm-
 - [Bor PR #2546: Salvador Hardfork](https://github.com/0xPolygon/bor/pull/2546): Records the scope of the Salvador fork and does not list the draft verifiers.
 - [EIP-8355: Precompiles for ML-DSA Verification](https://eips.ethereum.org/EIPS/eip-8355): The Ethereum draft whose input layout the Bor ML-DSA draft follows, at different addresses.
 - [Fireblocks EVM ML-DSA Verifier](https://github.com/fireblocks-labs/evm-ml-dsa-verifier): Measures the gas cost of an unaudited Solidity ML-DSA-44 verifier.
+- [Polygon Account Abstraction Proposals Comparison](https://forum.polygon.technology/t/account-abstraction-proposals-comparison/13595/5): Distinguishes the EOA upgrade under discussion from possible future native account abstraction.
 
 ## Watch List
 
@@ -62,5 +71,5 @@ Source: [Fireblocks EVM ML-DSA Verifier](https://github.com/fireblocks-labs/evm-
 
 ## Open Questions
 
-- The verifier draft leaves the native sender on ECDSA. Does Polygon have a native account migration plan that meets the Level 3 rule? Does contract-only verifier work count toward progress on that path?
+- Will Polygon publish or adopt a rule that lets users spend POL without an ECDSA sender?
 - What is the full cost of a matched Polygon PoS transfer from a contract wallet that uses the proposed verifiers?

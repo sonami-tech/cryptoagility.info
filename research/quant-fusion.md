@@ -2,17 +2,26 @@
 
 ## Rated Path
 
-Fusion Rollup uses secp256k1 ECDSA for ordinary user transactions. The rating follows the rule for authorizing transfers on the rollup itself. Ledgers connected through Overledger keep their own signing rules.
+The rated path is an ordinary transaction that spends funds and pays fees on Fusion Rollup. The Overledger signing guide specifies secp256k1 ECDSA for Fusion. Connected ledgers keep their own transaction rules.
 
 ## Approach
 
-Adding a native signing scheme requires a rollup upgrade. Approved users can deploy contracts with their own signature checks. Quant Connect checks user identity, and the firewall controls access to rollup contracts according to their visibility and permissions.
+A new native signature scheme would require a rollup upgrade. Approved users can deploy contracts with custom verifiers. Public access requires identity checks, and the gateway and firewall enforce access controls.
 
 ## Why This Level
 
-The None rule fits one fixed native scheme and no official migration plan for Fusion. The strongest case for Level 3 is that Fusion builds on OP Stack technology and could adopt the OP Labs migration plan. That proposal covers participating chains, and the reviewed Quant sources do not confirm Fusion's participation. Custom wallet contracts still operate under the rollup's access rules, so they do not meet the permissionless Level 1 rule.
+None fits because Quant has no public native signing migration for Fusion. The strongest Level 3 case is the OP Labs post-quantum roadmap. It covers participating OP Stack chains, and the available Quant sources give no commitment to adopt it. A custom contract operates within the identity and access controls, so it does not supply a permissionless Level 1 path.
 
 ## Evidence
+
+> The Gateway authenticates the caller
+
+Source: [Fusion Rollup Guide](https://docs.overledger.dev/docs/fusion-rollup), accessed 2026-11-30.
+
+> across OP Mainnet and participating OP Stack chains
+
+Source: [OP Labs Post-Quantum Roadmap](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain), accessed 2026-11-30.
+
 
 > ECDSA on secp256k1
 

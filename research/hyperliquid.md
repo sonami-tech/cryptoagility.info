@@ -2,17 +2,26 @@
 
 ## Rated Path
 
-The rated paths are direct HYPE transfers on HyperCore and from ordinary HyperEVM accounts. Both use secp256k1 ECDSA. HYPE in a third-party vault follows the vault's separate withdrawal rules.
+The rated paths are direct HYPE transfers on HyperCore and native HYPE transfers on HyperEVM. Both use secp256k1 ECDSA. On HyperEVM the native sender also authorizes payment of gas in HYPE.
 
 ## Approach
 
-A protocol upgrade would need to add a new native signature check. HyperCore uses different typed-data formats for different actions, but they use the same signature algorithm. On HyperEVM, qVAULT can check Falcon for normal withdrawals of deposited HYPE. The audited design also has delayed recovery. The audit's verifier test used about 1.37 million gas for the check alone.
+HyperCore recovers a signer from the signature and payload. Its two signing formats change the payload, and both verify the same signature algorithm. HyperEVM uses EIP-1559. The published Hyperliquid protocol proposals give no design for adding another native signer.
 
 ## Why This Level
 
-The design meets the None rule: the rated paths use one fixed algorithm, and the published protocol proposals do not specify a migration. An official native migration plan would support Level 3. The strongest case for Level 1 is the vault path, because a contract can verify a different scheme without a fork. The example applies only to deposited funds, and its gas and recovery rules do not establish a practical general signing path.
+None fits because there is no public native signing migration for either path. The strongest case for Level 1 is qVAULT's live Falcon verifier for deposited HyperEVM HYPE. The audit measured about 1.37 million gas for verification alone. The vault has separate withdrawal and delayed recovery rules. It does not show an arbitrary native spend and fee path at practical cost.
 
 ## Evidence
+
+> An incorrect signature results in recovering a different signer based on the signature and payload
+
+Source: [Hyperliquid Signing Guide](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing.md), accessed 2026-11-30.
+
+> In particular, EIP-1559 is enabled on the HyperEVM.
+
+Source: [Hyperliquid: HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm.md), accessed 2026-11-30.
+
 
 > HYPE is the native gas token on the HyperEVM.
 
@@ -27,6 +36,8 @@ Source: [Hyperliquid Python SDK: Signing](https://raw.githubusercontent.com/hype
 Source: [QLABS: qVAULT on Hyperliquid](https://qlabs.tech/blog/qvaultxyz-advances-quantum-safe-protection-for-hyperliquid), accessed 2026-11-30.
 
 ## Sources
+
+- [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559): Defines the type-2 secp256k1 signature and charges the signer for gas.
 
 - [HyperEVM Launch Announcement](https://app.hyperliquid.xyz/announcement/wctu4xz6fze): Links to the foundation's mainnet launch notice; the developer guide provides the readable technical details.
 - [HyperEVM Developer Guide](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm): Explains how HyperEVM fits into Hyperliquid and identifies HYPE as its native token.

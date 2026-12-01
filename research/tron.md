@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-Native transaction permissions control funds in TRON accounts. Validators check the signatures against the weight threshold of the selected owner or active permission. Contract vaults and block producer keys are separate paths.
+The rated path is a native TRX transfer. The node checks the signatures against the weight threshold of the selected owner or active permission. Contract vaults and block producer keys are out of scope.
 
 ## Approach
 
-TIP-899 adds Falcon-512 and ML-DSA-44 to the native permission checks alongside secp256k1 ECDSA. A transaction can combine signatures from enabled schemes to meet one threshold. An account can replace its authorized keys through a permission update without moving its funds. The client must implement each new scheme, then the committee must vote to enable it. Bandwidth depends on transaction size, so larger signatures cost more Bandwidth. The P-256 contract verifier does not change native account permissions.
+TIP-899 adds a separate `pq_auth_sig` list to the transaction. Each entry carries the scheme, full public key, and signature. The list feeds Falcon-512 or ML-DSA-44 signatures into the existing permission threshold check. Users can replace all spend-capable permissions with new-scheme keys and keep the same account. The sender still pays for Bandwidth by transaction size. A client upgrade provides the new format, and committee proposals enable each scheme.
 
 ## Why This Level
 
-The design meets Level 2: it supports multiple schemes and lets users opt in through an account update after a protocol upgrade and vote. Level 3 is the strongest alternative if only mainnet rules are counted before a second scheme is enabled. The protocol does not let users add their own native verifiers, so this is not Level 1.
+Level 3 fits because the first rule that needs a new design is the transaction signature format. The released mainnet client has only the legacy signature list. TIP-899 adds a separate authorization list rather than adding a verifier to an existing typed slot. The strongest case for Level 2 is that TIP-899 keeps the threshold and fee rules and lets more schemes share the new list. That list is the result of the proposed change, not a live mainnet rule.
 
 ## Evidence
 
@@ -30,6 +30,14 @@ Source: [TIP-899](https://github.com/tronprotocol/tips/issues/899#issue-47820130
 
 Source: [Nile Client Release](https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.2-PQ1-build1), accessed 2026-11-30.
 
+> repeated bytes signature = 2;
+
+Source: [Java-Tron Transaction Schema](https://github.com/tronprotocol/java-tron/blob/GreatVoyage-v4.8.2.4/protocol/src/main/protos/core/Tron.proto#L447-L451), accessed 2026-11-30.
+
+> repeated PQAuthSig pq_auth_sig = 6; // new field
+
+Source: [TIP-899, Signature Structure](https://github.com/tronprotocol/tips/issues/899#issue-4782013024), accessed 2026-11-30.
+
 ## Sources
 
 - [Account Permission Management](https://developers.tron.network/docs/multi-signature): Defines account thresholds and permission updates.
@@ -43,6 +51,7 @@ Source: [Nile Client Release](https://github.com/tron-nile-testnet/nile-testnet/
 - [GetChainParameters Reference](https://developers.tron.network/reference/wallet-getchainparameters): Identifies network endpoints and explains omitted values.
 - [Mainnet Parameters](https://api.trongrid.io/wallet/getchainparameters): Reports the mainnet scheme flags.
 - [Nile Parameters](https://nile.trongrid.io/wallet/getchainparameters): Reports the Nile scheme flags.
+- [Java-Tron Transaction Schema](https://github.com/tronprotocol/java-tron/blob/GreatVoyage-v4.8.2.4/protocol/src/main/protos/core/Tron.proto#L447-L451): Shows the legacy signature list and no typed authorization list.
 
 ## Watch List
 

@@ -2,17 +2,26 @@
 
 ## Rated Path
 
-The rated path is an ordinary account spending MNT. Native transaction validation uses secp256k1 ECDSA to authenticate its sender. A smart wallet can apply separate rules to funds it holds.
+The rated path is a native transaction from an ordinary account spending MNT. Nodes recover the sender using secp256k1 ECDSA, and the sender pays gas. Contract wallets apply separate rules to funds they hold.
 
 ## Approach
 
-The Everest upgrade added a built-in P-256 verifier for contracts. The Limb changelog specifies a charge of 6,900 gas for that check. ERC-4337 tools provide smart wallets at the application layer. Mantle's roadmap calls for account abstraction at the protocol layer and discusses EIP-8130 and EIP-8141 as designs for native validation.
+Mantle's roadmap calls for native account abstraction and evaluates EIP-8130 and EIP-8141. EIP-8130 proposes a Keystore that binds account actors to authenticators. Its native integration would use a new transaction type. Everest's P-256 verifier and ERC-4337 tooling are for contract wallets.
 
 ## Why This Level
 
-Level 3 fits because the ordinary sender has one fixed scheme and Mantle's roadmap identifies a protocol upgrade path. P-256 passkeys are the strongest case for Level 2. They authenticate actions inside a smart wallet, while native sender validation still uses secp256k1. The contract verifier and ERC-4337 tooling are separate from the roadmap's native validation rules.
+Level 3 fits. The first rule to redesign is how the protocol authorizes the native sender and fee payer. The roadmap's Keystore design validates registered account actors instead of deriving every sender from its secp256k1 signature. The strongest Level 2 case is that the Keystore would accept new authenticators. It is a proposed account model, and the live P-256 precompile only serves contracts.
 
 ## Evidence
+
+> each account registers actors, each bound to an authenticator contract that verifies signatures
+
+Source: [EIP-8130: Keystore Accounts](https://eips.ethereum.org/EIPS/eip-8130), accessed 2026-11-30.
+
+> Self-pay gas: authorizes paying the account’s own gas
+
+Source: [EIP-8130: Actor Scope](https://eips.ethereum.org/EIPS/eip-8130#actor-scope), accessed 2026-11-30.
+
 
 > Sender returns the address derived from the signature (V, R, S) using secp256k1
 
@@ -27,6 +36,8 @@ Source: [Limb Changelog](https://docs.mantle.xyz/network/for-node-operators/netw
 Source: [Mantle Network Roadmap](https://docs.mantle.xyz/network/system-information/roadmap.md), accessed 2026-11-30.
 
 ## Sources
+
+- [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559): Specifies how a native signer pays for gas.
 
 - [Mantle Quick Access](https://docs.mantle.xyz/network/for-developers/quick-access): The network guide identifies MNT as the native currency.
 - [Everest Upgrade Notice](https://docs.mantle.xyz/network/introduction/updated-notices/mantle-network-mainnet-v2-everest-upgrade): The notice lists RIP-7212 as an Everest change.

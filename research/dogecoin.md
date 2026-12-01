@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-Dogecoin Core verifies ordinary base-layer spends with ECDSA over secp256k1. These checks control the funds. Publishing another signature as transaction data does not let that signature authorize a spend.
+The rated path is a base-layer DOGE output secured by a signature check in Script. Dogecoin Core checks secp256k1 ECDSA. A signature published as transaction data does not authorize a spend.
 
 ## Approach
 
-The Foundation draft separates publication from enforcement. Its first phase publishes commitments and can carry full signatures for Falcon-512, Dilithium2, and Raccoon-G-44. Client tools can check the signatures, but block validation does not use them to authorize spending. The second phase would add a Script check by soft fork.
+The Dogecoin Foundation draft first publishes commitments and signatures for client tools to check. Its second phase would add a consensus Script check by soft fork. The draft leaves the exact opcode, evaluation rules, and activation to a follow-up.
 
 ## Why This Level
 
-Level 3 applies because the rated path has one fixed scheme and the draft lays out a fork-based migration path. Dogecoin proposes a soft fork, not a hard fork. The strongest case for Level None is that the draft leaves the actual spending rule to a later proposal. It still provides a clear migration design. The client checks and mainnet examples do not establish a choice of native spend schemes for Level 2.
+Level 3 applies. The first rule that needs a new design is Script’s spend authorization. The Foundation draft calls for a reserved opcode with new validation rules. The live signature opcode calls the secp256k1 verifier and cannot select a different scheme. The strongest case for None is that the enforcement proposal is not yet specified, but the Foundation draft explicitly calls for native spend enforcement.
 
 ## Evidence
 
@@ -26,6 +26,10 @@ Source: [Foundation Signature Commitments Draft](https://raw.githubusercontent.c
 
 Source: [Foundation Signature Commitments Draft](https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/ed374d27a3b597515de26e4df594b8000559dd2b/doc/spec/bip-post-quantum-signature-commitments.mediawiki), accessed 2026-11-30.
 
+> return pubkey.Verify(sighash, vchSig);
+
+Source: [Dogecoin Core Script Interpreter](https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/src/script/interpreter.cpp), accessed 2026-11-30.
+
 ## Sources
 
 - [Dogecoin Core Signature Verification](https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/src/pubkey.cpp): Implements the ECDSA check on secp256k1.
@@ -34,6 +38,7 @@ Source: [Foundation Signature Commitments Draft](https://raw.githubusercontent.c
 - [Foundation Signature Commitments Draft, Pinned Revision](https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/ed374d27a3b597515de26e4df594b8000559dd2b/doc/spec/bip-post-quantum-signature-commitments.mediawiki): Fixes the draft text cited above to the carrier-support merge.
 - [Libdogecoin Signature Tooling](https://github.com/dogecoinfoundation/libdogecoin/pull/288): Records the merge of experimental signing tools and the draft.
 - [Libdogecoin Carrier Support](https://github.com/dogecoinfoundation/libdogecoin/pull/294): Records client verification of signatures published as mainnet data.
+- [Dogecoin Core Script Interpreter](https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/src/script/interpreter.cpp): Connects the live spending opcode to the fixed public-key verifier.
 
 ## Watch List
 

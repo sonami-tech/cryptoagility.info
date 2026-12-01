@@ -1,17 +1,19 @@
 # Sui
 
 ## Rated Path
-The rated path is native transaction authentication. Each transaction needs a signature for its sender and for its gas owner, and the signature flag selects the scheme. Address aliases let an address accept signatures from other addresses, so an owner can move authority to a key of a different scheme without moving assets.
+
+The rated path is a native SUI transfer from a single-key address that also owns the gas coin. One signature from that address authorizes both roles. A sponsored transfer uses the same rule with a separate gas owner.
 
 ## Approach
-Sui supports several native schemes: Ed25519, ECDSA secp256k1, ECDSA secp256r1, multisig, zkLogin, and passkeys. A protocol upgrade adds a new scheme behind a feature flag, and each network turns the flag on in a chosen protocol version. ML-DSA-65 is added this way, both as a standalone signer and as a multisig member. Users opt in, and existing accounts can add a post-quantum alias and keep their address. Sui also plans SLH-DSA-SHA2-128s vaults in Move contracts, which need no protocol change. A seed-proof migration for exposed keys is researched but deferred.
+
+Sui verifies each signature against a required signer address. The address is derived from the scheme flag and public key. The ML-DSA-65 implementation adds a new flag and verifier to this path. Sui uses its normal protocol version process to enable the verifier per network. Address aliases are a separate way to change who can sign for an existing address.
 
 ## Why This Level
-Sui meets the Level 2 rule. The protocol supports more than one native scheme, new schemes need a protocol upgrade, and users then opt in through new addresses, multisig, or address aliases.
 
-The strongest case for a different level is Level 1. Any user can publish a Move contract that requires a custom signature check, such as an SLH-DSA vault. An independent project reports a substantial cost for one SLH-DSA check, but the measurement is not reproducible from its published test. The test uses a separate Ed25519 gas payer. This does not show a practical replacement for native transaction authentication.
+Level 2 applies. ML-DSA-65 reuses the rule that matches the sender and gas owner to their signature on the same transaction. The implementation tests a SUI transfer with one ML-DSA-65 signature and gas owned by the same address. The address binds that key and its scheme, so no Ed25519 signer is needed or accepted for that address without an alias. The testnet release activates the verifier through the same protocol version process used for other schemes. Level 1 is the strongest alternative, but the published Move vault test uses an Ed25519 gas payer and does not establish practical cost for arbitrary schemes.
 
 ## Evidence
+
 > Sui supports pure Ed25519, ECDSA Secp256k1, ECDSA Secp256r1, and multisig for signed transactions.
 
 Source: [Sui Docs: Signing and Sending Transactions](https://docs.sui.io/develop/transactions/transaction-auth/auth-overview), accessed 2026-11-30.
@@ -28,7 +30,18 @@ Source: [Sui Foundation: Making Sui Quantum Ready](https://www.sui.io/blog/makin
 
 Source: [Sui release testnet-v1.85.1](https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1), accessed 2026-11-30.
 
+> Fund the keypair's address and build an unsigned transfer from it.
+
+Source: [Sui ML-DSA-65 Transfer Tests](https://github.com/MystenLabs/sui/blob/b368eb8574c79e4984453907561a4892838cbea5/crates/sui-e2e-tests/tests/mldsa_tests.rs), accessed 2026-11-30.
+
+> hasher.update([T::SIGNATURE_SCHEME.flag()]);
+
+Source: [Sui Address Derivation](https://github.com/MystenLabs/sui/blob/b368eb8574c79e4984453907561a4892838cbea5/crates/sui-types/src/base_types.rs#L968-L975), accessed 2026-11-30.
+
 ## Sources
+
+- [Sui ML-DSA-65 Transfer Tests](https://github.com/MystenLabs/sui/blob/b368eb8574c79e4984453907561a4892838cbea5/crates/sui-e2e-tests/tests/mldsa_tests.rs): Builds a normal transfer from an ML-DSA-65 address with its own gas and one signature.
+- [Sui Address Derivation](https://github.com/MystenLabs/sui/blob/b368eb8574c79e4984453907561a4892838cbea5/crates/sui-types/src/base_types.rs#L968-L975): Shows that single-key addresses bind the scheme flag and the public key.
 - [Sui Docs: Signing and Sending Transactions](https://docs.sui.io/develop/transactions/transaction-auth/auth-overview): The native schemes and their signature flags.
 - [Sui Docs: Address Aliases](https://docs.sui.io/develop/transactions/transaction-auth/address-aliases): How aliases replace the signers for an address, for both sender and gas owner.
 - [Sui Foundation: Making Sui Quantum Ready](https://www.sui.io/blog/making-sui-quantum-ready): The two-scheme plan, opt-in rollout, alias migration, and that vaults need no core protocol change.
@@ -53,5 +66,5 @@ Source: [Sui release testnet-v1.85.1](https://github.com/MystenLabs/sui/releases
 ## Open Questions
 - No public SLH-DSA vault package, audit report, or launch notice from Sui was found. Confirm the vault release and its cost when it ships.
 - The 1.57 SUI cost comes from an independent project, not from Sui. The project does not say clearly which network produced the figure, and its default testnet package does not accept FIPS 205 signatures. Treat the figure as unverified until a reproducible measurement exists.
-- The Sui documentation does not yet list an ML-DSA-65 signature flag. Confirm the flag value and the public key format when the docs update.
+- Check when the signing guide documents the ML-DSA-65 flag and public key format already implemented in the client.
 - The seed-proof migration for already exposed Ed25519 keys is deferred. Existing accounts depend on adding a post-quantum alias with their current key, so dormant accounts have no path yet.

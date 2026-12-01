@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an ordinary account spending ETC. Core-Geth recovers the sender of a signed transaction from a secp256k1 ECDSA signature.
+The rated path is an ordinary base-layer ETC transfer. Core-Geth recovers the sender from a secp256k1 ECDSA signature. The protocol charges gas to that sender before any contract runs.
 
 ## Approach
 
-The Bastion proposal specifies a hard fork with built-in P-256 verification and BLS12-381 operations for contracts. A separate draft specifies a built-in ML-DSA-65 verifier. A patch in a separate Core-Geth fork records a local test of that verifier. Classix outlines a separate hard-fork path for native accounts based on frame transactions and hash-based signatures.
+The Bastion and ML-DSA drafts add verifiers for contracts. They do not change the native transaction signer. Classix outlines a separate path for native hash-based signing based on EIP-8141 frame transactions.
 
 ## Why This Level
 
-Level 3 fits because native sender validation uses one fixed scheme and a developer migration path calls for a hard fork. The proposed built-in checks serve contracts and leave ordinary account signatures unchanged. The strongest case for Level 1 is the Classix leanSPHINCS demo. It secures wrapped ETC in a contract without a fork and reports about 293,000 gas for one payment. A separate ECDSA account submits the transaction and pays gas. The demo shows contract custody with one alternative scheme. Level 1 requires practical use of arbitrary schemes on the rated path.
+Level 3 fits because the first rule that needs a new design is native transaction authorization. Core-Geth expects an ECDSA signature to recover the sender. The Classix route needs a new frame transaction type that lets account code approve the spend and gas payment. The strongest case for a higher level is the Classix leanSPHINCS demo. It protects wrapped ETC at about 293,000 gas per payment, but a separate ECDSA account submits and pays for the transaction. It does not show practical native spending under arbitrary schemes.
 
 ## Evidence
 
@@ -30,6 +30,14 @@ Source: [Classix leanSPHINCS Demo](https://classix.dev/skinnycat), accessed 2026
 
 Source: [Classix Reflections on Mumbai](https://classix.dev/reflections-on-mumbai#leansphincs-is-the-future-of-etc-probably), accessed 2026-11-30.
 
+> Adds a new transaction whose validity and gas payment can be defined abstractly.
+
+Source: [EIP-8141, Abstract](https://eips.ethereum.org/EIPS/eip-8141#abstract), accessed 2026-11-30.
+
+> st.state.SubBalance(st.msg.From, mgvalU256)
+
+Source: [Core-Geth v1.12.23 Gas Debit](https://github.com/etclabscore/core-geth/blob/v1.12.23/core/state_transition.go#L235-L271), accessed 2026-11-30.
+
 ## Sources
 
 - [Ethereum Classic Developer FAQ](https://ethereumclassic.org/faqs/developers/): The FAQ identifies the mainnet and its native asset.
@@ -41,6 +49,8 @@ Source: [Classix Reflections on Mumbai](https://classix.dev/reflections-on-mumba
 - [Classix leanSPHINCS Demo](https://classix.dev/skinnycat): The demo documents contract custody, the gas payer, and the measured gas cost.
 - [Classix Reflections on Mumbai](https://classix.dev/reflections-on-mumbai#leansphincs-is-the-future-of-etc-probably): The client team describes changes that could support hash-based signatures for ordinary accounts.
 - [Classix Client Maintenance](https://classix.dev/twelve-more-months-of-etc-clients): The report identifies the maintained Core-Geth repository.
+- [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141): Defines a new transaction type and new rules for authorizing execution and paying fees.
+- [Core-Geth v1.12.23 Gas Debit](https://github.com/etclabscore/core-geth/blob/v1.12.23/core/state_transition.go#L235-L271): Shows Core-Geth charging gas to the transaction sender.
 
 ## Watch List
 

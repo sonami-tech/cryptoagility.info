@@ -2,17 +2,32 @@
 
 ## Rated Path
 
-The rated path is the signature that authorizes spending native WMTx on World Mobile Chain. WMTx pays for transactions on that chain. The Base bridge and operator authentication are separate from native spending.
+A normal World Mobile Chain account signs to send native WMTx and pay for gas in WMTx. Base handles settlement. Bridge and operator keys have separate rules.
 
 ## Approach
 
-World Mobile Chain uses EVM transaction rules. Its explorer records a plain native transfer of type 2, which uses secp256k1 ECDSA under EIP-1559. Adding a native wallet signature scheme would require a chain upgrade. The operator signing announcement describes infrastructure uses such as node sessions and logs. It does not specify a wallet migration.
+The explorer records a native type-2 transfer, which uses secp256k1 ECDSA under EIP-1559. A new native signer would need a chain upgrade. World Mobile's ML-DSA-65 announcement covers logs, node sessions, and attestations. The payments discussion identifies a risk and gives no change to the wallet spend rule.
 
 ## Why This Level
 
-This meets the None rule. The native account path uses one scheme and has no documented official migration plan. The strongest case for a higher level is Level 1 through a smart account that holds WMTx behind a custom verifier. Published Stylus benchmarks include a native transfer on ApeChain and isolated verifier measurements. They do not establish a practical full spend on World Mobile Chain.
+None fits the native path. The strongest case for Level 1 is a smart account that runs custom verifiers in Stylus, which is enabled on World Mobile Chain. The published Stylus ML-DSA-44 transfer used 297,724 gas on ApeChain. An ordinary WMTx transfer used 21,000 gas. Neither the ApeChain transfer nor an isolated verifier benchmark establishes a whole WMTx spend at near-native cost under normal limits.
 
 ## Evidence
+
+> "type":2
+
+> "gas_used":"21000"
+
+Source: [Native WMTx Transfer](https://explorer.worldmobile.io/api/v2/transactions/0x3f217cd9ed01f53c2dda48ddb64972dd6002d6553f461383129680cc8616a7e1), accessed 2026-11-30.
+
+> 0x0000000000000000000000000000000000000000000000000000000000000003
+
+Source: [World Mobile Chain Mainnet RPC](https://worldmobilechain-mainnet.g.alchemy.com/public), accessed 2026-11-30. At block `0x24ff144`, `eth_call` to ArbWasm (`0x0000000000000000000000000000000000000071`) with `0xa996e0c2` returned Stylus version 3.
+
+> Quantum threats will touch every layer: -DNS -Messaging -Payments -IoT endpoints
+
+Source: [World Mobile Chain on Quantum Risks](https://x.com/wmchain/status/1980313713870795060), accessed 2026-11-30.
+
 
 > WMTx, the native utility token of World Mobile Chain, acts as a gas token for every transaction and provides end-user utility through staking and governance.
 
@@ -26,7 +41,16 @@ Source: [World Mobile Chain](https://worldmobilegroup.com/the-chain), accessed 2
 
 Source: [EIP-1559: Fee Market Change](https://eips.ethereum.org/EIPS/eip-1559), accessed 2026-11-30.
 
+> a deployed Kernel account used 297,724 gas on ApeChain
+
+Source: [Qanary Benchmarks](https://raw.githubusercontent.com/RaYYeR220/qanary/main/BENCHMARKS.md), accessed 2026-11-30.
+
 ## Sources
+
+- [World Mobile Chain Mainnet RPC](https://worldmobilechain-mainnet.g.alchemy.com/public): Confirms that the ArbWasm precompile exposes Stylus on mainnet.
+- [ArbWasm Interface](https://github.com/OffchainLabs/nitro-precompile-interfaces/blob/7e88c8cc53c2e96201a23c638f1536557b9cb68b/ArbWasm.sol): Defines the Stylus version query.
+- [World Mobile Chain on Quantum Risks](https://x.com/wmchain/status/1980313713870795060): Includes payments among future risks without specifying a wallet migration.
+- [World Mobile Chain on Operator Signatures](https://x.com/wmchain/status/1980313709399490700): Identifies ML-DSA-65 uses in the operator infrastructure.
 - [World Mobile Chain](https://worldmobilegroup.com/the-chain): Identifies the chain, its settlement chain, and native WMTx.
 - [World Mobile Chain Mainnet Announcement](https://x.com/wmchain/status/1954956880754905183): Identifies the mainnet and Base bridge.
 - [Native WMTx Transfer](https://explorer.worldmobile.io/api/v2/transactions/0x3f217cd9ed01f53c2dda48ddb64972dd6002d6553f461383129680cc8616a7e1): Records a basic type-2 native transfer.
@@ -44,4 +68,4 @@ Source: [EIP-1559: Fee Market Change](https://eips.ethereum.org/EIPS/eip-1559), 
 - [Arbitrum Nitro Releases](https://github.com/OffchainLabs/nitro/releases): Check for upstream Stylus and signature changes, then confirm whether World Mobile Chain adopts them.
 
 ## Open Questions
-- Which Stylus features and limits does World Mobile Chain expose, and can a permissionless smart account use them for a full WMTx spend at practical cost?
+- What does a full custom-signature WMTx transfer cost under ordinary mainnet limits, including fee payment?

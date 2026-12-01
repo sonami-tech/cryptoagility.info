@@ -1,15 +1,15 @@
 # Arc
 
 ## Rated Path
-An ordinary Arc account spends native USDC with a secp256k1 ECDSA transaction signature. This is the default path for user funds on the base layer. EIP-7702 lets the account delegate to contract code, but the original ECDSA key still controls the account. Validator and bridge signatures are out of scope.
+The rated path is an ordinary Arc account sending native USDC and paying gas in USDC. The protocol uses a secp256k1 ECDSA signature for that transaction. Contract authorization, validator signatures, and bridge signatures are separate.
 
 ## Approach
-Arc uses Ethereum transaction signing and extends the EVM with built-in functions that contracts can call. The SLH-DSA-SHA2-128s verifier checks messages for vaults and smart accounts. It does not check the signature on the transaction that calls them and is not a validator signing scheme. Arc's roadmap names EIP-8141 frame transactions as the likely way to add native post-quantum signing after the draft is final. Frame transactions require a hard fork and would let account code define its own signature checks.
+Arc has built-in P-256 and SLH-DSA verifiers for contracts. Its roadmap points to EIP-8141 frame transactions for native signing. The draft adds a transaction type in which account code can approve execution and gas payment.
 
 ## Why This Level
-Arc meets the fixed-scheme rule in `src/data/status.ts`: it has one native signer, adding another needs a hard fork, and Arc has its own plan. Neither the P-256 verifier nor the SLH-DSA verifier authorizes native transactions. The live contract verifier is not a live native signing milestone. Arc's public roadmap describes future native signing, but its public node releases do not show a native implementation or testnet activation.
+Level 3 fits because the first rule that needs a new design is native transaction authorization. The EIP-8141 route that Arc names replaces the mandatory ECDSA sender check with a new transaction type and new rules for execution and fee approval. The live SLH-DSA verifier is the strongest case for Level 2, but it only checks signatures inside contracts. It does not authorize the outer transaction or pay its gas. EIP-7702 also leaves the original ECDSA key in control.
 
-The strongest case for a higher level is a live USDC vault where an SLH-DSA signature is the only way to authorize a withdrawal. One withdrawal used 448,502 gas and cost about 0.009 USDC. The vault uses Arc's built-in check, which starts at 230,000 gas plus 6 per 32 bytes of message. That cost applies to one built-in scheme, not to arbitrary schemes. A Solidity benchmark for the same scheme used about 2 million gas for verification alone, or about nine times the built-in check. The vault shows that contract authorization can work, not that any new scheme can run at a comparable cost.
+The strongest case for Level 1 is a live USDC vault that uses SLH-DSA alone for withdrawals. One withdrawal used 448,502 gas, and the built-in check starts at 230,000 gas. A Solidity check of the same scheme used about 2 million gas. The vault shows that one built-in scheme can protect contract funds, not that users can add any scheme at a similar cost.
 
 ## Evidence
 > Native Arc transaction signatures will remain ECDSA-only for the near future.
@@ -23,6 +23,10 @@ Source: [Circle's Arc Mainnet Launch](https://www.circle.com/pressroom/circle-la
 > Native wallet transaction signing is a future milestone and will likely implement EIP-8141 frame transactions once the EIP is finalized.
 
 Source: [Arc Post-Quantum Security Roadmap](https://docs.arc.io/arc/concepts/post-quantum-security), accessed 2026-11-30.
+
+> Adds a new transaction whose validity and gas payment can be defined abstractly.
+
+Source: [EIP-8141, Abstract](https://eips.ethereum.org/EIPS/eip-8141#abstract), accessed 2026-11-30.
 
 ## Sources
 - [Arc Wallet Integration](https://docs.arc.io/integrate/wallets.md): Arc's wallet guide names secp256k1 signing.

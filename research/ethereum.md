@@ -1,15 +1,15 @@
 # Ethereum
 
 ## Rated Path
-The rated path is the externally owned account (EOA) on Ethereum mainnet. The protocol authorizes every ordinary transaction from an EOA with a secp256k1 ECDSA signature, and this is the default path for user accounts. EIP-7702 lets an EOA delegate to contract code, but the original ECDSA key keeps control, so delegation does not change the rated path. The P-256 verifier added in Fusaka is a precompile that contracts call. It does not authorize transactions, so it is not a second native scheme.
+The rated path is a mainnet ETH transfer from an externally owned account (EOA). The protocol uses secp256k1 ECDSA to identify the sender that spends ETH and pays gas. EIP-7702 delegation leaves the original key in control. The P-256 precompile is for contracts, not native transaction signing.
 
 ## Approach
-Ethereum changes its native signature rules only through hard forks agreed in the All Core Devs process. A fork can add a verifier precompile that contracts call, as Fusaka did for P-256, or a new transaction type that changes how accounts authorize transactions. The frame transaction draft (EIP-8141) is the main path for accounts. It lets each account's own code decide what a valid signature is, so later schemes would not need one fork per scheme. The Ethereum Foundation plans to move user accounts to hash-based signatures. The Daisugi developer network tests leanSPHINCS account signatures inside frame transactions, with block-level proof aggregation. Draft proposals for Falcon-512 and ML-DSA verifiers and for native ML-DSA-44 account keys also exist. Until a fork activates, contract wallets (ERC-4337 or EIP-7702 delegates) can check any scheme in EVM code, but at high gas cost.
+The Ethereum Foundation plans to move user accounts to hash-based signatures. EIP-8141 proposes a new frame transaction type with programmable approval for spending and fees. The Daisugi developer network tests leanSPHINCS inside frame transactions. EIP-8164 proposes a different new transaction type that would permanently replace the ECDSA key with an ML-DSA-44 key.
 
 ## Why This Level
-Ethereum meets the Level 3 rule in `src/data/status.ts`: the protocol has one fixed native scheme, a new algorithm needs a fork, and a migration plan exists. The plan is the Ethereum Foundation's post-quantum program for user accounts, which uses frame transactions to change how accounts authorize a transaction.
+Level 3 applies. The first rule that needs a new design is how a transaction proves who can spend. EIP-8141 adds a transaction type that can authorize spending and fees without recovering an ECDSA sender. EIP-8164 also calls for a new transaction type. Neither proposal plugs into the live sender rule.
 
-The strongest case for Level 1 is that any user can deploy a contract wallet with any verifier today, with no fork or permission. The counter-argument is cost. A Solidity ML-DSA-44 check costs about 1.2 million gas before calldata, which is not practical for ordinary use. The strongest case for a future change is EIP-8141. After activation, accounts could swap verification code to change schemes without a new fork. Large post-quantum signatures would still pay heavy calldata costs until aggregation ships.
+The strongest case for Level 1 is a contract wallet with no ECDSA owner. A Solidity ML-DSA-44 check alone costs about 1.2 million gas, about 58 times a basic transfer. That does not meet the practical cost test.
 
 ## Evidence
 > EIP-7702 brought code delegation to EOAs but retained ECDSA over secp256k1 as the sole native authentication mechanism.
@@ -31,6 +31,10 @@ Source: [Contributing to Daisugi: Ethereum's first post-quantum devnet](https://
 > One verification costs 1,226,311 gas.
 
 Source: [fireblocks-labs/evm-ml-dsa-verifier](https://github.com/fireblocks-labs/evm-ml-dsa-verifier), accessed 2026-11-30.
+
+> A new EIP-2718 transaction with type `FRAME_TX_TYPE` is introduced.
+
+Source: [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), accessed 2026-11-30.
 
 ## Sources
 - [Pectra Mainnet Announcement](https://blog.ethereum.org/2025/04/23/pectra-mainnet): Pectra included EIP-7702, and the owner of the EOA can always replace or revoke a delegation with the original key.

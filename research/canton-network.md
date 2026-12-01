@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-An external party controls its own keys and signs transfers of Canton Coin. A confirming participant node must still confirm the transaction. This rates user-held submission keys, not the keys of a hosting node or a custodian.
+The rated path is an external party signing a transfer of Canton Coin with its own keys. A participant node forwards the transaction, and confirming nodes check the signature and the transaction. The synchronizer uses the participant’s traffic balance for fees. It does not require a second user to sign the transfer.
 
 ## Approach
 
-Canton verifies signatures against the keys and threshold registered for a party. The protocol supports Ed25519 and ECDSA on P-256, P-384, or secp256k1. A new scheme requires protocol support before users can register keys of that type. Digital Asset's ML-DSA work uses an experimental flag and a separate integration path for wallets and clients.
+Canton checks a signature against a typed key registered for the party. A party can register one key with a threshold of one and use its own namespace key. The client’s experimental ML-DSA-65 implementation adds a key type and a verifier to the existing signature fields. A Logical Synchronizer Upgrade is the standing process for enabling a new protocol version.
 
 ## Why This Level
 
-Level 2 fits because the protocol recognizes more than one signing scheme and parties can opt in through key registration. Canton's pluggable cryptography is the strongest case for Level 1, but a plug-in point for protocol developers is not permission for a party to install its own verifier. Daml application code does not replace the protocol's external signature check.
+Level 2 fits because the new verifier reuses the external party’s registered-key threshold for signing transfers and the participant traffic balance for fees. The Ledger API and verifier code show ML-DSA-65 in the same fields and check as existing schemes. A party set up with only the new scheme would not need a classical user key for submission or namespace control. The strongest case for Level 3 is that the experimental feature still needs a Global Synchronizer rollout and wallet integration. That work does not require a new spend or fee rule in the published design.
 
 ## Evidence
 
@@ -26,6 +26,22 @@ Source: [Canton: Canton Coin Preapprovals](https://docs.canton.network/appdev/mo
 
 Source: [Digital Asset: Position on Post-Quantum Cryptography](https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877.json), accessed 2026-11-30.
 
+> SIGNING_ALGORITHM_SPEC_ML_DSA_65 = 4;
+
+Source: [Canton Ledger API Signature Schema](https://github.com/digital-asset/canton/blob/v3.7.5/community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/crypto.proto#L85-L105), accessed 2026-11-30.
+
+> case SigningAlgorithmSpec.MlDsa65 =>
+
+Source: [Canton Signature Verifier](https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L337-L368), accessed 2026-11-30.
+
+> Traffic accounting is "by participant"; all parties hosted on the same participant share the same traffic balance.
+
+Source: [Synchronizer Traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic), accessed 2026-11-30.
+
+> The SV automation transfers traffic control state from the current sequencer to the successor.
+
+Source: [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade#high-level-overview), accessed 2026-11-30.
+
 ## Sources
 
 - [Global Synchronizer and Canton Coin Launch](https://www.canton.network/canton-network-press-releases/the-canton-networks-global-synchronizer-and-canton-coin-go-live): Identifies Canton Coin and the public synchronizer it uses.
@@ -35,6 +51,11 @@ Source: [Digital Asset: Position on Post-Quantum Cryptography](https://forum.can
 - [Digital Asset Post-Quantum Update](https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877): Describes the experimental flag and partner tests.
 - [Digital Asset Forum Thread JSON](https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877.json): Provides the same thread with numbered posts and author details.
 - [Quanton Funding Proposal](https://github.com/canton-foundation/canton-dev-fund/pull/222): Records the separate proposal for post-quantum verification and its closure.
+- [Canton Ledger API Signature Schema](https://github.com/digital-asset/canton/blob/v3.7.5/community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/crypto.proto): Defines ML-DSA-65 in the existing signature and public key fields.
+- [Canton Signature Verifier](https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L337-L379): Checks different key types through the same verifier entry point.
+- [Synchronizer Traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic): Explains the participant traffic balance used for fees.
+- [Logical Synchronizer Upgrades](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade): Defines the standing process for activating a new protocol version.
+- [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade#high-level-overview): Shows that participant traffic accounting survives a protocol upgrade.
 
 ## Watch List
 

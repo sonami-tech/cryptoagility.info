@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The Bor client recovers the sender of an ordinary transaction from a secp256k1 ECDSA signature. This is the native signing rule for transfers from key-controlled accounts.
+The rated path is a native transaction from a key-controlled account on Bor. Bor uses secp256k1 ECDSA to identify the sender before it charges gas or executes the transfer.
 
 ## Approach
 
-A new native scheme requires a network upgrade that changes how Bor validates transactions. The Cancun fork added a built-in P-256 check for contracts at 3,450 gas. Shibarium's paymaster guide describes how contracts can sponsor smart-account operations.
+A new native scheme would need a change to Bor’s sender validation rule. Cancun added a P-256 verifier that contracts can call. The Shib paymaster guide describes sponsored ERC-4337 wallet operations, which do not change Bor’s transaction signer.
 
 ## Why This Level
 
-The None rule fits one fixed native scheme and no official migration plan. The strongest case for Level 2 is that a contract wallet can use the P-256 verifier to authorize transfers from its own balance. This check runs during contract execution. Bor still uses secp256k1 to verify the sender of the enclosing transaction.
+None fits. The tagged Bor client still requires a secp256k1 signature for native transactions. The reviewed project sources do not show core developer work on a replacement. The strongest case for Level 3 is a Shib Magazine article about Ethereum’s Kohaku work. It is a scenario about what Shibarium could adopt, not a proposal to change Bor’s spend or fee rules. The contract-only P-256 verifier does not make Shibarium Level 2.
 
 ## Evidence
 
@@ -26,6 +26,14 @@ Source: [Bor Protocol Parameters](https://raw.githubusercontent.com/shibaone/bor
 
 Source: [Shib Paymaster Guide](https://docs.shib.io/build-tools/shib-paymaster), accessed 2026-11-30.
 
+> `// Sender returns the address derived from the signature (V, R, S) using secp256k1`
+
+Source: [Bor v2.2.9 Transaction Signer](https://raw.githubusercontent.com/shibaone/bor/v2.2.9/core/types/transaction_signing.go#L133-L135), accessed 2026-11-30.
+
+> This feature article is positioned as a scenario assessment
+
+Source: [Shib Magazine on Kohaku](https://magazine.shib.io/shibarium-and-bone-enter-a-new-era-with-kohaku-upgrade/), accessed 2026-11-30.
+
 ## Sources
 
 - [Cointelegraph Mainnet Report](https://cointelegraph.com/news/shiba-inu-shibarium-ethereum-l2-blockchain-goes-live-mainnet): The report identifies Shibarium's EVM-compatible mainnet.
@@ -37,6 +45,8 @@ Source: [Shib Paymaster Guide](https://docs.shib.io/build-tools/shib-paymaster),
 - [Shib Paymaster Guide](https://docs.shib.io/build-tools/shib-paymaster): The guide explains ERC-4337 fee sponsorship and gives testnet examples.
 - [Safe Deployment Pull Request 1666](https://github.com/safe-global/safe-deployments/pull/1666): The author reports mainnet deployments of core Safe contracts.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Daimo measures the cost of a P-256 check in Solidity.
+- [Bor v2.2.9 Transaction Signer](https://raw.githubusercontent.com/shibaone/bor/v2.2.9/core/types/transaction_signing.go#L133-L135): Shows the native sender rule in a later tagged Bor release.
+- [Shib Magazine on Kohaku](https://magazine.shib.io/shibarium-and-bone-enter-a-new-era-with-kohaku-upgrade/): Discusses possible effects of adopting upstream wallet tools. It does not specify a Shibarium protocol change.
 
 ## Watch List
 

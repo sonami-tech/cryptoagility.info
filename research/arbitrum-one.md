@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is an ordinary Arbitrum One transaction from an externally owned account. A secp256k1 ECDSA signature authorizes it. This is the default path that secures most user funds. Contracts can call a built-in P-256 verifier, and EIP-7702 lets an account delegate to contract code. These options do not replace the ECDSA key that signs native transactions.
+The rated path is a native ETH transfer from an ordinary Arbitrum One account. The account signs and pays gas using secp256k1 ECDSA. The P-256 contract verifier does not sign native transactions. EIP-7702 delegation leaves the original ECDSA key in control.
 
 ## Approach
 
-A new native scheme would need an ArbOS upgrade, which is Arbitrum's equivalent of a hard fork. For Arbitrum One, an ArbOS upgrade needs a constitutional DAO vote. No proposal to add a signature scheme exists. Offchain Labs has said it is reviewing whether to propose EIP-8130 native account abstraction to the DAO, and it calls this forward-looking and not a commitment. Outside the protocol, contract wallets can verify any scheme in Solidity or in compiled Stylus programs. New Stylus activations on Arbitrum One are paused.
+Offchain Labs publicly discussed proposing EIP-8130 Keystore Accounts to the Arbitrum DAO. The draft defines new account authorization rules and specifies how to use them with the separate EIP-8430 transaction type. A native rollout on Arbitrum One would need a DAO-approved ArbOS upgrade.
 
 ## Why This Level
 
-The design meets the None rule. The protocol has one fixed native scheme, and there is no official migration plan. The strongest case for Level 1 is the contract wallet path. An ML-DSA-44 wallet spent funds on Arbitrum One, but the Solidity bundle used about 1.4 million gas. Stylus verifiers are much cheaper in local and ApeChain tests, but there is no matched full-transaction proof on Arbitrum One. New Stylus programs also cannot be activated, and the proposed reopening would require an audit and a Foundation signature. The strongest case for Level 3 is the possible EIP-8130 proposal, but it is not filed, and its initial authenticator set has no post-quantum scheme.
+Level 3 applies. The first rule that needs a new design is native transaction authorization. The EIP-8130 and EIP-8430 drafts add a new transaction type and let it check an account’s configured signer instead of recovering the sender from ECDSA. Offchain Labs discussed this path for Arbitrum One. Level None is the strongest alternative because the discussion was not a commitment or a DAO proposal. The rule counts core developer discussion, including discussion of classical schemes such as P-256.
 
 ## Evidence
 
@@ -34,8 +34,13 @@ Source: [Temporary Pause on New Stylus Activations](https://docs.arbitrum.io/not
 
 Source: [Qanary Proof of Deployment](https://raw.githubusercontent.com/RaYYeR220/qanary/main/PROOF.md), accessed 2026-11-30.
 
+> This proposal introduces a new [EIP-2718](https://eips.ethereum.org/EIPS/eip-2718) transaction type (`AA_TX_TYPE`)
+
+Source: [EIP-8430: AA Transaction Type](https://eips.ethereum.org/EIPS/eip-8430), accessed 2026-11-30.
+
 ## Sources
 
+- [EIP-8430: AA Transaction Type](https://eips.ethereum.org/EIPS/eip-8430): Defines a new transaction type with fields for sender and fee-payer authorization.
 - [ArbOS 40 Callisto](https://docs.arbitrum.io/run-a-node/arbos-releases/arbos40): Documents EIP-7702 support, the hard-fork nature of ArbOS upgrades, and the governance vote requirement.
 - [Arbitrum DAO Network Upgrades](https://docs.arbitrum.foundation/network-upgrades): Lists ArbOS activation dates and states that ArbOS upgrades need a constitutional AIP.
 - [ArbOS 51 Dia](https://docs.arbitrum.io/run-arbitrum-node/arbos-releases/arbos51): Documents the P-256 verifier update for contracts. The link redirects to the `run-a-node` path.
@@ -64,5 +69,5 @@ Source: [Qanary Proof of Deployment](https://raw.githubusercontent.com/RaYYeR220
 
 - No full Stylus post-quantum wallet transaction exists on Arbitrum One, so the practical cost there is unknown. The cached and uncached Stylus figures come from a local node and from ApeChain.
 - If activations reopen, they would need an audit and a Foundation signature. Offchain Labs calls gated activation the likely long-term path. It is unclear whether a Stylus verifier path can then count as permissionless.
-- If the DAO adopts EIP-8130, Arbitrum One would gain native P-256 and passkey verifiers but no post-quantum scheme. It is unclear whether that adoption would count as an official migration plan.
+- Will the DAO receive a proposal for Keystore Accounts and a native transaction type that can use them?
 - Already active Stylus programs keep running. It is unclear whether any audited post-quantum verifier was activated on Arbitrum One before the pause.

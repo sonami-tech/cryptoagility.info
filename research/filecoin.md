@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The rated path is a native Filecoin key account spending FIL. Users can choose an `f1` account with secp256k1 ECDSA or an `f3` account with BLS. Delegated `f410` accounts use Ethereum-compatible addresses and follow a separate validation path.
+The rated path is a native key account spending FIL and paying its own gas. The `f1` path uses secp256k1 ECDSA, and the `f3` path uses BLS. Delegated `f410` Ethereum accounts still use secp256k1 and follow separate validation rules.
 
 ## Approach
 
-The protocol defines which signature types native key accounts may use. A network upgrade is required to add another type. Fire Horse added a P-256 verifier for contracts through FIP-0113. It uses Filecoin's Wasm-based gas metering. Filecoin Public Goods Funding requested a study of quantum-sensitive components, a staged migration plan, and a devnet proof of concept.
+Lotus checks BLS messages as a block aggregate and accepts individually signed messages for secp256k1 or Ethereum accounts. The native account constructor accepts only `f1` and `f3`. The maintainer’s account abstraction proposal would let an actor validate top-level messages and set gas terms through a new VM entry point. FIP-0113 added P-256 for contracts only. Filecoin Public Goods Funding requested a quantum migration study and prototype.
 
 ## Why This Level
 
-Level 2 fits because native key accounts can opt into either of two protocol-defined schemes. Level 1 would require users to add arbitrary schemes to secure the rated funds at practical cost, without a network upgrade. Deployable contracts are the strongest case for higher agility. FIP-0113 helps contracts validate passkeys and leaves the native signature list unchanged. The funding request defines research and prototype deliverables and leaves scheme selection to later work.
+Level 3 applies. The first rule that needs a new design is which accounts can authorize a top-level, fee-paying message. The verifier registry does not grant a new account a sender path: the BLS path requires an aggregate, and the standalone path allows only secp256k1 or Ethereum authorization. The public account abstraction proposal would replace native message and gas validation with a new VM entry point. The two live key types and the verifier registry are the best case for Level 2, but neither shows a plug-in for a third scheme. The last addition to the sender list, FIP-0055, required a new Ethereum account model and transaction format, even though it reused secp256k1.
 
 ## Evidence
 
@@ -30,6 +30,22 @@ Source: [Fire Horse Rollout](https://filecoin.io/blog/filecoins-nv28-fire-horse-
 
 Source: [Filecoin Quantum Readiness Request](https://www.filpgf.io/rnd/#rfp-6), accessed 2026-11-30.
 
+> `address must use BLS or SECP protocol`
+
+Source: [Built-In Account Constructor](https://github.com/filecoin-project/builtin-actors/blob/b7c26f196e8f9e0e607e74adb55d8d89dfe8034b/actors/account/src/lib.rs#L43-L55), accessed 2026-11-30.
+
+> `return typ == crypto.SigTypeSecp256k1 || typ == crypto.SigTypeDelegated`
+
+Source: [Lotus Network Signature Rules](https://github.com/filecoin-project/lotus/blob/v1.36.0/chain/consensus/signatures.go#L61-L70), accessed 2026-11-30.
+
+> A new actor entry point is added to the VM (separate from `invoke`):
+
+Source: [Maintainer Account Abstraction Proposal](https://github.com/filecoin-project/FIPs/discussions/388#discussion-4158066), accessed 2026-11-30.
+
+> This FIP introduces a new signature type and a new transaction format to the protocol.
+
+Source: [FIP-0055: Ethereum Accounts](https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0055.md), accessed 2026-11-30.
+
 ## Sources
 
 - [Filecoin Address Guide](https://docs.filecoin.io/core-concepts/filecoin-virtual-machine/addresses): The guide distinguishes native key accounts from delegated Ethereum-compatible accounts.
@@ -39,6 +55,12 @@ Source: [Filecoin Quantum Readiness Request](https://www.filpgf.io/rnd/#rfp-6), 
 - [Fire Horse Rollout](https://filecoin.io/blog/filecoins-nv28-fire-horse-network-upgrade-is-here): Filecoin describes mainnet activation and the scope of passkey verification.
 - [Filecoin Public Goods Funding Announcement](https://www.filpgf.io/blog/filecoin-r-and-d-funding-is-open-eight-requests-for-proposals/): The announcement identifies quantum readiness as a research funding topic.
 - [Filecoin Quantum Readiness Request](https://www.filpgf.io/rnd/#rfp-6): The request defines the migration study and devnet proof of concept.
+- [Built-In Account Constructor](https://github.com/filecoin-project/builtin-actors/blob/b7c26f196e8f9e0e607e74adb55d8d89dfe8034b/actors/account/src/lib.rs#L43-L55): Limits native account creation to BLS and secp256k1 key addresses.
+- [Lotus Network Signature Rules](https://github.com/filecoin-project/lotus/blob/v1.36.0/chain/consensus/signatures.go): Shows the standalone message type checks before dispatch to the registered verifier.
+- [Lotus Block Message Checks](https://github.com/filecoin-project/lotus/blob/v1.36.0/chain/consensus/common.go#L181-L313): Shows the distinct block paths for aggregate BLS signatures and individual signatures.
+- [Filecoin Message Specification](https://spec.filecoin.io/systems/filecoin_vm/message/): Explains that the account identified as the sender pays gas.
+- [Maintainer Account Abstraction Proposal](https://github.com/filecoin-project/FIPs/discussions/388#discussion-4158066): Proposes a new actor entry point for message authorization and fee validation.
+- [FIP-0055: Ethereum Accounts](https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0055.md): Adds an Ethereum account actor and transaction format while keeping secp256k1.
 
 ## Watch List
 

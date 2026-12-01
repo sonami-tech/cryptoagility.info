@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-The QRL 1.x base-layer wallet uses XMSS to authorize ordinary transfers. XMSS is a hash-based signature scheme that tracks which one-time signing keys have been used. This rating follows the path that controls native QRL balances, including their move to the replacement chain.
+The rated path is an ordinary transfer from a QRL 1.x mainnet account. XMSS authorizes the transfer and tracks which one-time signing keys have been used. The migration claim is not an ordinary transfer.
 
 ## Approach
 
-QRL 2.0 is a replacement network called Zond. Its migration design stops the legacy chain, takes a balance snapshot, and funds a redemption contract in the new chain's first block. An XMSS claim binds the payout to the chosen recipient. Normal transfers on the replacement chain use ML-DSA-87. The roadmap places SLH-DSA integration after the network launch.
+The QRL 2.0 design stops the legacy chain at a balance snapshot and funds a redemption contract at genesis on the replacement chain. An XMSS claim binds the legacy balance to a chosen recipient. Ordinary transactions on the new chain use ML-DSA-87. The roadmap lists SLH-DSA integration after launch.
 
 ## Why This Level
 
-Level 3 applies because ordinary transfers use one fixed scheme and moving to a new one requires a network replacement with a migration path. The strongest case for Level 2 is that the redesigned network also checks XMSS through a built-in verifier. The legacy claim proves entitlement to a snapshot balance; it is not a second scheme that users can choose for ordinary transfers.
+Level 3 applies. The first rule that needs a new design is ordinary spend authorization. The published path replaces XMSS transactions with ML-DSA-87 transactions on a new chain and creates balances there through a snapshot and claim. The best case for Level 2 is the reserved address scheme field and the XMSS verifier on QRL 2.0. Neither shows a plug-in for ordinary spends: the verifier only authorizes redemption of a legacy balance.
 
 ## Evidence
 
@@ -25,6 +25,10 @@ Source: [QRL Legacy Balance Redemption Design](https://raw.githubusercontent.com
 > QRL 2.0 supersedes QRL 1.x, the project’s original proof-of-work network, which did not support smart contracts.
 
 Source: [QRL Testnet V2 Launch](https://www.theqrl.org/press/qrl-launches-testnet-v2-for-its-postquantum-evmfriendly-blockchain/), accessed 2026-11-30.
+
+> Any funded ML-DSA-87 account or relayer may submit it.
+
+Source: [QRL Legacy Balance Redemption Design](https://raw.githubusercontent.com/theQRL/go-qrl/main/migration/README.md), accessed 2026-11-30.
 
 ## Sources
 

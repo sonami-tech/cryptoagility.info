@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-A lock script sets the conditions for spending a cell that holds CKB. The network runs this script as part of transaction validation. The chosen lock directly controls the funds; it does not need a separate default-key approval.
+The rated path is the lock script that controls a cell holding CKB. Validators run the lock to authorize spending the cell. A transaction can pay its fee with CKB from cells under that same lock, with no default-key signature.
 
 ## Approach
 
-Anyone can publish a RISC-V verifier and reference it from a lock. Users opt in by sending funds to cells that use that lock. The default uses secp256k1. JoyID passkeys use P-256, and an audited SLH-DSA lock has authorized a mainnet spend. A data hash pins the verifier binary and virtual machine version. The published SLH-DSA deployment instead uses an upgradeable type hash with a multisignature authority.
+Anyone can publish a compiled RISC-V verifier and use it as the lock on new cells. Users choose it when they send funds to those cells. A data hash can pin the verifier binary and VM version. JoyID uses P-256, and a published SLH-DSA lock has authorized a fee-paying mainnet spend.
 
 ## Why This Level
 
-Level 1 fits because users can deploy and use a new signature verifier without a vote, fork, or permission. The documented mainnet spend included a roughly 7.9 KB signature witness and paid a normal size-based transaction fee. The benchmark for that lock variant is within the node's default transaction-pool cycle limit. The strongest case for Level 2 is that some parameter sets can exceed ordinary verification limits and the shared deployment has an upgrade authority. Neither prevents users from deploying and pinning an efficient verifier themselves.
+Level 1 applies. The cell’s own lock is the spend rule, so a user can add a verifier with no vote or network upgrade. Mainnet replay measured the JoyID lock at about 6.8 million cycles versus about 1.6 million for the default lock. A documented SLH-DSA spend paid a size-based fee and used a lock variant that fits the default transaction pool cycle limit. The best case for Level 2 is that a shared SLH-DSA deployment has an upgrade authority and some variants exceed normal limits. Users can deploy and pin a variant that fits.
 
 ## Evidence
 
@@ -25,6 +25,10 @@ Source: [Nervos: Native Quantum Resistance](https://docs.nervos.org/docs/ckb-fea
 > This means the Script expects the exact binary content of the code to be present in one of the transaction’s `cell_deps`.
 
 Source: [Nervos: Data Hash vs. Type Hash](https://docs.nervos.org/docs/tech-explanation/data-type-diff#data-hash), accessed 2026-11-30.
+
+> JoyID is about 6.8M per group, four times that.
+
+Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-transactions-cost-in-cycles-script-by-script/11245/2), accessed 2026-11-30.
 
 ## Sources
 

@@ -1,15 +1,15 @@
 # Base
 
 ## Rated Path
-The rated path is the externally owned account (EOA) on Base mainnet. Base is an OP Stack rollup on Ethereum, and its execution layer authorizes every ordinary transaction with a secp256k1 ECDSA signature. EIP-7702 delegation arrived with the Isthmus upgrade, but the original ECDSA key keeps control of a delegated account. The P-256 verifier is a precompile that contracts call. It does not authorize transactions, so it is not a second native scheme. This file rates user accounts only. Sequencer, bridge, and upgrade keys are out of scope.
+The rated path is an ordinary account that holds ETH on Base, an OP Stack rollup. The protocol uses secp256k1 ECDSA to identify the sender that pays for a normal transfer. EIP-7702 lets the account delegate code, but the original key can still spend.
 
 ## Approach
-Base adds protocol features through its own named network upgrades, which are hard forks of the Base chain. The planned Everest upgrade adds Base Transactions (EIP-8430), a new transaction type whose authentication field carries an authenticator selector. The specification accepts only native secp256k1. The format leaves room for other authenticators later, but a new scheme would still need a further upgrade to enable it. An earlier design (EIP-8130) used an onchain Keystore with P-256 and WebAuthn authenticators. Base tested it only behind a genesis-only test gate called Zenith and then removed it from the client. Base leadership has named quantum security as a priority and calls Everest groundwork, but no post-quantum scheme or date is chosen. Until then, contract wallets can verify any scheme in EVM code. A SPHINCS+C10 wallet is deployed on Base mainnet.
+Base ships named network upgrades. The Everest specification introduces Base Transactions (EIP-8430) with separate sender and fee-payer authorization fields. It accepts only secp256k1 and leaves a selector for later authenticators. Base tested the separate EIP-8130 Keystore and its P-256 authenticator behind a genesis-only test gate, then removed that code.
 
 ## Why This Level
-Base meets the Level 3 rule in `src/data/status.ts`: the protocol has one fixed native scheme, a new algorithm needs a fork, and a plan exists. The plan is the Everest transaction format, whose authenticator selector is the stated hook for richer authentication, together with leadership's stated quantum priority. No second native scheme is active on Base mainnet or Base Sepolia.
+Level 3 fits. The first change is a new native transaction format. The Base Transactions specification puts the authentication selector in type `0x79`, not in the live transaction format. It does not specify a live way for another key to spend ETH and pay fees without secp256k1. Base announced post-quantum account authentication in its original design. The Keystore removal did not make the Everest selector an active path.
 
-The strongest case for None is that the plan is thin. The only post-quantum statement found is in a press interview, the official Everest and Base Transactions pages do not mention post-quantum schemes, and the Keystore path that the original announcement called "Quantum Ready" was removed. The strongest case for Level 1 is the deployed SPHINCS+C10 contract wallet at about 229,000 gas for wallet validation. That cost is far lower than Solidity lattice verifiers, but the project states that no on-chain wallet holds funds and that the external audit is not finished.
+The strongest case for Level 2 is the Everest selector. It could let a later scheme reuse `0x79`, but that is not a live spend and fee rule. The P-256 precompile is for contracts, and EIP-7702 keeps the old key in control.
 
 ## Evidence
 > `address(1)` is the selector for native secp256k1 authentication, and the only accepted authenticator.
@@ -27,6 +27,10 @@ Source: [base/base PR #6635: remove the Keystore](https://github.com/base/base/p
 > PQ1's contracts are deployed on Base mainnet and verify a real 4,008-byte SPHINCS+C10 signature for about 229,000 gas.
 
 Source: [25 quantum-wallet myths, answered from the source code](https://freedomfactory.io/learn/25-quantum-wallet-myths-answered/), accessed 2026-11-30.
+
+> Key rotation and multiple authentication schemes allow users to upgrade to post quantum authentication.
+
+Source: [Native Account Abstraction](https://www.base.org/blog/native-account-abstraction), accessed 2026-11-30.
 
 ## Sources
 - [Native Account Abstraction](https://www.base.org/blog/native-account-abstraction): Base first announced EIP-8130 for the Cobalt upgrade, listed "Quantum Ready" key rotation and multiple authentication schemes, and introduced the Vibenet devnet.
@@ -52,7 +56,7 @@ Source: [25 quantum-wallet myths, answered from the source code](https://freedom
 - [Base blog feed](https://www.base.org/blog/rss.xml): Watch for posts that name a post-quantum scheme, a devnet, or an activation date.
 
 ## Open Questions
-- Does the Everest framework lead to an official plan for a second native scheme, or does the Keystore removal leave the rated path without a Level 3 migration plan?
+- Will an upgrade let a new authenticator spend ETH and pay fees without the old key?
 - The original announcement said EIP-8130 would launch in Cobalt. Cobalt shipped without it, and the client then removed the Keystore. No official post explains the change.
 - It is not known whether Base will adopt Ethereum's EIP-8141 frame transactions or any Ethereum post-quantum precompiles. Cobalt mentions only a subset of Glamsterdam features.
-- The SPHINCS+C10 wallet cost is low enough to argue for Level 1, but the project says no on-chain wallet holds funds and its external audit is not finished. Decide whether an unaudited, unused deployment counts.
+- Can a custom verifier authorize a full ETH payment at about the cost of native signing?

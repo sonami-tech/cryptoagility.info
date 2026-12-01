@@ -2,15 +2,17 @@
 
 ## Rated Path
 
-The rated path is a native CRO bank send on Cronos EVM through its Cosmos SDK transaction format. It moves the chain's own balance without a contract. The same chain has a separate Ethereum transaction format for EVM accounts.
+The rated path is a Cosmos-format bank send of native CRO on Cronos EVM. A user can pay the fee from the sending account without an Ethereum signature. A separate Ethereum transaction path uses secp256k1 ECDSA.
 
 ## Approach
 
-Cronos EVM sends Cosmos-format transactions through the Cosmos SDK signature checks. The pinned SDK includes verification paths for secp256k1, P-256, and Ed25519. Ethereum-style externally owned accounts use secp256k1 ECDSA. A chain upgrade can add Cosmos key types or change the EVM transaction format. The v1.9 design specifies opt-in ML-DSA-65 for Cosmos accounts. Cronos also names draft EIP-8141 as a migration path for Ethereum-style validation.
+Ethermint sends ordinary Cosmos transactions to the SDK fee and signature checks. The SDK accepts Ed25519, P-256, and secp256k1 account keys. The v1.9 design adds ML-DSA-65 to the same key codec and signature gas check. This account work is separate from the v1.9 validator key change.
 
 ## Why This Level
 
-Level 2 fits the Cosmos path because native bank sends use a verifier that handles more than one key type. Users choose from the installed types, and adding one requires a chain upgrade. An EVM-only rating would favor Level 3: ordinary Ethereum accounts have one scheme and Cronos has named a migration path. Separate smart wallets can use the P-256 precompile at 6,900 gas for the check. An experimental Falcon-512 check on a reference EVM costs about 500,000 gas including transaction overhead. These contract checks leave native transaction signing rules unchanged.
+Level 2 reuses the Cosmos transaction signer’s typed public key and the existing bank-send and fee deduction rules. The pinned v1.9 SDK code registers ML-DSA-65 and charges for it in the same verifier path as Ed25519. The key must match the signer address, and a send can use that key alone. Cronos can enable it through a normal node upgrade.
+
+The strongest case for Level 3 is the separate Ethereum path. Cronos names EIP-8141, a new transaction format, for that path. Its P-256 precompile checks contract signatures, not the sender of an Ethereum transaction.
 
 ## Evidence
 
@@ -25,6 +27,14 @@ Source: [Cronos Network v1.9 Design](https://blog.cronos.com/p/whats-coming-on-c
 > The keyring can create and recover ml_dsa_65 accounts, and the chain can verify their transactions.
 
 Source: [Cronos Network v1.9 Design](https://blog.cronos.com/p/whats-coming-on-cronos-network-v19), accessed 2026-11-30.
+
+> `case *mldsa65.PubKey:`
+
+Source: [Cronos v1.9 SDK Signature Gas Check](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/08c922856f55/x/auth/ante/sigverify.go#L585-L595), accessed 2026-11-30.
+
+> `registry.RegisterImplementations(pk, &mldsa65.PubKey{})`
+
+Source: [Cronos v1.9 SDK Key Codec](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/08c922856f55/crypto/codec/proto.go#L16-L24), accessed 2026-11-30.
 
 ## Sources
 
@@ -41,6 +51,10 @@ Source: [Cronos Network v1.9 Design](https://blog.cronos.com/p/whats-coming-on-c
 - [EIP-7951](https://eips.ethereum.org/EIPS/eip-7951): Defines the P-256 precompile and its gas charge.
 - [Draft EIP-8141](https://eips.ethereum.org/EIPS/eip-8141): Specifies the proposed EVM account validation format.
 - [ZKNox ETHFALCON](https://github.com/ZKNoxHQ/ETHFALCON): Gives the experimental Falcon-512 reference benchmark.
+- [Cronos v1.9 Dependency Pins](https://raw.githubusercontent.com/crypto-org-chain/cronos/905073bf9b1094bce98ca6b204c365f463ba4500/go.mod): Pins the SDK and Ethermint versions used in the v1.9 design.
+- [Cronos v1.9 SDK Signature Gas Check](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/08c922856f55/x/auth/ante/sigverify.go): Adds ML-DSA-65 to the existing key check and gas accounting.
+- [Cronos v1.9 SDK Key Codec](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/08c922856f55/crypto/codec/proto.go): Registers ML-DSA-65 in the existing public-key field.
+- [Cronos v1.9 Ethermint Ante Handler](https://raw.githubusercontent.com/crypto-org-chain/ethermint/0dd0cab76d78/evmd/ante/handler_options.go#L194-L211): Uses the existing fee deduction and signature checks for Cosmos transactions.
 
 ## Watch List
 

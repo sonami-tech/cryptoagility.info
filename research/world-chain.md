@@ -2,15 +2,15 @@
 
 ## Rated Path
 
-World Chain uses secp256k1 ECDSA for ordinary transactions from key-controlled accounts. This is the chain's native signing path. World Money holds user funds in a Safe and documents an ECDSA owner key for authorizing transfers. Its app passkey authenticates users and protects encrypted data.
+The rated path is an ordinary native ETH transfer from a key-controlled World Chain account. It uses secp256k1 ECDSA. World Money holds funds in a Safe and documents an ECDSA owner key. Its app passkey is not evidence of a native transaction signer.
 
 ## Approach
 
-New native signing rules require a fork that World Chain adopts. World Chain sets its own OP Stack fork schedule. Contracts can check P-256 signatures with the built-in verifier. Safe also supports passkey signers through its own contract rules.
+World Chain sets its own OP Stack fork schedule. It has activated a built-in P-256 contract verifier, but this does not change the sender check. Adopting a new native signing rule requires a World Chain upgrade.
 
 ## Why This Level
 
-The None rule fits one fixed native scheme and no official migration plan for the rated chain. The strongest case for Level 3 is the OP Labs migration proposal for participating OP Stack chains. World Chain's registry lists separate governance, and the World Foundation's role as an Optimism delegate does not establish adoption by World Chain.
+None applies. The strongest case for Level 3 is the OP Labs migration plan, which would change native transaction authorization. It is subject to governance approval. World Chain’s registry lists separate governance, and no commitment from World Chain to adopt the plan was found.
 
 ## Evidence
 
@@ -25,6 +25,10 @@ Source: [World Money Private Key Guide](https://support.world.org/hc/en-gb/artic
 > The `P256VERIFY` precompile performs signature verification for the secp256r1 elliptic curve.
 
 Source: [OP Stack Precompile Specification](https://specs.optimism.io/protocol/precompiles.html), accessed 2026-11-30.
+
+> on OP Mainnet and across OP Stack chains, subject to governance approval.
+
+Source: [OP Labs Post-Quantum Roadmap](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain), accessed 2026-11-30.
 
 ## Sources
 
