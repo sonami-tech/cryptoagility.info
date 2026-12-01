@@ -16,7 +16,7 @@ function Section({ id, title, intro, children }: {
   return (
     <section id={id} className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-20">
       <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
-      {intro && <div className="mt-4 max-w-3xl text-slate-300">{intro}</div>}
+      {intro && <div className="mt-4 text-slate-300">{intro}</div>}
       <div className="mt-8">{children}</div>
     </section>
   )
@@ -134,15 +134,21 @@ export default function App() {
           id="status"
           title="Ecosystems at a Glance"
           intro={
-            <p>
-              Each chain has two ratings. Level shows how easily its design can switch cryptography (Level 1 is the
-              most agile). Progress shows how far it is on its roadmap.{' '}
-              <a href="#ratings" className="text-sky-300 hover:underline">
-                How to read the ratings
-              </a>
-              . Ratings are based on public sources as of {RESEARCH_DATE}. The list includes every blockchain in the
-              CoinMarketCap top 100, plus other notable chains.
-            </p>
+            // Two columns on wide screens let the intro span the table and keep lines short enough to read.
+            <div className="grid gap-4 lg:grid-cols-2 lg:gap-10">
+              <p>
+                Each chain has two ratings. Level shows how easily its design can switch cryptography (Level 1 is the
+                most agile). Progress shows how far it is on its roadmap.{' '}
+                <a href="#ratings" className="text-sky-300 hover:underline">
+                  How to read the ratings
+                </a>
+                .
+              </p>
+              <p>
+                Ratings are based on public sources as of {RESEARCH_DATE}. The list includes every blockchain in the
+                CoinMarketCap top 100, plus other notable chains.
+              </p>
+            </div>
           }
         >
           <StatusTable />
@@ -152,7 +158,7 @@ export default function App() {
           id="ratings"
           title="How to Read the Ratings"
           intro={
-            <p>
+            <p className="max-w-3xl">
               Each ecosystem gets two ratings. The level shows what the chain's design allows. Progress shows how far
               the chain has come on its own roadmap toward adding new schemes.
             </p>
