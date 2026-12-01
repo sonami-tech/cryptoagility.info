@@ -83,7 +83,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-slate-300">
             Crypto agility is how fast a blockchain can replace a broken signature scheme. Here is how{' '}
-            {ecosystems.length} major ecosystems compare.
+            {ecosystems.length} ecosystems compare.
           </p>
           <div className="mt-8">
             <LevelDistribution />
