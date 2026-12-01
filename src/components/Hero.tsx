@@ -112,8 +112,8 @@ export function Hero() {
             </a>
           </div>
         </div>
-        {/* On phones the graphic sits faintly behind the text instead of below it. */}
-        <div className="pointer-events-none absolute top-1/2 -right-28 w-[335px] -translate-y-1/2 opacity-30 md:static md:w-auto md:translate-y-0 md:opacity-100">
+        {/* Until the hero has two columns, the graphic sits faintly behind the text instead of below it. */}
+        <div className="pointer-events-none absolute top-1/2 -right-28 w-[335px] -translate-y-1/2 opacity-30 md:-right-20 md:w-[460px] lg:static lg:w-auto lg:translate-y-0 lg:opacity-100">
           <Molt />
         </div>
       </div>
