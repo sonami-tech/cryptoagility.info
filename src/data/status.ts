@@ -17,8 +17,8 @@ export const LEVEL_INFO: Record<
     label: 'Level 2',
     short: 'Modular Upgrade',
     switchTime: 'Days to weeks',
-    badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
-    dot: 'bg-amber-400',
+    badge: 'bg-sky-400/15 text-sky-300 ring-sky-400/40',
+    dot: 'bg-sky-400',
     description:
       'A new scheme plugs into the existing rules for spending and fees. The normal upgrade process can switch it on.',
   },
@@ -26,8 +26,8 @@ export const LEVEL_INFO: Record<
     label: 'Level 3',
     short: 'Structural Change',
     switchTime: 'Weeks to years',
-    badge: 'bg-rose-500/15 text-rose-300 ring-rose-500/40',
-    dot: 'bg-rose-500',
+    badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
+    dot: 'bg-amber-400',
     description:
       'A new scheme needs a larger protocol change, such as a new transaction or output type. A plan or public discussion exists.',
   },
