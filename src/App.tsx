@@ -135,17 +135,17 @@ export default function App() {
           title="Ecosystems at a Glance"
           intro={
             <p>
-              Ratings show how easily each chain can switch its cryptography, based on public sources as of{' '}
-              {RESEARCH_DATE}. The list includes every blockchain in the CoinMarketCap top 100, plus other notable
-              chains.
+              Each chain has two ratings. Level shows how easily its design can switch cryptography (Level 1 is the
+              most agile). Progress shows how far it is on its roadmap.{' '}
+              <a href="#ratings" className="text-sky-300 hover:underline">
+                How to read the ratings
+              </a>
+              . Ratings are based on public sources as of {RESEARCH_DATE}. The list includes every blockchain in the
+              CoinMarketCap top 100, plus other notable chains.
             </p>
           }
         >
           <StatusTable />
-        </Section>
-
-        <Section id="why" title="Why Crypto Agility Matters">
-          <WhyItMatters />
         </Section>
 
         <Section
@@ -159,6 +159,10 @@ export default function App() {
           }
         >
           <RatingGuide />
+        </Section>
+
+        <Section id="why" title="Why Crypto Agility Matters">
+          <WhyItMatters />
         </Section>
       </main>
 

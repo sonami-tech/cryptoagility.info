@@ -88,28 +88,22 @@ export function Hero() {
           <div className="mt-8">
             <LevelDistribution />
           </div>
-          {/* The two section links stay together; the main action wraps below them when space runs out. */}
-          <div className="mt-8 flex flex-wrap gap-2">
-            <div className="flex gap-2">
-              <a
-                href="#why"
-                className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
-              >
-                Why It Matters
-              </a>
-              <a
-                href="#ratings"
-                className="inline-flex items-center rounded-full px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-600 transition hover:bg-slate-800/60 hover:ring-slate-400"
-              >
-                How to Read
-              </a>
-            </div>
+          {/* The main action comes first. The two section links stay together and wrap below it when space runs out. */}
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
               href="#status"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-300"
+              className="inline-flex items-center rounded-full bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-300"
             >
-              Compare Ecosystems <span aria-hidden="true">↓</span>
+              Compare Chains
             </a>
+            <div className="flex gap-5 text-sm font-semibold">
+              <a href="#ratings" className="py-2 text-slate-300 underline-offset-4 transition hover:text-white hover:underline">
+                How to Read
+              </a>
+              <a href="#why" className="py-2 text-slate-300 underline-offset-4 transition hover:text-white hover:underline">
+                Why It Matters
+              </a>
+            </div>
           </div>
         </div>
         {/* Until the hero has two columns, the graphic sits behind the text so it never wraps below it. */}
