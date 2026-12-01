@@ -1,5 +1,5 @@
 import { ecosystems } from '../data/ecosystems'
-import { HeroAnimationPreview } from './hero-animation/PreviewSwitch'
+import { Molt } from './hero-animation/Molt'
 import { LEVEL_INFO, levelKey } from '../data/status'
 
 function LevelDistribution() {
@@ -73,7 +73,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <HeroAnimationPreview />
+        <Molt />
       </div>
     </section>
   )

@@ -6,7 +6,7 @@ export const SKY = '#38bdf8'
 export const VIOLET = '#a78bfa'
 export const ROSE = '#fb7185'
 
-// Every demo is drawn on a 335 unit square, the box width on a 375px phone.
+// The graphic is drawn on a 335 unit square, the box width on a 375px phone.
 export const SIZE = 335
 export const C = SIZE / 2
 
@@ -25,12 +25,12 @@ function useReducedMotion() {
 // Sets values on every element marked `data-k={key}`: attributes on SVG
 // elements, CSS properties on HTML layers.
 export type Set = (key: string, attrs: Record<string, string | number>) => void
-// Draws the demo at `t` seconds into its loop.
+// Draws the graphic at `t` seconds into its loop.
 export type Paint = (t: number, set: Set) => void
 
 // Runs `paint` once per frame on a loop of `loop` seconds. React renders only
 // once: each frame writes attributes straight to the marked elements. With
-// reduced motion the demo holds at `still` seconds. Off screen it pauses.
+// reduced motion the graphic holds at `still` seconds. Off screen it pauses.
 export function useLoop(ref: RefObject<HTMLElement | null>, paint: Paint, loop: number, still: number) {
   const reduced = useReducedMotion()
 
@@ -74,7 +74,7 @@ export function useLoop(ref: RefObject<HTMLElement | null>, paint: Paint, loop: 
   }, [ref, paint, loop, still, reduced])
 }
 
-export const clamp = (x: number) => Math.min(1, Math.max(0, x))
+const clamp = (x: number) => Math.min(1, Math.max(0, x))
 // Progress from 0 to 1 while t runs from a to b.
 export const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a))
 export const mix = (a: number, b: number, p: number) => a + (b - a) * p

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { C, EMERALD, SIZE, SKY, VIOLET, arc, f, polar } from './shared'
 
-// Building blocks shared by the ring demos. Glows are drawn once, blurred
+// Building blocks for the Molt graphic. Glows are drawn once, blurred
 // once, and then only moved or faded, so no filter runs per frame.
 
-// The demo canvas: a square SVG drawn on the shared 335 unit grid.
+// The canvas: a square SVG drawn on the shared 335 unit grid.
 export function Canvas({ children }: { children: ReactNode }) {
   return (
     <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0 h-full w-full overflow-visible">
@@ -14,7 +14,7 @@ export function Canvas({ children }: { children: ReactNode }) {
 }
 
 // A Gaussian blur over the whole canvas, in canvas units.
-export function Blur({ id, sd }: { id: string; sd: number }) {
+function Blur({ id, sd }: { id: string; sd: number }) {
   return (
     <filter id={id} filterUnits="userSpaceOnUse" x={-SIZE / 2} y={-SIZE / 2} width={SIZE * 2} height={SIZE * 2}>
       <feGaussianBlur stdDeviation={sd} />
@@ -54,7 +54,7 @@ const BLOOM = [
 // and a tail of `tail` degrees behind it: emerald, then sky, then a violet
 // head. `paint` turns and scales it. Strokes keep their width when scaled.
 // The bloom is wide, faint copies of the stroke, so it needs no filter.
-export function Comet({ k, id, r, tail, head = 1, bloom = 1, width = 1.4 }: { k: string; id: string; r: number; tail: number; head?: number; bloom?: number; width?: number }) {
+export function Comet({ k, id, r, tail, width = 1.4 }: { k: string; id: string; r: number; tail: number; width?: number }) {
   const grad = `${id}-${k}-grad`
   const spot = `${id}-${k}-spot`
   const [x1, y1] = polar(r, -tail)
@@ -71,17 +71,13 @@ export function Comet({ k, id, r, tail, head = 1, bloom = 1, width = 1.4 }: { k:
       </defs>
       <g fill="none" stroke={`url(#${grad})`} strokeLinecap="round">
         {BLOOM.map(([w, o], i) => (
-          <path key={i} d={d} strokeWidth={width * w} strokeOpacity={o * bloom} vectorEffect="non-scaling-stroke" />
+          <path key={i} d={d} strokeWidth={width * w} strokeOpacity={o} vectorEffect="non-scaling-stroke" />
         ))}
         <path d={d} strokeWidth={width * 2.2} strokeOpacity="0.22" vectorEffect="non-scaling-stroke" />
         <path d={d} strokeWidth={width} vectorEffect="non-scaling-stroke" />
       </g>
-      {head > 0 && (
-        <g>
-          <circle cx={C + r} cy={C} r={8 * head} fill={`url(#${spot})`} />
-          <circle cx={C + r} cy={C} r={1.4 * head} fill="#fff" />
-        </g>
-      )}
+      <circle cx={C + r} cy={C} r="8" fill={`url(#${spot})`} />
+      <circle cx={C + r} cy={C} r="1.4" fill="#fff" />
     </g>
   )
 }
