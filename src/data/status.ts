@@ -20,7 +20,7 @@ export const LEVEL_INFO: Record<
     badge: 'bg-sky-400/15 text-sky-300 ring-sky-400/40',
     dot: 'bg-sky-400',
     description:
-      'The protocol supports more than one scheme. New schemes need an upgrade or vote, and then users can opt in.',
+      'A new scheme plugs into the existing rules for spending and fees. The normal upgrade process can switch it on.',
   },
   L3: {
     label: 'Level 3',
@@ -29,7 +29,7 @@ export const LEVEL_INFO: Record<
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
     description:
-      'The protocol has one fixed scheme. A new algorithm needs a fork, though a migration path or plan exists.',
+      'A new scheme needs a larger protocol change, such as a new transaction or output type. A plan or public discussion exists.',
   },
   None: {
     label: 'None',
