@@ -71,7 +71,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.18),transparent)]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0">
+        <div className="relative z-10 min-w-0">
           <h1
             ref={titleRef}
             className="text-4xl font-extrabold tracking-tight whitespace-nowrap text-white"
@@ -112,7 +112,10 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <Molt />
+        {/* On phones the graphic sits faintly behind the text instead of below it. */}
+        <div className="pointer-events-none absolute top-1/2 -right-28 w-[335px] -translate-y-1/2 opacity-30 md:static md:w-auto md:translate-y-0 md:opacity-100">
+          <Molt />
+        </div>
       </div>
     </section>
   )
