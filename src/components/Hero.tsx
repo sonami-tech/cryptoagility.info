@@ -1,6 +1,36 @@
+import { useLayoutEffect, useRef } from 'react'
 import { ecosystems } from '../data/ecosystems'
 import { Molt } from './hero-animation/Molt'
 import { LEVEL_INFO, levelKey } from '../data/status'
+
+const TITLE_MAX_PX = 64
+
+// Grows the title until its longer line fills the column. CSS cannot measure
+// text width, and that width depends on which system font the device uses.
+function useFitTitle() {
+  const ref = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const lines = [...el.children] as HTMLElement[]
+    let lastWidth = 0
+    const fit = (force = false) => {
+      const width = el.clientWidth
+      if (!force && width === lastWidth) return
+      lastWidth = width
+      el.style.fontSize = '100px'
+      const widest = Math.max(...lines.map((l) => l.offsetWidth))
+      const size = Math.min(TITLE_MAX_PX, (width / widest) * 100 * 0.99)
+      el.style.fontSize = `${Math.floor(size * 2) / 2}px`
+    }
+    fit()
+    const observer = new ResizeObserver(() => fit())
+    observer.observe(el)
+    void document.fonts.ready.then(() => fit(true))
+    return () => observer.disconnect()
+  }, [])
+  return ref
+}
 
 function LevelDistribution() {
   const keys = ['L1', 'L2', 'L3', 'None'] as const
@@ -33,15 +63,19 @@ function LevelDistribution() {
 }
 
 export function Hero() {
+  const titleRef = useFitTitle()
   return (
     <section className="relative overflow-hidden border-b border-slate-800/70">
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.18),transparent)]" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
-        <div>
-          <h1 className="text-[clamp(1.5rem,7vw,3rem)] font-extrabold tracking-tight whitespace-nowrap text-white md:text-[clamp(1.75rem,3.8vw,2.75rem)]">
-            <span className="block">Cryptography Breaks.</span>
-            <span className="block bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
+        <div className="min-w-0">
+          <h1
+            ref={titleRef}
+            className="text-4xl font-extrabold tracking-tight whitespace-nowrap text-white"
+          >
+            <span className="block w-fit">Cryptography Breaks.</span>
+            <span className="block w-fit bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
               Can Your Chain Adapt?
             </span>
           </h1>
