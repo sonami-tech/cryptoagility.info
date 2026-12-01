@@ -112,7 +112,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        {/* Until the hero has two columns, the graphic sits faintly behind the text instead of below it. */}
+        {/* Until the hero has two columns, the graphic sits behind the text so it never wraps below it. */}
         <div className="pointer-events-none absolute top-1/2 -right-28 w-[335px] -translate-y-1/2 md:-right-20 md:w-[460px] lg:static lg:w-auto lg:translate-y-0">
           <Molt />
         </div>
