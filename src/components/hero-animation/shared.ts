@@ -1,12 +1,14 @@
 import { useLayoutEffect, useSyncExternalStore, type RefObject } from 'react'
 
-// The title gradient colors (Tailwind 400 shades).
+// The title gradient colors (Tailwind 400 shades), plus rose for breaks.
 export const EMERALD = '#34d399'
 export const SKY = '#38bdf8'
 export const VIOLET = '#a78bfa'
+export const ROSE = '#fb7185'
 
 // Every demo is drawn on a 335 unit square, the box width on a 375px phone.
 export const SIZE = 335
+export const C = SIZE / 2
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -20,76 +22,86 @@ export function useReducedMotion() {
   return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches)
 }
 
-// One keyframe: time in seconds, the style at that time, and the easing to the next keyframe.
-export type Frame = readonly [seconds: number, style: Keyframe, easing?: string]
-export type Tracks = Record<string, Keyframe[]>
+// Sets SVG attributes on every element marked `data-k={key}`.
+export type Set = (key: string, attrs: Record<string, string | number>) => void
+// Draws the demo at `t` seconds into its loop.
+export type Paint = (t: number, set: Set) => void
 
-// Turns frames in seconds into Web Animations keyframes for a loop of `loop` seconds.
-// The first and last styles hold out to both ends of the loop.
-export function track(loop: number, frames: readonly Frame[]): Keyframe[] {
-  const out = frames.map(([t, style, easing]) => ({ ...style, offset: t / loop, easing: easing ?? 'linear' }))
-  if (out[0].offset > 0) out.unshift({ ...frames[0][1], offset: 0, easing: 'linear' })
-  if (out[out.length - 1].offset < 1) out.push({ ...frames[frames.length - 1][1], offset: 1, easing: 'linear' })
-  return out
-}
-
-// Runs every element under `ref` that has a `data-track` attribute on one shared
-// looping timeline. The browser runs the motion, so React renders only once.
-// With reduced motion every track holds at `still` seconds.
-export function useLoop(ref: RefObject<HTMLElement | null>, tracks: Tracks, loop: number, still: number) {
+// Runs `paint` once per frame on a loop of `loop` seconds. React renders only
+// once: each frame writes attributes straight to the marked elements. With
+// reduced motion the demo holds at `still` seconds. Off screen it pauses.
+export function useLoop(ref: RefObject<HTMLElement | null>, paint: Paint, loop: number, still: number) {
   const reduced = useReducedMotion()
 
   useLayoutEffect(() => {
     const root = ref.current
     if (!root) return
-    const targets = root.querySelectorAll<HTMLElement | SVGElement>('[data-track]')
-    const animations = Array.from(targets, (el) =>
-      el.animate(tracks[el.dataset.track ?? ''], { duration: loop * 1000, iterations: Infinity, fill: 'both' }),
-    )
-    if (reduced) {
-      animations.forEach((a) => {
-        a.pause()
-        a.currentTime = still * 1000
-      })
-    } else {
-      const start = document.timeline.currentTime ?? performance.now()
-      animations.forEach((a) => {
-        a.startTime = start
-      })
+    const nodes = new Map<string, Element[]>()
+    root.querySelectorAll('[data-k]').forEach((el) => {
+      const key = el.getAttribute('data-k') ?? ''
+      nodes.set(key, [...(nodes.get(key) ?? []), el])
+    })
+    const set: Set = (key, attrs) => {
+      for (const el of nodes.get(key) ?? []) for (const name in attrs) el.setAttribute(name, String(attrs[name]))
     }
-    return () => animations.forEach((a) => a.cancel())
-  }, [ref, tracks, loop, still, reduced])
+
+    if (reduced) {
+      paint(still, set)
+      return
+    }
+    const start = performance.now()
+    let frame = 0
+    const tick = (now: number) => {
+      paint(((now - start) / 1000) % loop, set)
+      frame = requestAnimationFrame(tick)
+    }
+    paint(0, set)
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame)
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick)
+    })
+    observer.observe(root)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [ref, paint, loop, still, reduced])
 }
 
-const f = (n: number) => +n.toFixed(2)
+export const clamp = (x: number) => Math.min(1, Math.max(0, x))
+// Progress from 0 to 1 while t runs from a to b.
+export const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a))
+export const mix = (a: number, b: number, p: number) => a + (b - a) * p
+export const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2)
+export const easeOut = (p: number) => 1 - (1 - p) ** 3
+export const easeIn = (p: number) => p * p * p
+export const smooth = (p: number) => p * p * (3 - 2 * p)
 
-// Smooth closed path through points, as cubic curves (Catmull-Rom).
-export function closedPath(points: readonly (readonly [number, number])[]) {
-  const n = points.length
-  let d = `M${f(points[0][0])} ${f(points[0][1])}`
-  for (let i = 0; i < n; i++) {
-    const [x0, y0] = points[(i - 1 + n) % n]
-    const [x1, y1] = points[i]
-    const [x2, y2] = points[(i + 1) % n]
-    const [x3, y3] = points[(i + 2) % n]
-    d += `C${f(x1 + (x2 - x0) / 6)} ${f(y1 + (y2 - y0) / 6)} ${f(x2 - (x3 - x1) / 6)} ${f(y2 - (y3 - y1) / 6)} ${f(x2)} ${f(y2)}`
-  }
-  return `${d}Z`
+// Rounds for compact attribute strings.
+export const f = (n: number) => +n.toFixed(2)
+const RAD = Math.PI / 180
+
+// Point at `deg` degrees (0 is right, 90 is down) on a circle around the center.
+export function polar(r: number, deg: number, cx = C, cy = C) {
+  return [cx + r * Math.cos(deg * RAD), cy + r * Math.sin(deg * RAD)] as const
 }
 
-// A data URL for an inline SVG drawn on the shared square.
-export function svgData(body: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}">${body}</svg>`
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+// Clockwise arc from a0 to a1 degrees.
+export function arc(r: number, a0: number, a1: number, cx = C, cy = C) {
+  const [x0, y0] = polar(r, a0, cx, cy)
+  const [x1, y1] = polar(r, a1, cx, cy)
+  return `M${f(x0)} ${f(y0)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}`
 }
 
-// The same as a CSS url(), for use as a mask image.
-export const svgUrl = (body: string) => `url("${svgData(body)}")`
+export const rotate = (deg: number, cx = C, cy = C) => `rotate(${f(deg)} ${f(cx)} ${f(cy)})`
 
-// Mask styles for a CSS image, scaled to the box.
-export const maskStyle = (image: string) => ({
-  maskImage: image,
-  WebkitMaskImage: image,
-  maskSize: '100% 100%',
-  WebkitMaskSize: '100% 100%',
-})
+// Moves a <Comet> to radius r with its head at angle `head` (degrees).
+export function paintComet(set: Set, k: string, r: number, head: number, alpha: number, tail = 120, cx = C, cy = C) {
+  const [x1, y1] = polar(r, head - tail, cx, cy)
+  const [x2, y2] = polar(r, head, cx, cy)
+  set(k, { opacity: f(alpha) })
+  if (alpha <= 0) return
+  set(`${k}-grad`, { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) })
+  set(`${k}-path`, { d: arc(r, head - tail, head, cx, cy) })
+  set(`${k}-head`, { transform: `translate(${f(x2 - C)} ${f(y2 - C)})` })
+}

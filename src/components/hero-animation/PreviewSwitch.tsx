@@ -1,13 +1,12 @@
-import { Corner } from './Corner'
-import { Guilloche } from './Guilloche'
-import { Stones } from './Stones'
-import { Watermark } from './Watermark'
+import { Halo } from './Halo'
+import { Molt } from './Molt'
+import { Shackles } from './Shackles'
 
-// Temporary: pick a demo with ?anim=guilloche|watermark|stones|corner while the owner compares them.
-const DEMOS = { guilloche: Guilloche, watermark: Watermark, stones: Stones, corner: Corner }
+// Temporary: pick a demo with ?anim=molt|molt-halo|shackles while the owner compares them.
+const DEMOS = { molt: Molt, 'molt-halo': Halo, shackles: Shackles }
 
 export function HeroAnimationPreview() {
   const choice = new URLSearchParams(window.location.search).get('anim')
-  const Demo = DEMOS[choice as keyof typeof DEMOS] ?? Guilloche
+  const Demo = DEMOS[choice as keyof typeof DEMOS] ?? Molt
   return <Demo />
 }
