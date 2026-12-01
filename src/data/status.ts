@@ -15,7 +15,7 @@ export const LEVEL_INFO: Record<
   },
   L2: {
     label: 'Level 2',
-    short: 'Consensus Enabled',
+    short: 'Modular Upgrade',
     switchTime: 'Days to weeks',
     badge: 'bg-sky-400/15 text-sky-300 ring-sky-400/40',
     dot: 'bg-sky-400',
@@ -24,7 +24,7 @@ export const LEVEL_INFO: Record<
   },
   L3: {
     label: 'Level 3',
-    short: 'Hard Fork Required',
+    short: 'Structural Change',
     switchTime: 'Weeks to years',
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
