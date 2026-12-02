@@ -44,7 +44,8 @@ function WhyItMatters() {
           How realistic is a loss of funds? Very realistic for dormant accounts and unmaintained chains. On an actively
           maintained chain with an upgrade path, users who move their funds in time stay safe. Over the long run, a loss of
           confidence would harm crypto far more. The defense is to make upgrades routine, with the tools and procedures in
-          place before they are needed. Chains that stay ahead of threats earn lasting confidence.
+          place before they are needed. Chains that stay ahead of threats earn lasting confidence. A chain that falls
+          behind can damage confidence in all of them.
         </p>
       </div>
       <figure>
