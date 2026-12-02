@@ -163,7 +163,11 @@ export default function App() {
               </p>
               <p>
                 Ratings are based on public sources as of {RESEARCH_DATE}. The list includes every blockchain in the
-                CoinMarketCap top 100, plus other notable chains.
+                CoinMarketCap top 100, plus other notable chains.{' '}
+                <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+                  Request an update
+                </a>
+                .
               </p>
             </div>
           }
