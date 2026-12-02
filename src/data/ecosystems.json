@@ -3026,10 +3026,6 @@
         "event": "Cryptape deployed the audited SLH-DSA lock on mainnet."
       },
       {
-        "date": "2026-01-15",
-        "event": "The first fee-paying mainnet spend with the SLH-DSA lock was confirmed."
-      },
-      {
         "date": "2026-01-19",
         "event": "Quantum Purse released its SLH-DSA wallet for mainnet."
       },
@@ -3102,11 +3098,6 @@
         "title": "ScaleBit reports its audit of the SLH-DSA lock.",
         "url": "https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf",
         "date": "2025-11-21"
-      },
-      {
-        "title": "The explorer shows the first fee-paying mainnet spend with the SLH-DSA lock.",
-        "url": "https://explorer.nervos.org/transaction/0xf00f8028a11a091ee98b707549ff1d17bd4af77a1c51162b4209b5c21a7865fd",
-        "date": "2026-01-15"
       },
       {
         "title": "Quantum Purse released its first mainnet build.",

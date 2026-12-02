@@ -44,7 +44,6 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 - [Quantum-Resistant Lock Repository](https://github.com/nervosnetwork/quantum-resistant-lock-script): Records the audit, deployment, and cycle benchmarks.
 - [Cryptape Deployment Confirmation](https://github.com/cryptape/quantum-resistant-lock-script/pull/16#issuecomment-3741299931): Identifies the mainnet deployment.
 - [SLH-DSA Lock Audit](https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf): Records the ScaleBit audit of the SLH-DSA lock.
-- [First SLH-DSA Mainnet Spend](https://explorer.nervos.org/transaction/0xf00f8028a11a091ee98b707549ff1d17bd4af77a1c51162b4209b5c21a7865fd): Shows the first fee-paying spend with the SLH-DSA lock.
 - [Quantum Purse](https://github.com/quantumpurse/quantum-purse/releases/tag/v0.3.0): Records the first mainnet build of a wallet for holding and spending CKB with SLH-DSA.
 - [Cells Mainnet Spend](https://talk.nervos.org/t/post-quantum-ownership-on-ckb-without-changing-your-contract-notes-from-cells/10797): Identifies a fee-paying mainnet spend, its size, and the verified lock binary.
 - [CKB Node Configuration](https://raw.githubusercontent.com/nervosnetwork/ckb/develop/resource/ckb.toml): Lists the default transaction-pool verification cycle limit.
