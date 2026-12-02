@@ -78,7 +78,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition sm:px-3 sm:text-sm ${
+      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition lg:px-3 lg:text-sm ${
         active
           ? 'bg-slate-100 text-slate-900 ring-slate-100'
           : 'bg-slate-900 text-slate-300 ring-slate-700 hover:ring-slate-500'
@@ -120,7 +120,7 @@ export function StatusTable() {
   return (
     <div>
       <div className="mb-4 space-y-2 sm:space-y-3">
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Filter by agility level">
+        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by agility level">
           {LEVEL_FILTERS.map((f) => (
             <Chip
               key={f}
@@ -135,7 +135,7 @@ export function StatusTable() {
             </Chip>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Filter by progress state">
+        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by progress state">
           {STATE_FILTERS.map((f) => (
             <Chip
               key={f}
@@ -149,9 +149,10 @@ export function StatusTable() {
               {f === 'All' ? (
                 'All'
               ) : (
+                // Full labels fit on one row only at the page's widest layout. Short labels and the small chip size keep the row on one line on tablets in portrait.
                 <>
-                  <span className="sm:hidden">{STATE_INFO[f].short}</span>
-                  <span className="hidden sm:inline">{f}</span>
+                  <span className="min-[1152px]:hidden">{STATE_INFO[f].short}</span>
+                  <span className="hidden min-[1152px]:inline">{f}</span>
                 </>
               )}{' '}
               <span className="opacity-60">({stateCount(f)})</span>
