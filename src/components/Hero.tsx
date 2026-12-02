@@ -34,17 +34,17 @@ function useFitTitle() {
 
 function LevelDistribution() {
   const keys = ['L1', 'L2', 'L3', 'None'] as const
-  const total = ecosystems.length
   const counts = keys.map((k) => ecosystems.filter((e) => levelKey(e.level) === k).length)
   return (
     <div className="max-w-xl">
-      <div className="flex h-3 overflow-hidden rounded-full bg-slate-800">
+      {/* Gaps split the segments, and a minimum width keeps a one-chain level visible past the rounded end. */}
+      <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-slate-800">
         {keys.map((k, i) =>
           counts[i] ? (
             <div
               key={k}
-              className={`${LEVEL_INFO[k].dot} h-full origin-left motion-safe:animate-[grow_1.2s_ease-out_both]`}
-              style={{ width: `${(counts[i] / total) * 100}%`, animationDelay: `${i * 150}ms` }}
+              className={`${LEVEL_INFO[k].dot} h-full min-w-3 origin-left motion-safe:animate-[grow_1.2s_ease-out_both]`}
+              style={{ flex: `${counts[i]} 1 0`, animationDelay: `${i * 150}ms` }}
             />
           ) : null,
         )}
