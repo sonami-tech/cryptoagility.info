@@ -253,11 +253,11 @@
     "level": 3,
     "state": "No Public Plan",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
-    "pqSchemes": "A contract wallet made an ML-DSA-44 spend on mainnet. No native scheme work is planned.",
+    "pqSchemes": "A contract wallet made an ML-DSA-44 spend on mainnet, and a Stylus ML-DSA-44 verifier ran on testnet. No native scheme work is planned.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum via Contracts",
     "mechanism": "The native account design under discussion would add a transaction type through a DAO-approved ArbOS upgrade.",
-    "contractWorkaround": "An ML-DSA-44 contract wallet bundle used about 1.4 million gas. Compiled Stylus verifiers are cheaper, but new Stylus programs are paused.",
+    "contractWorkaround": "A Solidity ML-DSA-44 wallet bundle used about 1.4 million gas on mainnet. A Stylus check used about 180,000 gas on testnet. New Stylus activations are paused, and bundlers still sign with ECDSA.",
     "summary": "Offchain Labs discussed native P-256 and passkey support through Keystore Accounts. There is no DAO proposal.",
     "keyMilestones": [
       {
@@ -325,9 +325,21 @@
       {
         "title": "EIP-8430 defines a new transaction type with sender and payer authorization.",
         "url": "https://eips.ethereum.org/EIPS/eip-8430"
+      },
+      {
+        "title": "The Arbitrum Sepolia transaction records a hybrid wallet operation that called a Stylus ML-DSA-44 verifier.",
+        "url": "https://sepolia.arbiscan.io/tx/0xc5b6f4979bf1f6227a186a8f86f06d36af1bb39587f5f52769208a3d4f3c63b7"
+      },
+      {
+        "title": "Offchain Labs proposes an audit and a Foundation signature for each new Stylus activation.",
+        "url": "https://forum.arbitrum.foundation/t/constitutional-aip-stylus-activation-contract/31605"
+      },
+      {
+        "title": "ERC-4337 defines how a bundler submits wallet operations and receives repayment for gas.",
+        "url": "https://eips.ethereum.org/EIPS/eip-4337"
       }
     ],
-    "ratingNotes": "Level None is the strongest alternative because Offchain Labs has not committed to a proposal. Its public discussion counts for Level 3."
+    "ratingNotes": "Stylus cuts contract verification cost, but native spending and fees still need ECDSA. Offchain Labs' public discussion of native accounts counts for Level 3. Level None is the strongest alternative because there is no proposal."
   },
   {
     "name": "ZKsync Era",
@@ -2489,11 +2501,11 @@
     "level": 3,
     "state": "In Development",
     "currentSchemes": "Older outputs use ECDSA, and Taproot outputs use Schnorr. Both use secp256k1.",
-    "pqSchemes": "SHRINCS has a draft spec and reference code. BIP 360 and BIP 361 propose new outputs and migration. Nothing is active.",
+    "pqSchemes": "SHRINCS has a draft spec and reference code. BIP 360 and BIP 361 propose new outputs and migration. No native post-quantum check is active.",
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum in Development",
     "mechanism": "BIP 360 proposes a new output model without the Schnorr key path. A separate upgrade would add a new signature check.",
-    "contractWorkaround": "A one-time hash lock ran on mainnet. It was about 9 times the size of a normal spend and needed direct miner submission.",
+    "contractWorkaround": "Two experimental hash-based methods have spent on mainnet, and both needed direct miner submission. StarkWare's one-time hash lock used 1,321 vB. Fireblocks' unaudited PQB pairs ECDSA with a one-time hash signature and used 1,508 vB, about 14 times a simple spend.",
     "summary": "Bitcoin supports ECDSA and Schnorr. Its proposed post-quantum path needs a new output rule and a new signature check.",
     "keyMilestones": [
       {
@@ -2519,6 +2531,10 @@
       {
         "date": "2026-11-27",
         "event": "Developers discussed prototype work to handle larger signatures in a new Tapscript version."
+      },
+      {
+        "date": "2026-12-01",
+        "event": "Fireblocks Labs released PQB and documented a mainnet spend that pairs a one-time hash signature with ECDSA."
       }
     ],
     "sources": [
@@ -2577,9 +2593,21 @@
       {
         "title": "The SHRINCS multiplexer draft proposes a new Tapscript leaf version.",
         "url": "https://github.com/SHRINCS/shrincs-bip/pull/76"
+      },
+      {
+        "title": "Fireblocks announces PQB and explains why it needs direct miner submission.",
+        "url": "https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch"
+      },
+      {
+        "title": "The PQB whitepaper documents the hybrid design, costs, and security assumptions.",
+        "url": "https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e248bfdadb6f935ca837214572d/whitepaper/PQB.pdf"
+      },
+      {
+        "title": "The mainnet transaction record gives the size, fee, and block of the published PQB spend.",
+        "url": "https://mempool.space/tx/0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757"
       }
     ],
-    "ratingNotes": "Tapscript can add a verifier, which is the strongest Level 2 case. Taproot still lets a Schnorr signature bypass that verifier."
+    "ratingNotes": "Tapscript can add a verifier, which is the strongest Level 2 case. Taproot still lets a Schnorr signature bypass that verifier. PQB still needs ECDSA and does not change the native upgrade path."
   },
   {
     "name": "Litecoin",
@@ -4574,12 +4602,12 @@
     "ticker": "STABLE",
     "level": null,
     "state": "No Public Plan",
-    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "currentSchemes": "Ordinary payments use secp256k1 ECDSA. Stable rejects ordinary Cosmos SDK transactions.",
     "pqSchemes": "No new native scheme is planned.",
     "statusNow": "One Classical Scheme",
     "statusNext": "No Plan",
-    "mechanism": "A network upgrade would need a new signing rule. No such proposal exists.",
-    "contractWorkaround": "Contract wallets can use the built-in P-256 check. Stable's Safe passkey setup uses a Solidity verifier at about 330,000 gas.",
+    "mechanism": "Stable activates protocol upgrades through governance. No published upgrade adds a native signer.",
+    "contractWorkaround": "Contracts can call a built-in P-256 check for 3,450 gas. Stable's Safe passkey setup uses a Solidity verifier at about 330,000 gas per check.",
     "summary": "Stable has one native signature scheme and no plan to add another.",
     "keyMilestones": [
       {
@@ -4622,9 +4650,24 @@
         "title": "Stable lists its technical upgrade plans.",
         "url": "https://docs.stable.xyz/en/explanation/technical-roadmap",
         "date": "unknown"
+      },
+      {
+        "title": "Stable documents standard Ethereum accounts for users.",
+        "url": "https://docs.stable.xyz/en/explanation/accounts-overview",
+        "date": "unknown"
+      },
+      {
+        "title": "The mainnet node reports its running Stable version.",
+        "url": "https://stable-rest.publicnode.com/cosmos/base/tendermint/v1beta1/node_info",
+        "date": "unknown"
+      },
+      {
+        "title": "The Stable v1.10.0 mainnet release bundles a changelog that disables Cosmos SDK transactions.",
+        "url": "https://stable-data-dist.s3.us-east-1.amazonaws.com/mainnet/binary/stabled-1.10.0-linux-amd64-mainnet.tar.gz",
+        "date": "unknown"
       }
     ],
-    "ratingNotes": "EIP-7702 delegation keeps the original ECDSA key in control."
+    "ratingNotes": "Stable rejects ordinary Cosmos SDK sends before it checks the key type. EIP-7702 delegation keeps the original ECDSA key in control."
   },
   {
     "name": "Aster Chain",

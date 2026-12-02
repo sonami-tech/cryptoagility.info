@@ -2,7 +2,7 @@
 
 ## Rated Path
 
-The rated path is a native ETH transfer from an ordinary Arbitrum One account. The account signs and pays gas using secp256k1 ECDSA. The P-256 contract verifier does not sign native transactions. EIP-7702 delegation leaves the original ECDSA key in control.
+The rated path is a native ETH transfer from an ordinary Arbitrum One account. The account signs and pays gas using secp256k1 ECDSA. The P-256 contract verifier does not sign native transactions. EIP-7702 delegation leaves the original ECDSA key in control. An ERC-4337 contract wallet can require a post-quantum signature to spend, but a bundler still signs and pays for the outer transaction with ECDSA. Arbitrum has no native transaction type that lets a contract authorize its own fees.
 
 ## Approach
 
@@ -10,7 +10,9 @@ Offchain Labs publicly discussed proposing EIP-8130 Keystore Accounts to the Arb
 
 ## Why This Level
 
-Level 3 applies. The first rule that needs a new design is native transaction authorization. The EIP-8130 and EIP-8430 drafts add a new transaction type and let it check an account’s configured signer instead of recovering the sender from ECDSA. Offchain Labs discussed this path for Arbitrum One. Level None is the strongest alternative because the discussion was not a commitment or a DAO proposal. The rule counts core developer discussion, including discussion of classical schemes such as P-256.
+Level 3 applies. Native transaction and fee authorization need a protocol change. Offchain Labs discussed Keystore Accounts, which pair with the proposed EIP-8430 transaction type. That discussion is a public path, but Arbitrum One has no proposal or commitment. Level None is the strongest alternative for that reason.
+
+Stylus is the strongest case for Level 1, and it fails. Stylus runs compiled WASM, so a post-quantum verifier costs far less than in Solidity. A Stylus ML-DSA-44 check used about 180,000 gas on Arbitrum Sepolia, about 26 times the P-256 precompile. The best local Falcon-512 result was about 5 times P-256. The outer transaction still needs an ECDSA signature from a bundler, so the wallet's own rule does not authorize the fee. New Stylus activations are paused, and the proposed reopening needs an audit and a Foundation signature for each program. CKB passes the same test because its lock script authorizes the spend and the fee in one transaction. No live or proposed ArbOS post-quantum precompile was found.
 
 ## Evidence
 
@@ -38,6 +40,12 @@ Source: [Qanary Proof of Deployment](https://raw.githubusercontent.com/RaYYeR220
 
 Source: [EIP-8430: AA Transaction Type](https://eips.ethereum.org/EIPS/eip-8430), accessed 2026-11-30.
 
+> Any new or upgraded code will require a new limited audit and activation signature.
+
+Source: [Constitutional AIP: Stylus Activation Contract](https://forum.arbitrum.foundation/t/constitutional-aip-stylus-activation-contract/31605), accessed 2026-12-02.
+
+The [Arbitrum Sepolia transaction](https://sepolia.arbiscan.io/tx/0xc5b6f4979bf1f6227a186a8f86f06d36af1bb39587f5f52769208a3d4f3c63b7) used 1,995,560 gas for a hybrid Safe setup and swap. A call trace puts 179,738 gas in the Stylus ML-DSA-44 verifier call. That is 8.6 times a 21,000-gas transfer, 60 times `ecrecover`, and 26 times the 6,900-gas P-256 precompile. Qanary's local Stylus measurements, with caching, are 35,583 gas for Falcon-512, 109,537 for ML-DSA-44, and 166,255 for ML-DSA-65. Activating a Stylus program costs at least 1,659,168 gas plus data fees. Falcon-512, ML-DSA, and XMSS signatures fit normal transaction limits, but larger SLH-DSA variants exceed the 8,192-byte ERC-7562 limit for a bundled operation. Accessed 2026-12-02.
+
 ## Sources
 
 - [EIP-8430: AA Transaction Type](https://eips.ethereum.org/EIPS/eip-8430): Defines a new transaction type with fields for sender and fee-payer authorization.
@@ -52,6 +60,9 @@ Source: [EIP-8430: AA Transaction Type](https://eips.ethereum.org/EIPS/eip-8430)
 - [Qanary Benchmarks](https://raw.githubusercontent.com/RaYYeR220/qanary/main/BENCHMARKS.md): Separates local Stylus verifier measurements, ApeChain estimates, and Solidity verifier costs.
 - [Qanary Proof of Deployment](https://raw.githubusercontent.com/RaYYeR220/qanary/main/PROOF.md): Identifies the Solidity ML-DSA-44 wallet on Arbitrum One and the Stylus verifiers on ApeChain.
 - [Arbitrum One Transaction Record](https://arbitrum.blockscout.com/api/v2/transactions/0xa1f717c83ee25aad554aac6b33fc4e5a868c8e8386d594ec464c9ab6182cd821): Gives 1,407,338 total gas for the ML-DSA-44 signed bundle, of which 2,109 is the Ethereum data component.
+- [Arbitrum Sepolia Stylus Wallet Transaction](https://sepolia.arbiscan.io/tx/0xc5b6f4979bf1f6227a186a8f86f06d36af1bb39587f5f52769208a3d4f3c63b7): Records a hybrid wallet operation that called a Stylus ML-DSA-44 verifier.
+- [ERC-4337](https://eips.ethereum.org/EIPS/eip-4337): Defines how a bundler submits wallet operations and is repaid for gas.
+- [ArbWasm Precompile](https://github.com/OffchainLabs/nitro/blob/v3.12.4/precompiles/ArbWasm.go#L35-L64): Defines Stylus activation charges.
 - [ZK-ACE](https://zkace.io/): Reports a pre-audit hash-based proof wallet on Arbitrum One with about 12.5 million gas for a live bundle.
 
 ## Watch List
@@ -67,7 +78,6 @@ Source: [EIP-8430: AA Transaction Type](https://eips.ethereum.org/EIPS/eip-8430)
 
 ## Open Questions
 
-- No full Stylus post-quantum wallet transaction exists on Arbitrum One, so the practical cost there is unknown. The cached and uncached Stylus figures come from a local node and from ApeChain.
-- If activations reopen, they would need an audit and a Foundation signature. Offchain Labs calls gated activation the likely long-term path. It is unclear whether a Stylus verifier path can then count as permissionless.
-- Will the DAO receive a proposal for Keystore Accounts and a native transaction type that can use them?
-- Already active Stylus programs keep running. It is unclear whether any audited post-quantum verifier was activated on Arbitrum One before the pause.
+- Is an already active Stylus post-quantum verifier callable on Arbitrum One? A published address, activation receipt, and successful call would settle this.
+- Will the DAO reopen Stylus activation, and will it keep the audit and Foundation signature requirements?
+- Will Offchain Labs propose native sender and fee authorization that works without ECDSA?

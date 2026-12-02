@@ -7,7 +7,7 @@ The documented user path is a standard Ethereum account that sends transactions 
 EIP-7702 lets an account run delegated code without removing the original signing key. Separate smart wallets can use P-256. To include the wallet call, the EVM still requires a fee-paying transaction signed under its existing rules.
 
 ## Why This Level
-None fits the documented EVM path. Stable's roadmap does not identify a new native signer. The strongest case for Level 2 is P-256, but the built-in verifier is for contracts and does not authorize a native sender. Stable distributes node binaries rather than buildable source, so an alternate native Cosmos signer could not be verified.
+None fits the documented EVM path. Stable rejects ordinary Cosmos SDK transactions before it checks the signature, so the Cosmos SDK key types do not apply. Stable's roadmap, governance proposals, and bundled changelogs through v1.11.0 show no new native signer. The strongest case for Level 2 is P-256, but the built-in verifier is for contracts and does not authorize a native sender.
 
 ## Evidence
 > EIP-7702 does not introduce a new signing scheme.
@@ -30,6 +30,10 @@ Source: [Stable Accounts Overview](https://docs.stable.xyz/en/explanation/accoun
 
 Source: [Stable Node Installation](https://docs.stable.xyz/en/how-to/install-node#installation-method), accessed 2026-11-30.
 
+> Remove ante handler to allow only evm tx and disable sdk tx.
+
+Source: [Stable v1.10.0 Mainnet Release, Bundled Changelog](https://stable-data-dist.s3.us-east-1.amazonaws.com/mainnet/binary/stabled-1.10.0-linux-amd64-mainnet.tar.gz), accessed 2026-12-02. On v1.10.0 mainnet, a simulated `MsgSend` returned "Cosmos SDK transaction is rejected: invalid type" for Ed25519, P-256, and secp256k1 keys. No transaction was broadcast.
+
 ## Sources
 - [Stable Mainnet Launch](https://blog.stable.xyz/the-payment-rail-for-stablecoins-now-live): Describes Stable's payment chain.
 - [Mainnet EVM Parameters](https://stable-rest.publicnode.com/cosmos/evm/vm/v1/params): Lists permissionless contract creation and the active P-256 precompile address.
@@ -42,6 +46,8 @@ Source: [Stable Node Installation](https://docs.stable.xyz/en/how-to/install-nod
 - [Stable Bank Module](https://docs.stable.xyz/en/explanation/bank-module): Explains how contracts can move native assets through the bank precompile.
 - [Stable Accounts Overview](https://docs.stable.xyz/en/explanation/accounts-overview): Defines the standard Ethereum user account and gas asset.
 - [Stable Node Installation](https://docs.stable.xyz/en/how-to/install-node#installation-method): Documents binary distribution and the lack of a supported source build.
+- [Stable v1.10.0 Mainnet Release](https://stable-data-dist.s3.us-east-1.amazonaws.com/mainnet/binary/stabled-1.10.0-linux-amd64-mainnet.tar.gz): Bundles the changelog that disables Cosmos SDK transactions.
+- [Mainnet Node Info](https://stable-rest.publicnode.com/cosmos/base/tendermint/v1beta1/node_info): Reports the running Stable version.
 
 ## Watch List
 - [Stable Network Upgrades](https://docs.stable.xyz/en/reference/network-upgrades): Check release notes for new native signers or transaction types.
@@ -50,6 +56,4 @@ Source: [Stable Node Installation](https://docs.stable.xyz/en/how-to/install-nod
 - [Mainnet EVM Parameters](https://stable-rest.publicnode.com/cosmos/evm/vm/v1/params): Compare the JSON list of active precompiles and contract permissions.
 
 ## Open Questions
-- Does the deployed node accept a non-EVM payment and fee authorized only by a different key type?
-- What does a full payment from a contract wallet with a custom verifier cost, including deployment and execution?
-- Can any non-EVM transaction path move ordinary user funds with a different key type?
+- What does a full Safe passkey payment cost, including wallet setup and bundler execution?

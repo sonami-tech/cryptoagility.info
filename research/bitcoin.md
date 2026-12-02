@@ -8,6 +8,8 @@ Base-layer outputs hold BTC. Legacy and version-zero SegWit payments normally us
 
 Taproot introduced a new output commitment and spend rule along with Schnorr. BIP 360 proposes a script-only output that commits to a script tree and removes the key path. A separate proposal must define the new signature check. SHRINCS is one proposal for that check. BIP 361 describes a migration that also needs a separate signature proposal.
 
+Two mainnet Script workarounds need no soft fork. Neither changes the level, because composing one-time hash signatures from existing opcodes does not count as "any scheme." StarkWare's one-time hash lock spent in a 1,321 vB transaction and needed direct miner submission. Fireblocks Labs' PQB puts hashes of one-time secrets in a legacy output script. The spender reveals some secrets, solves GPU puzzles, and signs with ECDSA. Binohash uses legacy `FindAndDelete` to bind the revealed secrets to the chosen transaction, so SegWit cannot use it. Both checks must pass, so a broken ECDSA key alone cannot spend, but the hash signature cannot spend alone either. Default nodes do not relay the transactions, so a miner must accept them directly. The published spend used 1,508 vB, about 14 times a simple SegWit spend, plus an estimated $3 of GPU work. Each lock is single-use, and a second spending proof, such as a fee bump, weakens it. No independent end-to-end review was found.
+
 ## Why This Level
 
 Level 3 fits. The first rule to redesign is the output commitment and spend rule that decides whether a key alone can unlock the BTC. The strongest Level 2 case is the live Tapscript hook for a new key type. BIP 341 still lets a valid Schnorr signature spend the output against its public output key. That bypass would remain if secp256k1 broke, even with an internal key whose secret is unknown. BIP 360 removes the bypass by defining a new output model. Existing P2WSH outputs lack the Tapscript upgrade hooks. The documented signature drafts do not show a plug-in for P2WSH.
@@ -47,6 +49,14 @@ Source: [BIP 360](https://bips.dev/360/), accessed 2026-11-30.
 
 Source: [BIP 348](https://bips.dev/348/), accessed 2026-11-30.
 
+> Both the locking transaction and the spending transaction go to a miner directly.
+
+Source: [PQB Whitepaper, Relay Policy](https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e248bfdadb6f935ca837214572d/whitepaper/whitepaper.tex#L1446-L1451), accessed 2026-12-02.
+
+> This is **unaudited research code**.
+
+Source: [PQB README](https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e248bfdadb6f935ca837214572d/README.md), accessed 2026-12-02.
+
 ## Sources
 
 - [BIP 341](https://bips.dev/341/): Defines the Taproot output commitment and Schnorr key spend.
@@ -65,6 +75,10 @@ Source: [BIP 348](https://bips.dev/348/), accessed 2026-11-30.
 - [StarkWare Mainnet Script Spend](https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/): Describes the experimental spend and its direct miner submission.
 - [Mainnet Transaction Record](https://mempool.space/api/tx/305a24ffea912b9cf428f29ebf952321c96dab5bab284fc0d0801562f5abab07): Records confirmation and transaction weight for the experiment.
 - [StarkWare Computation Report](https://starkware.co/blog/ai-research-competition-cut-quantum-safe-bitcoin-costs-by-79-in-a-week/): Documents the off-chain computation required by the Script method.
+- [Fireblocks PQB Announcement](https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch): Announces PQB and explains direct miner submission.
+- [PQB Whitepaper](https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e248bfdadb6f935ca837214572d/whitepaper/PQB.pdf): Documents the hybrid design, costs, and security assumptions.
+- [PQB Mainnet Spend](https://mempool.space/tx/0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757): Records the size, fee, and block of the published spend.
+- [PQB Explorer Mainnet Index](https://pqbexplorer.com/index/mainnet.json): Lists known PQB spends.
 
 ## Watch List
 
@@ -72,8 +86,10 @@ Source: [BIP 348](https://bips.dev/348/), accessed 2026-11-30.
 - [Bitcoin Core Releases](https://github.com/bitcoin/bitcoin/releases): Check for signature validation code and activation parameters.
 - [SHRINCS Working Repository](https://github.com/SHRINCS/shrincs-bip): Follow the opcode draft, test vectors, and performance results.
 - [Delving Bitcoin Protocol Design Feed](https://delvingbitcoin.org/c/protocol-design/7.rss): Look for prototype reviews and solutions for large signatures in Tapscript.
+- [PQB Repository](https://github.com/fireblocks-labs/pqb): Check for audits, relayable designs, and new spends.
 
 ## Open Questions
 
 - Which signature scheme and activation rules will a consensus proposal specify?
 - What are the measured size, signing cost, and relay requirements for a repeatable Script-based spend?
+- Will an independent review confirm the PQB script and its quantum work estimate? Can a successor relay normally and allow safe fee bumps?
