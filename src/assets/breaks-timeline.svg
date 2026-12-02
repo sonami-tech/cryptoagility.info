@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 306" role="img" aria-labelledby="title desc">
-  <title id="title">A Long History of Broken Cryptography</title>
+  <title id="title">Broken Cryptography Through History</title>
   <desc id="desc">A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
@@ -9,7 +9,7 @@
     .key { font-size: 12px; fill: #334155; }
   </style>
   <rect width="520" height="306" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text class="title" x="24" y="40">A Long History of Broken Cryptography</text>
+  <text class="title" x="24" y="40">Broken Cryptography Through History</text>
   <line x1="28" y1="146" x2="492" y2="146" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
   <line x1="44" y1="131" x2="44" y2="146" stroke="#a16207" stroke-width="1.5"/>
   <text class="name" x="44" y="112" fill="#a16207">Caesar</text>
