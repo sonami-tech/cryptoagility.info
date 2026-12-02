@@ -32,9 +32,9 @@ function WhyItMatters() {
           is found.
         </p>
         <p>
-          Two threats are growing fast. Quantum computers will soon be able to break the schemes that most chains use
-          today. AI tools are also finding serious flaws in both classical and post-quantum cryptography at an alarming
-          rate.
+          Two threats are growing fast. Quantum computers will soon be so fast that they are able to break the schemes
+          that most chains use today. AI tools are also finding serious flaws in both classical and post-quantum
+          cryptography at an alarming rate.
         </p>
         <p>
           A hard fork is the traditional requirement for upgrading a blockchain, but it can take months or years. At AI
