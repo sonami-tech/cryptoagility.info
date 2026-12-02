@@ -162,7 +162,6 @@ export function StatusTable() {
       </div>
 
       <div className="mb-3 flex items-center gap-1.5 md:hidden" role="group" aria-label="Sort ecosystems">
-        <span className="mr-1 text-xs text-slate-500" aria-hidden="true">Sort</span>
         {SORT_COLUMNS.map((c) => {
           const active = sort.key === c.key
           return (
