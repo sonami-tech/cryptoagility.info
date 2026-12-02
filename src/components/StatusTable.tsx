@@ -191,7 +191,15 @@ export function StatusTable() {
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-left text-sm md:table-fixed">
+          {/* Fixed widths stop the columns from shifting when a row's details open. */}
+          <colgroup>
+            <col className="md:w-[16%] lg:w-[22%]" />
+            <col className="md:w-40" />
+            <col className="md:w-46 lg:w-48" />
+            <col />
+            <col className="md:w-14" />
+          </colgroup>
           <thead className="hidden border-b border-slate-800 text-xs whitespace-nowrap uppercase tracking-wider text-slate-400 md:table-header-group">
             <tr>
               {SORT_COLUMNS.map((c) => {
