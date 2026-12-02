@@ -18,14 +18,13 @@ import {
   random,
   seg,
   smooth,
-  spring,
   svgMove,
   type Paint,
 } from './shared'
 
 // "Molt". A bright core inside one thin ring. A new ring grows from the core;
 // the old ring cracks, and its pieces spread out as one widening ring that
-// fades; the new ring springs to full size and its edge lights up. The new
+// fades; the new ring grows slowly, speeds up, overshoots a little, and its edge lights up. The new
 // ring ends where the old one started, so the last frame is the first frame.
 
 const LOOP = 7
@@ -57,7 +56,8 @@ const DUST = 6
 const GLINTS = 7
 
 const T = {
-  born: 1.4, // new ring leaves the core
+  born: 1.0, // new ring leaves the core
+  full: 4.7, // new ring first reaches full size
   dim: 2.3, // the old ring's light starts to fade
   crack: 2.75, // hairlines start
   shed: 3.25, // the pieces separate
@@ -66,8 +66,25 @@ const T = {
   glow: [4.0, 5.6], // the new ring glows once
   rest: 6.2, // the new ring has settled
 }
-// Delay of the spring (higher starts slower).
-const WARP = 2.2
+// The new ring's growth: share of a constant slow speed, and how sharply it then speeds up.
+const CRAWL = 0.45
+const RUSH = 5
+// Settle after full size: damping and wobble rate.
+const DAMP = 5
+const WOBBLE = 7
+const ARRIVE = (CRAWL + (1 - CRAWL) * RUSH) / (T.full - T.born)
+
+// Size of the new ring from 0 to 1. It starts slow, speeds up, then overshoots
+// and settles with the speed it arrived at, so the motion has no sudden stop.
+function growth(t: number) {
+  if (t >= T.rest) return 1
+  if (t >= T.full) {
+    const s = t - T.full
+    return 1 + (ARRIVE / WOBBLE) * Math.exp(-DAMP * s) * Math.sin(WOBBLE * s)
+  }
+  const u = seg(t, T.born, T.full)
+  return CRAWL * u + (1 - CRAWL) * u ** RUSH
+}
 
 // The pieces of the old ring, between the cracks.
 const PIECES = CRACKS.map((a, i) => ({ a, b: CRACKS[(i + 1) % CRACKS.length] + (i === CRACKS.length - 1 ? 360 : 0) }))
@@ -105,8 +122,8 @@ const SPARKLES = Array.from({ length: GLINTS }, (_, i) => ({
 }))
 
 const paint: Paint = (t, set) => {
-  // New ring: springs from the core to full size.
-  const p = spring(seg(t, T.born, T.rest) ** WARP)
+  // New ring: grows from the core to full size.
+  const p = growth(t)
   const r = R * p
   LINES.forEach(({ dr }, j) => set(`new-${j}`, { r: f(Math.max(0.1, r + dr * p)) }))
   set('new-g', { r: f(Math.max(0.1, r)) })

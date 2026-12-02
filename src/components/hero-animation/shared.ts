@@ -84,16 +84,6 @@ export const smooth = (p: number) => p * p * (3 - 2 * p)
 // A rise and fall from 0 to 1 and back while t runs from a to b.
 export const bump = (t: number, a: number, b: number) => Math.sin(Math.PI * seg(t, a, b)) ** 2
 
-// Damped spring from 0 to 1 with a small overshoot, scaled to land exactly on 1 at p = 1.
-const ZETA = 0.72
-const OMEGA = 7.5
-function rawSpring(p: number) {
-  const wd = OMEGA * Math.sqrt(1 - ZETA * ZETA)
-  return 1 - Math.exp(-ZETA * OMEGA * p) * (Math.cos(wd * p) + ((ZETA * OMEGA) / wd) * Math.sin(wd * p))
-}
-const SPRING_END = rawSpring(1)
-export const spring = (p: number) => (p >= 1 ? 1 : rawSpring(p) / SPRING_END)
-
 // Seeded random numbers, so particles fall the same way on every render.
 export function random(seed: number) {
   let a = seed
