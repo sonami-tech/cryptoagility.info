@@ -27,17 +27,19 @@ function WhyItMatters() {
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div className="max-w-prose space-y-4 text-slate-300">
         <p>
-          Blockchains protect funds with digital signatures. A signature scheme is safe only until someone finds a way
-          to break it. The timeline shows how often trusted schemes have fallen.
+          Blockchains protect funds using digital signatures. A signature scheme is safe until computing technology
+          speeds up beyond what the scheme was designed to protect against, or until a previously unknown attack vector
+          is found.
         </p>
         <p>
-          Two threats are growing fast. Quantum computers will be able to break the schemes that most chains use today.
-          AI tools are also finding serious flaws in both classical and post-quantum cryptography, and they find them
-          faster every year.
+          Two threats are growing fast. Quantum computers will soon be able to break the schemes that most chains use
+          today. AI tools are also finding serious flaws in both classical and post-quantum cryptography at an alarming
+          rate.
         </p>
         <p>
-          A hard fork can take months or years to plan. At AI speed, a chain may have only days to respond. A chain
-          must be <em>agile</em>: able to move its users to a safe scheme before attackers move first.
+          A hard fork is the traditional requirement for upgrading a blockchain, but it can take months or years. At AI
+          speed, a chain may have only days to respond. A chain must be <em>agile</em>: able to upgrade its cryptography
+          quickly to give users a safe migration path before attackers get there first.
         </p>
       </div>
       <figure>
