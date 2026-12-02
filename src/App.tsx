@@ -27,13 +27,12 @@ function WhyItMatters() {
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div className="max-w-prose space-y-4 text-slate-300">
         <p>
-          Blockchains protect funds using digital signatures. A signature scheme is safe until computing technology
-          speeds up beyond what the scheme was designed to protect against, or until a previously unknown attack vector
-          is found.
+          Blockchains protect funds using digital signatures. A signature scheme is safe only until new technology or new
+          attacks can break it.
         </p>
         <p>
-          Two threats are growing fast. Quantum computers will soon be so fast that they are able to break the schemes
-          that most chains use today. AI tools are also finding serious flaws in both classical and post-quantum
+          Two threats are growing fast. Quantum computers will soon be powerful enough to break the schemes that most
+          chains use today. AI tools are also finding serious flaws in both classical and post-quantum
           cryptography at an alarming rate.
         </p>
         <p>
