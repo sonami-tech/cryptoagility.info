@@ -32,6 +32,14 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 
 - `currentSchemes` lists the schemes that can spend alone on the rated path. Name contract-only verifiers separately. Say when code accepts a scheme but no mainnet spend is confirmed.
 
+## Where It Stands
+
+The table's Where It Stands column has two short Title Case labels. `scripts/check-data.mjs` limits each to 36 characters.
+
+- **`statusNow` says what users have today on the rated path.** Use "One Classical Scheme", "Multiple Classical Schemes", "Classical and Post-Quantum Live", or "Post-Quantum Only". Count only schemes that `currentSchemes` lists as able to spend alone. Leave out contract-only verifiers and schemes with no confirmed mainnet spend. Use "Classical Schemes Only" when public sources do not show the count.
+- **`statusNext` names the current work.** Start with "Post-Quantum" plus the furthest stage, such as "Proposed", "in Development", "Prototype", "on Devnet", "on Testnet", or "Planned". Use "No Plan" when no work is public. Use "Post-Quantum via Contracts" when a contract-only path is the only post-quantum option. Use a specific label when the standard set would mislead, such as "Will Follow Bitcoin" or "EraVM Set to Retire". Leave it empty when no further work is pending.
+- **The labels add detail to Level and Progress and never contradict them.** Keep algorithm names in the expanded details.
+
 ## Progress
 
 - Progress measures the chain's own roadmap toward adding new schemes. Post-quantum readiness alone does not count.
