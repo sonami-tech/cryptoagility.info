@@ -348,6 +348,10 @@
       {
         "date": "2025-02-05",
         "event": "ZKsync updated its example of an ETH transfer authorized by a WebAuthn passkey from a native smart account."
+      },
+      {
+        "date": "2026-09-04",
+        "event": "ZKsync announced that EraVM will retire, starting within six months."
       }
     ],
     "sources": [
@@ -406,9 +410,24 @@
       {
         "title": "ZKsync Improvement Proposals",
         "url": "https://docs.zknation.io/zksync-governance-proposals/zksync-improvement-proposals-zips.md"
+      },
+      {
+        "title": "ZKsync announced that the EraVM execution environment will retire.",
+        "url": "https://www.zksync.io/blog/eravm-security-update",
+        "date": "2026-09-04"
+      },
+      {
+        "title": "ZIP-20 proposes the v34 upgrade for EraVM chains.",
+        "url": "https://forum.zknation.io/t/zip-20-zksync-v34-upgrade-for-eravm-chains/1331",
+        "date": "2026-11-09"
+      },
+      {
+        "title": "The ZKsync OS FAQ states that native EraVM account abstraction is not supported.",
+        "url": "https://docs.zksync.io/zksync-network/zksync-os/faqs",
+        "date": "unknown"
       }
     ],
-    "ratingNotes": "Native account code is the case for Level 1, but near-native cost is unproven."
+    "ratingNotes": "EraVM is set to retire and now gets security maintenance only. Its successor does not support native EraVM accounts, which is the case for None. Native account code is the case for Level 1, but near-native cost is unproven."
   },
   {
     "name": "BNB Smart Chain",
@@ -1261,7 +1280,7 @@
     "summary": "Internet Computer supports several native schemes and adds more by upgrade. It has no current roadmap item for another.",
     "keyMilestones": [
       {
-        "date": "2021-03-15",
+        "date": "2021-03-04",
         "event": "The interface spec added secp256k1 ECDSA for user signatures."
       },
       {
@@ -2903,7 +2922,7 @@
     "pqShort": "No native scheme plan is published.",
     "mechanism": "A new verifier can reuse the pay-to-public-key spend and input-minus-output fee rules. Users choose the verifier by address type.",
     "contractWorkaround": "Script-based hash signatures are large. An SLH-DSA spend was about 300 times the size of a normal spend.",
-    "summary": "Kaspa supports two native schemes and adds more by upgrade. It has no plan for another.",
+    "summary": "Kaspa supports two native schemes and can add more by upgrade. It has no plan for another.",
     "keyMilestones": [
       {
         "date": "2026-06-30",
@@ -3197,7 +3216,7 @@
     "pqShort": "ML-DSA is in partner testing.",
     "mechanism": "A protocol upgrade can add a typed verifier to the existing party signature check. Participant traffic fees stay the same.",
     "contractWorkaround": null,
-    "summary": "Canton supports several native schemes and adds more by upgrade. ML-DSA is in testing.",
+    "summary": "Canton supports several native schemes and can add more by upgrade. ML-DSA is in testing.",
     "keyMilestones": [
       {
         "date": "2024-07-01",
@@ -3318,7 +3337,7 @@
     "ticker": "CRO",
     "level": 2,
     "state": "In Development",
-    "currentSchemes": "Ethereum-style accounts use secp256k1 ECDSA. The Cosmos path also accepts Ed25519 for native CRO.",
+    "currentSchemes": "Ethereum-style accounts use secp256k1 ECDSA. The Cosmos path also accepts Ed25519 for native CRO, but no mainnet spend with it is confirmed.",
     "pqSchemes": "Version 1.9 adds opt-in ML-DSA-65 for Cosmos accounts. Cronos also plans to adopt EIP-8141.",
     "pqShort": "ML-DSA for Cosmos accounts is in development.",
     "mechanism": "A chain upgrade adds a typed key and verification charge to the existing Cosmos bank-send path.",
@@ -3407,7 +3426,7 @@
     "ticker": "CRO",
     "level": 2,
     "state": "No Public Plan",
-    "currentSchemes": "Native CRO accounts can use secp256k1 or P-256 ECDSA. The validation code also accepts Ed25519.",
+    "currentSchemes": "Native CRO accounts can use secp256k1 or P-256 ECDSA. The validation code also accepts Ed25519, but no Ed25519 mainnet spend is confirmed.",
     "pqSchemes": "The 2021 Draco II upgrade added P-256. No further user scheme is planned.",
     "pqShort": "No plan for a new user scheme is public.",
     "mechanism": "Draco II added P-256 to the existing bank-send signature check. The first signer still pays the fee by default.",
@@ -3977,10 +3996,10 @@
     "name": "Dash",
     "ticker": "DASH",
     "level": 3,
-    "state": "No Public Plan",
+    "state": "In Development",
     "currentSchemes": "Core payments use secp256k1 ECDSA.",
-    "pqSchemes": "Core has no plan for a new payment scheme. A Dash Platform pull request proposes ML-DSA-65 identity keys.",
-    "pqShort": "No plan for a new payment scheme is public.",
+    "pqSchemes": "Core has an open, experimental Schnorr prototype with no release commitment. A Dash Platform pull request proposes ML-DSA-65 identity keys.",
+    "pqShort": "An experimental Schnorr prototype is open.",
     "mechanism": "The Core Taproot prototype adds an output that can commit to a script tree and a new rule to spend it with Schnorr.",
     "contractWorkaround": null,
     "summary": "Dash Core has an experimental Taproot and Schnorr prototype. It needs a new output spend rule and has no release commitment.",
@@ -3988,6 +4007,10 @@
       {
         "date": "2026-07",
         "event": "Dash Platform 4.0 activated shielded balances."
+      },
+      {
+        "date": "2026-11-10",
+        "event": "A Dash Core pull request proposed Taproot with Schnorr spends."
       },
       {
         "date": "2026-11-27",
@@ -4028,7 +4051,7 @@
         "url": "https://www.dash.org/dcg/"
       }
     ],
-    "ratingNotes": "The prototype is experimental and has no release commitment, which is the case for None."
+    "ratingNotes": "The prototype is experimental and has no release commitment, which is the case for None and for No Public Plan."
   },
   {
     "name": "Filecoin",
@@ -4162,12 +4185,12 @@
     "ticker": "TIA",
     "level": 2,
     "state": "No Public Plan",
-    "currentSchemes": "Accounts use secp256k1 ECDSA. The node code also accepts P-256 account keys.",
+    "currentSchemes": "Accounts use secp256k1 ECDSA. The node code also accepts P-256 account keys, but no P-256 mainnet spend is confirmed.",
     "pqSchemes": "No new wallet scheme is planned.",
     "pqShort": "No plan for a new scheme is public.",
     "mechanism": "A network upgrade can register a verifier in the existing account-key check. The signer can still pay the same transaction fee.",
     "contractWorkaround": null,
-    "summary": "Celestia accepts two native account schemes and adds more by upgrade. It has no plan for another.",
+    "summary": "Celestia accepts two native account schemes and can add more by upgrade. It has no plan for another.",
     "keyMilestones": [
       {
         "date": "2023-10-31",
@@ -4231,7 +4254,7 @@
     "ticker": "INJ",
     "level": 2,
     "state": "Planned",
-    "currentSchemes": "Wallets use secp256k1 ECDSA. The transaction code also accepts Ed25519.",
+    "currentSchemes": "Wallets use secp256k1 ECDSA. The last published transaction code also accepts Ed25519. No Ed25519 mainnet spend is confirmed.",
     "pqSchemes": "Injective announced quantum-resistant infrastructure work. No scheme, specification, or testnet is public.",
     "pqShort": "Quantum-resistant work is announced.",
     "mechanism": "The earlier public Cosmos handler used the same transaction and fee rules for multiple key types.",
@@ -4381,7 +4404,7 @@
     "ticker": "FET",
     "level": 2,
     "state": "No Public Plan",
-    "currentSchemes": "The transaction verifier accepts secp256k1, P-256, and Ed25519 keys.",
+    "currentSchemes": "The transaction verifier accepts secp256k1, P-256, and Ed25519 keys. No P-256 or Ed25519 mainnet spend is confirmed.",
     "pqSchemes": "No new user scheme is planned.",
     "pqShort": "No plan for a new scheme is public.",
     "mechanism": "An SDK upgrade added Ed25519 to the existing account signature check. The sending account can still pay its own fee.",
@@ -4554,14 +4577,14 @@
   {
     "name": "Aster Chain",
     "ticker": "ASTER",
-    "level": 2,
+    "level": null,
     "state": "No Public Plan",
-    "currentSchemes": "EVM wallets sign with secp256k1 ECDSA and Solana wallets with Ed25519.",
+    "currentSchemes": "The API accepts secp256k1 ECDSA from EVM wallets and Ed25519 from Solana wallets. Public sources do not show which signatures the chain checks.",
     "pqSchemes": "No new wallet scheme is planned.",
     "pqShort": "No plan for a new scheme is public.",
-    "mechanism": "A chain upgrade would enable another wallet signature type.",
+    "mechanism": "The public docs do not show how the chain checks signatures or how it would enable another signer.",
     "contractWorkaround": null,
-    "summary": "Aster Chain accepts two wallet schemes and has no plan for another.",
+    "summary": "Aster Chain accepts EVM and Solana wallet signatures for some account actions. No public evidence shows how a new native scheme would be added.",
     "keyMilestones": [
       {
         "date": "2026-03-17",
@@ -4595,7 +4618,7 @@
         "date": "unknown"
       }
     ],
-    "ratingNotes": "Core code is closed, so it is unclear whether the chain or a gateway checks signatures."
+    "ratingNotes": "Two wallet schemes are the case for Level 2, but the core code is closed, and no source shows that validators check either signature for a native spend."
   },
   {
     "name": "Lighter",
@@ -4931,14 +4954,14 @@
   {
     "name": "GateChain",
     "ticker": "GT",
-    "level": 2,
+    "level": 3,
     "state": "No Public Plan",
     "currentSchemes": "Native GT accounts use Ed25519. EVM accounts use secp256k1 ECDSA.",
     "pqSchemes": "No new native scheme is planned.",
     "pqShort": "No plan for a new scheme is public.",
-    "mechanism": "Node votes activate protocol upgrades. A shared rule for adding a native signer is not verified.",
+    "mechanism": "The Meteora upgrade added EVM accounts that sign with secp256k1 beside native Ed25519 accounts. Node votes activate upgrades.",
     "contractWorkaround": "Smart wallets can use a Solidity verifier. A P-256 check costs about 330,000 gas.",
-    "summary": "GateChain documents Ed25519 transfers and secp256k1 wallet support. It is unclear whether both use the same spend and fee rules.",
+    "summary": "GateChain added secp256k1 EVM accounts by upgrade in 2021. Public evidence does not show a plug-in rule for the next scheme.",
     "keyMilestones": [
       {
         "date": "2020-06-08",
@@ -4991,7 +5014,7 @@
         "url": "https://github.com/gatechain/node-binary"
       }
     ],
-    "ratingNotes": "The shared native envelope supports Level 2, but the EVM module added a separate account path and may use separate validation."
+    "ratingNotes": "The shared transaction envelope is the case for Level 2, but the node is binary-only, and the EVM module added a separate account path."
   },
   {
     "name": "Morph",

@@ -10,7 +10,7 @@ The asset migration API accepts EVM and Solana wallet signatures. The direct cha
 
 ## Why This Level
 
-Level 2 remains unresolved. The candidate reused rule is wallet authorization of a balance move under the existing fee rules. The API shows two schemes for asset migration, but it does not establish that both are exclusive on-chain spend rules or that the same rules and upgrade process could enable a third. The current level is retained until the native verification path is observable.
+None applies. Level 2 needs positive evidence, and none is public. The API shows two schemes for asset migration, but it does not show that validators check either one for a native spend, or that the same rules and upgrade process could enable a third. No official plan names a new signer. The strongest case for Level 2 is the two wallet schemes. Re-rate if the native verification path becomes observable.
 
 ## Evidence
 > EIP-712 for EVM addresses, Ed25519 for Solana addresses

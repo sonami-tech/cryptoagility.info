@@ -12,6 +12,8 @@ Default accounts check secp256k1 ECDSA. Era v24 added the P-256 verifier without
 
 Level 2 reuses Era's `validateTransaction` and `payForTransaction` rules and the same transaction format. Clave's code checks the passkey under those rules. Its secp256k1 path requires a registered owner and cannot spend from a passkey-only account. The ZKsync Improvement Proposal process can activate further built-in verifiers. Clave provides the passkey-only evidence. The ZKsync WebAuthn tutorial retains a secp256k1 owner. Custom native verifiers are the strongest case for Level 1, but their full transfer cost at production security is not established.
 
+Matter Labs announced on 2026-09-04 that the EraVM execution environment will retire, with the transition starting within six months. Funds in smart accounts will need action. EraVM now gets security maintenance only, and new features ship on Atlas. The ZKsync OS FAQ says native EraVM account abstraction is not supported there. The ZIP process still upgrades EraVM, as ZIP-20 shows, so Level 2 stays until the native account path closes. That retirement is the case for None.
+
 ## Evidence
 
 > The `validateTransaction` method on the account is invoked. If this method executes successfully without reverting, the process moves to the next step.
@@ -53,6 +55,9 @@ Source: [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governanc
 ## Sources
 
 - [Era Mainnet Launch](https://blog.matter-labs.io/gm-zkevm-171b12a26b36): Describes native account abstraction at launch.
+- [EraVM Retirement Notice](https://www.zksync.io/blog/eravm-security-update): Announces that EraVM will retire and smart account funds will need action.
+- [ZIP-20](https://forum.zknation.io/t/zip-20-zksync-v34-upgrade-for-eravm-chains/1331): Shows that the ZIP process still upgrades EraVM.
+- [ZKsync OS FAQ](https://docs.zksync.io/zksync-network/zksync-os/faqs): States that native EraVM account abstraction is not supported on ZKsync OS.
 - [Native Account Abstraction](https://docs.zksync.io/zksync-protocol/era-vm/account-abstraction): Explains that native accounts can define custom signature schemes.
 - [Account Abstraction Design](https://docs.zksync.io/zksync-protocol/era-vm/account-abstraction/design): Describes when Era runs the account's validation code.
 - [Building Smart Accounts](https://docs.zksync.io/zksync-protocol/era-vm/account-abstraction/building-smart-accounts): Describes account deployment, custom signatures, and validation restrictions.
@@ -76,6 +81,7 @@ Source: [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governanc
 - [Era Node Releases](https://github.com/matter-labs/zksync-era/releases): Check release notes for new signature verifiers and changes to validation limits.
 - [Era Contracts Releases](https://github.com/matter-labs/era-contracts/releases): Check release tags for changes to the bootloader and verifier contracts.
 - [Draft ZIPs](https://forum.zknation.io/c/protocol-development/draft-zips/30): Check governance proposals for new account signature schemes and EraVM changes.
+- [EraVM Retirement Notice](https://www.zksync.io/blog/eravm-security-update): Check for the transition date. Re-rate when native accounts close.
 - [ZKsync Developer Announcements](https://github.com/zkSync-Community-Hub/zksync-developers/discussions/categories/announcements): Check discussions for mainnet upgrade scope and activation notices.
 - [ZKsync Community Code](https://github.com/zksync-community-hub/community-code): Check tutorials and releases for native accounts with new signature schemes and full transfer benchmarks.
 

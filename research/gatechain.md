@@ -10,7 +10,7 @@ GateChain added its EVM module in the Meteora upgrade. The public client SDK put
 
 ## Why This Level
 
-Level 2 is unresolved. The candidate reused rule is that a standard GT transfer checks the message signer’s typed key and charges the first signer for fees. The wallet guide and SDK show a shared envelope, but they do not show that the node uses the same spend and fee checks for both key types. The official node repository supplies compiled binaries. The strongest case against Level 2 is that Meteora added a separate EVM account path, and the EIP-712 wrapper could still use separate validation. Keep the existing level pending node-side evidence.
+Level 3 applies. The Meteora upgrade in 2021 added EVM accounts that sign with secp256k1 and pay GT gas, beside native Ed25519 accounts. That past structural addition shows a path. The strongest case for Level 2 is the shared transaction envelope in the wallet guide and SDK. It does not show that the node uses the same spend and fee checks for both key types, and the official node repository supplies only compiled binaries. Level 2 needs positive evidence, so it does not apply.
 
 ## Evidence
 
@@ -37,6 +37,10 @@ Source: [GateChain Wallet Guide](https://www.gatechain.io/docs/getting-started/w
 > NOTE: the first signature is the fee payer (Signatures must not be nil).
 
 Source: [GateChain SDK Standard Transaction](https://raw.githubusercontent.com/gatechain/gatechainsdk/main/gatechain/auth/stdtx.go), accessed 2026-11-30.
+
+> 2021.3.11: Meteora on Mainnet , the main network was upgraded to v1.0.7, officially supporting smart contracts
+
+Source: [GateChain EVM Launch](https://gateio.medium.com/gatechain-evm-is-now-live-ddb7db771332), accessed 2026-12-01.
 
 > We use the repository to store historical versions of the compiled node binary file for the time being.
 

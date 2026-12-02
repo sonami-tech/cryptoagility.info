@@ -29,7 +29,7 @@ export const LEVEL_INFO: Record<
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
     description:
-      'A new scheme needs a larger protocol change, such as a new transaction or output type. A plan or public discussion exists.',
+      'A new scheme needs a larger protocol change, such as a new transaction or output type. A plan, development work, public discussion, or past upgrade shows the path.',
   },
   None: {
     label: 'None',
@@ -38,7 +38,7 @@ export const LEVEL_INFO: Record<
     badge: 'bg-slate-400/15 text-slate-300 ring-slate-400/40',
     dot: 'bg-slate-400',
     description:
-      'No plan, development, or discussion toward adding a new scheme is publicly visible.',
+      'No plan, development, discussion, or past upgrade shows a public path to a new scheme.',
   },
 }
 

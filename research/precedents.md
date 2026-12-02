@@ -21,8 +21,16 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 - **A standing upgrade process reuses the same activation method across upgrades.** Recent use is supporting evidence. Timing can only move a chain from Level 2 down to Level 3, and only when a documented minimum delay is longer than three months.
 - **A built-in verifier that only contracts can call does not make a chain Level 2.** Examples are P-256 precompiles such as RIP-7212 and EIP-7951. The native transaction signer decides the level. Base and Optimism set this pattern.
 - **EIP-7702 delegation does not add a scheme.** The original ECDSA key keeps control of the account.
-- **Level 3 is every chain that is not Level 1, Level 2, or None.** None means no public plan, work, or discussion toward a new scheme on the rated path. Discussion counts only when it comes from core developers or official channels.
+- **Level 3 is every chain that is not Level 1, Level 2, or None.** None means no public path: no plan, work, or discussion toward a new scheme on the rated path, and no past upgrade that added one that is still live. Discussion counts only when it comes from core developers or official channels.
+- **A scheme added after launch is at least Level 3 evidence.** A documented upgrade after launch that added a scheme that can spend alone on the rated path shows a path while that path stays live. GateChain's EVM module is the example.
+- **Level 2 can pair with No Public Plan.** A past plug-in addition or published code proves the capability. Progress tracks a current roadmap. Cronos POS is the example.
+- **A scheme added after launch is a reason to test for Level 2, not proof of it.** This holds for classical and post-quantum schemes. Scheme count and post-quantum use do not set a level on their own.
+- **A path set to retire keeps its level until it closes.** Note the retirement in the rating notes. Re-rate when the path closes or the upgrade process can no longer change it. A stated plan to ship new features elsewhere does not close the path. ZKsync Era is the example.
 - **A chain that follows a stack's upgrades gets the stack's answer.** Upstream support counts only once the chain has enabled it or documented adopting it. Unichain follows the Superchain upgrades. World Chain has not committed to adopting the plan.
+
+## Details
+
+- `currentSchemes` lists the schemes that can spend alone on the rated path. Name contract-only verifiers separately. Say when code accepts a scheme but no mainnet spend is confirmed.
 
 ## Progress
 

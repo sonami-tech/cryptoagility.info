@@ -7,7 +7,7 @@ The rated path is an ordinary Cosmos SDK transaction that moves native INJ. The 
 In the published v1.20.0 handler, the normal Cosmos path checks the account’s public key, charges verification gas by key type, and uses the same fee deduction for each type. Injective stopped publishing node source before the v1.21.0 upgrade. Its quantum infrastructure announcement does not specify ordinary user signing.
 
 ## Why This Level
-Level 2 is retained but not confirmed. The candidate reused rule is that the account’s registered key authorizes an ordinary Cosmos transaction and the same fee rule applies, as shown by the published handler. The deployed handler is not public, and no live Ed25519-only spend that pays its own fee was verified. The strongest case for None is that public wallet docs show only secp256k1 and the infrastructure announcement gives no native signing design.
+Level 2 applies. The published v1.20.0 mainnet handler is the evidence: the account’s registered key authorizes an ordinary Cosmos transaction, and the same fee rule applies to each key type, including Ed25519. Later handlers are not public, and no live Ed25519-only spend that pays its own fee was verified. The strongest case for None is that public wallet docs show only secp256k1 and the infrastructure announcement gives no native signing design.
 
 ## Evidence
 > Injective defines its custom `Account` type that uses Ethereum's ECDSA secp256k1 curve for keys.
