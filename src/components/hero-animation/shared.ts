@@ -19,7 +19,8 @@ function subscribe(onChange: () => void) {
 }
 
 function useReducedMotion() {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches)
+  // The prerendered HTML assumes motion; the client corrects it after hydration.
+  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false)
 }
 
 // Sets values on every element marked `data-k={key}`: attributes on SVG
