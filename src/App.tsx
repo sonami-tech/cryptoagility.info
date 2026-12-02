@@ -40,6 +40,12 @@ function WhyItMatters() {
           speed, a chain may have only days to respond. A chain must be <em>agile</em>: able to upgrade its cryptography
           quickly to give users a safe migration path before attackers get there first.
         </p>
+        <p>
+          How realistic is a loss of funds? Very realistic for dormant accounts and unmaintained chains. On an actively
+          maintained chain with an upgrade path, users who move their funds in time stay safe. Over the long run, a loss of
+          confidence would harm crypto far more. The defense is to make upgrades routine, with the tools and procedures in
+          place before they are needed. Chains that stay ahead of threats earn lasting confidence.
+        </p>
       </div>
       <figure>
         <img
