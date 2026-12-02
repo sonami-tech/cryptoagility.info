@@ -342,7 +342,7 @@ function Details({ e }: { e: Ecosystem }) {
                 <a href={s.url} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   {s.title}
                 </a>
-                {s.date !== 'unknown' && <span className="text-xs text-slate-500"> ({s.date})</span>}
+                {s.date && s.date !== 'unknown' && <span className="text-xs text-slate-500"> ({s.date})</span>}
               </li>
             ))}
           </ol>

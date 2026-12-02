@@ -15,7 +15,7 @@ export type AgilityLevel = 1 | 2 | 3 | null
 export interface Source {
   title: string
   url: string
-  date: string
+  date?: string
 }
 
 export interface Milestone {
