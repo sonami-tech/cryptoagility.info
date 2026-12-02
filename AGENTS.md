@@ -16,7 +16,8 @@ Static React, TypeScript, Vite, and Tailwind site. Commands are in `package.json
 - Keep the page neutral. Do not favor or spotlight any ecosystem.
 - The only Sōnami mention is the "Made by" credit in the footer.
 - Every major section needs a graphic or table, not only text.
-- Keep copy short. Use complete sentences, Title Case headings, and no em dashes as sentence connectors.
+- Keep copy short. Use no em dashes as sentence connectors.
+- Every piece of visible text is either a complete sentence with ending punctuation or a Title Case label with no ending period. This covers headings, labels, values, legends, and text inside graphics.
 
 ## Ratings
 

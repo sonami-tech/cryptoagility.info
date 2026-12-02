@@ -76,7 +76,7 @@ function RatingGuide() {
     <div className="space-y-12">
       <div>
         <h3 className="text-xl font-semibold text-white">Agility Levels</h3>
-        <p className="mt-1 text-slate-400">What each chain's design allows. Level 1 is the most agile.</p>
+        <p className="mt-1 text-slate-400">Level shows what each chain's design allows. Level 1 is the most agile.</p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {LEVELS.map((lvl) => {
             const info = LEVEL_INFO[levelKey(lvl)]
@@ -96,7 +96,7 @@ function RatingGuide() {
                     <span className="text-slate-500">
                       <ClockIcon />
                     </span>
-                    <span className="text-slate-400">Time to switch:</span>
+                    <span className="text-slate-400">Time to Switch:</span>
                     <span className="font-semibold text-slate-100 sm:basis-full sm:pl-6">{info.switchTime}</span>
                   </p>
                 </div>
@@ -107,7 +107,7 @@ function RatingGuide() {
       </div>
       <div>
         <h3 className="text-xl font-semibold text-white">Progress States</h3>
-        <p className="mt-1 text-slate-400">How far each chain has come on its own roadmap toward adding new schemes.</p>
+        <p className="mt-1 text-slate-400">Progress shows how far each chain has come on its own roadmap toward adding new schemes.</p>
         <ol className="mt-4 divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-slate-900/60">
           {PROGRESS_STATES.map((s) => (
             <li key={s} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-6">
@@ -140,9 +140,9 @@ export default function App() {
             <div className="grid gap-4 lg:grid-cols-2 lg:gap-10">
               <p>
                 Each chain has two ratings. Level shows how easily its design can switch cryptography (Level 1 is the
-                most agile). Progress shows how far it is on its roadmap.{' '}
+                most agile). Progress shows how far it is on its roadmap. See{' '}
                 <a href="#ratings" className="text-sky-300 hover:underline">
-                  How to read the ratings
+                  How to Read the Ratings
                 </a>
                 .
               </p>

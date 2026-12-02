@@ -7,7 +7,7 @@ export const LEVEL_INFO: Record<
   L1: {
     label: 'Level 1',
     short: 'Permissionless',
-    switchTime: 'Hours to days',
+    switchTime: 'Hours to Days',
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40',
     dot: 'bg-emerald-400',
     description:
@@ -16,7 +16,7 @@ export const LEVEL_INFO: Record<
   L2: {
     label: 'Level 2',
     short: 'Modular Upgrade',
-    switchTime: 'Days to weeks',
+    switchTime: 'Days to Weeks',
     badge: 'bg-sky-400/15 text-sky-300 ring-sky-400/40',
     dot: 'bg-sky-400',
     description:
@@ -25,7 +25,7 @@ export const LEVEL_INFO: Record<
   L3: {
     label: 'Level 3',
     short: 'Structural Change',
-    switchTime: 'Weeks to years',
+    switchTime: 'Weeks to Years',
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
     description:
