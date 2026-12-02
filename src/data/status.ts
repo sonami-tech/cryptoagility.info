@@ -29,7 +29,7 @@ export const LEVEL_INFO: Record<
     badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/40',
     dot: 'bg-amber-400',
     description:
-      'A new scheme needs a larger protocol change, such as a new transaction or output type. A plan, development work, public discussion, or past upgrade shows the path.',
+      'A new scheme needs a larger protocol change, such as a new transaction or output type. Public evidence shows a path.',
   },
   None: {
     label: 'None',
