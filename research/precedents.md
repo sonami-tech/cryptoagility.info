@@ -11,7 +11,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 ## Level
 
 - **Level rates capability: what the design allows.** Progress is a separate rating.
-- **A new scheme is live when only it can spend.** A user can hold the native coin under the new scheme alone and send it with no old-scheme signature, not even from a fee payer. No path remains that a broken old key could still spend. Rate the fastest path to this state that any user can take.
+- **A new scheme is live when only it can spend.** A user can hold the native coin under the new scheme alone and send it with no old-scheme signature, not even from a fee payer. No path remains that a broken old key could still spend. Rate the quickest path to this state that passes the level tests and is open to any user.
 
 ### Level 1
 
