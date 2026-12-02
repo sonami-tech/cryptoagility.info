@@ -77,7 +77,8 @@ export function Hero() {
             className="text-4xl font-extrabold tracking-tight whitespace-nowrap text-white"
           >
             <span className="block w-fit">Cryptography Breaks.</span>
-            <span className="block w-fit bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+            {/* bg-clip-text paints only inside the box, so padding keeps glyph edges from being cut off. */}
+            <span className="-mb-[0.1em] block w-fit bg-gradient-to-r from-emerald-300 via-sky-300 to-violet-300 bg-clip-text pr-[0.1em] pb-[0.1em] text-transparent">
               Can Your Chain Adapt?
             </span>
           </h1>
