@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const MIN_SOURCES = 3
+const MAX_STATUS = 36
 const STATES = ['No Public Plan', 'Planned', 'In Development', 'Partially Live', 'Fully Operational', 'Mature']
 // research/ files that are not about one ecosystem.
 const SHARED_RESEARCH = ['README.md', 'precedents.md', 'upstream.md', 'excluded.md']
@@ -19,6 +20,13 @@ for (const e of data) {
   names.add(e.name)
   if (![1, 2, 3, null].includes(e.level)) errors.push(`${e.name}: invalid level ${e.level}.`)
   if (!STATES.includes(e.state)) errors.push(`${e.name}: invalid state ${e.state}.`)
+  // The Where It Stands labels must stay short enough to scan.
+  if (typeof e.statusNow !== 'string' || !e.statusNow || e.statusNow.length > MAX_STATUS) {
+    errors.push(`${e.name}: statusNow must be 1 to ${MAX_STATUS} characters.`)
+  }
+  if (e.statusNext !== null && (typeof e.statusNext !== 'string' || !e.statusNext || e.statusNext.length > MAX_STATUS)) {
+    errors.push(`${e.name}: statusNext must be null or 1 to ${MAX_STATUS} characters.`)
+  }
   if (!Array.isArray(e.sources) || e.sources.length < MIN_SOURCES) {
     errors.push(`${e.name}: needs at least ${MIN_SOURCES} sources.`)
   }

@@ -211,7 +211,7 @@ export function StatusTable() {
                   </th>
                 )
               })}
-              <th scope="col" className="px-4 py-3">New Scheme Status</th>
+              <th scope="col" className="px-4 py-3">Where It Stands</th>
               <th scope="col" className="px-4 py-3"><span className="sr-only">Details</span></th>
             </tr>
           </thead>
@@ -247,7 +247,8 @@ export function StatusTable() {
                       </div>
                     </td>
                     <td className="col-span-3 text-slate-300 md:table-cell md:px-4 md:py-3">
-                      {e.pqShort}
+                      <div>{e.statusNow}</div>
+                      {e.statusNext && <div className="text-sm text-slate-400">{e.statusNext}</div>}
                     </td>
                     <td className="col-start-3 row-start-1 text-right md:table-cell md:px-4 md:py-3">
                       <button

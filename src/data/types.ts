@@ -30,7 +30,9 @@ export interface Ecosystem {
   state: ProgressState
   currentSchemes: string
   pqSchemes: string
-  pqShort: string
+  // Table column: what users have today, then the current work (null when nothing is pending).
+  statusNow: string
+  statusNext: string | null
   mechanism: string
   // Set when contracts can verify new schemes, but not at a practical cost.
   contractWorkaround: string | null
