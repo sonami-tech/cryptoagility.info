@@ -2983,16 +2983,20 @@
     "ticker": "CKB",
     "level": 1,
     "state": "Mature",
-    "currentSchemes": "The default lock uses secp256k1. Live alternatives include P-256 passkey locks and an SLH-DSA lock.",
-    "pqSchemes": "An audited SLH-DSA lock has authorized mainnet spends. ML-DSA and SHRINCS locks run on testnet.",
-    "pqShort": "SLH-DSA locks have authorized mainnet spends.",
+    "currentSchemes": "Many schemes are in use. The default lock uses secp256k1. Other mainnet locks accept Bitcoin, Ethereum, Dogecoin, EOS and Tron wallet signatures, Schnorr, P-256 passkeys, and SLH-DSA.",
+    "pqSchemes": "An audited SLH-DSA (SPHINCS+) lock has been in use on mainnet since January 2026. ML-DSA, Falcon, SHRINCS, and hybrid HAETAE and QR-UOV locks run on testnet.",
+    "pqShort": "An audited SLH-DSA lock is in use on mainnet.",
     "mechanism": "Anyone can deploy a compiled RISC-V verifier and use it as their lock, with no upgrade.",
     "contractWorkaround": null,
-    "summary": "CKB lets any user deploy a new signature scheme and use it for their own funds. This has been live since 2019, and passkey and SLH-DSA locks are in use.",
+    "summary": "CKB lets any user deploy a new signature scheme and use it for their own funds. This has been live since 2019, and many schemes are in use, including passkeys and post-quantum SLH-DSA.",
     "keyMilestones": [
       {
-        "date": "2019-11",
+        "date": "2019-11-15",
         "event": "The Lina mainnet launched with programmable locks for funds."
+      },
+      {
+        "date": "2022-06-01",
+        "event": "Omnilock went live on mainnet with Bitcoin, Ethereum, EOS and Dogecoin signing methods."
       },
       {
         "date": "2023-11-06",
@@ -3000,15 +3004,23 @@
       },
       {
         "date": "2026-01-13",
-        "event": "Cryptape confirmed deployment of the audited SLH-DSA lock on mainnet."
+        "event": "Cryptape deployed the audited SLH-DSA lock on mainnet."
       },
       {
-        "date": "2026-09-30",
-        "event": "The Cells team documented a fee-paying mainnet spend authorized by SLH-DSA."
+        "date": "2026-01-15",
+        "event": "The first fee-paying mainnet spend with the SLH-DSA lock was confirmed."
       },
       {
-        "date": "2026-11-15",
-        "event": "LusoCryptoLabs published its ML-DSA testnet lock and spend measurements."
+        "date": "2026-01-19",
+        "event": "Quantum Purse released its SLH-DSA wallet for mainnet."
+      },
+      {
+        "date": "2026-04-07",
+        "event": "ML-DSA and Falcon locks were deployed on testnet."
+      },
+      {
+        "date": "2026-09-07",
+        "event": "A SHRINCS lock was deployed on testnet."
       }
     ],
     "sources": [
@@ -3031,6 +3043,16 @@
         "title": "Nervos announced the Lina mainnet launch.",
         "url": "https://talk.nervos.org/t/nervos-ckb-lina/3857",
         "date": "2019-11-15"
+      },
+      {
+        "title": "The Omnilock specification lists its signing methods and mainnet deployment.",
+        "url": "https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0042-omnilock/0042-omnilock.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Nervos documents the Nostr lock, which verifies Schnorr signatures.",
+        "url": "https://docs.nervos.org/docs/ecosystem-scripts/nostr-lock",
+        "date": "unknown"
       },
       {
         "title": "JoyID describes how its CKB lock verifies passkey signatures on P-256.",
@@ -3058,14 +3080,19 @@
         "date": "2026-01-13"
       },
       {
-        "title": "The deployment record documents the upgrade authority for the published SLH-DSA lock.",
-        "url": "https://raw.githubusercontent.com/nervosnetwork/quantum-resistant-lock-script/main/deployment/mainnet/README.md",
-        "date": "unknown"
+        "title": "ScaleBit reports its audit of the SLH-DSA lock.",
+        "url": "https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf",
+        "date": "2025-11-21"
       },
       {
-        "title": "Quantum Purse documents a wallet for holding and sending CKB with SLH-DSA.",
-        "url": "https://github.com/quantumpurse/quantum-purse",
-        "date": "unknown"
+        "title": "The explorer shows the first fee-paying mainnet spend with the SLH-DSA lock.",
+        "url": "https://explorer.nervos.org/transaction/0xf00f8028a11a091ee98b707549ff1d17bd4af77a1c51162b4209b5c21a7865fd",
+        "date": "2026-01-15"
+      },
+      {
+        "title": "Quantum Purse released its first mainnet build.",
+        "url": "https://github.com/quantumpurse/quantum-purse/releases/tag/v0.3.0",
+        "date": "2026-01-19"
       },
       {
         "title": "The Cells team documents a confirmed SLH-DSA spend and its size and fee.",
@@ -3088,12 +3115,22 @@
         "date": "2026-11-15"
       },
       {
+        "title": "A separate repository documents ML-DSA and Falcon locks on testnet.",
+        "url": "https://github.com/toastmanAu/ckb-mldsa-lock",
+        "date": "2026-04-07"
+      },
+      {
         "title": "The SHRINCS lock developer documents its testnet deployment.",
         "url": "https://talk.nervos.org/t/shrincs-324-byte-stateful-post-quantum-signatures/10740",
         "date": "2026-09-23"
+      },
+      {
+        "title": "A testnet demo documents a lock that requires both HAETAE and QR-UOV signatures.",
+        "url": "https://github.com/jordanmack/ckb-hybrid-pq-lock",
+        "date": "2026-11-26"
       }
     ],
-    "ratingNotes": "The shared SLH-DSA lock has an upgrade authority, the case for Level 2, but users can deploy and pin their own efficient lock."
+    "ratingNotes": "Level 1 applies because any user can deploy a new lock and use it for their own funds with no network upgrade."
   },
   {
     "name": "Hyperliquid",

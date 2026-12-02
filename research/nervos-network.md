@@ -6,11 +6,11 @@ The rated path is the lock script that controls a cell holding CKB. Validators r
 
 ## Approach
 
-Anyone can publish a compiled RISC-V verifier and use it as the lock on new cells. Users choose it when they send funds to those cells. A data hash can pin the verifier binary and VM version. JoyID uses P-256, and a published SLH-DSA lock has authorized a fee-paying mainnet spend.
+Anyone can publish a compiled RISC-V verifier and use it as the lock on new cells. Users choose it when they send funds to those cells. A data hash can pin the verifier binary and VM version. Mainnet locks include the default secp256k1 lock, Omnilock (Bitcoin, Ethereum, Dogecoin, EOS, and Tron signing methods), a Schnorr lock, the JoyID P-256 passkey lock, and an audited SLH-DSA lock. SPHINCS+ and SLH-DSA name the same lock here, because FIPS 205 standardized SPHINCS+ as SLH-DSA. ML-DSA, Falcon, SHRINCS, and a hybrid HAETAE and QR-UOV lock run on testnet.
 
 ## Why This Level
 
-Level 1 applies. The cell’s own lock is the spend rule, so a user can add a verifier with no vote or network upgrade. Mainnet replay measured the JoyID lock at about 6.8 million cycles versus about 1.6 million for the default lock. A documented SLH-DSA spend paid a size-based fee and used a lock variant that fits the default transaction pool cycle limit. The best case for Level 2 is that a shared SLH-DSA deployment has an upgrade authority and some variants exceed normal limits. Users can deploy and pin a variant that fits.
+Level 1 applies. The cell’s own lock is the spend rule, so a user can add a verifier with no vote or network upgrade. Mainnet replay measured the JoyID lock at about 6.8 million cycles versus about 1.6 million for the default lock. A documented SLH-DSA spend paid a size-based fee and used a lock variant that fits the default transaction pool cycle limit.
 
 ## Evidence
 
@@ -36,18 +36,23 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 - [Native Quantum Resistance](https://docs.nervos.org/docs/ckb-features/native-quantum-resistance): Describes permissionless lock deployment and gives verification benchmarks.
 - [Data Hash vs. Type Hash](https://docs.nervos.org/docs/tech-explanation/data-type-diff): Explains immutable and upgradeable code references.
 - [Lina Mainnet Announcement](https://talk.nervos.org/t/nervos-ckb-lina/3857): Records the launch of the network.
+- [Omnilock RFC](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0042-omnilock/0042-omnilock.md): Lists Omnilock signing methods and its mainnet deployment.
+- [Nostr Lock](https://docs.nervos.org/docs/ecosystem-scripts/nostr-lock): Documents a mainnet lock that verifies Schnorr signatures.
 - [JoyID CKB Contract](https://docs.joyid.dev/guide/ckb/smart-contract): Documents P-256 passkey verification in a CKB lock.
 - [JoyID Mainnet Launch](https://talk.nervos.org/t/ckb-weekly/7306/20): Records the wallet launch on mainnet.
 - [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-transactions-cost-in-cycles-script-by-script/11245/2): Measures JoyID and default lock execution in production transactions.
 - [Quantum-Resistant Lock Repository](https://github.com/nervosnetwork/quantum-resistant-lock-script): Records the audit, deployment, and cycle benchmarks.
 - [Cryptape Deployment Confirmation](https://github.com/cryptape/quantum-resistant-lock-script/pull/16#issuecomment-3741299931): Identifies the mainnet deployment.
-- [Mainnet Deployment Record](https://raw.githubusercontent.com/nervosnetwork/quantum-resistant-lock-script/main/deployment/mainnet/README.md): Describes the shared lock's upgrade authority.
-- [Quantum Purse](https://github.com/quantumpurse/quantum-purse): Documents a wallet for holding and spending CKB with SLH-DSA.
+- [SLH-DSA Lock Audit](https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf): Records the ScaleBit audit of the SLH-DSA lock.
+- [First SLH-DSA Mainnet Spend](https://explorer.nervos.org/transaction/0xf00f8028a11a091ee98b707549ff1d17bd4af77a1c51162b4209b5c21a7865fd): Shows the first fee-paying spend with the SLH-DSA lock.
+- [Quantum Purse](https://github.com/quantumpurse/quantum-purse/releases/tag/v0.3.0): Records the first mainnet build of a wallet for holding and spending CKB with SLH-DSA.
 - [Cells Mainnet Spend](https://talk.nervos.org/t/post-quantum-ownership-on-ckb-without-changing-your-contract-notes-from-cells/10797): Identifies a fee-paying mainnet spend, its size, and the verified lock binary.
 - [CKB Node Configuration](https://raw.githubusercontent.com/nervosnetwork/ckb/develop/resource/ckb.toml): Lists the default transaction-pool verification cycle limit.
 - [Transaction Size and Cycle Discussion](https://talk.nervos.org/t/what-s-the-max-size-and-max-cycles-of-a-tx/7167/2): Distinguishes block limits from transaction-pool limits.
 - [ML-DSA Lock Prototype](https://talk.nervos.org/t/a-second-post-quantum-lock-for-ckb-ml-dsa-beside-sphincs-checked-and-measured/11217): Reports testnet spends and measurements for a second post-quantum signature family.
 - [SHRINCS Lock Prototype](https://talk.nervos.org/t/shrincs-324-byte-stateful-post-quantum-signatures/10740): Records a testnet implementation of a stateful signature scheme.
+- [ML-DSA and Falcon Locks](https://github.com/toastmanAu/ckb-mldsa-lock): Documents ML-DSA and Falcon locks on testnet.
+- [Hybrid Post-Quantum Lock](https://github.com/jordanmack/ckb-hybrid-pq-lock): Documents a testnet lock that requires both HAETAE and QR-UOV signatures.
 
 ## Watch List
 
