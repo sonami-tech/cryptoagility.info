@@ -2,7 +2,7 @@ import { LevelBadge, ProgressMeter, StateBadge } from './components/Badges'
 import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
 import breaksTimeline from './assets/breaks-timeline.svg'
-import { ISSUES_URL, RESEARCH_DATE } from './data/ecosystems'
+import { ISSUES_URL, RESEARCH_DATE, RULES_URL } from './data/ecosystems'
 import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
 import type { AgilityLevel } from './data/types'
 import { PROGRESS_STATES } from './data/types'
@@ -130,6 +130,13 @@ function RatingGuide() {
           ))}
         </ol>
       </div>
+      <p className="text-sm text-slate-400">
+        Every rating follows the same{' '}
+        <a href={RULES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+          detailed rating rules
+        </a>
+        .
+      </p>
     </div>
   )
 }
