@@ -4425,10 +4425,6 @@
         "url": "https://github.com/InjectiveFoundation/injective-core/blob/v1.20.3-safeharbor.2/injective-chain/app/ante/ante.go#L199-L256"
       },
       {
-        "title": "The mainnet auth parameters list a verification cost for Ed25519 keys.",
-        "url": "https://sentry.lcd.injective.network/cosmos/auth/v1beta1/params"
-      },
-      {
         "title": "A Cosmos secp256k1 key pays for its own native INJ transfer.",
         "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283"
       },
@@ -4437,7 +4433,7 @@
         "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5"
       }
     ],
-    "ratingNotes": "Node source is closed after v1.21.0, so the last published code is the evidence. The live mainnet still lists an Ed25519 verification cost."
+    "ratingNotes": "Node source is closed after v1.21.0. The last published mainnet release, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path."
   },
   {
     "name": "Sei",

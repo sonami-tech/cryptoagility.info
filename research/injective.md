@@ -7,7 +7,7 @@ The rated path is an ordinary Cosmos SDK transaction that moves native INJ. Main
 In the published v1.20.0 handler, the normal Cosmos path checks the account’s public key, charges verification gas by key type, and uses the same fee deduction for each type. Injective stopped publishing node source before the v1.21.0 upgrade. Its quantum infrastructure announcement does not specify ordinary user signing.
 
 ## Why This Level
-Level 2 applies. The last public mainnet handler, v1.20.3-safeharbor.2, is the evidence: the account's stored key authorizes an ordinary Cosmos transaction, and the same fee rule applies to each key type, including Ed25519. Published code keeps counting after a chain closes its source, until public evidence shows the path changed. The live mainnet still lists an Ed25519 verification cost in its auth parameters. No live Ed25519-only spend was verified, so Ed25519 does not count toward the current schemes. This matches Celestia and ASI Alliance, which are Level 2 on code alone.
+Level 2 applies. The last public mainnet handler, v1.20.3-safeharbor.2, is the evidence: the account's stored key authorizes an ordinary Cosmos transaction, and the same fee rule applies to each key type, including Ed25519. Published code keeps counting after a chain closes its source, until public evidence shows the path changed. No live Ed25519-only spend was verified, so Ed25519 does not count toward the current schemes. This matches Celestia and ASI Alliance, which are Level 2 on code alone.
 
 Progress is No Public Plan. The October announcement names no scheme, timeline, specification, or testnet, and it does not say it covers user signing. Validator and bridge signatures are out of scope, and post-quantum readiness alone does not count. The CypherOS testnet is for shielded transfers, not a new signer.
 
@@ -28,10 +28,6 @@ Source: [Injective Core Transaction Handler](https://raw.githubusercontent.com/I
 
 Source: [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936), accessed 2026-11-30.
 
-> `"sig_verify_cost_ed25519":"590"`
-
-Source: [Mainnet Auth Parameters](https://sentry.lcd.injective.network/cosmos/auth/v1beta1/params), accessed 2026-12-02.
-
 > Quantum-resistant infrastructure is coming to $INJ
 
 Source: [Injective Quantum Announcement](https://x.com/injective/status/2109620612054253814), accessed 2026-12-02.
@@ -50,7 +46,6 @@ Source: [Injective Quantum Announcement](https://x.com/injective/status/21096206
 - [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936): States that Injective no longer publishes the node source.
 
 - [Last Public Mainnet Handler](https://github.com/InjectiveFoundation/injective-core/blob/v1.20.3-safeharbor.2/injective-chain/app/ante/ante.go#L199-L256): Shows the Ed25519 gas branch in the last published mainnet release.
-- [Mainnet Auth Parameters](https://sentry.lcd.injective.network/cosmos/auth/v1beta1/params): Lists the live Ed25519 verification cost.
 - [Cosmos Key Transfer](https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283): Records a Cosmos secp256k1 key paying for its own INJ send.
 - [Ethereum-Style Key Transfer](https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5): Records an Ethereum-style key paying for its own INJ send.
 
