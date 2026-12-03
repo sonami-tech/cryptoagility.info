@@ -1,32 +1,36 @@
 import { useId, type Ref } from 'react'
 import { chainLogo } from '../data/chainLogos'
-import { MAP_AXES, MAP_WIDTH, chainInitials, type MapMarker, type RatingsMap } from '../data/ratingsChart'
+import { LOGO_RADIUS, LOGO_SIZE, MAP_AXES, MAP_WIDTH, chainInitials, type MapMarker, type RatingsMap } from '../data/ratingsChart'
 
-function Marker({ marker, active, ink }: { marker: MapMarker; active: boolean; ink: string }) {
-  const { chain, seed, x, y } = marker
+function Logo({ marker, clip, ink }: { marker: MapMarker; clip: string; ink: string }) {
+  const { chain, x, y } = marker
   const src = chainLogo(chain)
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <g className={`map-drift${active ? ' map-drift-held' : ''}`} style={{ animationDelay: `-${seed % 110 / 10}s`, animationDuration: `${9 + seed % 7}s` }}>
-        <circle cx="15" r="14" fill={src ? '#f1f5f9' : '#25354a'} stroke={ink} strokeWidth="1.2" />
-        {!src && <text x="15" y="1" textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="700" fill="#f8fafc">{chainInitials(chain.name)}</text>}
-        {src && <image href={src} x="3" y="-12" width="24" height="24" />}
-        <text className="map-marker-name" x="36" y="1" dominantBaseline="middle" fontSize="14" fontWeight="600" fill="#f8fafc">{chain.name}</text>
-      </g>
+    <g data-moving-logo={chain.name} transform={`translate(${x} ${y})`}>
+      <circle r={LOGO_RADIUS} fill={src ? '#f1f5f9' : '#25354a'} />
+      {src ? (
+        <image href={src} x={-LOGO_RADIUS} y={-LOGO_RADIUS} width={LOGO_SIZE} height={LOGO_SIZE}
+          preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
+      ) : (
+        <text y="1" textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="700" fill="#f8fafc">{chainInitials(chain.name)}</text>
+      )}
+      <circle r={LOGO_RADIUS - 0.5} fill="none" stroke={ink} />
     </g>
   )
 }
 
 export type MapBounds = { x: number; y: number; width: number; height: number }
 
-export function RatingsMapArtwork({ map, markers, active, bounds, svgRef }: {
-  map: RatingsMap; markers: MapMarker[]; active?: string; bounds?: MapBounds; svgRef?: Ref<SVGSVGElement>
+export function RatingsMapArtwork({ map, markers, bounds, svgRef }: {
+  map: RatingsMap; markers: MapMarker[]; bounds?: MapBounds; svgRef?: Ref<SVGSVGElement>
 }) {
   const dots = useId()
+  const clip = useId()
   const center = MAP_WIDTH / 2
   return (
     <svg xmlns="http://www.w3.org/2000/svg" ref={svgRef} aria-hidden="true" viewBox={bounds ? `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}` : `0 0 ${MAP_WIDTH} ${map.height}`} className="block w-full" fontFamily="system-ui, sans-serif">
       <defs>
+        <clipPath id={clip}><circle r={LOGO_RADIUS} /></clipPath>
         <pattern id={dots} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b5c2d3" opacity=".17" /></pattern>
       </defs>
       <rect width={MAP_WIDTH} height={map.height} fill="#0c1423" />
@@ -50,7 +54,12 @@ export function RatingsMapArtwork({ map, markers, active, bounds, svgRef }: {
       {map.quadrants.map((q) => (
         <text className="map-quadrant-name" key={q.name} x={q.x + 23} y={q.y + 38} fill={q.ink} fontSize="16" fontWeight="700">{q.name}</text>
       ))}
-      {markers.map((marker) => <Marker key={marker.chain.name} marker={marker} active={active === marker.chain.name} ink={map.quadrants[marker.quadrant].ink} />)}
+      <g textAnchor="middle" fontSize="11" fontWeight="600" fill="#f8fafc" pointerEvents="none">
+        {markers.map(({ chain, x, y }) => (
+          <text key={chain.name} data-moving-label={chain.name} transform={`translate(${x} ${y})`} y={LOGO_RADIUS + 12}>{chain.name}</text>
+        ))}
+      </g>
+      {markers.map((marker) => <Logo key={marker.chain.name} marker={marker} clip={clip} ink={map.quadrants[marker.quadrant].ink} />)}
     </svg>
   )
 }

@@ -27,26 +27,6 @@ select {
   }
 }
 
-@keyframes map-drift {
-  0%, 100% { transform: translate(-1px, 0); }
-  33% { transform: translate(2px, -1px); }
-  66% { transform: translate(0, 1px); }
-}
-
-.map-drift {
-  animation: map-drift 12s ease-in-out infinite;
-}
-
-.map-drift-held,
-.map-paused .map-drift {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .map-drift { animation: none; }
-  .map-motion-control { display: none; }
-}
-
 @media (width < 64rem) {
   .map-overview svg text { display: none; }
 }

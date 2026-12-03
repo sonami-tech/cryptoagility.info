@@ -2,8 +2,8 @@ import { PROGRESS_STATES, type Ecosystem } from './types'
 import { levelKey } from './status'
 
 export const MAP_WIDTH = 1320
-export const MARKER_FONT = '600 14px system-ui, sans-serif'
-export const MARKER_HEIGHT = 32
+export const LOGO_RADIUS = 19
+export const LOGO_SIZE = LOGO_RADIUS * 2
 export const MAP_AXES = {
   left: 'Difficult to Upgrade', right: 'Easy to Upgrade',
   top: 'Proven in Production', bottom: 'No Public Plan',
@@ -11,7 +11,7 @@ export const MAP_AXES = {
 
 const GUTTER = 22
 const HEADER = 54
-const ROW = 38
+const SPACING = LOGO_SIZE + 3
 const QUADRANTS = [
   { name: 'Limited Design, Active Work', fill: '#251e2c', ink: '#fdbaaa' },
   { name: 'Flexible Design, Active Work', fill: '#112d31', ink: '#99f6dd' },
@@ -36,23 +36,31 @@ function seed(name: string) {
   return n >>> 0
 }
 
-export function createRatingsMap(chains: Ecosystem[], measure: (label: string) => number) {
-  // These invisible bands keep each rating ordered on both axes. The extra room absorbs drift.
+function clusterSlots(count: number, width: number) {
+  const reach = Math.ceil(Math.sqrt(count))
+  const slots = []
+  for (let row = -reach; row <= reach; row++) {
+    for (let column = -reach; column <= reach; column++) {
+      const x = (column + (row % 2) / 2) * SPACING
+      const y = row * SPACING * Math.sqrt(3) / 2
+      if (Math.abs(x) + LOGO_RADIUS + 10 <= width / 2) slots.push({ x, y })
+    }
+  }
+  const distance = ({ x, y }: { x: number; y: number }) => Math.hypot(x / 1.5, y)
+  return slots.sort((a, b) => distance(a) - distance(b)).slice(0, count)
+}
+
+export function createRatingsMap(chains: Ecosystem[]) {
+  // Invisible bands keep both ratings ordered. Only the circle size sets the spacing.
   const stages = PROGRESS_STATES.toReversed().map((state) => {
     const bands = BANDS.map((band) => {
-      const rows: { chain: Ecosystem; width: number; seed: number }[][] = []
       const members = chains.filter((chain) => chain.state === state && levelKey(chain.level) === band.level)
-        .map((chain) => ({ chain, width: 38 + Math.ceil(measure(chain.name)), seed: seed(chain.name) }))
+        .map((chain) => ({ chain, seed: seed(chain.name) }))
         .sort((a, b) => a.seed - b.seed)
-      const capacity = band.right - band.left
-      for (const member of members) {
-        const row = rows.find((row) => row.reduce((sum, m) => sum + m.width + 9, 0) + member.width <= capacity)
-        if (row) row.push(member)
-        else rows.push([member])
-      }
-      return { ...band, rows }
+      const slots = clusterSlots(members.length, band.right - band.left)
+      return { ...band, members, slots }
     })
-    return { bands, height: Math.max(1, ...bands.map((band) => band.rows.length)) * ROW }
+    return { bands, height: Math.max(0, ...bands.flatMap(({ slots }) => slots.map(({ y }) => Math.abs(y)))) * 2 + 78 }
   })
   const active = stages.slice(0, 4)
   const early = stages.slice(4)
@@ -66,17 +74,13 @@ export function createRatingsMap(chains: Ecosystem[], measure: (label: string) =
     let y = (halfIndex === 0 ? GUTTER : split) + HEADER + extent / (2 * stages.length)
     return stages.flatMap(({ bands, height }) => {
       const top = y
+      const stageBottom = Math.min(top + height, halfIndex === 0 ? split - 18 : bottom - 14)
       y += height + extent / stages.length
-      return bands.flatMap(({ rows, left, right }, index) => rows.flatMap((row, rowIndex) => {
-        const space = right - left - row.reduce((sum, member) => sum + member.width + 9, -9)
-        let x = left + space * (rowIndex % 2 === 0 ? 0.43 : 0.57)
-        return row.map((member) => {
-          const marker = { ...member, x, y: top + height / 2 + (rowIndex - (rows.length - 1) / 2) * ROW + member.seed % 5 - 2,
-            quadrant: halfIndex * 2 + (index < 2 ? 0 : 1) }
-          x += member.width + 9
-          return marker
-        })
-      }))
+      return bands.flatMap(({ members, slots, left, right }, index) => members.map((member, slot) => ({
+        ...member, x: (left + right) / 2 + slots[slot].x, y: top + height / 2 + slots[slot].y,
+        quadrant: halfIndex * 2 + (index < 2 ? 0 : 1),
+        limits: { left, right, top, bottom: stageBottom },
+      })))
     })
   })
   const quadrants = QUADRANTS.map((q, index) => ({

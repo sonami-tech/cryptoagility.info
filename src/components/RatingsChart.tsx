@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Ecosystem } from '../data/types'
 import { ecosystems as allChains } from '../data/ecosystems'
 import { LEVEL_INFO, levelKey } from '../data/status'
-import { MAP_AXES, MAP_WIDTH, MARKER_FONT, MARKER_HEIGHT, createRatingsMap, type MapMarker, type RatingsMap as MapLayout } from '../data/ratingsChart'
+import { LOGO_SIZE, MAP_AXES, MAP_WIDTH, createRatingsMap, type MapMarker, type RatingsMap as MapLayout } from '../data/ratingsChart'
 import { chainLogo } from '../data/chainLogos'
 import { LevelBadge, StateBadge } from './Badges'
 import { RatingDetails } from './RatingDetails'
 import { RatingsFilters } from './RatingsFilters'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { RatingsMapArtwork, type MapBounds } from './RatingsMapArtwork'
+import { useRatingsMotion } from './useRatingsMotion'
 
 function ChainDialog({ chain, close }: { chain: Ecosystem; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -60,8 +61,9 @@ function MarkerButton({ marker, bounds, active, setActive, select }: {
       onKeyDown={(event) => { if (event.key === 'Escape') setActive(undefined) }}
       onClick={() => { setActive(undefined); select(chain) }}
       className={`absolute rounded-full focus-visible:outline-2 focus-visible:outline-sky-300 ${active ? 'z-10 bg-white/10' : ''}`}
-      style={{ left: `${left}%`, top: `${(marker.y - bounds.y - MARKER_HEIGHT / 2) / bounds.height * 100}%`,
-        width: `${marker.width / bounds.width * 100}%`, height: `${MARKER_HEIGHT / bounds.height * 100}%` }}>
+      data-moving-button={chain.name}
+      style={{ left: `${left}%`, top: `${(marker.y - bounds.y) / bounds.height * 100}%`,
+        width: `${LOGO_SIZE / bounds.width * 100}%`, height: `${LOGO_SIZE / bounds.height * 100}%`, transform: 'translate(-50%, -50%)' }}>
       {active && <span aria-hidden="true" className={`pointer-events-none absolute bottom-full mb-1 w-max max-w-52 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-left text-xs text-slate-200 shadow-lg ${left > 70 ? 'right-0' : 'left-0'}`}>
         <span className="block font-semibold">{chain.name}</span>
         {level.label} · {chain.state}
@@ -71,44 +73,29 @@ function MarkerButton({ marker, bounds, active, setActive, select }: {
 }
 
 const AXIS_HELP = 'Crypto agility measures how easily a chain can adopt a new signature scheme.'
-const POSITION_HELP = 'Chains cluster by rating. Spacing within a rating keeps names readable.'
-
-// Keep the prerendered map and first client render identical until the browser can measure the labels.
-const initialMap = createRatingsMap(allChains, (label) => label.length * 9)
+const POSITION_HELP = 'Chains with the same ratings float together.'
+const map = createRatingsMap(allChains)
 
 export function RatingsMap({ labelledBy }: { labelledBy: string }) {
   const [filters, setFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
-  const [paused, setPaused] = useState(false)
-  const [map, setMap] = useState(initialMap)
-
-  useEffect(() => {
-    let mounted = true
-    void document.fonts.ready.then(() => {
-      if (!mounted) return
-      const context = document.createElement('canvas').getContext('2d')
-      if (!context) return
-      context.font = MARKER_FONT
-      setMap(createRatingsMap(allChains, (label) => context.measureText(label).width))
-    })
-    return () => { mounted = false }
-  }, [])
 
   return (
     <>
       <RatingsFilters filters={filters} onChange={setFilters} />
       <RatingsChart key={`${filters.level}/${filters.state}`} ecosystems={matchingEcosystems(allChains, filters)}
-        map={map} labelledBy={labelledBy} paused={paused} toggleMotion={() => setPaused((value) => !value)} />
+        map={map} labelledBy={labelledBy} />
     </>
   )
 }
 
-function RatingsChart({ ecosystems, map, labelledBy, paused, toggleMotion }: {
-  ecosystems: Ecosystem[]; map: MapLayout; labelledBy: string; paused: boolean; toggleMotion: () => void
+function RatingsChart({ ecosystems, map, labelledBy }: {
+  ecosystems: Ecosystem[]; map: MapLayout; labelledBy: string
 }) {
   const [selected, setSelected] = useState<Ecosystem>()
   const [active, setActive] = useState<string>()
   const [zoom, setZoom] = useState<number>()
   const [download, setDownload] = useState<'idle' | 'busy' | 'error'>('idle')
+  const plot = useRef<HTMLDivElement>(null)
   const artwork = useRef<SVGSVGElement>(null)
   const quadrantButton = useRef<HTMLButtonElement>(null)
   const overviewButton = useRef<HTMLButtonElement>(null)
@@ -121,8 +108,11 @@ function RatingsChart({ ecosystems, map, labelledBy, paused, toggleMotion }: {
     else quadrantButton.current?.focus()
   }, [zoom])
 
-  const showing = new Set(ecosystems.map((chain) => chain.name))
-  const markers = map.markers.filter((marker) => showing.has(marker.chain.name))
+  const markers = useMemo(() => {
+    const showing = new Set(ecosystems.map((chain) => chain.name))
+    return map.markers.filter((marker) => showing.has(marker.chain.name))
+  }, [ecosystems, map])
+  useRatingsMotion(plot, markers, zoom, active ?? selected?.name)
   const quadrants = map.quadrants.map((q, i) => ({ ...q, markers: markers.filter((marker) => marker.quadrant === i) }))
   const group = zoom === undefined ? undefined : quadrants[zoom]
   const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: map.height }
@@ -157,16 +147,15 @@ function RatingsChart({ ecosystems, map, labelledBy, paused, toggleMotion }: {
           <p className="text-sm text-slate-400">{POSITION_HELP}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" aria-pressed={paused} onClick={toggleMotion} className="map-motion-control rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:border-sky-400">Pause Motion</button>
           <button type="button" disabled={download === 'busy'} onClick={saveImage} className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:border-sky-400 disabled:opacity-60">{download === 'busy' ? 'Preparing Image' : 'Download Image'}</button>
         </div>
         {download === 'error' && <p role="alert" className="w-full text-sm text-amber-300">The image could not be saved. Please try again.</p>}
       </figcaption>
-      <div className={paused ? 'map-paused' : undefined}>
+      <div ref={plot}>
         <div className={`relative ${group ? 'hidden lg:block' : ''}`}>
           <div className="space-y-2 px-4 pb-2 lg:hidden">{axisLabels}</div>
           <div className="map-overview relative">
-            <RatingsMapArtwork map={map} markers={markers} active={active} svgRef={artwork} />
+            <RatingsMapArtwork map={map} markers={markers} svgRef={artwork} />
             <div className="absolute inset-0 hidden lg:block">{interactiveMarkers(markers, bounds)}</div>
             <div className="absolute inset-0 lg:hidden">
               {quadrants.map((q, i) => q.markers.length > 0 && (
@@ -190,7 +179,7 @@ function RatingsChart({ ecosystems, map, labelledBy, paused, toggleMotion }: {
           <p className="mx-4 mb-2 text-xs text-slate-400 min-[580px]:hidden">Swipe the map to see the full quadrant.</p>
           <div className="overflow-x-auto">
             <div className="relative min-w-[540px]">
-              <RatingsMapArtwork map={map} markers={group.markers} active={active} bounds={group} />
+              <RatingsMapArtwork map={map} markers={group.markers} bounds={group} />
               <div className="absolute inset-0">{interactiveMarkers(group.markers, group)}</div>
             </div>
           </div>
@@ -198,7 +187,7 @@ function RatingsChart({ ecosystems, map, labelledBy, paused, toggleMotion }: {
             {group.markers.toSorted((a, b) => a.chain.name.localeCompare(b.chain.name, 'en')).map(({ chain }) => (
               <li key={chain.name}>
                 <button type="button" aria-haspopup="dialog" onClick={() => setSelected(chain)} className="flex min-h-11 items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-3 text-sm text-slate-100">
-                  {chainLogo(chain) && <img src={chainLogo(chain)} alt="" width="20" height="20" className="rounded-full bg-white" />}
+                  {chainLogo(chain) && <img src={chainLogo(chain)} alt="" width="20" height="20" className="size-5 rounded-full bg-white object-cover" />}
                   {chain.name}
                 </button>
               </li>
