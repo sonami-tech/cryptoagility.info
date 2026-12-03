@@ -1,0 +1,73 @@
+import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { LevelBadge, StateBadge } from './Badges'
+import { RatingDetails } from './RatingDetails'
+import { type MapBounds } from './RatingsMapArtwork'
+import { type MapMarker } from '../data/ratingsChart'
+import { LEVEL_INFO, levelKey } from '../data/status'
+import type { Ecosystem } from '../data/types'
+
+export function ChainDialog({ chain, close, children }: { chain: Ecosystem; close: () => void; children?: ReactNode }) {
+  const titleId = useId()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    const el = dialog.current!
+    el.showModal()
+    title.current?.focus()
+    return () => el.close()
+  }, [])
+
+  function dismiss() {
+    dialog.current?.close()
+    close()
+  }
+
+  return (
+    <dialog ref={dialog} aria-labelledby={titleId} onCancel={dismiss}
+      className="fixed inset-0 m-auto max-h-[85dvh] w-[min(54rem,94vw)] overflow-auto rounded-2xl border border-slate-700 bg-slate-950 p-5 text-slate-200 shadow-2xl backdrop:bg-black/75 sm:p-8">
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <h3 id={titleId} tabIndex={-1} ref={title} className="text-xl font-semibold">{chain.name}</h3>
+        <button type="button" onClick={dismiss} className="rounded-lg bg-slate-800 px-3 py-1 text-sm">Close</button>
+      </div>
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <LevelBadge level={chain.level} />
+        <StateBadge state={chain.state} />
+      </div>
+      {children}
+      <RatingDetails e={chain} />
+    </dialog>
+  )
+}
+
+export function MarkerButton({ marker, bounds, active, setActive, select, metrics }: {
+  marker: MapMarker
+  bounds: MapBounds
+  active: boolean
+  setActive: (name: string | undefined) => void
+  select: (chain: Ecosystem) => void
+  metrics?: string
+}) {
+  const { chain, radius } = marker
+  const level = LEVEL_INFO[levelKey(chain.level)]
+  const left = (marker.x - bounds.x) / bounds.width * 100
+  const top = (marker.y - bounds.y) / bounds.height * 100
+  return (
+    <button type="button" aria-label={`${chain.name}, ${level.label}, ${chain.state}${metrics ? `, ${metrics}` : ''}`} aria-haspopup="dialog"
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActive(chain.name) }}
+      onPointerLeave={(event) => { if (!event.currentTarget.matches(':focus-visible')) setActive(undefined) }}
+      onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setActive(chain.name) }}
+      onBlur={() => setActive(undefined)}
+      onKeyDown={(event) => { if (event.key === 'Escape') setActive(undefined) }}
+      onClick={() => { setActive(undefined); select(chain) }}
+      className={`absolute rounded-full focus-visible:outline-2 focus-visible:outline-sky-300 ${active ? 'z-10 bg-white/10' : ''}`}
+      data-moving-button={chain.name}
+      style={{ left: `${left}%`, top: `${top}%`,
+        width: `${radius * 2 / bounds.width * 100}%`, height: `${radius * 2 / bounds.height * 100}%`, transform: 'translate(-50%, -50%)' }}>
+      {active && <span aria-hidden="true" className={`pointer-events-none absolute w-max max-w-52 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-left text-xs text-slate-200 shadow-lg ${left > 70 ? 'right-0' : 'left-0'} ${top < 20 && metrics ? 'top-full mt-1' : 'bottom-full mb-1'}`}>
+        <span className="block font-semibold">{chain.name}</span>
+        {level.label} · {chain.state}
+        {metrics && <span className="block">{metrics}</span>}
+      </span>}
+    </button>
+  )
+}

@@ -1,4 +1,4 @@
-// Validates src/data/ecosystems.json and research/ before each build.
+// Validates ecosystem data, market caps, and research/ before each build.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const MIN_SOURCES = 3
@@ -7,6 +7,7 @@ const STATES = ['No Public Plan', 'Planned', 'In Development', 'Partially Live',
 // research/ files that are not about one ecosystem.
 const SHARED_RESEARCH = ['README.md', 'precedents.md', 'upstream.md', 'excluded.md']
 const data = JSON.parse(readFileSync(new URL('../src/data/ecosystems.json', import.meta.url), 'utf8'))
+const { quotes } = JSON.parse(readFileSync(new URL('../src/data/marketCaps.json', import.meta.url), 'utf8'))
 const researchDir = new URL('../research/', import.meta.url)
 
 // Must match the naming rule in research/README.md.
@@ -18,6 +19,11 @@ const files = new Set()
 for (const e of data) {
   if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
   names.add(e.name)
+  const quote = quotes[e.name]
+  if (quote !== null && (!quote || !Number.isFinite(quote.usd) || quote.usd <= 0 ||
+    !/^[a-z0-9-]+$/.test(quote.asset ?? '') || typeof quote.symbol !== 'string' || !quote.symbol)) {
+    errors.push(`${e.name}: expected a valid USD market cap or an explicit null.`)
+  }
   if (![1, 2, 3, null].includes(e.level)) errors.push(`${e.name}: invalid level ${e.level}.`)
   if (!STATES.includes(e.state)) errors.push(`${e.name}: invalid state ${e.state}.`)
   // The Where It Stands labels must stay short enough to scan.
@@ -36,6 +42,10 @@ for (const e of data) {
   const file = `${slug(e.name)}.md`
   files.add(file)
   if (!existsSync(new URL(file, researchDir))) errors.push(`${e.name}: missing research/${file}.`)
+}
+
+for (const name of Object.keys(quotes)) {
+  if (!names.has(name)) errors.push(`${name}: market cap has no matching ecosystem.`)
 }
 
 for (const f of readdirSync(researchDir)) {

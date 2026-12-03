@@ -1,20 +1,20 @@
 import { useId, type Ref } from 'react'
 import { chainLogo } from '../data/chainLogos'
-import { LOGO_RADIUS, LOGO_SIZE, MAP_AXES, MAP_WIDTH, type MapMarker, type RatingsMap } from '../data/ratingsChart'
+import { LOGO_RADIUS, MAP_AXES, MAP_WIDTH, type MapMarker, type RatingsMap } from '../data/ratingsChart'
 
-function Logo({ marker, clip, ink }: { marker: MapMarker; clip: string; ink: string }) {
-  const { chain, x, y } = marker
+export function MapLogo({ marker, clip, ink }: { marker: MapMarker; clip: string; ink: string }) {
+  const { chain, x, y, radius } = marker
   const src = chainLogo(chain)
   return (
     <g data-moving-logo={chain.name} transform={`translate(${x} ${y})`}>
-      <circle r={LOGO_RADIUS} fill={src ? '#f1f5f9' : '#25354a'} />
+      <circle r={radius} fill={src ? '#f1f5f9' : '#25354a'} />
       {src ? (
-        <image href={src} x={-LOGO_RADIUS} y={-LOGO_RADIUS} width={LOGO_SIZE} height={LOGO_SIZE}
+        <image href={src} x={-radius} y={-radius} width={radius * 2} height={radius * 2}
           preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
       ) : (
         <circle r="4" fill={ink} />
       )}
-      <circle r={LOGO_RADIUS - 0.5} fill="none" stroke={ink} />
+      <circle r={radius - 0.5} fill="none" stroke={ink} />
     </g>
   )
 }
@@ -54,7 +54,7 @@ export function RatingsMapArtwork({ map, markers, bounds, svgRef }: {
             textAnchor={q.x > 0 ? 'end' : 'start'} fill={q.ink} fontSize="16" fontWeight="700">{q.name}</text>
         ))}
       </>}
-      {markers.map((marker) => <Logo key={marker.chain.name} marker={marker} clip={clip} ink={map.quadrants[marker.quadrant].ink} />)}
+      {markers.map((marker) => <MapLogo key={marker.chain.name} marker={marker} clip={clip} ink={map.quadrants[marker.quadrant].ink} />)}
     </svg>
   )
 }

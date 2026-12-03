@@ -10,7 +10,12 @@ async function dataUrl(href: string) {
   })
 }
 
-export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, total: number, axisHelp: string, positionHelp: string) {
+export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, total: number, axisHelp: string, positionHelp: string, labels = {
+  title: 'Crypto Agility Map',
+  filename: 'crypto-agility-map.png',
+  source: 'The ratings come from cryptoagility.info.',
+  scope: 'Rated Chains',
+}) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   if (!context) throw new Error('Canvas is unavailable.')
@@ -41,16 +46,16 @@ export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, 
   }
   context.fillStyle = '#f8fafc'
   context.font = '750 33px system-ui, sans-serif'
-  context.fillText('Crypto Agility Map', margin, 44)
+  context.fillText(labels.title, margin, 44)
   context.fillStyle = '#cbd5e1'
   context.font = '500 16px system-ui, sans-serif'
-  const scope = visible === total ? `All ${total} Rated Chains` : `${visible} of ${total} Rated Chains`
+  const scope = visible === total ? `All ${total} ${labels.scope}` : `${visible} of ${total} ${labels.scope}`
   context.textAlign = 'right'
   context.fillText(scope, fullWidth - margin, 44)
   context.textAlign = 'left'
   context.fillText(axisHelp, margin, 78)
   context.fillText(positionHelp, margin, 105)
-  context.fillText('The ratings come from cryptoagility.info.', margin, top + height + 25)
+  context.fillText(labels.source, margin, top + height + 25)
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Could not create the map PNG.')), 'image/png')
@@ -59,7 +64,7 @@ export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, 
   const url = URL.createObjectURL(blob)
   try {
     link.href = url
-    link.download = 'crypto-agility-map.png'
+    link.download = labels.filename
     document.body.append(link)
     link.click()
   } finally {

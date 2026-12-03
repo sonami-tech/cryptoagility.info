@@ -1,4 +1,4 @@
-import { LOGO_RADIUS, LOGO_SIZE, type MapMarker } from './ratingsChart'
+import { type MapMarker } from './ratingsChart'
 
 function direction(seed: number, step: number) {
   let hash = seed ^ Math.imul(step, 0x9e3779b9)
@@ -17,9 +17,9 @@ export function createMotion(markers: MapMarker[]) {
 type Body = ReturnType<typeof createMotion>[number]
 
 function confine(body: Body) {
-  const { left, right, top, bottom } = body.anchor.limits
-  const x = Math.max(left + LOGO_RADIUS, Math.min(right - LOGO_RADIUS, body.x))
-  const y = Math.max(top + LOGO_RADIUS, Math.min(bottom - LOGO_RADIUS, body.y))
+  const { limits: { left, right, top, bottom }, radius } = body.anchor
+  const x = Math.max(left + radius, Math.min(right - radius, body.x))
+  const y = Math.max(top + radius, Math.min(bottom - radius, body.y))
   if (x !== body.x) body.vx *= -0.7
   if (y !== body.y) body.vy *= -0.7
   body.x = x
@@ -56,14 +56,15 @@ export function advanceMotion(bodies: Body[], dt: number, time: number, held?: s
         const dx = b.x - a.x
         const dy = b.y - a.y
         const squared = dx * dx + dy * dy
-        if (squared >= LOGO_SIZE * LOGO_SIZE) continue
+        const spacing = a.anchor.radius + b.anchor.radius
+        if (squared >= spacing * spacing) continue
         const distance = Math.sqrt(squared)
         const nx = distance ? dx / distance : 1
         const ny = distance ? dy / distance : 0
         const massA = a === pinned ? 0 : 1
         const massB = b === pinned ? 0 : 1
         const mass = massA + massB
-        const correction = (LOGO_SIZE - distance) / mass
+        const correction = (spacing - distance) / mass
         a.x -= nx * correction * massA
         a.y -= ny * correction * massA
         b.x += nx * correction * massB

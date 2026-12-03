@@ -26,7 +26,7 @@ const BANDS = [
   { level: 'L1', left: 1116, right: 1296 },
 ] as const
 
-function seed(name: string) {
+export function mapSeed(name: string) {
   let n = 0
   for (const char of name) n = Math.imul(n, 31) + char.codePointAt(0)!
   return n >>> 0
@@ -46,12 +46,22 @@ function clusterSlots(count: number, width: number) {
   return slots.sort((a, b) => distance(a) - distance(b)).slice(0, count)
 }
 
+export type MapMarker = {
+  chain: Ecosystem
+  seed: number
+  x: number
+  y: number
+  quadrant: number
+  radius: number
+  limits: { left: number; right: number; top: number; bottom: number }
+}
+
 export function createRatingsMap(chains: Ecosystem[]) {
   // Invisible bands keep both ratings ordered. Only the circle size sets the spacing.
   const stages = PROGRESS_STATES.toReversed().map((state) => {
     const bands = BANDS.map((band) => {
       const members = chains.filter((chain) => chain.state === state && levelKey(chain.level) === band.level)
-        .map((chain) => ({ chain, seed: seed(chain.name) }))
+        .map((chain) => ({ chain, seed: mapSeed(chain.name) }))
         .sort((a, b) => a.seed - b.seed)
       const slots = clusterSlots(members.length, band.right - band.left)
       return { ...band, members, slots }
@@ -65,7 +75,7 @@ export function createRatingsMap(chains: Ecosystem[]) {
   const split = GUTTER + half
   const bottom = split + half
   const height = bottom + GUTTER
-  const markers = [active, early].flatMap((stages, halfIndex) => {
+  const markers: MapMarker[] = [active, early].flatMap((stages, halfIndex) => {
     const extent = half - HEADER - sum(stages)
     let y = (halfIndex === 0 ? GUTTER : split) + HEADER + extent / (2 * stages.length)
     return stages.flatMap(({ bands, height }) => {
@@ -74,7 +84,7 @@ export function createRatingsMap(chains: Ecosystem[]) {
       y += height + extent / stages.length
       return bands.flatMap(({ members, slots, left, right }, index) => members.map((member, slot) => ({
         ...member, x: (left + right) / 2 + slots[slot].x, y: top + height / 2 + slots[slot].y,
-        quadrant: halfIndex * 2 + (index < 2 ? 0 : 1),
+        radius: LOGO_RADIUS, quadrant: halfIndex * 2 + (index < 2 ? 0 : 1),
         limits: { left, right, top, bottom: stageBottom },
       })))
     })
@@ -86,4 +96,3 @@ export function createRatingsMap(chains: Ecosystem[]) {
 }
 
 export type RatingsMap = ReturnType<typeof createRatingsMap>
-export type MapMarker = RatingsMap['markers'][number]

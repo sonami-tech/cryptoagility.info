@@ -1,9 +1,11 @@
 import { LevelBadge, ProgressMeter, StateBadge } from './components/Badges'
+import { MarketCapMap } from './components/MarketCapMap'
 import { RatingsMap } from './components/RatingsChart'
 import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
 import breaksTimeline from './assets/breaks-timeline.svg'
 import { COVERAGE, ISSUES_URL, RULES_URL } from './data/ecosystems'
+import { MARKET_CAP_MAP_TITLE } from './data/marketCapChart'
 import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
 import type { AgilityLevel } from './data/types'
 import { PROGRESS_STATES } from './data/types'
@@ -161,8 +163,8 @@ export default function App() {
                   How to Read the Ratings
                 </a>
                 . Explore the{' '}
-                <a href="#map" className="text-sky-300 hover:underline">Crypto Agility Map</a>
-                .
+                <a href="#map" className="text-sky-300 hover:underline">Crypto Agility Map</a>{' '}
+                and <a href="#market-cap-map" className="text-sky-300 hover:underline">{MARKET_CAP_MAP_TITLE}</a>.
               </p>
               <p>
                 We use the{' '}
@@ -183,6 +185,10 @@ export default function App() {
 
         <Section id="map" title="Crypto Agility Map">
           <RatingsMap labelledBy="map-title" />
+        </Section>
+
+        <Section id="market-cap-map" title={MARKET_CAP_MAP_TITLE}>
+          <MarketCapMap labelledBy="market-cap-map-title" />
         </Section>
 
         <Section id="ratings" title="How to Read the Ratings">

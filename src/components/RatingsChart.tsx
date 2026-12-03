@@ -1,76 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Ecosystem } from '../data/types'
 import { ecosystems as allChains } from '../data/ecosystems'
-import { LEVEL_INFO, levelKey } from '../data/status'
-import { LOGO_SIZE, MAP_AXES, MAP_WIDTH, createRatingsMap, type MapMarker, type RatingsMap as MapLayout } from '../data/ratingsChart'
+import { MAP_AXES, MAP_WIDTH, createRatingsMap, type MapMarker, type RatingsMap as MapLayout } from '../data/ratingsChart'
 import { chainLogo } from '../data/chainLogos'
-import { LevelBadge, StateBadge } from './Badges'
-import { RatingDetails } from './RatingDetails'
+import { ChainDialog, MarkerButton } from './MapInteractions'
 import { RatingsFilters } from './RatingsFilters'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { RatingsMapArtwork, type MapBounds } from './RatingsMapArtwork'
 import { useRatingsMotion } from './useRatingsMotion'
-
-function ChainDialog({ chain, close }: { chain: Ecosystem; close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const title = useRef<HTMLHeadingElement>(null)
-  useEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    title.current?.focus()
-    return () => el.close()
-  }, [])
-
-  function dismiss() {
-    dialog.current?.close()
-    close()
-  }
-
-  return (
-    <dialog ref={dialog} aria-labelledby="chart-dialog-title" onCancel={dismiss}
-      className="fixed inset-0 m-auto max-h-[85dvh] w-[min(54rem,94vw)] overflow-auto rounded-2xl border border-slate-700 bg-slate-950 p-5 text-slate-200 shadow-2xl backdrop:bg-black/75 sm:p-8">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <h3 id="chart-dialog-title" tabIndex={-1} ref={title} className="text-xl font-semibold">{chain.name}</h3>
-        <button type="button" onClick={dismiss} className="rounded-lg bg-slate-800 px-3 py-1 text-sm">Close</button>
-      </div>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <LevelBadge level={chain.level} />
-        <StateBadge state={chain.state} />
-      </div>
-      <RatingDetails e={chain} />
-    </dialog>
-  )
-}
-
-function MarkerButton({ marker, bounds, active, setActive, select }: {
-  marker: MapMarker
-  bounds: MapBounds
-  active: boolean
-  setActive: (name: string | undefined) => void
-  select: (chain: Ecosystem) => void
-}) {
-  const { chain } = marker
-  const level = LEVEL_INFO[levelKey(chain.level)]
-  const left = (marker.x - bounds.x) / bounds.width * 100
-  return (
-    <button type="button" aria-label={`${chain.name}, ${level.label}, ${chain.state}`} aria-haspopup="dialog"
-      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActive(chain.name) }}
-      onPointerLeave={(event) => { if (!event.currentTarget.matches(':focus-visible')) setActive(undefined) }}
-      onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setActive(chain.name) }}
-      onBlur={() => setActive(undefined)}
-      onKeyDown={(event) => { if (event.key === 'Escape') setActive(undefined) }}
-      onClick={() => { setActive(undefined); select(chain) }}
-      className={`absolute rounded-full focus-visible:outline-2 focus-visible:outline-sky-300 ${active ? 'z-10 bg-white/10' : ''}`}
-      data-moving-button={chain.name}
-      style={{ left: `${left}%`, top: `${(marker.y - bounds.y) / bounds.height * 100}%`,
-        width: `${LOGO_SIZE / bounds.width * 100}%`, height: `${LOGO_SIZE / bounds.height * 100}%`, transform: 'translate(-50%, -50%)' }}>
-      {active && <span aria-hidden="true" className={`pointer-events-none absolute bottom-full mb-1 w-max max-w-52 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-left text-xs text-slate-200 shadow-lg ${left > 70 ? 'right-0' : 'left-0'}`}>
-        <span className="block font-semibold">{chain.name}</span>
-        {level.label} · {chain.state}
-      </span>}
-    </button>
-  )
-}
 
 const AXIS_HELP = 'Crypto agility measures how easily a chain can adopt a new signature scheme.'
 const POSITION_HELP = 'Chains with the same ratings float together.'

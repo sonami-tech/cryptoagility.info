@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { LOGO_SIZE, type MapMarker } from '../data/ratingsChart'
+import { type MapMarker } from '../data/ratingsChart'
 import { advanceMotion, createMotion } from '../data/ratingsMotion'
 
 export function useRatingsMotion(plot: RefObject<HTMLDivElement | null>, markers: MapMarker[], zoom: number | undefined, held: string | undefined) {
@@ -19,11 +19,19 @@ export function useRatingsMotion(plot: RefObject<HTMLDivElement | null>, markers
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-moving-button]')].map((node) => ({
       node, body: byName.get(node.dataset.movingButton!)!,
     }))
+    const leaders = [...root.querySelectorAll<SVGLineElement>('[data-moving-leader]')].map((node) => ({
+      node, body: byName.get(node.dataset.movingLeader!)!,
+    }))
     function paint() {
       for (const { node, body } of art) node.setAttribute('transform', `translate(${body.x} ${body.y})`)
+      for (const { node, body } of leaders) {
+        node.x2.baseVal.value = body.x
+        node.y2.baseVal.value = body.y
+      }
       for (const { node, body } of buttons) {
-        const x = (body.x - body.anchor.x) / LOGO_SIZE * 100 - 50
-        const y = (body.y - body.anchor.y) / LOGO_SIZE * 100 - 50
+        const diameter = body.anchor.radius * 2
+        const x = (body.x - body.anchor.x) / diameter * 100 - 50
+        const y = (body.y - body.anchor.y) / diameter * 100 - 50
         node.style.transform = `translate(${x}%, ${y}%)`
       }
     }
