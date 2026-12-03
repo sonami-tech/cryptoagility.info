@@ -1,16 +1,15 @@
 import { useId, useMemo, useRef, useState } from 'react'
-import { COVERAGE, ecosystems } from '../data/ecosystems'
+import { COVERAGE, ecosystems, marketQuote } from '../data/ecosystems'
 import {
   CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, CAP_SCORE_TICKS, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
-  marketCapLabel, marketCapTick, marketQuote, scoreX,
+  MAP_WIDTH, marketCapLabel, marketCapTick, scoreX,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
-import { MAP_WIDTH } from '../data/ratingsChart'
 import { LEVEL_INFO, levelKey } from '../data/status'
 import { PROGRESS_STATES, type AgilityLevel, type Ecosystem } from '../data/types'
-import { ChainDialog, MarkerButton } from './MapInteractions'
+import { ChainDialog, MapDialog, MarkerButton } from './MapInteractions'
 import { RatingsFilters } from './RatingsFilters'
-import { MapLogo } from './RatingsMapArtwork'
+import { MapLogo } from './MapLogo'
 import { useRatingsMotion } from './useRatingsMotion'
 
 const AXIS_HELP = 'Higher agility scores sit to the right. Larger market caps sit lower on a log scale.'
@@ -20,11 +19,13 @@ const map = createMarketCapMap(ecosystems)
 const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: CAP_HEIGHT }
 const levels: AgilityLevel[] = [3, 2, 1]
 
+const SCORE_GUIDE_TITLE = 'How the Score Works'
+const toolbarButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-sky-300 disabled:opacity-50'
+
 function ScoreGuide() {
   return (
-    <details className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <summary className="font-semibold text-slate-200">How the Score Works</summary>
-      <p className="my-3 text-sm text-slate-300">Progress earns up to 50 points. Level 1 and Level 2 earn a larger bonus once upgrades go live.</p>
+    <>
+      <p className="mb-3 text-sm text-slate-300">Progress earns up to 50 points. Level 1 and Level 2 earn a larger bonus once upgrades go live.</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-slate-300">
           <thead>
@@ -43,7 +44,7 @@ function ScoreGuide() {
           </tbody>
         </table>
       </div>
-    </details>
+    </>
   )
 }
 
@@ -53,7 +54,6 @@ export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
     <>
       <RatingsFilters filters={filters} onChange={setFilters} />
       <MarketCapChart key={`${filters.level}/${filters.state}`} chains={matchingEcosystems(ecosystems, filters)} labelledBy={labelledBy} />
-      <ScoreGuide />
     </>
   )
 }
@@ -61,6 +61,7 @@ export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
 function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledBy: string }) {
   const [selected, setSelected] = useState<Ecosystem>()
   const [active, setActive] = useState<string>()
+  const [showScoreGuide, setShowScoreGuide] = useState(false)
   const [download, setDownload] = useState<'idle' | 'busy' | 'error'>('idle')
   const plot = useRef<HTMLDivElement>(null)
   const artwork = useRef<SVGSVGElement>(null)
@@ -69,10 +70,11 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
     const names = new Set(chains.map((chain) => chain.name))
     return map.markers.filter(({ chain }) => names.has(chain.name))
   }, [chains])
-  useRatingsMotion(plot, markers, undefined, active ?? selected?.name)
-  const unplotted = chains.filter((chain) => !marketQuote(chain)).toSorted((a, b) => a.name.localeCompare(b.name, 'en'))
+  useRatingsMotion(plot, markers, active ?? selected?.name)
+  const unplotted = chains.filter((chain) => chain.marketCapAsset === null).toSorted((a, b) => a.name.localeCompare(b.name, 'en'))
   const selectedQuote = selected && marketQuote(selected)
   const { left, right, top, bottom } = CAP_PLOT
+  const downloadLabel = download === 'busy' ? 'Preparing Image' : 'Download Image'
 
   async function saveImage() {
     if (!artwork.current) return
@@ -91,18 +93,30 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
 
   return (
     <>
-      <figure aria-labelledby={labelledBy} className="mb-4 rounded-2xl border border-slate-800 bg-slate-900/60">
-        <figcaption className="flex flex-wrap items-start justify-between gap-3 p-4 md:p-5">
+      <figure aria-labelledby={labelledBy} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
+        <figcaption className="grid grid-cols-[1fr_auto] items-start gap-3 p-4 md:p-5">
           <div className="text-sm text-slate-300">
             <p>{AXIS_HELP}</p>
             <p>{POSITION_HELP}</p>
             <p className="text-slate-400">Each point uses its associated asset’s market cap from <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">CoinMarketCap</a> on {COVERAGE.date}.</p>
           </div>
-          {markers.length > 0 && <button type="button" disabled={download === 'busy'} onClick={saveImage}
-            className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:border-sky-400 disabled:opacity-60">
-            {download === 'busy' ? 'Preparing Image' : 'Download Image'}
-          </button>}
-          {download === 'error' && <p role="alert" className="w-full text-sm text-amber-300">The image could not be saved. Please try again.</p>}
+          <div className="flex gap-2">
+            <button type="button" aria-label={downloadLabel} title={downloadLabel}
+              disabled={download === 'busy' || markers.length === 0} onClick={saveImage} className={toolbarButton}>
+              <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                {download === 'busy'
+                  ? <path className="origin-center motion-safe:animate-spin" d="M12 3a9 9 0 1 1-9 9" />
+                  : <path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />}
+              </svg>
+            </button>
+            <button type="button" aria-label={SCORE_GUIDE_TITLE} title={SCORE_GUIDE_TITLE} aria-haspopup="dialog"
+              onClick={() => setShowScoreGuide(true)} className={toolbarButton}>
+              <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
+              </svg>
+            </button>
+          </div>
+          {download === 'error' && <p role="alert" className="col-span-2 text-sm text-amber-300">The image could not be saved. Please try again.</p>}
         </figcaption>
         {markers.length > 0 ? <>
           <label className="block px-4 pb-3 text-sm text-slate-200 lg:hidden">
@@ -142,7 +156,7 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
                     <circle cx={exactX} cy={exactY} r="2" fill="#91a5c1" />
                   </g>
                 ))}
-                {markers.map((marker) => <MapLogo key={marker.chain.name} marker={marker} clip={clip} ink="#bfdbfe" />)}
+                {markers.map((marker) => <MapLogo key={marker.chain.name} marker={marker} clip={clip} />)}
               </svg>
               <div className="absolute inset-0">
                 {markers.map((marker) => <MarkerButton key={marker.chain.name} marker={marker} bounds={bounds} active={active === marker.chain.name}
@@ -150,7 +164,6 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
               </div>
             </div>
           </div>
-          <p className="p-4 text-sm text-slate-400">Select a chain to view its score, market cap, and sources.</p>
         </> : <p className="border-t border-slate-800 p-6 text-center text-sm text-slate-400">
           {chains.length ? 'The matching chains have no verified market cap for this date.' : 'No ecosystems match these filters.'}
         </p>}
@@ -164,6 +177,9 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
           </ul>
         </div>}
       </figure>
+      {showScoreGuide && <MapDialog heading={SCORE_GUIDE_TITLE} close={() => setShowScoreGuide(false)}>
+        <ScoreGuide />
+      </MapDialog>}
       {selected && <ChainDialog chain={selected} close={() => setSelected(undefined)}>
         <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-300">
           <div><dt className="font-semibold text-slate-100">Agility Score</dt><dd>{agilityScore(selected)} / 100</dd></div>

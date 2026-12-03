@@ -1,4 +1,4 @@
-import { type MapMarker } from './ratingsChart'
+import type { MapMarker } from './marketCapChart'
 
 function direction(seed: number, step: number) {
   let hash = seed ^ Math.imul(step, 0x9e3779b9)

@@ -1,6 +1,4 @@
-import { COVERAGE } from './ecosystems'
-import data from './marketCaps.json'
-import { MAP_WIDTH, mapSeed, type MapMarker } from './ratingsChart'
+import { marketQuote } from './ecosystems'
 import { levelKey } from './status'
 import type { Ecosystem, ProgressState } from './types'
 
@@ -20,14 +18,18 @@ export function agilityScore(chain: Pick<Ecosystem, 'state' | 'level'>) {
   return progress + bonus * LEVEL_MULTIPLIER[levelKey(chain.level)]
 }
 
-type Quote = { asset: string; symbol: string; usd: number }
-const quotes: Partial<Record<string, Quote | null>> = data.quotes
-
-export function marketQuote(chain: Ecosystem) {
-  return quotes[chain.name] ?? null
+export type MapMarker = {
+  chain: Ecosystem
+  seed: number
+  x: number
+  y: number
+  radius: number
+  limits: { left: number; right: number; top: number; bottom: number }
 }
 
+
 export const MARKET_CAP_MAP_TITLE = 'Crypto Agility by Market Cap'
+export const MAP_WIDTH = 1320
 export const CAP_PLOT = { left: 114, right: MAP_WIDTH - 26, top: 52, bottom: 787 }
 export const CAP_HEIGHT = 863
 export const CAP_LOGO_RADIUS = 14
@@ -37,7 +39,7 @@ export const marketCapTick = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 0,
 })
 
-export type MarketCapMarker = MapMarker & { quote: Quote; score: number; exactX: number; exactY: number }
+type MarketCapMarker = MapMarker & { quote: NonNullable<ReturnType<typeof marketQuote>>; score: number; exactX: number; exactY: number }
 
 // Pack in concentric rings around each exact coordinate. Leader lines show the offset.
 const spacing = CAP_LOGO_RADIUS * 2 + 2
@@ -55,14 +57,16 @@ offsets.sort((a, b) => Math.hypot(a.x, a.y * 2.5) - Math.hypot(b.x, b.y * 2.5))
 
 export const scoreX = (score: number) => CAP_PLOT.left + 115 + score / 100 * (CAP_PLOT.right - CAP_PLOT.left - 155)
 
+function mapSeed(name: string) {
+  let n = 0
+  for (const char of name) n = Math.imul(n, 31) + char.codePointAt(0)!
+  return n >>> 0
+}
+
 export function createMarketCapMap(chains: Ecosystem[]) {
-  if (!COVERAGE.rankingUrl.endsWith(`/${data.date.replaceAll('-', '')}/`)) {
-    throw new Error('The market caps and coverage must use the same CoinMarketCap snapshot date.')
-  }
   const members = chains.flatMap((chain) => {
     const quote = marketQuote(chain)
     if (!quote) return []
-    if (!Number.isFinite(quote.usd) || quote.usd <= 0) throw new Error(`Invalid market cap for ${chain.name}.`)
     return [{ chain, quote, score: agilityScore(chain), seed: mapSeed(chain.name) }]
   }).sort((a, b) => a.quote.usd - b.quote.usd || a.seed - b.seed)
   const first = members[0]?.quote.usd ?? 1e6
@@ -83,7 +87,7 @@ export function createMarketCapMap(chains: Ecosystem[]) {
     const x = exactX + slot.x
     const y = exactY + slot.y
     const reach = CAP_LOGO_RADIUS + 5
-    markers.push({ ...member, exactX, exactY, x, y, radius: CAP_LOGO_RADIUS, quadrant: 0,
+    markers.push({ ...member, exactX, exactY, x, y, radius: CAP_LOGO_RADIUS,
       limits: { left: Math.max(left, x - reach), right: Math.min(right, x + reach), top: Math.max(top, y - reach), bottom: Math.min(bottom, y + reach) } })
   }
   return { markers, ticks }

@@ -10,11 +10,8 @@ async function dataUrl(href: string) {
   })
 }
 
-export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, total: number, axisHelp: string, positionHelp: string, labels = {
-  title: 'Crypto Agility Map',
-  filename: 'crypto-agility-map.png',
-  source: 'The ratings come from cryptoagility.info.',
-  scope: 'Rated Chains',
+export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, total: number, axisHelp: string, positionHelp: string, labels: {
+  title: string; filename: string; source: string; scope: string
 }) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')

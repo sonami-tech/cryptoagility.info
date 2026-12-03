@@ -15,9 +15,9 @@ Dev server settings are in `vite.config.ts`. Scripts are in `package.json`.
 
 ## Data
 
-- Ratings, sources, and notes for each ecosystem: `src/data/ecosystems.json`.
+- Ratings, sources, notes, and market caps: `src/data/ecosystems.json`. The map and table use the same ecosystem records. The map calculates the score from Level and Progress.
 - Level and progress definitions: `src/data/status.ts`.
-- Market-cap quotes: `src/data/marketCaps.json`. Use the date in `COVERAGE` and the CoinMarketCap historical snapshot. Use the asset’s same-day historical quote for assets outside the snapshot listing. Record only positive circulating market caps in USD. Use `null` when no verified quote is available, and keep the asset symbol in each available quote to show which asset prices the chain.
+- Store one positive circulating market cap in USD per CoinMarketCap asset in `marketCaps`. Use the historical snapshot for `snapshotDate`, or the asset’s same-day historical quote if it is outside the snapshot listing. Set `marketCapAsset` to the asset key or `null` if no verified quote is available.
 - Field types: `src/data/types.ts`.
 - Research notes, rating precedents, and sources to monitor: `research/`.
 

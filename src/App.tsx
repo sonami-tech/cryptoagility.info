@@ -1,6 +1,5 @@
 import { LevelBadge, ProgressMeter, StateBadge } from './components/Badges'
 import { MarketCapMap } from './components/MarketCapMap'
-import { RatingsMap } from './components/RatingsChart'
 import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
 import breaksTimeline from './assets/breaks-timeline.svg'
@@ -10,14 +9,16 @@ import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
 import type { AgilityLevel } from './data/types'
 import { PROGRESS_STATES } from './data/types'
 
-function Section({ id, title, intro, children }: {
+function Section({ id, alias, title, intro, children }: {
   id: string
+  alias?: string
   title: string
   intro?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-20">
+    <section id={id} className="relative mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-20">
+      {alias && <span id={alias} aria-hidden="true" className="absolute top-0 scroll-mt-6" />}
       <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
       {intro && <div className="mt-4 text-slate-300">{intro}</div>}
       <div className="mt-8">{children}</div>
@@ -163,8 +164,7 @@ export default function App() {
                   How to Read the Ratings
                 </a>
                 . Explore the{' '}
-                <a href="#map" className="text-sky-300 hover:underline">Crypto Agility Map</a>{' '}
-                and <a href="#market-cap-map" className="text-sky-300 hover:underline">{MARKET_CAP_MAP_TITLE}</a>.
+                <a href="#market-cap-map" className="text-sky-300 hover:underline">{MARKET_CAP_MAP_TITLE}</a>.
               </p>
               <p>
                 We use the{' '}
@@ -183,11 +183,7 @@ export default function App() {
           <StatusTable />
         </Section>
 
-        <Section id="map" title="Crypto Agility Map">
-          <RatingsMap labelledBy="map-title" />
-        </Section>
-
-        <Section id="market-cap-map" title={MARKET_CAP_MAP_TITLE}>
+        <Section id="market-cap-map" alias="map" title={MARKET_CAP_MAP_TITLE}>
           <MarketCapMap labelledBy="market-cap-map-title" />
         </Section>
 

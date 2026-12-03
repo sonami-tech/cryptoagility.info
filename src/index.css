@@ -26,7 +26,3 @@ select {
     transform: scaleX(0);
   }
 }
-
-@media (width < 64rem) {
-  .map-overview svg text { display: none; }
-}
