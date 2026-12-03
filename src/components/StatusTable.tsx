@@ -1,3 +1,5 @@
+import { RatingDetails } from './RatingDetails'
+import { RatingsChart } from './RatingsChart'
 import { Fragment, useMemo, useState } from 'react'
 import { ecosystems, ISSUES_URL } from '../data/ecosystems'
 import { LEVEL_INFO, STATE_INFO, levelKey } from '../data/status'
@@ -90,6 +92,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 export function StatusTable() {
+  const [view, setView] = useState<'Table' | 'Chart'>('Table')
   const [level, setLevel] = useState<LevelFilter>('All')
   const [state, setState] = useState<StateFilter>('All')
   const [open, setOpen] = useState<string | null>(null)
@@ -119,6 +122,14 @@ export function StatusTable() {
 
   return (
     <div>
+      <div className="mb-5 inline-flex gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1" role="group" aria-label="Ratings view">
+        {(['Table', 'Chart'] as const).map((option) => (
+          <button type="button" key={option} aria-pressed={view === option} onClick={() => setView(option)}
+            className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${view === option ? 'bg-slate-100 text-slate-950' : 'text-slate-300 hover:bg-slate-800'}`}>
+            {option}
+          </button>
+        ))}
+      </div>
       <div className="mb-4 space-y-2 sm:space-y-3">
         <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by agility level">
           {LEVEL_FILTERS.map((f) => (
@@ -161,6 +172,31 @@ export function StatusTable() {
         </div>
       </div>
 
+      {view === 'Chart' ? (
+        <RatingsChart key={`${level}/${state}`} ecosystems={rows} />
+      ) : (
+        <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
+      )}
+      <p className="mt-3 text-xs text-slate-500">
+        Something out of date? Missing your favorite chain?{' '}
+        <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+          Request an update
+        </a>
+        .
+      </p>
+    </div>
+  )
+}
+
+function RatingsList({ rows, sort, sortBy, open, setOpen }: {
+  rows: Ecosystem[]
+  sort: Sort
+  sortBy: (key: SortKey) => void
+  open: string | null
+  setOpen: (name: string | null) => void
+}) {
+  return (
+    <>
       <div className="mb-3 flex items-center gap-1.5 md:hidden" role="group" aria-label="Sort ecosystems">
         {SORT_COLUMNS.map((c) => {
           const active = sort.key === c.key
@@ -275,7 +311,7 @@ export function StatusTable() {
                   {isOpen && (
                     <tr className="block border-b border-slate-800/70 bg-slate-950/60 md:table-row">
                       <td colSpan={5} className="block px-4 py-5 md:table-cell">
-                        <Details e={e} />
+                        <RatingDetails e={e} />
                       </td>
                     </tr>
                   )}
@@ -285,77 +321,6 @@ export function StatusTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-slate-500">
-        Something out of date? Missing your favorite chain?{' '}
-        <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-          Request an update
-        </a>
-        .
-      </p>
-    </div>
-  )
-}
-
-function Details({ e }: { e: Ecosystem }) {
-  return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <div className="space-y-3">
-        <p className="text-slate-200">{e.summary}</p>
-        <dl className="space-y-2 text-sm">
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Schemes</dt>
-            <dd className="text-slate-300">{e.currentSchemes}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Post-Quantum Work</dt>
-            <dd className="text-slate-300">{e.pqSchemes}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">How New Schemes Are Added</dt>
-            <dd className="text-slate-300">{e.mechanism}</dd>
-          </div>
-          {e.contractWorkaround && (
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Contract Workaround</dt>
-              <dd className="text-slate-300">{e.contractWorkaround}</dd>
-            </div>
-          )}
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Rating Notes</dt>
-            <dd className="text-slate-400">{e.ratingNotes}</dd>
-          </div>
-        </dl>
-      </div>
-      <div className="space-y-4">
-        {e.keyMilestones.length > 0 && (
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Key Milestones</h4>
-            <ol className="mt-2 space-y-1.5 border-l border-slate-700 pl-4 text-sm">
-              {e.keyMilestones.map((m) => (
-                <li key={m.date + m.event}>
-                  <span className="font-mono text-xs text-emerald-300">{m.date}</span>{' '}
-                  <span className="text-slate-300">{m.event}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-        <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Sources <span className="text-slate-600">({e.sources.length})</span>
-          </h4>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm marker:text-slate-600">
-            {e.sources.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-                  {s.title}
-                </a>
-                {s.date && s.date !== 'unknown' && <span className="text-xs text-slate-500"> ({s.date})</span>}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </div>
+    </>
   )
 }
