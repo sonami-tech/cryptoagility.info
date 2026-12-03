@@ -33,7 +33,7 @@ export const MAP_WIDTH = 1320
 export const CAP_PLOT = { left: 148, right: MAP_WIDTH - 26, top: 52, bottom: 787 }
 export const CAP_HEIGHT = 863
 export const CAP_LOGO_RADIUS = 14
-export const CAP_SCORE_TICKS = [0, 25, 50, 75, 100]
+const LINEAR_SCORE_TICKS = [0, 25, 50, 75, 100]
 export const marketCapLabel = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 export const marketCapTick = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 0,
@@ -55,7 +55,7 @@ for (let ring = 1; ring <= 22; ring++) {
 // Prefer horizontal offsets to keep the market-cap ordering readable in dense groups.
 offsets.sort((a, b) => Math.hypot(a.x, a.y * 2.5) - Math.hypot(b.x, b.y * 2.5))
 
-export const scoreX = (score: number) => CAP_PLOT.left + 115 + score / 100 * (CAP_PLOT.right - CAP_PLOT.left - 155)
+const scoreX = (fraction: number) => CAP_PLOT.left + 115 + fraction * (CAP_PLOT.right - CAP_PLOT.left - 155)
 
 function mapSeed(name: string) {
   let n = 0
@@ -63,12 +63,20 @@ function mapSeed(name: string) {
   return n >>> 0
 }
 
-export function createMarketCapMap(chains: Ecosystem[]) {
+export type ScoreScale = 'linear' | 'even'
+
+export function createMarketCapMap(chains: Ecosystem[], scale: ScoreScale) {
   const members = chains.flatMap((chain) => {
     const quote = marketQuote(chain)
     if (!quote) return []
     return [{ chain, quote, score: agilityScore(chain), seed: mapSeed(chain.name) }]
   }).sort((a, b) => a.quote.usd - b.quote.usd || a.seed - b.seed)
+  // Use the full snapshot so filters do not move the score columns.
+  const scores = scale === 'even' ? [...new Set(members.map(({ score }) => score))].sort((a, b) => a - b) : LINEAR_SCORE_TICKS
+  const scoreTicks = scores.map((score, i) => ({
+    score, x: scoreX(scale === 'linear' ? score / 100 : scores.length === 1 ? 0.5 : i / (scores.length - 1)),
+  }))
+  const evenColumns = new Map(scoreTicks.map(({ score, x }) => [score, x]))
   const first = members[0]?.quote.usd ?? 1e6
   const last = members.at(-1)?.quote.usd ?? 1e12
   const start = Math.floor(Math.log10(first))
@@ -79,7 +87,7 @@ export function createMarketCapMap(chains: Ecosystem[]) {
   const inside = (x: number, y: number) => x >= left + CAP_LOGO_RADIUS && x <= right - CAP_LOGO_RADIUS && y >= top + CAP_LOGO_RADIUS && y <= bottom - CAP_LOGO_RADIUS
   const markers: MarketCapMarker[] = []
   for (const member of members) {
-    const exactX = scoreX(member.score)
+    const exactX = scale === 'even' ? evenColumns.get(member.score)! : scoreX(member.score / 100)
     const exactY = capY(member.quote.usd)
     const slot = offsets.find(({ x, y }) => inside(exactX + x, exactY + y)
       && markers.every((marker) => Math.hypot(marker.x - exactX - x, marker.y - exactY - y) >= spacing))
@@ -90,5 +98,5 @@ export function createMarketCapMap(chains: Ecosystem[]) {
     markers.push({ ...member, exactX, exactY, x, y, radius: CAP_LOGO_RADIUS,
       limits: { left: Math.max(left, x - reach), right: Math.min(right, x + reach), top: Math.max(top, y - reach), bottom: Math.min(bottom, y + reach) } })
   }
-  return { markers, ticks }
+  return { markers, ticks, scoreTicks }
 }

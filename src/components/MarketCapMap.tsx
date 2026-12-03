@@ -2,8 +2,8 @@ import { useId, useMemo, useRef, useState } from 'react'
 import { chainLogo } from '../data/chainLogos'
 import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
-  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, CAP_SCORE_TICKS, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap, type MarketCapMarker,
-  MAP_WIDTH, marketCapLabel, marketCapTick, scoreX,
+  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap, type MarketCapMarker,
+  MAP_WIDTH, marketCapLabel, marketCapTick, type ScoreScale,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { LEVEL_INFO, levelKey } from '../data/status'
@@ -13,10 +13,13 @@ import { RatingsFilters } from './RatingsFilters'
 import { MapLogo } from './MapLogo'
 import { useRatingsMotion } from './useRatingsMotion'
 
-const AXIS_HELP = 'Higher agility scores sit to the right. Larger market caps sit lower on a log scale.'
+const AXIS_HELP = {
+  linear: 'Higher agility scores sit to the right. Larger market caps sit lower on a log scale.',
+  even: 'Score groups have equal spacing. Larger market caps sit lower on a log scale.',
+} satisfies Record<ScoreScale, string>
 const POSITION_HELP = 'Dots show the exact positions of logos moved to make room.'
 const SOURCE = `Market caps come from CoinMarketCap for ${COVERAGE.date}.`
-const map = createMarketCapMap(ecosystems)
+const maps = { linear: createMarketCapMap(ecosystems, 'linear'), even: createMarketCapMap(ecosystems, 'even') }
 const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: CAP_HEIGHT }
 const levels: AgilityLevel[] = [3, 2, 1]
 const marketCapNotes = ecosystems.flatMap((chain) => chain.marketCapNote ? [{ chain, ...chain.marketCapNote }] : [])
@@ -47,6 +50,7 @@ function ScoreGuide() {
           </tbody>
         </table>
       </div>
+      <p className="mt-4 text-sm text-slate-300">The linear scale shows the size of each score difference. Even Score Spacing puts the same gap between distinct scores.</p>
       {marketCapNotes.length > 0 && <div className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-300">
         <h4 className="font-semibold text-slate-100">Market Cap Coverage</h4>
         <p className="mt-1">CoinMarketCap ranks assets. The ratings table also covers selected chains outside the top {COVERAGE.cutoff}. The chains below stay in the table and have no point on the map for {COVERAGE.date}.</p>
@@ -66,15 +70,19 @@ function ScoreGuide() {
 
 export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
   const [filters, setFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
+  const [scale, setScale] = useState<ScoreScale>('linear')
   return (
     <>
       <RatingsFilters filters={filters} onChange={setFilters} />
-      <MarketCapChart key={`${filters.level}/${filters.state}`} chains={matchingEcosystems(ecosystems, filters)} labelledBy={labelledBy} />
+      <MarketCapChart key={`${filters.level}/${filters.state}`} chains={matchingEcosystems(ecosystems, filters)}
+        labelledBy={labelledBy} scale={scale} onScaleChange={setScale} />
     </>
   )
 }
 
-function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledBy: string }) {
+function MarketCapChart({ chains, labelledBy, scale, onScaleChange }: {
+  chains: Ecosystem[]; labelledBy: string; scale: ScoreScale; onScaleChange: (scale: ScoreScale) => void
+}) {
   const [selected, setSelected] = useState<MarketCapMarker>()
   const [active, setActive] = useState<string>()
   const [showScoreGuide, setShowScoreGuide] = useState(false)
@@ -82,10 +90,11 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
   const plot = useRef<HTMLDivElement>(null)
   const artwork = useRef<SVGSVGElement>(null)
   const clip = useId()
+  const map = maps[scale]
   const markers = useMemo(() => {
     const names = new Set(chains.map((chain) => chain.name))
     return map.markers.filter(({ chain }) => names.has(chain.name))
-  }, [chains])
+  }, [chains, map])
   useRatingsMotion(plot, markers, active ?? selected?.chain.name)
   const { left, right, top, bottom } = CAP_PLOT
   const downloadLabel = download === 'busy' ? 'Preparing Image' : 'Download Image'
@@ -96,8 +105,9 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
     setDownload('busy')
     try {
       const { downloadRatingsChart } = await import('./downloadRatingsChart')
-      await downloadRatingsChart(svg, markers.length, map.markers.length, AXIS_HELP, POSITION_HELP, {
-        title: MARKET_CAP_MAP_TITLE, filename: 'crypto-agility-by-market-cap.png', source: SOURCE, scope: 'Plotted Chains',
+      await downloadRatingsChart(svg, markers.length, map.markers.length, AXIS_HELP[scale], POSITION_HELP, {
+        title: MARKET_CAP_MAP_TITLE, source: SOURCE, scope: 'Plotted Chains',
+        filename: scale === 'even' ? 'crypto-agility-by-market-cap-even-spacing.png' : 'crypto-agility-by-market-cap.png',
       })
       setDownload('idle')
     } catch {
@@ -110,7 +120,7 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
       <figure aria-labelledby={labelledBy} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
         <figcaption className="grid grid-cols-[1fr_auto] items-start gap-3 p-4 md:p-5">
           <div className="text-sm text-slate-300">
-            <p>{AXIS_HELP}</p>
+            <p>{AXIS_HELP[scale]}</p>
             <p>{POSITION_HELP}</p>
             <p className="text-slate-400">Each point uses its associated asset’s market cap from <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">CoinMarketCap</a> on {COVERAGE.date}.</p>
           </div>
@@ -130,6 +140,12 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
               </svg>
             </button>
           </div>
+          <label className="col-span-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold text-slate-200">
+            <input type="checkbox" role="switch" checked={scale === 'even'} className="peer sr-only"
+              onChange={(event) => onScaleChange(event.currentTarget.checked ? 'even' : 'linear')} />
+            <span aria-hidden="true" className="relative h-5 w-10 rounded-full bg-slate-700 transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-sky-600 peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-300 motion-reduce:transition-none motion-reduce:after:transition-none" />
+            Even Score Spacing
+          </label>
           {download === 'error' && <p role="alert" className="col-span-2 text-sm text-amber-300">The image could not be saved. Please try again.</p>}
         </figcaption>
         {markers.length > 0 ? <>
@@ -155,14 +171,14 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
                     <path d={`M ${left} ${y} H ${right}`} stroke="#38465c" />
                     <text x={left - 12} y={y} dominantBaseline="middle" textAnchor="end">{marketCapTick.format(usd)}</text>
                   </g>)}
-                  {CAP_SCORE_TICKS.map((score) => <g key={score}>
-                    <path d={`M ${scoreX(score)} ${top} V ${bottom}`} stroke="#38465c" />
-                    <text x={scoreX(score)} y={bottom + 28} textAnchor="middle">{score}</text>
+                  {map.scoreTicks.map(({ score, x }) => <g key={score}>
+                    <path d={`M ${x} ${top} V ${bottom}`} stroke="#38465c" />
+                    <text x={x} y={bottom + 28} textAnchor="middle">{score}</text>
                   </g>)}
                 </g>
                 <g fill="#f8fafc" fontSize="25" fontWeight="700">
                   <text transform={`translate(20 ${(top + bottom) / 2}) rotate(90)`} textAnchor="middle" dominantBaseline="middle">Market Cap (USD)</text>
-                  <text x={(left + right) / 2} y={CAP_HEIGHT - 13} textAnchor="middle">Agility Score</text>
+                  <text x={(left + right) / 2} y={CAP_HEIGHT - 13} textAnchor="middle">{scale === 'even' ? 'Agility Score (Even Spacing)' : 'Agility Score'}</text>
                 </g>
                 {markers.map(({ chain, x, y, exactX, exactY }) => (
                   <g key={chain.name} stroke="#91a5c1" strokeWidth="1.5">
