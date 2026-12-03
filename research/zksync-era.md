@@ -10,7 +10,7 @@ Default accounts check secp256k1 ECDSA. Era v24 added the P-256 verifier without
 
 ## Why This Level
 
-Level 2 reuses Era's `validateTransaction` and `payForTransaction` rules and the same transaction format. Clave's code checks the passkey under those rules. Its secp256k1 path requires a registered owner and cannot spend from a passkey-only account. The ZKsync Improvement Proposal process can activate further built-in verifiers. Clave provides the passkey-only evidence. The ZKsync WebAuthn tutorial retains a secp256k1 owner. Custom native verifiers are the strongest case for Level 1, but their full transfer cost at production security is not established.
+Level 2 reuses Era's `validateTransaction` and `payForTransaction` rules and the same transaction format. Clave's code checks the passkey under those rules. Its secp256k1 path requires a registered owner and cannot spend from a passkey-only account. The ZKsync Improvement Proposal process can activate further built-in verifiers. Clave provides the passkey-only evidence. The ZKsync WebAuthn tutorial retains a secp256k1 owner. Custom native verifiers are the strongest case for Level 1. Full transfer fees, limits, and timely inclusion under heavy demand remain open.
 
 Matter Labs announced on 2026-09-04 that the EraVM execution environment will retire, with the transition starting within six months. Funds in smart accounts will need action. EraVM now gets security maintenance only, and new features ship on Atlas. The ZKsync OS FAQ says native EraVM account abstraction is not supported there. The ZIP process still upgrades EraVM, as ZIP-20 shows, so Level 2 stays until the native account path closes. That retirement is the case for None.
 

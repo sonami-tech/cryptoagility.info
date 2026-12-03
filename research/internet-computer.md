@@ -9,7 +9,7 @@ The replica selects a verifier from the public key in the existing request envel
 ## Why This Level
 Level 2 fits because the protocol reuses the signed-request rule that binds the encoded public key to the sender principal and lets that principal spend and pay fees from its ledger account. The HTTPS specification and changelog show that secp256k1 and WebAuthn RSA use this same rule. A principal derived from one scheme's encoded key does not accept another scheme as a fallback.
 
-The strongest case for Level 1 is a controllerless canister that checks a custom signature on an anonymous call and holds and transfers its own ICP. A prototype measured about 3.8 million instructions for one ML-DSA-44 verification. There is no matched native cost or full spend measurement.
+The strongest case for Level 1 is a controllerless canister that checks a custom signature on an anonymous call and holds and transfers its own ICP. A prototype measured about 3.8 million instructions for one ML-DSA-44 verification. The evidence leaves the full transfer fee and timely inclusion under heavy demand open.
 
 ## Evidence
 > The IC supports multiple signature schemes, with details given in the following subsections.

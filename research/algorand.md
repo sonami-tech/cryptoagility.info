@@ -9,7 +9,7 @@ The v42 upgrade added native Falcon-1024 and the `pqsig` envelope. The envelope 
 ## Why This Level
 Level 2 reuses the live `pqsig` signature envelope, the authorized-address check, and the base fee plus a per-scheme charge. The account guide documents the registry and reserves an identifier for Falcon-512. Another registry entry does not need a new transaction format. The v42 release and consensus table show that the normal upgrade process can switch a scheme on.
 
-The strongest case for Level 1 is a user-written LogicSig. The cheap Falcon check is a built-in instruction added by upgrade. There is no evidence that arbitrary verifiers fit the LogicSig budget at practical cost.
+The strongest case for Level 1 is a user-written LogicSig. Falcon verification uses a built-in instruction added by upgrade. Whether user-written verifiers for representative schemes fit the LogicSig budget remains open.
 
 ## Evidence
 > the protocol maintains a registry of schemes, each individually gated by consensus parameters with its own fee contribution.

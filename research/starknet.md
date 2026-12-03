@@ -12,7 +12,7 @@ The account code selects the verifier. Starknet v0.12.3 added P-256 operations t
 
 Level 2 reuses native `INVOKE` validation through `__validate__` and the standard fee debit from the submitting account. The version notes record the P-256 upgrade. The Argent account code and example show a passkey-only setup under the same rules.
 
-The strongest case for Level 1 is that any user can deploy Cairo verifier code. A Falcon-512 account sent STRK on mainnet, but the Falcon benchmark is much more costly than a basic transfer. A prepared-key ML-DSA-44 verifier fits the validation limit, while the measured SLH-DSA-SHAKE-128s verifier does not. The evidence does not show practical cost for arbitrary schemes.
+The strongest case for Level 1 is that any user can deploy Cairo verifier code. An experimental Falcon-512 account sent STRK and paid its own fee through native validation. Full-transfer fees and timely inclusion under heavy demand remain open. A prepared-key ML-DSA-44 implementation fits the validation cap in a benchmark. The measured SLH-DSA-SHAKE-128s implementation exceeds the cap. Practical support across representative schemes remains open.
 
 ## Evidence
 
@@ -36,7 +36,9 @@ Source: [StarkWare Account Migration Register](https://quantum.starkware.co/road
 
 Source: [StarkWare Falcon-512 Account Record](https://quantum.starkware.co/roadmap?record=R2#surface-reader), accessed 2026-11-30.
 
-The [mainnet transaction](https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3) succeeded in block 12,156,522 on 2026-07-22. It used 63,932,548 L2 gas and 224 L1 data gas, and the Falcon account paid 1.926 STRK with no paymaster. A basic STRK transfer about 15 minutes earlier used 1,247,040 L2 gas. At the 90-day median and highest observed L2 gas prices, the same Falcon transfer would cost about $0.04 and $0.07. Accessed 2026-12-02.
+The [mainnet transaction](https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3) succeeded in block 12,156,522 on 2026-07-22. It used 63,932,548 L2 gas and 224 L1 data gas, and the Falcon account paid 1.926 STRK with no paymaster. A [basic STRK transfer](https://voyager.online/tx/0x39740ec7075e3c0dacda34d0202e2dd1baa8f6906df76f20f11b9adea296369) about 15 minutes earlier used 1,247,040 L2 gas. The Falcon transfer used about 51 times as much L2 gas. Accessed 2026-12-02.
+
+Repricing the Falcon transfer’s L2 gas at the median and highest prices in a [public RPC](https://starknet-rpc.publicnode.com) sample from 2026-09-04 to 2026-12-02 gives about 1.39 and 2.81 STRK for that component. At the [fixed 2026-12-02 quote](https://coins.llama.fi/prices/historical/1796212800/coingecko:starknet) of $0.02659 per STRK, that is about $0.04 and $0.07. These estimates cover L2 gas alone. Inclusion at those fees remains open.
 
 > The fee for a transaction is charged atomically with the transaction execution on L2
 
@@ -77,7 +79,7 @@ Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argen
 
 ## Open Questions
 
-- What are the full declaration and transfer costs for audited custom verifiers compared with the same transfer from a built-in signer?
+- What does it cost to declare and deploy a custom account, and how long does setup take? How do full transfer fees and inclusion times compare with a built-in signer under ordinary and heavy demand?
 - Can a full mainnet spend confirm the prepared-key ML-DSA-44 measurement? The prepared-key benchmark contradicts the claim that ML-DSA-44 necessarily exceeds the validation limit.
 - Can SLH-DSA-SHAKE-128s fit the validation limit without a cheaper protocol operation?
 - Is there an audited migration that keeps the existing address and can remove the legacy signing path?

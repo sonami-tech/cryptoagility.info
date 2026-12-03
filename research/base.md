@@ -59,4 +59,4 @@ Source: [Native Account Abstraction](https://www.base.org/blog/native-account-ab
 - Will an upgrade let a new authenticator spend ETH and pay fees without the old key?
 - The original announcement said EIP-8130 would launch in Cobalt. Cobalt shipped without it, and the client then removed the Keystore. No official post explains the change.
 - It is not known whether Base will adopt Ethereum's EIP-8141 frame transactions or any Ethereum post-quantum precompiles. Cobalt mentions only a subset of Glamsterdam features.
-- Can a custom verifier authorize a full ETH payment at about the cost of native signing?
+- Can a custom verifier authorize an independent, self-funded ETH payment at an affordable fee under heavy demand?

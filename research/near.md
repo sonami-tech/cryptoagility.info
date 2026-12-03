@@ -9,7 +9,7 @@ NEP-645 added ML-DSA-65 to the existing access-key model. A user can add an ML-D
 ## Why This Level
 Level 2 applies. The reused rule is that a registered full-access key authorizes the existing transfer and its fee comes from the sender. NEP-645 specifies the same signed transaction and access-key lookup with a new key type and an added gas charge. After deletion, an old key is no longer authorized.
 
-The strongest case for Level 1 is a code-only account with a custom verifier. It still needs an outer native signer, and a historical Wasm benchmark does not establish practical cost.
+The strongest case for Level 1 is a code-only account with a custom verifier. It still needs an outer native signer. The historical Wasm benchmark measures verifier performance.
 
 ## Evidence
 > a user concerned about the quantum threat can add an ML-DSA-65 access key to their account now. This requires no change to how accounts are created and no migration of existing state.

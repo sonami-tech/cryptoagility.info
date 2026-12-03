@@ -10,7 +10,7 @@ Chronicle changed the transaction digest that a signature can cover and expanded
 
 ## Why This Level
 
-None fits because the protocol sources show no native signature migration. The strongest case for Level 1 is a custom Script lock. A local ML-DSA-44 payment took 508,700 bytes and used raised node policy limits. The 8,451-byte mainnet WOTS-16 spend used a one-time key and retained an ECDSA check. These examples leave practical arbitrary verification under ordinary limits unproven.
+None fits because the protocol sources show no native signature migration. The strongest case for Level 1 is a custom Script lock. A local ML-DSA-44 payment took 508,700 bytes and used raised node policy limits. The 8,451-byte mainnet WOTS-16 spend used a one-time key and retained an ECDSA check. A submission route open to any user and practical transfers with representative custom verifiers remain open.
 
 ## Evidence
 > a locking script that sets the condition under which the output may later be spent.

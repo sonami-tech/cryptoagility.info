@@ -10,7 +10,7 @@ The TON Virtual Machine (TVM) provides built-in signature checks. Global version
 
 ## Why This Level
 
-Level 2 applies. The reused rule is that the wallet checks the external request, accepts it, and pays from its own balance. Version 4 added a P-256 check with a 3,500 gas verifier charge, within the 10,000 gas credit for checking external messages. The published VM instructions and external message rules allow a P-256-only wallet without a new account or fee rule. Standard wallets still use Ed25519, but users need not use a standard wallet. The best case for Level 1 is a custom verifier in TVM code. The reported hash-based wallet examples cost about 47 to 100 times a Wallet V5 transfer and do not establish arbitrary verification at practical cost.
+Level 2 applies. The reused rule is that the wallet checks the external request, accepts it, and pays from its own balance. Version 4 added a P-256 check with a 3,500 gas verifier charge, within the 10,000 gas credit for checking external messages. The published VM instructions and external message rules allow a P-256-only wallet without a new account or fee rule. Standard wallets still use Ed25519, but users need not use a standard wallet. A TVM wallet can use custom verifier code. The reported hash-based wallets exceed the 10,000 gas credit for checking external messages before acceptance. The SLH-DSA testnet withdrawal paid about 0.0303 GRAM, about 47 times the matched Wallet V5 fee. Safe verification before fees are charged and timely inclusion under heavy demand remain open.
 
 ## Evidence
 > Wallet contracts use the Ed25519 signature scheme.

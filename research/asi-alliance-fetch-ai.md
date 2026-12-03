@@ -7,7 +7,7 @@ The rated path is a bank send of native FET on Fetchhub. The paying account can 
 Fetchhub adopted an SDK version that accepts Ed25519 signatures in ordinary transactions, in addition to secp256k1 and P-256. The verifier checks that the public key matches the signer address and uses the key stored on the account. Fetchhub activates SDK changes through governance-approved software upgrades.
 
 ## Why This Level
-Level 2 fits. Fetchhub reused the rule that verifies a bank send with the stored account key and charges the first signer by default. The old SDK rejected Ed25519 in the signature gas check. The version Fetchhub adopted admits it to the same verifier, with no secp256k1 signature required. The strongest case for Level 1 is a CosmWasm contract with a custom signature check. Loading an uncached contract alone costs 60,000 SDK gas under the documented default, compared with 1,000 for the native secp256k1 check.
+Level 2 fits. Fetchhub reused the rule that verifies a bank send with the stored account key and charges the first signer by default. The old SDK rejected Ed25519 in the signature gas check. The version Fetchhub adopted admits it to the same verifier, with no secp256k1 signature required. A CosmWasm contract can check a custom signature. The outer transaction still needs a registered account signer. The 60,000 SDK gas charge covers loading an uncached contract.
 
 ## Evidence
 > The chain identifier for our production network is **fetchhub-4**.

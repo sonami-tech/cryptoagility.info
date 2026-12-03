@@ -10,7 +10,7 @@ HyperCore recovers a signer from the signature and payload. Its two signing form
 
 ## Why This Level
 
-None fits because there is no public native signing migration for either path. The strongest case for Level 1 is qVAULT's live Falcon verifier for deposited HyperEVM HYPE. The audit measured about 1.37 million gas for verification alone. The vault has separate withdrawal and delayed recovery rules. It does not show an arbitrary native spend and fee path at practical cost.
+None fits because there is no public native signing migration for either path. The strongest case for Level 1 is qVAULT's live Falcon verifier for deposited HyperEVM HYPE. The outer HyperEVM transaction still needs an ECDSA signer. The audit measured about 1.37 million gas for verification alone. The vault has separate withdrawal and delayed recovery rules.
 
 ## Evidence
 

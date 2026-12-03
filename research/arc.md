@@ -9,7 +9,7 @@ Arc has built-in P-256 and SLH-DSA verifiers for contracts. Its roadmap points t
 ## Why This Level
 Level 3 fits because the first rule that needs a new design is native transaction authorization. The EIP-8141 route that Arc names replaces the mandatory ECDSA sender check with a new transaction type and new rules for execution and fee approval. The live SLH-DSA verifier is the strongest case for Level 2, but it only checks signatures inside contracts. It does not authorize the outer transaction or pay its gas. EIP-7702 also leaves the original ECDSA key in control.
 
-The strongest case for Level 1 is a live USDC vault that uses SLH-DSA alone for withdrawals. One withdrawal used 448,502 gas, and the built-in check starts at 230,000 gas. A Solidity check of the same scheme used about 2 million gas. The vault shows that one built-in scheme can protect contract funds, not that users can add any scheme at a similar cost.
+A live USDC vault uses built-in SLH-DSA to authorize withdrawals. The withdrawal still needs an ECDSA-signed outer transaction. One withdrawal used 448,502 gas. The built-in check starts at 230,000 gas, and a local Solidity benchmark of the check used about 2 million gas.
 
 ## Evidence
 > Native Arc transaction signatures will remain ECDSA-only for the near future.
@@ -54,4 +54,4 @@ Source: [EIP-8141, Abstract](https://eips.ethereum.org/EIPS/eip-8141#abstract), 
 ## Open Questions
 - Which schemes will Arc accept first for native signing, and when will users be able to test them?
 - Can users move an existing Arc account off its ECDSA key without changing its address?
-- Can a custom verifier for a scheme that Arc does not provide secure funds at a cost close to a built-in check?
+- If frame transactions ship, can user-written verifiers authorize and pay for native transfers within the limits and at practical cost under heavy demand?

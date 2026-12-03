@@ -10,7 +10,7 @@ Users can rotate an abstract account's Move authenticator. The authenticator app
 
 ## Why This Level
 
-A new verifier fits the existing abstract account and fee rules. Level 1 requires evidence that new schemes fit the authenticator gas limit at practical cost.
+A new verifier fits the existing abstract account and fee rules. For Level 1, confirm who can set or replace a Move authenticator, which verifier implementations fit its gas limit, and the full transfer fees and inclusion times under heavy demand.
 
 ## Evidence
 

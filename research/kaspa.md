@@ -10,7 +10,7 @@ The pre-mainnet ECDSA addition put a new verifier and key encoding into the exis
 
 ## Why This Level
 
-Level 2 reuses the output's public-key-plus-signature-check rule and the fee rule that subtracts outputs from inputs. The ECDSA patch and current node code show that a second scheme fits this model without a separate fee payer or a Schnorr fallback. The strongest case for Level 1 is the script-hash path. An experimental XMSS spend reached mainnet, but a testnet SLH-DSA spend was about 97 KB versus 316 bytes for a typical transfer in KIP 13. The proof opcode is another option, but the demos do not establish practical cost for arbitrary schemes.
+Level 2 reuses the output's public-key-plus-signature-check rule and the fee rule that subtracts outputs from inputs. The ECDSA patch and current node code show that a second scheme fits this model without a separate fee payer or a Schnorr fallback. The strongest case for Level 1 is the script-hash path. An experimental XMSS spend reached mainnet, but a testnet SLH-DSA spend was about 97 KB versus 316 bytes for a typical transfer in KIP 13. The proof opcode is another option. Full fees and inclusion under heavy demand remain open across representative schemes.
 
 ## Evidence
 

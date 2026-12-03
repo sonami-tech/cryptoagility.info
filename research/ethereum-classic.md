@@ -10,7 +10,7 @@ The Bastion and ML-DSA drafts add verifiers for contracts. They do not change th
 
 ## Why This Level
 
-Level 3 fits because the first rule that needs a new design is native transaction authorization. Core-Geth expects an ECDSA signature to recover the sender. The Classix route needs a new frame transaction type that lets account code approve the spend and gas payment. The strongest case for a higher level is the Classix leanSPHINCS demo. It protects wrapped ETC at about 293,000 gas per payment, but a separate ECDSA account submits and pays for the transaction. It does not show practical native spending under arbitrary schemes.
+Level 3 fits because the first rule that needs a new design is native transaction authorization. Core-Geth expects an ECDSA signature to recover the sender. The Classix route needs a new frame transaction type that lets account code approve the spend and gas payment. The strongest case for a higher level is the Classix leanSPHINCS demo. It protects wrapped ETC at about 293,000 gas per payment, but a separate ECDSA account submits and pays for the transaction.
 
 ## Evidence
 

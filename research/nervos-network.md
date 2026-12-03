@@ -10,7 +10,7 @@ Anyone can publish a compiled RISC-V verifier and use it as the lock on new cell
 
 ## Why This Level
 
-Level 1 applies. The cell’s own lock is the spend rule, so a user can add a verifier with no vote or network upgrade. Mainnet replay measured the JoyID lock at about 6.8 million cycles versus about 1.6 million for the default lock. A documented SLH-DSA spend paid a size-based fee and used a lock variant that fits the default transaction pool cycle limit.
+Level 1 applies. The cell’s own lock is the spend rule, so a user can add a verifier with no vote or network upgrade. Mainnet replay measured the JoyID lock at about 6.8 million cycles versus about 1.6 million for the default lock. A documented SLH-DSA spend paid a size-based fee and used a lock variant that fits the default transaction pool cycle limit. Setup costs and inclusion under heavy cycle demand remain open.
 
 The mainnet SLH-DSA lock is referenced by type hash. Its [code cell](https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a) sits under a secp256k1 multisig, so its maintainers can upgrade the code as a precaution against bugs. Under the precedents, a maintainer key on shared script code is treated like the chain's own upgrade process and does not fail the live test. A user can remove the path by pinning the code by data hash. As of 2026-12-02, no mainnet cell does so.
 

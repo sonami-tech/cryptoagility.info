@@ -10,7 +10,7 @@ BEP-713 Phase 2 proposes a new transaction type and a rule that binds a post-qua
 
 ## Why This Level
 
-Level 3 applies. The first missing rule is a native transaction format that can authorize a BNB spend and its fee without ECDSA. BEP-713 calls for a new transaction type and account key binding, not just another verifier in the live format. The best case for Level 2 is the draft algorithm registry and versioned signatures. Those drafts do not supply the missing live spend rule. Contract verification does not meet Level 1: the reported Solidity ML-DSA-44 check alone costs about 1.2 million gas, about 58 times a basic transfer.
+Level 3 applies. The first missing rule is a native transaction format that can authorize a BNB spend and its fee without ECDSA. BEP-713 calls for a new transaction type and account key binding, not just another verifier in the live format. The best case for Level 2 is the draft algorithm registry and versioned signatures. Those drafts do not supply the missing live spend rule. The custom contract path still requires a separately signed outer transaction. A Solidity ML-DSA-44 verifier benchmark used about 1.2 million gas for the check alone.
 
 ## Evidence
 

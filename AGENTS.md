@@ -22,7 +22,7 @@ Static React, TypeScript, Vite, and Tailwind site. Commands are in `package.json
 ## Ratings
 
 - Definitions live in `src/data/status.ts`. Data lives in `src/data/ecosystems.json`.
-- Level rates what the design allows. Level 1 means any user can add any scheme without permission and use it at practical cost. Every other design is Level 2, Level 3, or None.
+- Level rates what the design allows. Use the Level 1 definition in `src/data/status.ts` and the evidence rules in `research/precedents.md`.
 - Progress rates how far the ecosystem has come on its own roadmap toward that capability.
 - Back every rating with primary sources in the entry's `sources`. `scripts/check-data.mjs` enforces the minimum on build.
 - Re-rate every ecosystem under the current rules when a rule changes.

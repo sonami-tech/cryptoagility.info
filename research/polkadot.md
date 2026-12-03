@@ -14,7 +14,7 @@ Level 2 reuses the Hub’s native transaction signature slot and its `ChargeAsse
 
 RFC 165 derives the SLH-DSA account ID from a hash and does not say how it keeps Sr25519 and Ed25519 out of that account. Sr25519 and Ed25519 read the account ID as a public key. A user can still hold DOT under the new scheme alone by choosing a key whose hashed account ID is not a valid curve point, so no classical key controls it. Algorand handles its Falcon accounts the same way. This passes the positive-evidence test, but the draft should state the exclusion. The curve-point check is inferred from the SDK verify code and has not been tested.
 
-The strongest case for Level 1 is a Revive contract that holds DOT. The available virtual machine benchmarks and weights do not show a full custom-signature spend at about the cost of a built-in signer.
+The strongest case for Level 1 is a Revive contract that holds DOT. The available virtual machine benchmarks and weights leave open whether a full custom-signature spend can pay its own fee and get included at practical cost under heavy demand.
 
 ## Evidence
 

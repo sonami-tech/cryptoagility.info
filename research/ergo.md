@@ -12,7 +12,7 @@ ErgoTree can use a built-in verifier in a box's own spend script. Sigma 6 added 
 
 Level 2 fits because the verifier would reuse the rule that each input box's ErgoTree script authorizes the spend and the same inputs fund the fee output. The SLH-DSA devnet spend shows the rule in use without a classical signature. Sigma 6 shows how to activate a built-in method without changing the box or fee model. The soft-fork process takes 65,536 blocks, about 91 days at the target rate, but it does not impose a fixed minimum in calendar time.
 
-The strongest case for Level 1 is the direct script check. The SLH-DSA example cost about 15 times a basic spend. The estimate for a built-in check is not a measurement of that check on-chain.
+The strongest case for Level 1 is the direct script check. The SLH-DSA devnet example used about 15 times the transaction cost units of a basic spend. The built-in check cost is an estimate. Mainnet transfer fees and inclusion under heavy demand remain open.
 
 ## Evidence
 

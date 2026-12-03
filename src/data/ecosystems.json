@@ -9,7 +9,7 @@
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum on Devnet",
     "mechanism": "EIP-8141 proposes a new transaction type with programmable spend and fee approval.",
-    "contractWorkaround": "Contract wallets can use any scheme, but an ML-DSA-44 check in Solidity costs about 1.2 million gas, about 58 times a basic transfer.",
+    "contractWorkaround": "Contract wallets can use custom verifiers. A Solidity ML-DSA-44 benchmark measured about 1.2 million gas for the check alone.",
     "summary": "Ethereum’s native sender rule uses ECDSA. The Daisugi developer network tests hash-based signatures in a new transaction format.",
     "keyMilestones": [
       {
@@ -90,7 +90,7 @@
         "url": "https://eips.ethereum.org/EIPS/eip-7851"
       }
     ],
-    "ratingNotes": "Contract wallets can drop the classical owner key, but arbitrary verification has not met the Level 1 cost test."
+    "ratingNotes": "ERC-4337 smart accounts require a bundler-signed base-layer transaction. EIP-7702 leaves the original owner key in control."
   },
   {
     "name": "Base",
@@ -355,7 +355,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "EraVM Set to Retire",
     "mechanism": "A protocol upgrade adds a verifier under the existing account validation and fee rules. An account can use a P-256 passkey as its only key.",
-    "contractWorkaround": "Native accounts can run custom verifiers, but no cost data exists for a full-strength post-quantum check.",
+    "contractWorkaround": null,
     "summary": "Era v24 added P-256 to the native smart account path. Clave’s account code shows how a passkey alone can authorize an ETH transfer and pay its fees.",
     "keyMilestones": [
       {
@@ -448,7 +448,7 @@
         "date": "unknown"
       }
     ],
-    "ratingNotes": "EraVM is set to retire and now gets security maintenance only. Its successor does not support native EraVM accounts, which is the case for None. Native account code is the case for Level 1, but near-native cost is unproven."
+    "ratingNotes": "EraVM is set to retire and now gets security maintenance only. Its successor does not support native EraVM accounts, which is the case for None. Full-transfer costs and limits for custom native verifiers remain open."
   },
   {
     "name": "BNB Smart Chain",
@@ -460,7 +460,7 @@
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum Prototype",
     "mechanism": "BEP-713 proposes a new transaction type and a rule that binds a post-quantum key to an account.",
-    "contractWorkaround": "Contract wallets can use custom schemes. An ML-DSA-44 check in Solidity costs about 58 times a basic transfer.",
+    "contractWorkaround": "Contract wallets can run custom verifiers inside a separately signed transaction. A Solidity ML-DSA-44 benchmark measured about 1.2 million gas for the check alone.",
     "summary": "BSC needs a new transaction type to spend BNB without ECDSA. An ML-DSA-44 client prototype tested that route.",
     "keyMilestones": [
       {
@@ -785,7 +785,7 @@
     "statusNow": "Classical and Post-Quantum Live",
     "statusNext": "Post-Quantum Mainnet Demo",
     "mechanism": "New built-in verifiers reuse native account validation and the standard fee debit. Accounts can also use Cairo verifiers within validation limits.",
-    "contractWorkaround": "A Falcon-512 check costs about 24 million L2 gas, compared with about 1.5 million for a basic transfer. ML-DSA-44 and SLH-DSA exceed the validation limit.",
+    "contractWorkaround": null,
     "summary": "Starknet added P-256 without a new spend or fee model. A Falcon-only account has spent STRK on mainnet.",
     "keyMilestones": [
       {
@@ -839,6 +839,14 @@
         "url": "https://github.com/0xjuno/starknet-pq-account/blob/main/bench/pf04/README.md"
       },
       {
+        "title": "The benchmark measures a prepared-key ML-DSA-44 account within the validation cap.",
+        "url": "https://postquantum.provably.fast/mldsa#in-an-account"
+      },
+      {
+        "title": "The benchmark measures an SLH-DSA-SHAKE-128s verifier over the validation cap.",
+        "url": "https://postquantum.provably.fast/slhdsa"
+      },
+      {
         "title": "Starknet documents the standard fee debit from the submitting account.",
         "url": "https://docs.starknet.io/learn/protocol/fees"
       },
@@ -855,7 +863,7 @@
         "url": "https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3"
       }
     ],
-    "ratingNotes": "Custom Cairo verification is the case for Level 1, but tests do not show practical cost for arbitrary schemes. The Falcon account is experimental and unaudited. Its mainnet transfer cost about 2 STRK, about 51 times a basic transfer."
+    "ratingNotes": "An experimental Falcon account paid 1.926 STRK for a mainnet transfer and used about 51 times the L2 gas of a nearby basic transfer. A prepared-key ML-DSA-44 benchmark fit the validation cap. The measured SLH-DSA-SHAKE-128s verifier exceeded it. Full fees and timely inclusion across representative schemes under heavy demand remain open."
   },
   {
     "name": "Solana",
@@ -984,7 +992,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum on Testnet",
     "mechanism": "A protocol version enables the new verifier. The same signature rule checks the sender and the gas owner.",
-    "contractWorkaround": "A Move vault can require a custom signature. One SLH-DSA check cost about 1.57 SUI in a local test.",
+    "contractWorkaround": "A Move vault can require a custom signature. The project reports about 1.57 SUI for one SLH-DSA check. The test network and full-transfer fee remain unconfirmed.",
     "summary": "ML-DSA-65 uses the same SUI transfer and gas rules as older signers. It is enabled on testnet.",
     "keyMilestones": [
       {
@@ -1054,7 +1062,7 @@
         "url": "https://github.com/MystenLabs/sui/blob/b368eb8574c79e4984453907561a4892838cbea5/crates/sui-types/src/base_types.rs#L968-L975"
       }
     ],
-    "ratingNotes": "A Move vault is the case for Level 1, but its test uses an Ed25519 gas payer and does not show practical cost."
+    "ratingNotes": "The published Move vault test used a separate Ed25519 gas payer."
   },
   {
     "name": "Aptos",
@@ -1152,7 +1160,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Independent Post-Quantum Tests",
     "mechanism": "A wallet can swap the verifier and still check external requests and pay fees from its own balance. Validators enable new built-in verifiers by a network version vote.",
-    "contractWorkaround": "Hash-based wallets cost about 47 to over 100 times a standard wallet transfer and come close to the transaction gas cap.",
+    "contractWorkaround": null,
     "summary": "TON wallets can use more than one built-in scheme, and upgrades add more. No official work on a new scheme exists.",
     "keyMilestones": [
       {
@@ -1226,7 +1234,7 @@
         "url": "https://raw.githubusercontent.com/ton-blockchain/ton/99143587e6babb2e577eadea0fc741cb1b413fab/doc/GlobalVersions.md"
       }
     ],
-    "ratingNotes": "Custom TVM verifiers are the case for Level 1, but reported hash-based wallet transfers cost 47 to 100 times a Wallet V5 transfer."
+    "ratingNotes": "Custom TVM wallets pay from their own balance. The measured hash-based wallets exceed the gas credit for checks before acceptance. An SLH-DSA testnet withdrawal paid about 0.0303 GRAM, about 47 times a matched Wallet V5 transfer. Safe verification before fees are charged and inclusion under heavy demand remain open."
   },
   {
     "name": "Hedera",
@@ -1238,7 +1246,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum Planned for 2027",
     "mechanism": "The normal node upgrade adds a verifier and key type. The current account key still authorizes HBAR debits and fees.",
-    "contractWorkaround": "A contract can hold HBAR behind a custom check. An ML-DSA-44 check in Solidity costs about 58 times a basic transfer.",
+    "contractWorkaround": "A contract can hold HBAR behind a custom check. A Solidity ML-DSA-44 benchmark measured the verifier alone.",
     "summary": "Hedera users can choose between two native schemes and rotate keys in place. A post-quantum key is planned for 2027.",
     "keyMilestones": [
       {
@@ -1300,7 +1308,7 @@
         "url": "https://docs.hedera.com/native/accounts/transfer.md"
       }
     ],
-    "ratingNotes": "Contract keys are the case for Level 1, but custom checks still need a native fee payer and lack near-native cost evidence."
+    "ratingNotes": "Custom contract checks still need a native fee payer."
   },
   {
     "name": "Internet Computer",
@@ -1379,7 +1387,7 @@
         "date": "2026-10-11"
       }
     ],
-    "ratingNotes": "The cheap canister check is the case for Level 1, but near-native cost and a full spend are unproven."
+    "ratingNotes": "A canister prototype measured one custom signature check. Full transfer fees and inclusion under heavy demand remain open."
   },
   {
     "name": "NEAR",
@@ -1391,7 +1399,7 @@
     "statusNow": "Classical and Post-Quantum Live",
     "statusNext": null,
     "mechanism": "Protocol upgrades add key types to the same access-key rule. The sending account still pays for a transfer.",
-    "contractWorkaround": "A code-only account can use a custom verifier, but guest code ran 21 to 26 times slower than native in an older benchmark.",
+    "contractWorkaround": "An older benchmark measured guest Wasm signature checks at about 21 to 26 times the runtime of native checks.",
     "summary": "NEAR added ML-DSA-65 to its existing access-key rules. Users can remove their old keys without moving funds.",
     "keyMilestones": [
       {
@@ -1465,7 +1473,7 @@
         "url": "https://raw.githubusercontent.com/near/nearcore/2.13.0/runtime/runtime/src/verifier.rs"
       }
     ],
-    "ratingNotes": "Code-only accounts can use custom verifiers, but still need an outer native signer and do not establish Level 1 at practical cost."
+    "ratingNotes": "A code-only account with a custom verifier still needs an outer native signer."
   },
   {
     "name": "Algorand",
@@ -1477,7 +1485,7 @@
     "statusNow": "Classical and Post-Quantum Live",
     "statusNext": "More Post-Quantum Pending",
     "mechanism": "A consensus upgrade enables a scheme in the existing signature envelope and sets its fee charge. Users can rekey in place.",
-    "contractWorkaround": "A LogicSig can use the built-in Falcon check for 1,700 of its 20,000 cost units. Verifiers built from general opcodes are unproven.",
+    "contractWorkaround": null,
     "summary": "Algorand adds schemes by consensus upgrade and lets users rekey in place. Falcon-1024 is live, while Falcon-512 and mixed multisig are pending.",
     "keyMilestones": [
       {
@@ -1531,7 +1539,7 @@
         "url": "https://raw.githubusercontent.com/algorand/go-algorand/v5.0.0-stable/config/consensus.go#L1531-L1555"
       }
     ],
-    "ratingNotes": "LogicSig is the case for Level 1, but the cheap Falcon check is built in and arbitrary verifiers are unproven."
+    "ratingNotes": "LogicSig can enforce a spend rule. The built-in Falcon check uses 1,700 of its 20,000 cost units. Whether user-written verifiers for representative schemes fit that budget remains open."
   },
   {
     "name": "XRP Ledger",
@@ -1945,7 +1953,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum on Devnet",
     "mechanism": "A miner-voted upgrade can add a verifier to the existing ErgoTree spend rule. The same inputs fund the fee output.",
-    "contractWorkaround": "An SLH-DSA script spend cost about 15 times a normal spend. A built-in verifier would cost about one thirteenth as much.",
+    "contractWorkaround": null,
     "summary": "Ergo can add built-in checks to its box scripts by miner vote. A script-based SLH-DSA spend worked on devnet.",
     "keyMilestones": [
       {
@@ -2007,7 +2015,7 @@
         "url": "https://raw.githubusercontent.com/ergoplatform/ergo/v6.0.0/src/main/resources/application.conf"
       }
     ],
-    "ratingNotes": "A custom script can check SLH-DSA without an upgrade, but the measured spend cost about 15 times a basic spend."
+    "ratingNotes": "A custom script authorized an SLH-DSA devnet spend without a protocol upgrade and used about 15 times the transaction cost units of a basic spend. Mainnet transfer fees and inclusion under heavy demand remain open."
   },
   {
     "name": "Alephium",
@@ -2077,7 +2085,7 @@
         "url": "https://raw.githubusercontent.com/alephium/alephium/v4.7.3/protocol/src/main/scala/org/alephium/protocol/config/NetworkConfig.scala"
       }
     ],
-    "ratingNotes": "Danube created a new output model, but the next scheme can reuse it. A custom script has not shown practical cost for Level 1."
+    "ratingNotes": "Danube created a new output model, and the next scheme can reuse it. Full transfers with representative custom verifiers remain unmeasured."
   },
   {
     "name": "Polkadot",
@@ -2089,7 +2097,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum Proposed",
     "mechanism": "A runtime upgrade can add a verifier to the existing signature slot without changing the fee rule.",
-    "contractWorkaround": "A contract can hold DOT behind its own verifier, but contract code runs about 46 to 55 times slower than native.",
+    "contractWorkaround": "A contract can hold DOT behind its own verifier. The reported 46 to 55 times slowdown compares virtual machine execution with native code.",
     "summary": "Polkadot Hub can add a signature variant without new spend or fee rules. SLH-DSA accounts are in a draft proposal.",
     "keyMilestones": [
       {
@@ -2163,7 +2171,7 @@
         "url": "https://developers.polkadot.com/wiki/learn/learn-runtime-upgrades/"
       }
     ],
-    "ratingNotes": "Revive contracts are the case for Level 1, but no full custom-signature DOT spend shows near-native cost. The SLH-DSA draft does not say how it keeps old schemes out of the new account. A user can choose a key whose account ID no old key controls, as on Algorand."
+    "ratingNotes": "Revive benchmarks leave fees and inclusion under heavy demand open for a full custom-signature DOT transfer. The SLH-DSA draft does not say how it keeps old schemes out of the new account. A user can choose a key whose account ID no old key controls, as on Algorand."
   },
   {
     "name": "Cosmos Hub",
@@ -2994,7 +3002,7 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Independent Post-Quantum Tests",
     "mechanism": "A new verifier can reuse the pay-to-public-key spend and input-minus-output fee rules. Users choose the verifier by address type.",
-    "contractWorkaround": "Script-based hash signatures are large. An SLH-DSA spend was about 300 times the size of a normal spend.",
+    "contractWorkaround": null,
     "summary": "Kaspa supports two native schemes and can add more by upgrade. It has no plan for another.",
     "keyMilestones": [
       {
@@ -3068,7 +3076,7 @@
         "url": "https://github.com/kaspanet/rusty-kaspa/blob/v2.0.0/consensus/core/src/config/params.rs"
       }
     ],
-    "ratingNotes": "Custom script-hash spends are the case for Level 1. Test spends do not show practical costs for arbitrary schemes."
+    "ratingNotes": "Script-hash outputs let users choose a custom verifier. A testnet SLH-DSA script spend was about 300 times the size of a typical transfer. Full-transfer fees and timely inclusion under heavy demand remain open across representative schemes."
   },
   {
     "name": "Nervos Network",
@@ -3218,7 +3226,7 @@
         "url": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a"
       }
     ],
-    "ratingNotes": "Level 1 applies because any user can deploy a new lock and use it for their own funds with no network upgrade. The mainnet SLH-DSA lock code can still be upgraded by a secp256k1 multisig as a precaution against bugs. Users can pin the code to remove this path."
+    "ratingNotes": "Level 1 applies because any user can deploy a new lock and use it for their own funds with no network upgrade. The mainnet SLH-DSA lock code can still be upgraded by a secp256k1 multisig as a precaution against bugs. Users can pin the code to remove this path. Inclusion under heavy cycle demand remains open."
   },
   {
     "name": "Hyperliquid",
@@ -4543,7 +4551,7 @@
     "statusNow": "One Classical Scheme",
     "statusNext": "No Plan",
     "mechanism": "An SDK upgrade added Ed25519 to the existing account signature check. The sending account can still pay its own fee.",
-    "contractWorkaround": "CosmWasm contracts can run custom checks. Loading an uncached contract alone costs 60 times a built-in secp256k1 check.",
+    "contractWorkaround": "CosmWasm contracts can run custom checks. The 60,000 SDK gas charge covers loading an uncached contract.",
     "summary": "Fetchhub added Ed25519 without a new bank-send or fee rule. It has no plan for another user scheme.",
     "keyMilestones": [
       {
@@ -4605,7 +4613,7 @@
         "url": "https://raw.githubusercontent.com/fetchai/genesis-fetchhub/main/fetchhub-4/8-software-upgrade-v0.14.1.md"
       }
     ],
-    "ratingNotes": "A custom CosmWasm verifier might suggest Level 1, but loading an uncached contract alone costs far more than a native check."
+    "ratingNotes": "A CosmWasm verifier cannot replace the registered account signer on the outer transaction."
   },
   {
     "name": "Kite",
@@ -5371,7 +5379,7 @@
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum Planned",
     "mechanism": "The roadmap points to frame transactions, a new type that changes how wallets authorize spending and pay fees.",
-    "contractWorkaround": "Contracts can use the built-in SLH-DSA check at 230,000 gas. A Solidity version of the same check costs about 2 million gas.",
+    "contractWorkaround": "One vault withdrawal used 448,502 gas. The built-in SLH-DSA check starts at 230,000 gas. A local Solidity benchmark measured about 2 million gas for the check alone.",
     "summary": "Arc has one native signature scheme. It plans native post-quantum signing but has not built it yet.",
     "keyMilestones": [
       {
@@ -5445,7 +5453,7 @@
         "date": "2026-10-08"
       }
     ],
-    "ratingNotes": "The live SLH-DSA check can protect contract funds, but it cannot authorize a native transaction."
+    "ratingNotes": "The documented SLH-DSA vault withdrawal used a separate ECDSA-signed transaction to submit and pay for it."
   },
   {
     "name": "Zero",
@@ -5996,7 +6004,7 @@
         "url": "https://github.com/iotaledger/iota/releases/tag/v1.16.2"
       }
     ],
-    "ratingNotes": "A new verifier fits the existing abstract account and fee rules. Level 1 requires evidence that new schemes fit the authenticator gas limit at practical cost."
+    "ratingNotes": "A new verifier fits the existing abstract account and fee rules. For custom verifiers, spend-rule replacement authority, practical gas limits, and inclusion under heavy demand remain open."
   },
   {
     "name": "IOTA EVM",

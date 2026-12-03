@@ -10,7 +10,7 @@ OP Labs proposes moving users to post-quantum smart accounts and later retiring 
 
 ## Why This Level
 
-Level 3 fits. The first rule that needs a new design is native sender authorization. The OP Stack draft replaces sender recovery on its new transaction path with an account configuration check and adds payer authorization. The roadmap’s delegation path also needs protocol changes to remove the original key’s authority. The strongest case for Level 2 is the built-in P-256 check, but only contracts can call it. A custom contract wallet does not meet Level 1: one OP Mainnet proof-based wallet used about 11 million gas for a bundle.
+Level 3 fits. The first rule that needs a new design is native sender authorization. The OP Stack draft replaces sender recovery on its new transaction path with an account configuration check and adds payer authorization. The roadmap’s delegation path also needs protocol changes to remove the original key’s authority. The strongest case for Level 2 is the built-in P-256 check, but only contracts can call it. A custom contract wallet still needs an ECDSA-signed outer transaction. One OP Mainnet proof-based wallet used about 11 million gas for a bundle.
 
 ## Evidence
 

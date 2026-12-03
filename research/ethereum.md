@@ -9,7 +9,7 @@ The Ethereum Foundation plans to move user accounts to hash-based signatures. EI
 ## Why This Level
 Level 3 applies. The first rule that needs a new design is how a transaction proves who can spend. EIP-8141 adds a transaction type that can authorize spending and fees without recovering an ECDSA sender. EIP-8164 also calls for a new transaction type. Neither proposal plugs into the live sender rule.
 
-The strongest case for Level 1 is a contract wallet with no ECDSA owner. A Solidity ML-DSA-44 check alone costs about 1.2 million gas, about 58 times a basic transfer. That does not meet the practical cost test.
+An ERC-4337 smart account can use a custom verifier. Inclusion still requires a bundler to sign a separate base-layer transaction. EIP-7702 accounts retain the original ECDSA key. A Solidity ML-DSA-44 check used about 1.2 million gas in a benchmark. That measures only the verifier.
 
 ## Evidence
 > EIP-7702 brought code delegation to EOAs but retained ECDSA over secp256k1 as the sole native authentication mechanism.

@@ -34,7 +34,7 @@ export interface Ecosystem {
   statusNow: string
   statusNext: string | null
   mechanism: string
-  // Set when contracts can verify new schemes, but not at a practical cost.
+  // Evidence on contract alternatives and their limits.
   contractWorkaround: string | null
   summary: string
   keyMilestones: Milestone[]

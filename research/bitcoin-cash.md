@@ -12,7 +12,7 @@ Bitcoin Cash added Schnorr to the existing signature checks. Schnorr uses the sa
 
 Level 3 fits because the standing CHIP process has six months from lock-in to mainnet activation. A faster release would need an exception to that process. The signature draft mentions early activation, but does not name an established way to skip the lock-in window.
 
-The strongest case for Level 2 is the technical design. The first rule to change is how `OP_CHECKSIG` selects a verifier from the key bytes, not how the output commits to the key or how a spend pays its fee. The draft and prototype show that the scheme itself is a plug-in. The activation delay is what keeps it at Level 3. Quantumroot’s one-time signatures do not show that Script can run arbitrary verifiers at practical cost.
+The strongest case for Level 2 is the technical design. The first rule to change is how `OP_CHECKSIG` selects a verifier from the key bytes, not how the output commits to the key or how a spend pays its fee. The draft and prototype show that the scheme itself is a plug-in. The activation delay is what keeps it at Level 3. Quantumroot shows feasibility for one-time signatures on Chipnet. Whether other representative verifiers fit Script limits at practical cost remains open.
 
 ## Evidence
 

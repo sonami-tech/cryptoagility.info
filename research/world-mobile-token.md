@@ -10,7 +10,7 @@ The explorer records a native type-2 transfer, which uses secp256k1 ECDSA under 
 
 ## Why This Level
 
-None fits the native path. The strongest case for Level 1 is a smart account that runs custom verifiers in Stylus, which is enabled on World Mobile Chain. The published Stylus ML-DSA-44 transfer used 297,724 gas on ApeChain. An ordinary WMTx transfer used 21,000 gas. Neither the ApeChain transfer nor an isolated verifier benchmark establishes a whole WMTx spend at near-native cost under normal limits.
+None fits the native path. The strongest case for Level 1 is a smart account that runs custom verifiers in Stylus, which is enabled on World Mobile Chain. The published Stylus ML-DSA-44 transfer used 297,724 gas on ApeChain. An ordinary WMTx transfer used 21,000 gas. Independent authorization, full WMTx transfer fees, and timely inclusion under heavy demand remain open on World Mobile Chain.
 
 ## Evidence
 

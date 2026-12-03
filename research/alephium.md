@@ -2,7 +2,7 @@
 
 ## Rated Path
 
-The rated path is a native ALPH transfer from a pay-to-public-key (P2PK) output, the typed single-key path added by Danube. A script hash output can use a custom spend rule instead, but its practical cost for an arbitrary verifier is not established.
+The rated path is a native ALPH transfer from a pay-to-public-key (P2PK) output, the typed single-key path added by Danube. A script hash output can use a custom spend rule instead, but full-transfer fees and limits for custom verifiers remain open.
 
 ## Approach
 
@@ -12,7 +12,7 @@ Danube added the P2PK output model alongside older locks. Its key type selects s
 
 Level 2 applies. The reused rule is that a P2PK output spends only under the verifier selected by its stored key type, and gas is paid from the transaction inputs. The tagged node code dispatches on that type and has no fallback to secp256k1. Danube’s introduction of P2PK itself was a new output model, but the live P2PK rule can take another type without a new output model.
 
-The strongest case for Level 1 is a script hash output with a custom verifier as its only lock. The published limits and gas schedule do not show a practical arbitrary-verifier spend.
+The strongest case for Level 1 is a script hash output with a custom verifier as its only lock. Full transfers with representative custom verifiers remain unmeasured.
 
 ## Evidence
 

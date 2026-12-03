@@ -10,7 +10,7 @@ Hedera adds native key types through a Hiero Improvement Proposal and the normal
 
 ## Why This Level
 
-Level 2 fits because the current native account key still authorizes both an HBAR debit and fee payment. HIP-222 reused those rules and the standing upgrade process. An ECDSA-only account uses that one key to spend HBAR and pay the fee. An old Ed25519 key has no authority after a native key rotation. The planned post-quantum key uses the same opt-in key model and calls for a larger transaction size limit. The strongest case for Level 1 is a contract key with a custom verifier. That route still needs a native fee payer and has no demonstrated arbitrary verifier at near-native cost.
+Level 2 fits because the current native account key still authorizes both an HBAR debit and fee payment. HIP-222 reused those rules and the standing upgrade process. An ECDSA-only account uses that one key to spend HBAR and pay the fee. An old Ed25519 key has no authority after a native key rotation. The planned post-quantum key uses the same opt-in key model and calls for a larger transaction size limit. A contract key can run a custom verifier. The route still requires a native fee payer to sign.
 
 ## Evidence
 
