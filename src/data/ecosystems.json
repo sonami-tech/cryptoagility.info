@@ -3602,16 +3602,20 @@
   {
     "name": "Pi Network",
     "ticker": "PI",
-    "level": null,
+    "level": 2,
     "state": "No Public Plan",
     "currentSchemes": "Wallets use Ed25519.",
-    "pqSchemes": "No new wallet scheme is planned.",
+    "pqSchemes": "No post-quantum signer or migration plan is public for Pi.",
     "statusNow": "One Classical Scheme",
     "statusNext": "No Plan",
-    "mechanism": "A protocol upgrade would need to add a new scheme.",
+    "mechanism": "Pi runs Stellar Core's weighted-signer check, so a validator-approved upgrade can add a signer type. The source account still pays its own fee.",
     "contractWorkaround": null,
-    "summary": "Pi has one wallet signature scheme and no plan to add another.",
+    "summary": "Pi runs the same signer code as Stellar but has no public plan to add a new scheme.",
     "keyMilestones": [
+      {
+        "date": "2025-02-06",
+        "event": "Pi mainnet activated Protocol 19, which added Stellar's signed-payload signer type."
+      },
       {
         "date": "2025-02-20",
         "event": "Pi opened its mainnet to outside networks."
@@ -3641,9 +3645,34 @@
         "title": "The summit recap describes testnet subscriptions and upcoming mainnet tools.",
         "url": "https://minepi.com/blog/ecosystem-summit-recap/",
         "date": "2026-11-24"
+      },
+      {
+        "title": "Pi's mainnet API reports the running Stellar Core version and protocol.",
+        "url": "https://api.mainnet.minepi.com/",
+        "date": "unknown"
+      },
+      {
+        "title": "Pi's node build selects Stellar Core v28.0.1.",
+        "url": "https://github.com/PiCoreTeam/pi-node-docker/blob/aff5e9c7eb108c6dfad3d0972428509d25fe696a/Makefile#L4-L6",
+        "date": "unknown"
+      },
+      {
+        "title": "Pi's ledger records the activation of Protocol 19.",
+        "url": "https://api.mainnet.minepi.com/ledgers/19105020",
+        "date": "2025-02-06"
+      },
+      {
+        "title": "CAP-40 adds a signer type to the existing signer check.",
+        "url": "https://raw.githubusercontent.com/stellar/stellar-protocol/master/core/cap-0040.md",
+        "date": "unknown"
+      },
+      {
+        "title": "Pi's developer guide limits subscription contracts to Testnet.",
+        "url": "https://developers.minepi.com/docs/subscriptions/Overview",
+        "date": "unknown"
       }
     ],
-    "ratingNotes": "Custom contract wallets are not confirmed on mainnet."
+    "ratingNotes": "Stellar's plan for a new signer counts for Pi only if Pi adopts it. Custom contract wallets are not confirmed on mainnet."
   },
   {
     "name": "X Layer",
@@ -4328,14 +4357,14 @@
     "name": "Injective",
     "ticker": "INJ",
     "level": 2,
-    "state": "Planned",
-    "currentSchemes": "Wallets use secp256k1 ECDSA. The last published transaction code also accepts Ed25519. No Ed25519 mainnet spend is confirmed.",
-    "pqSchemes": "Injective announced quantum-resistant infrastructure work. No scheme, specification, or testnet is public.",
+    "state": "No Public Plan",
+    "currentSchemes": "Wallets use secp256k1 ECDSA with Cosmos or Ethereum-style keys. The last published code also accepts Ed25519, but no Ed25519 mainnet spend is confirmed.",
+    "pqSchemes": "Injective announced quantum-resistant infrastructure work. It named no scheme, timeline, or testnet, and did not say it covers user signing.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum Announced",
-    "mechanism": "The earlier public Cosmos handler used the same transaction and fee rules for multiple key types.",
+    "mechanism": "The last published handler checks each account's stored key and uses the same fee rule for every key type.",
     "contractWorkaround": "EVM smart accounts can run custom checks. A Solidity P-256 check costs about 330,000 gas.",
-    "summary": "Earlier public code allowed Ed25519 on the Cosmos path. Current mainnet support for an Ed25519-only spend is not verified.",
+    "summary": "Published code shows a shared signer check, but the quantum announcement does not name a plan for user signing.",
     "keyMilestones": [
       {
         "date": "2025-11-11",
@@ -4386,9 +4415,25 @@
       {
         "title": "The v1.21.0 mainnet release says node source is no longer published.",
         "url": "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936"
+      },
+      {
+        "title": "The last public mainnet handler lets Ed25519 pass its gas check.",
+        "url": "https://github.com/InjectiveFoundation/injective-core/blob/v1.20.3-safeharbor.2/injective-chain/app/ante/ante.go#L199-L256"
+      },
+      {
+        "title": "The mainnet auth parameters list a verification cost for Ed25519 keys.",
+        "url": "https://sentry.lcd.injective.network/cosmos/auth/v1beta1/params"
+      },
+      {
+        "title": "A Cosmos secp256k1 key pays for its own native INJ transfer.",
+        "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283"
+      },
+      {
+        "title": "An Ethereum-style secp256k1 key pays for its own native INJ transfer.",
+        "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5"
       }
     ],
-    "ratingNotes": "None is possible if mainnet only accepts secp256k1 and the infrastructure announcement does not cover user signing."
+    "ratingNotes": "Node source is closed after v1.21.0, so the last published code is the evidence. The live mainnet still lists an Ed25519 verification cost."
   },
   {
     "name": "Sei",
