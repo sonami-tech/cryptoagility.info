@@ -25,7 +25,7 @@ function Section({ id, title, intro, children }: {
 function WhyItMatters() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
-      <div className="max-w-prose space-y-4 text-slate-300">
+      <div className="space-y-4 text-slate-300 lg:max-w-prose">
         <p>
           Blockchains protect funds using digital signatures. A signature scheme is safe only until new technology or new
           attacks can break it.
