@@ -2159,7 +2159,7 @@
         "url": "https://developers.polkadot.com/wiki/learn/learn-runtime-upgrades/"
       }
     ],
-    "ratingNotes": "Revive contracts are the case for Level 1, but no full custom-signature DOT spend shows near-native cost."
+    "ratingNotes": "Revive contracts are the case for Level 1, but no full custom-signature DOT spend shows near-native cost. The SLH-DSA draft does not say how it keeps old schemes out of the new account. A user can choose a key whose account ID no old key controls, as on Algorand."
   },
   {
     "name": "Cosmos Hub",

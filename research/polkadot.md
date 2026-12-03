@@ -12,6 +12,8 @@ The Hub uses the `MultiSignature` type for native signatures. Ed25519 and Sr2551
 
 Level 2 reuses the Hub’s native transaction signature slot and its `ChargeAssetTxPayment` fee rule. The SDK verifies each `MultiSignature` variant against the account ID, and the Hub uses the same fee extension for those variants. The SDK code shows that a key from the old account does not authorize the new key’s account. The `Eth` addition also shows that the signature slot can take a new verifier branch and key encoding without a new spending or fee model. Fellowship RFC 165 proposes an SLH-DSA account with a public-key hash and a new host verifier. A separate hybrid migration proposal would add rules for existing accounts, but that is not required to add an opt-in signature variant.
 
+RFC 165 derives the SLH-DSA account ID from a hash and does not say how it keeps Sr25519 and Ed25519 out of that account. Sr25519 and Ed25519 read the account ID as a public key. A user can still hold DOT under the new scheme alone by choosing a key whose hashed account ID is not a valid curve point, so no classical key controls it. Algorand handles its Falcon accounts the same way. This passes the positive-evidence test, but the draft should state the exclusion. The curve-point check is inferred from the SDK verify code and has not been tested.
+
 The strongest case for Level 1 is a Revive contract that holds DOT. The available virtual machine benchmarks and weights do not show a full custom-signature spend at about the cost of a built-in signer.
 
 ## Evidence
