@@ -6,11 +6,11 @@ The rated path is a native ETH transfer from an ordinary Arbitrum One account. T
 
 ## Approach
 
-Offchain Labs publicly discussed proposing EIP-8130 Keystore Accounts to the Arbitrum DAO. The draft defines new account authorization rules and specifies how to use them with the separate EIP-8430 transaction type. A native rollout on Arbitrum One would need a DAO-approved ArbOS upgrade.
+Offchain Labs publicly discussed proposing EIP-8130 Keystore Accounts to the Arbitrum DAO. The current EIP-8130 draft defines Keystore authorization for ordinary EVM calls. The separate EIP-8430 draft specifies a new transaction type. A native rollout on Arbitrum One would need a DAO-approved ArbOS upgrade.
 
 ## Why This Level
 
-Level 3 applies. Native transaction and fee authorization need a protocol change. Offchain Labs discussed Keystore Accounts, which pair with the proposed EIP-8430 transaction type. That discussion is a public path, but Arbitrum One has no proposal or commitment. Level None is the strongest alternative for that reason.
+Level 3 applies. Native transaction and fee authorization need a protocol change. Offchain Labs discussed an earlier native Keystore Accounts draft. That discussion is a public path, but Arbitrum One has no proposal or commitment. Level None is the strongest alternative for that reason.
 
 Stylus is the strongest case for Level 1, and it fails. Stylus runs compiled WASM, so a post-quantum verifier costs far less than in Solidity. A Stylus ML-DSA-44 check used about 180,000 gas on Arbitrum Sepolia, about 26 times the P-256 precompile. The best local Falcon-512 result was about 5 times P-256. The outer transaction still needs an ECDSA signature from a bundler, so the wallet's own rule does not authorize the fee. New Stylus activations are paused, and the proposed reopening needs an audit and a Foundation signature for each program. CKB passes the same test because its lock script authorizes the spend and the fee in one transaction. No live or proposed ArbOS post-quantum precompile was found.
 

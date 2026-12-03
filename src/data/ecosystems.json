@@ -98,9 +98,9 @@
     "level": 3,
     "state": "Planned",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
-    "pqSchemes": "Base tested a native P-256 path and then removed it. Base names quantum security as a 2027 priority.",
+    "pqSchemes": "Base removed its experimental native P-256 path. Base names quantum security as a 2027 priority. Everest initially specifies secp256k1.",
     "statusNow": "One Classical Scheme",
-    "statusNext": "Post-Quantum Planned",
+    "statusNext": "Account Abstraction Planned",
     "mechanism": "Everest specifies a new native transaction format. It leaves room for other verifiers.",
     "contractWorkaround": "SPHINCS+ contract wallets are deployed on Base. Wallet validation alone used about 229,000 gas in tests, about 11 times a basic transfer.",
     "summary": "Base uses secp256k1 for native spending. Everest lays the groundwork for more schemes but adds none.",
@@ -183,7 +183,7 @@
     "ticker": "OP",
     "level": 3,
     "state": "Planned",
-    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Accounts and contracts can call the built-in P-256 verifier.",
     "pqSchemes": "OP Labs plans to choose a post-quantum scheme and end ECDSA accounts by 2036. A draft proposes native P-256 and passkeys.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Legacy Account Phase-Out Planned",
@@ -247,9 +247,13 @@
         "title": "ZK-ACE reports its proof-backed wallet demonstration and full bundle gas.",
         "url": "https://zkace.io/",
         "date": "unknown"
+      },
+      {
+        "title": "A regular account signed a successful direct call to the built-in P-256 verifier.",
+        "url": "https://explorer.optimism.io/api/v2/transactions/0x0032185da44673d9610ea7c0fee89b04845c21cb29c7e7c247797496961be40a"
       }
     ],
-    "ratingNotes": "The built-in P-256 verifier might suggest Level 2, but only contracts can call it. EIP-7702 leaves the ECDSA key in control."
+    "ratingNotes": "A direct P-256 check still uses a secp256k1 signature on the transaction. EIP-7702 leaves the ECDSA key in control."
   },
   {
     "name": "Arbitrum One",
@@ -260,9 +264,9 @@
     "pqSchemes": "A contract wallet made an ML-DSA-44 spend on mainnet, and a Stylus ML-DSA-44 verifier ran on testnet. No native scheme work is planned.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum via Contracts",
-    "mechanism": "The native account design under discussion would add a transaction type through a DAO-approved ArbOS upgrade.",
+    "mechanism": "Offchain Labs discussed an earlier native account draft. Current EIP-8130 Keystore accounts can use ordinary EVM calls. EIP-8430 separately proposes a new transaction type. An Arbitrum One protocol upgrade would require DAO approval.",
     "contractWorkaround": "A Solidity ML-DSA-44 wallet bundle used about 1.4 million gas on mainnet. A Stylus check used about 180,000 gas on testnet. New Stylus activations are paused, and bundlers still sign with ECDSA.",
-    "summary": "Offchain Labs discussed native P-256 and passkey support through Keystore Accounts. There is no DAO proposal.",
+    "summary": "Offchain Labs discussed possible native P-256 and passkey support with an earlier Keystore draft. There is no Arbitrum DAO proposal.",
     "keyMilestones": [
       {
         "date": "2025-06",
@@ -456,12 +460,12 @@
     "level": 3,
     "state": "In Development",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
-    "pqSchemes": "BNB Chain built and benchmarked a native ML-DSA-44 prototype. Drafts propose Falcon, ML-DSA, and SLH-DSA verifiers.",
+    "pqSchemes": "BNB Chain benchmarked a native ML-DSA-44 prototype and closed it without merging. The active roadmap specifies native signing in Phase 2 and tests contract verifiers in Phase 0.",
     "statusNow": "One Classical Scheme",
-    "statusNext": "Post-Quantum Prototype",
+    "statusNext": "Post-Quantum Proposed",
     "mechanism": "BEP-713 proposes a new transaction type and a rule that binds a post-quantum key to an account.",
     "contractWorkaround": "Contract wallets can run custom verifiers inside a separately signed transaction. A Solidity ML-DSA-44 benchmark measured about 1.2 million gas for the check alone.",
-    "summary": "BSC needs a new transaction type to spend BNB without ECDSA. An ML-DSA-44 client prototype tested that route.",
+    "summary": "BSC needs a new transaction type to spend BNB with post-quantum signatures. BEP-713 specifies that path.",
     "keyMilestones": [
       {
         "date": "2024-06-20",
@@ -549,6 +553,11 @@
         "title": "Fireblocks measures the cost of its Solidity ML-DSA verifier.",
         "url": "https://github.com/fireblocks-labs/evm-ml-dsa-verifier",
         "date": "unknown"
+      },
+      {
+        "title": "BNB Chain describes contract verifier testing and the later native signing phase.",
+        "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "date": "2026-12-03"
       }
     ],
     "ratingNotes": "The draft algorithm registry is the case for Level 2, but it does not provide a live native spend rule."
@@ -559,9 +568,9 @@
     "level": 3,
     "state": "No Public Plan",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
-    "pqSchemes": "A proposal for Falcon and ML-DSA verifiers closed without merging. No active work follows it.",
+    "pqSchemes": "A proposal for Falcon and ML-DSA verifiers closed without merging. Ava Labs later announced built-in post-quantum checks for C-Chain smart-contract wallets.",
     "statusNow": "One Classical Scheme",
-    "statusNext": "No Plan",
+    "statusNext": "Post-Quantum via Contracts",
     "mechanism": "A fallback needs a new rule to authorize the account that sends AVAX and pays gas.",
     "contractWorkaround": "Contract wallets can use custom schemes. An ML-DSA-44 check in Solidity costs about 58 times a basic transfer.",
     "summary": "Ava Labs has discussed a hash-based fallback for Avalanche. C-Chain has no published design or roadmap for it.",
@@ -631,6 +640,11 @@
       {
         "title": "EIP-1559 charges the recovered signer for value and gas.",
         "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+        "title": "Ava Labs announces C-Chain contract verifiers and native signing work on the P-Chain and X-Chain.",
+        "url": "https://x.com/el33th4xor/status/2128527396370280708",
+        "date": "2026-12-03"
       }
     ],
     "ratingNotes": "None is the closest alternative because the discussion covers Avalanche as a whole. It still addresses the risk to balances secured by ECDSA."
@@ -645,7 +659,7 @@
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum on Testnet",
     "mechanism": "TIP-899 adds a new transaction signature field. The existing committee vote enables each scheme.",
-    "contractWorkaround": "A vault contract can set its own spending rule. The draft charges 3,000 Energy per post-quantum check.",
+    "contractWorkaround": "A vault contract can set its own spending rule. TIP-899 proposes 3,000 Energy for a standalone Falcon-512 or ML-DSA-44 check and 2,400 per post-quantum signature in batch or mixed checks. Full vault withdrawal cost remains open.",
     "summary": "TRON is testing Falcon-512 in a new transaction signature field on Nile. Mainnet has not enabled it.",
     "keyMilestones": [
       {
@@ -711,9 +725,9 @@
     "level": null,
     "state": "No Public Plan",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
-    "pqSchemes": "A Bor client draft adds ML-DSA-65 and SLH-DSA verifiers for contracts. Both are inactive.",
+    "pqSchemes": "The October Bor draft left both contract verifiers inactive. Polygon later reported ML-DSA-65 and SLH-DSA verification on devnet, with Amoy and mainnet still ahead.",
     "statusNow": "One Classical Scheme",
-    "statusNext": "No Plan",
+    "statusNext": "Post-Quantum via Contracts",
     "mechanism": "Bor’s proposed contract verifiers do not change native sender authorization.",
     "contractWorkaround": "Contract wallets can use custom schemes. The draft verifiers would cut an ML-DSA-65 check to about 17,000 gas.",
     "summary": "Native POL transfers still use ECDSA. Polygon PoS has not published a plan to replace that signer.",
@@ -771,6 +785,11 @@
       {
         "title": "The Polygon discussion separates the proposed EOA upgrade from native account abstraction.",
         "url": "https://forum.polygon.technology/t/account-abstraction-proposals-comparison/13595/5"
+      },
+      {
+        "title": "Polygon reports post-quantum verifier tests on devnet and names the next networks.",
+        "url": "https://x.com/0xPolygon/status/2128574481497034859",
+        "date": "2026-12-03"
       }
     ],
     "ratingNotes": "Native account abstraction was discussed, but the Polygon upgrade kept ECDSA. Contract-only work does not count toward Level 3 or progress."
@@ -790,7 +809,7 @@
     "keyMilestones": [
       {
         "date": "2023-11-19",
-        "event": "Starknet v0.12.3 added mainnet P-256 operations."
+        "event": "Starknet scheduled v0.12.3, including P-256 operations, for Goerli on this date."
       },
       {
         "date": "2026-11-16",
@@ -811,7 +830,7 @@
         "url": "https://docs.starknet.io/learn/protocol/accounts"
       },
       {
-        "title": "Starknet records when its signature operations went live.",
+        "title": "The v0.12.3 release notes list the new P-256 operations.",
         "url": "https://docs.starknet.io/learn/cheatsheets/version-notes"
       },
       {
@@ -861,6 +880,10 @@
       {
         "title": "The mainnet transaction record shows a Falcon-512 account sending STRK and paying its own fee.",
         "url": "https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3"
+      },
+      {
+        "title": "Starknet lists November 19 as the scheduled Goerli rollout date for v0.12.3.",
+        "url": "https://community.starknet.io/t/starknet-next-versions-v0-12-3-v0-13-0-and-sepolia-testnet-migration/106529"
       }
     ],
     "ratingNotes": "An experimental Falcon account paid 1.926 STRK for a mainnet transfer and used about 51 times the L2 gas of a nearby basic transfer. A prepared-key ML-DSA-44 benchmark fit the validation cap. The measured SLH-DSA-SHAKE-128s verifier exceeded it. Full fees and timely inclusion across representative schemes under heavy demand remain open."
@@ -870,7 +893,7 @@
     "ticker": "SOL",
     "level": 3,
     "state": "In Development",
-    "currentSchemes": "All transaction signers, including fee payers, use Ed25519. Programs can also call built-in Ed25519, secp256k1, and P-256 checks.",
+    "currentSchemes": "All transaction signers, including fee payers, use Ed25519. Transactions can include top-level Ed25519, secp256k1, and P-256 checks. Programs cannot call these checks from inside another instruction.",
     "pqSchemes": "Anza and Firedancer are evaluating native Falcon-512. Anza prototyped a seed proof that lets wallets keep their addresses.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum in Development",
@@ -900,7 +923,7 @@
       },
       {
         "date": "2026-10-28",
-        "event": "Draft SIMD-0714 reported faster Falcon verification with experimental vector instructions."
+        "event": "A draft later numbered SIMD-0714 reported faster Falcon verification with experimental vector instructions."
       }
     ],
     "sources": [
@@ -965,8 +988,8 @@
         "date": "2026-04-22"
       },
       {
-        "title": "Draft SIMD-0714 compares scalar and vector execution for Falcon verification.",
-        "url": "https://raw.githubusercontent.com/soundsonacid/solana-improvement-documents/708-simd/proposals/0714-simd.md",
+        "title": "The draft compares scalar and vector execution for Falcon verification.",
+        "url": "https://raw.githubusercontent.com/soundsonacid/solana-improvement-documents/ed4626aba492251938c14ccddd5ded1124f50984/proposals/0708-vector-intrinsics.md",
         "date": "2026-10-28"
       },
       {
@@ -978,6 +1001,18 @@
         "title": "Blueshift documents Vector's signature support and deployment status.",
         "url": "https://github.com/blueshift-gg/vector",
         "date": "unknown"
+      },
+      {
+        "title": "The proposal history records the change to SIMD-0714 on October 30 UTC.",
+        "url": "https://github.com/soundsonacid/solana-improvement-documents/commit/11a82e54c57ea2a379d8139162c732165ff03328"
+      },
+      {
+        "title": "Agave blocks cross-program calls to built-in signature checks.",
+        "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.4.2/program-runtime/src/cpi.rs"
+      },
+      {
+        "title": "Agave lists the three built-in signature checks.",
+        "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.4.2/precompiles/src/lib.rs"
       }
     ],
     "ratingNotes": "The larger v1 format might suggest Level 2, but it still uses the signer address as the Ed25519 public key."
@@ -1060,9 +1095,13 @@
       {
         "title": "Sui derives single-key addresses from the scheme flag and public key.",
         "url": "https://github.com/MystenLabs/sui/blob/b368eb8574c79e4984453907561a4892838cbea5/crates/sui-types/src/base_types.rs#L968-L975"
+      },
+      {
+        "title": "The Move vault test script shows a separate Ed25519 gas signer.",
+        "url": "https://raw.githubusercontent.com/pq-cybarg/sui-pq/bf2b37ccdbc8c7645219ca8b5d275af41d6eee3f/scripts/pq-unlock-testnet.ts"
       }
     ],
-    "ratingNotes": "The published Move vault test used a separate Ed25519 gas payer."
+    "ratingNotes": "The published Move vault test script uses an Ed25519 key to sign the transaction and pay gas. A completed vault withdrawal remains unconfirmed."
   },
   {
     "name": "Aptos",
@@ -1074,8 +1113,8 @@
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum on Devnet",
     "mechanism": "A new key type reuses the stored authentication key and the rule that the sender pays by default. Governance enables it with a feature flag.",
-    "contractWorkaround": "A Move vault can gate withdrawals with its own check, but no cost data exists.",
-    "summary": "Aptos users can pick among several native schemes and rotate keys in place. SLH-DSA works on devnet and awaits mainnet.",
+    "contractWorkaround": "A Move vault can gate withdrawals with its own check. The cited gas schedule prices native verification. Full vault withdrawal cost remains open.",
+    "summary": "Aptos users can pick among several native schemes and rotate keys in place. SLH-DSA is enabled on devnet.",
     "keyMilestones": [
       {
         "date": "2023-10-16",
@@ -1083,7 +1122,11 @@
       },
       {
         "date": "2023-12-14",
-        "event": "AIP-66 proposed P-256 passkeys for transaction signing."
+        "event": "The draft that became AIP-66 records this as its creation date."
+      },
+      {
+        "date": "2024-02-09",
+        "event": "The P-256 passkey proposal opened for public review. It later received the number AIP-66."
       },
       {
         "date": "2025-12-09",
@@ -1128,16 +1171,16 @@
         "url": "https://raw.githubusercontent.com/aptos-labs/aptos-core/mainnet/aptos-move/framework/aptos-framework/sources/account/account_abstraction.move"
       },
       {
-        "title": "The Aptos mainnet API exposes the active feature bitmap.",
-        "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+        "title": "The mainnet ledger records which features were enabled on November 29, 2026.",
+        "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8278000000"
       },
       {
-        "title": "The Aptos testnet API exposes the active feature bitmap.",
-        "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+        "title": "The testnet ledger records which features were enabled on November 29, 2026.",
+        "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=752000000"
       },
       {
-        "title": "The Aptos devnet API exposes the active feature bitmap.",
-        "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+        "title": "The devnet ledger records which features were enabled on November 29, 2026.",
+        "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=140000000"
       },
       {
         "title": "The mainnet gas schedule gives the native signer charge and the transaction size limit.",
@@ -1146,6 +1189,10 @@
       {
         "title": "Aptos Transaction Validation",
         "url": "https://github.com/aptos-labs/aptos-core/blob/c7f8af62af80bedbf5b4824095fab0be29f9587c/aptos-move/framework/aptos-framework/sources/transaction_validation.move"
+      },
+      {
+        "title": "The public pull request records the submission date of the passkey proposal.",
+        "url": "https://github.com/aptos-foundation/AIPs/pull/317"
       }
     ],
     "ratingNotes": "User-written Move authentication is the case for Level 1. Practical mainnet cost is unproven, and the derivable path needs governance registration."
@@ -1395,12 +1442,12 @@
     "level": 2,
     "state": "Fully Operational",
     "currentSchemes": "Accounts can use Ed25519, secp256k1, or ML-DSA-65 keys.",
-    "pqSchemes": "ML-DSA-65 is live on mainnet for signing, key rotation, and new accounts. Contracts can call a built-in ML-DSA-65 verifier.",
+    "pqSchemes": "ML-DSA-65 is live on mainnet for signing and key rotation. NEAR Mobile documents ML-DSA-65 support in new vaults. Contracts can call a built-in ML-DSA-65 verifier.",
     "statusNow": "Classical and Post-Quantum Live",
     "statusNext": null,
     "mechanism": "Protocol upgrades add key types to the same access-key rule. The sending account still pays for a transfer.",
     "contractWorkaround": "An older benchmark measured guest Wasm signature checks at about 21 to 26 times the runtime of native checks.",
-    "summary": "NEAR added ML-DSA-65 to its existing access-key rules. Users can remove their old keys without moving funds.",
+    "summary": "An existing account removed its Ed25519 key, then sent NEAR and paid its fee with ML-DSA-65 alone.",
     "keyMilestones": [
       {
         "date": "2026-06-29",
@@ -1417,6 +1464,10 @@
       {
         "date": "2026-11-09",
         "event": "NEAR Mobile released vaults that can send NEAR with ML-DSA-65 signatures."
+      },
+      {
+        "date": "2026-12-03",
+        "event": "By this date, NEAR testnet ran External Contract Calls under protocol 89."
       }
     ],
     "sources": [
@@ -1471,9 +1522,25 @@
       {
         "title": "The transaction verifier looks up the registered key and charges the sending account.",
         "url": "https://raw.githubusercontent.com/near/nearcore/2.13.0/runtime/runtime/src/verifier.rs"
+      },
+      {
+        "title": "The mainnet record shows a transfer signed with ML-DSA-65.",
+        "url": "https://api.nearblocks.io/v3/txns/BaR4UqHw3fe9nEcM2qTW15MheApALXsa1TeUvUUXQRG1/receipts"
+      },
+      {
+        "title": "The mainnet record shows the earlier removal of the Ed25519 key.",
+        "url": "https://api.nearblocks.io/v3/txns/JB8S3aNsJB7hQaKFrHi49S2Jcabz6Z7C7zKdFg7Hvg23/receipts"
+      },
+      {
+        "title": "NEP-667 specifies contract authorization and fees for External Contract Calls.",
+        "url": "https://github.com/near/NEPs/pull/667"
+      },
+      {
+        "title": "Nearcore 2.15.0-rc.1 lists External Contract Calls in testnet protocol 89.",
+        "url": "https://github.com/near/nearcore/releases/tag/2.15.0-rc.1"
       }
     ],
-    "ratingNotes": "A code-only account with a custom verifier still needs an outer native signer."
+    "ratingNotes": "Ordinary mainnet transfers use registered full-access keys. Testnet External Contract Calls let a contract choose the signature rule and pay from its own balance."
   },
   {
     "name": "Algorand",
@@ -1499,6 +1566,10 @@
       {
         "date": "2026-08",
         "event": "The v42 consensus upgrade made native Falcon-1024 accounts and rekeying available on mainnet."
+      },
+      {
+        "date": "2026-10-24",
+        "event": "A Falcon-1024 account sent ALGO on mainnet and paid a 3,000 microALGO fee in round 66,291,227."
       },
       {
         "date": "2026-11-19",
@@ -1537,6 +1608,10 @@
       {
         "title": "The v42 consensus settings enable Falcon-1024 through the standard upgrade process.",
         "url": "https://raw.githubusercontent.com/algorand/go-algorand/v5.0.0-stable/config/consensus.go#L1531-L1555"
+      },
+      {
+        "title": "The mainnet record shows a Falcon-1024 signature and a 3,000 microALGO sender fee.",
+        "url": "https://mainnet-idx.algonode.cloud/v2/transactions/ALLHBOUWZ466DUIKM4WOKKUKVL5X3YZFGH4D5EHOIZXAZIAPGFQA"
       }
     ],
     "ratingNotes": "LogicSig can enforce a spend rule. The built-in Falcon check uses 1,700 of its 20,000 cost units. Whether user-written verifiers for representative schemes fit that budget remains open."
@@ -1947,11 +2022,11 @@
     "name": "Ergo",
     "ticker": "ERG",
     "level": 2,
-    "state": "In Development",
+    "state": "No Public Plan",
     "currentSchemes": "Addresses use a Schnorr-style proof on secp256k1. A second proof type, proveDHTuple, can also lock funds.",
-    "pqSchemes": "Community teams tested a one-time hash signature on testnet and SLH-DSA on devnet. A built-in verifier is under study.",
+    "pqSchemes": "Community researchers tested a one-time hash signature on testnet and SLH-DSA on devnet. They proposed a built-in verifier.",
     "statusNow": "Multiple Classical Schemes",
-    "statusNext": "Post-Quantum on Devnet",
+    "statusNext": "Independent Post-Quantum Tests",
     "mechanism": "A miner-voted upgrade can add a verifier to the existing ErgoTree spend rule. The same inputs fund the fee output.",
     "contractWorkaround": null,
     "summary": "Ergo can add built-in checks to its box scripts by miner vote. A script-based SLH-DSA spend worked on devnet.",
@@ -3084,7 +3159,7 @@
     "level": 1,
     "state": "Mature",
     "currentSchemes": "Many schemes are in use. The default lock uses secp256k1. Other mainnet locks accept Bitcoin, Ethereum, Dogecoin, EOS and Tron wallet signatures, Schnorr, P-256 passkeys, and SLH-DSA.",
-    "pqSchemes": "An audited SLH-DSA (SPHINCS+) lock has been in use on mainnet since January 2026. ML-DSA, Falcon, SHRINCS, and hybrid HAETAE and QR-UOV locks run on testnet.",
+    "pqSchemes": "An audited SLH-DSA (SPHINCS+) lock was used on mainnet in January 2026. ML-DSA, Falcon, SHRINCS, and hybrid HAETAE and QR-UOV locks run on testnet.",
     "statusNow": "Classical and Post-Quantum Live",
     "statusNext": "More Post-Quantum on Testnet",
     "mechanism": "Anyone can deploy a compiled RISC-V verifier and use it as their lock, with no upgrade.",
@@ -3218,12 +3293,15 @@
       },
       {
         "title": "A testnet demo documents a lock that requires both HAETAE and QR-UOV signatures.",
-        "url": "https://github.com/jordanmack/ckb-hybrid-pq-lock",
-        "date": "2026-11-26"
+        "url": "https://github.com/jordanmack/ckb-hybrid-pq-lock"
       },
       {
         "title": "The mainnet record shows the cell that holds the SLH-DSA lock code and the multisig lock that can upgrade it.",
         "url": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a"
+      },
+      {
+        "title": "The January mainnet transaction spent one SLH-DSA-locked input and paid a fee of 45,392 shannons.",
+        "url": "https://explorer.nervos.org/transaction/0x053411de7a484d75a2f35402c5f621acc07f30eb43a0880ba67ad60f87c7013d"
       }
     ],
     "ratingNotes": "Level 1 applies because any user can deploy a new lock and use it for their own funds with no network upgrade. The mainnet SLH-DSA lock code can still be upgraded by a secp256k1 multisig as a precaution against bugs. Users can pin the code to remove this path. Inclusion under heavy cycle demand remains open."
@@ -3356,12 +3434,12 @@
     "level": 2,
     "state": "Fully Operational",
     "currentSchemes": "Native wallets can use Sr25519, Ed25519, ML-DSA-65, Falcon-512, or Falcon-1024. EVM wallets use secp256k1 ECDSA.",
-    "pqSchemes": "ML-DSA-65 and Falcon wallets went live on mainnet in runtime 488.",
+    "pqSchemes": "Runtime 488 enabled ML-DSA-65 and Falcon wallets on mainnet. Mainnet transaction 9484708-23 shows a fixed ML-DSA-65 wallet sending TAO and paying its own fee.",
     "statusNow": "Classical and Post-Quantum Live",
     "statusNext": null,
     "mechanism": "A runtime upgrade can add a verifier to the fixed-wallet proof rule. The same account pays fees.",
     "contractWorkaround": "An EVM contract can hold TAO and check a custom scheme. A Falcon-512 check costs about 500,000 gas, about 24 times a transfer.",
-    "summary": "Fixed ML-DSA and Falcon wallets use ordinary signed transfers and pay their own fees. A new scheme can reuse those rules.",
+    "summary": "Fixed post-quantum wallets use ordinary signed transfers and pay their own fees. A mainnet ML-DSA-65 transfer confirms that path.",
     "keyMilestones": [
       {
         "date": "2026-11-05",
@@ -3408,6 +3486,10 @@
       {
         "title": "Subtensor records a prior versioned runtime upgrade.",
         "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v486"
+      },
+      {
+        "title": "The mainnet record shows a sender-paid transfer from a fixed ML-DSA-65 wallet.",
+        "url": "https://bittensor.ai/explorer/extrinsic/9484708-23"
       }
     ],
     "ratingNotes": "The first post-quantum wallet upgrade added an authorization path and optional rotation, but another fixed-wallet scheme can reuse the live path."
@@ -3810,11 +3892,11 @@
     "name": "Ethereum Classic",
     "ticker": "ETC",
     "level": 3,
-    "state": "In Development",
+    "state": "Planned",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA.",
-    "pqSchemes": "Draft proposals add P-256 and ML-DSA-65 verifiers. An ML-DSA-65 client prototype was tested locally.",
+    "pqSchemes": "Classix proposes native hash-based signing through frame transactions. A separate ML-DSA-65 contract verifier prototype ran in local tests.",
     "statusNow": "One Classical Scheme",
-    "statusNext": "Post-Quantum Prototype",
+    "statusNext": "Post-Quantum Proposed",
     "mechanism": "The proposed frame transaction type changes how accounts authorize transactions and pay gas.",
     "contractWorkaround": "A leanSPHINCS demo secures wrapped ETC on mainnet. A payment used about 293,000 gas, about 14 times a transfer.",
     "summary": "Ethereum Classic uses ECDSA for native signing. Classix describes a native hash-based signing path, while draft verifiers serve contracts.",
@@ -3872,9 +3954,9 @@
     "name": "XDC Network",
     "ticker": "XDC",
     "level": 3,
-    "state": "In Development",
+    "state": "Planned",
     "currentSchemes": "Transactions use secp256k1 ECDSA.",
-    "pqSchemes": "A testnet client includes P-256 code. XDC Labs proposes built-in ML-DSA and Falcon verifiers.",
+    "pqSchemes": "A testnet client includes a P-256 verifier for contracts. XDC Labs proposes built-in ML-DSA and Falcon verifiers.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum Proposed",
     "mechanism": "The developer proposal would add native transaction types linked to a key registry.",
@@ -4451,9 +4533,17 @@
       {
         "title": "An Ethereum-style secp256k1 key pays for its own native INJ transfer.",
         "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5"
+      },
+      {
+        "title": "The mainnet upgrade record confirms deployment of v1.20.3-safeharbor.2.",
+        "url": "https://injective-rest.publicnode.com/cosmos/upgrade/v1beta1/applied_plan/v1.20.3-safeharbor.2"
+      },
+      {
+        "title": "Injective published a later mainnet release as binaries.",
+        "url": "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936"
       }
     ],
-    "ratingNotes": "Injective stopped publishing node source code on September 9, 2026. The last published mainnet release, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path."
+    "ratingNotes": "The last mainnet release with published node source, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path. Later releases shipped as binaries. An Ed25519 mainnet spend remains unconfirmed."
   },
   {
     "name": "Sei",

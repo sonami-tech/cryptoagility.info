@@ -52,6 +52,8 @@ Source: [SIMD-0385: Transaction V1 Format](https://raw.githubusercontent.com/sol
 - [Blueshift: solana-falcon512](https://github.com/blueshift-gg/solana-falcon512/blob/0ee114f669c08bbaa37a607eb596db0214bd762f/README.md): The unaudited program-level Falcon-512 verifier and its 174,931 compute unit benchmark.
 - [Blueshift: Vector](https://github.com/blueshift-gg/vector/blob/f806f6cae32030098dc06d97bcd0f0aabed29a7e/Readme.md): A program that lets Falcon-512 and other keys control an account, with an Ed25519 fee payer still required. The README says the program is undeployed.
 - [Solana Compass: Squads Falcon-512 test claim](https://solanacompass.com/news/squads-builder-says-falcon-512-post-quantum-multisig-voting-has-been-tested-on-solana-mainnet): A reported mainnet test of Falcon-512 multisig voting with no public transaction reference.
+- [Agave Cross-Program Invocation Rules](https://raw.githubusercontent.com/anza-xyz/agave/v4.4.2/program-runtime/src/cpi.rs): Rejects calls to built-in signature verification from inside another instruction.
+- [Original Vector Instructions Draft](https://raw.githubusercontent.com/soundsonacid/solana-improvement-documents/ed4626aba492251938c14ccddd5ded1124f50984/proposals/0708-vector-intrinsics.md): Records the Falcon-512 benchmark before the draft was renumbered to SIMD-0714.
 
 ## Watch List
 - [SIMD pull requests](https://github.com/solana-foundation/solana-improvement-documents/pulls): Look for a new SIMD that adds a post-quantum signer type or address versioning, and for SIMD-0461 to reopen. Check open and merged PRs on each update.

@@ -10,7 +10,7 @@ Sui verifies each signature against a required signer address. The address is de
 
 ## Why This Level
 
-Level 2 applies. ML-DSA-65 reuses the rule that matches the sender and gas owner to their signature on the same transaction. The implementation tests a SUI transfer with one ML-DSA-65 signature and gas owned by the same address. The address binds that key and its scheme, so no Ed25519 signer is needed or accepted for that address without an alias. The testnet release activates the verifier through the same protocol version process used for other schemes. The published Move vault test uses a separate Ed25519 gas payer. That requirement blocks the shown path from Level 1.
+Level 2 applies. ML-DSA-65 reuses the rule that matches the sender and gas owner to their signature on the same transaction. The implementation tests a SUI transfer with one ML-DSA-65 signature and gas owned by the same address. The address binds that key and its scheme, so no Ed25519 signer is needed or accepted for that address without an alias. The testnet release activates the verifier through the same protocol version process used for other schemes. The published Move vault test script uses a separate Ed25519 key to sign and pay gas. The script does not establish a completed vault withdrawal or a Level 1 spend path.
 
 ## Evidence
 

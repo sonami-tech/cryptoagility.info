@@ -10,7 +10,7 @@ OP Labs proposes moving users to post-quantum smart accounts and later retiring 
 
 ## Why This Level
 
-Level 3 fits. The first rule that needs a new design is native sender authorization. The OP Stack draft replaces sender recovery on its new transaction path with an account configuration check and adds payer authorization. The roadmap’s delegation path also needs protocol changes to remove the original key’s authority. The strongest case for Level 2 is the built-in P-256 check, but only contracts can call it. A custom contract wallet still needs an ECDSA-signed outer transaction. One OP Mainnet proof-based wallet used about 11 million gas for a bundle.
+Level 3 fits. The first rule that needs a new design is native sender authorization. The OP Stack draft replaces sender recovery on its new transaction path with an account configuration check and adds payer authorization. The roadmap’s delegation path also needs protocol changes to remove the original key’s authority. The strongest case for Level 2 is the built-in P-256 check. An ordinary account can call it directly with an ECDSA-signed transaction, so the check does not replace native sender authorization. A custom contract wallet still needs an ECDSA-signed outer transaction. One OP Mainnet proof-based wallet used about 11 million gas for a bundle.
 
 ## Evidence
 
@@ -57,6 +57,7 @@ Source: [EIP-7702: Set Code for EOAs](https://eips.ethereum.org/EIPS/eip-7702#be
 - [Optimism Brings Ethereum's Pectra Upgrade to the Superchain](https://optimism.io/blog/optimism-brings-ethereum-s-pectra-upgrade-to-the-superchain): Announces Isthmus and EIP-7702 account delegation on OP Mainnet.
 - [Upgrade 22 Notice](https://docs.optimism.io/notices/upgrade-22.md): Shows that the next scheduled hard fork, Lagoon, contains no signature changes.
 - [ZK-ACE](https://zkace.io/): Reports a pre-audit hash-based proof wallet on OP Mainnet and its live bundle gas.
+- [Direct P-256 Check](https://explorer.optimism.io/api/v2/transactions/0x0032185da44673d9610ea7c0fee89b04845c21cb29c7e7c247797496961be40a): Records a successful call to the P-256 verifier from an ordinary account.
 
 ## Watch List
 

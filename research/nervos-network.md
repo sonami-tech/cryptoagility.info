@@ -55,6 +55,7 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 - [ML-DSA and Falcon Locks](https://github.com/toastmanAu/ckb-mldsa-lock): Documents ML-DSA and Falcon locks on testnet.
 - [Hybrid Post-Quantum Lock](https://github.com/jordanmack/ckb-hybrid-pq-lock): Documents a testnet lock that requires both HAETAE and QR-UOV signatures.
 - [SLH-DSA Lock Code Cell](https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a): Holds the upgradable lock code under a secp256k1 multisig.
+- [January Mainnet SLH-DSA Spend](https://explorer.nervos.org/transaction/0x053411de7a484d75a2f35402c5f621acc07f30eb43a0880ba67ad60f87c7013d): Records the input that used the SLH-DSA lock and its 45,392-shannon fee.
 
 ## Watch List
 

@@ -50,6 +50,7 @@ Source: [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/
 - [Devnet feature bitmap](https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features): On the access date, bit 107 was set and bit 85 was set.
 - [Mainnet gas schedule](https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::gas_schedule::GasScheduleV2): Lists the `txn.slh_dsa_sha2_128s.base` charge, the `txn.max_transaction_size_in_bytes` limit, and the `txn.max_aa_gas` cap for account abstraction.
 - [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/blob/c7f8af62af80bedbf5b4824095fab0be29f9587c/aptos-move/framework/aptos-framework/sources/transaction_validation.move): Checks the transaction authentication key against the stored key and uses the sender as the default fee payer.
+- [AIP-66 Public Submission](https://github.com/aptos-foundation/AIPs/pull/317): Records when the passkey proposal opened for public review.
 
 ## Watch List
 - [Aptos AIPs folder](https://github.com/aptos-foundation/AIPs/tree/main/aips): Look for new signature scheme AIPs, such as ML-DSA or Falcon, and status changes to AIP-137 and AIP-104. Check the commit feed at `https://github.com/aptos-foundation/AIPs/commits/main.atom`.

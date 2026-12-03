@@ -9,7 +9,7 @@ NEP-645 added ML-DSA-65 to the existing access-key model. A user can add an ML-D
 ## Why This Level
 Level 2 applies. The reused rule is that a registered full-access key authorizes the existing transfer and its fee comes from the sender. NEP-645 specifies the same signed transaction and access-key lookup with a new key type and an added gas charge. After deletion, an old key is no longer authorized.
 
-The strongest case for Level 1 is a code-only account with a custom verifier. It still needs an outer native signer. The historical Wasm benchmark measures verifier performance.
+The strongest case for Level 1 is a code-only account with a custom verifier. On the rated transfer path it still needs an outer native signer. NEP-667 defines a separate transaction type where the contract authorizes the call and pays from its own balance. The historical Wasm benchmark measures verifier performance.
 
 ## Evidence
 > a user concerned about the quantum threat can add an ML-DSA-65 access key to their account now. This requires no change to how accounts are created and no migration of existing state.
@@ -56,6 +56,9 @@ Source: [nearcore 2.13.0 release](https://github.com/near/nearcore/releases/tag/
 - [NEAR Mobile 4.1: Post-Quantum Vaults](https://www.nearmobile.app/blog/near-mobile-4-1-post-quantum-vaults): A wallet signs with ML-DSA-65 in new vault accounts, existing accounts cannot convert, and Ledger support is still in progress.
 - [NEP-364 (pinned)](https://raw.githubusercontent.com/near/NEPs/56d08f0058a5f18f4b954bd6131a6e295c00cf80/neps/nep-0364.md): Records that guest Wasm signature verification ran 20.75 to 25.64 times slower than native code.
 - [nearcore 2.13.0 Transaction Verifier](https://raw.githubusercontent.com/near/nearcore/2.13.0/runtime/runtime/src/verifier.rs): Looks up the registered key on the sender’s account and charges that account for a direct transfer.
+- [ML-DSA-65 Mainnet Transfer](https://api.nearblocks.io/v3/txns/BaR4UqHw3fe9nEcM2qTW15MheApALXsa1TeUvUUXQRG1/receipts): Records the transfer signed by the remaining ML-DSA-65 key.
+- [Ed25519 Key Removal](https://api.nearblocks.io/v3/txns/JB8S3aNsJB7hQaKFrHi49S2Jcabz6Z7C7zKdFg7Hvg23/receipts): Records the removal of the original key from the same sender.
+- [NEP-667: External Contract Calls](https://github.com/near/NEPs/pull/667): Specifies contract-defined authorization and fee payment in a distinct transaction type.
 
 ## Watch List
 - [nearcore releases](https://github.com/near/nearcore/releases): Look for new key types, new signature host functions, and changes to ML-DSA-65 fees. Check the release feed at `https://github.com/near/nearcore/releases.atom`.

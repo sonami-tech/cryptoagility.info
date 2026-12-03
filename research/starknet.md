@@ -51,7 +51,7 @@ Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argen
 ## Sources
 
 - [Starknet Accounts](https://docs.starknet.io/learn/protocol/accounts): Explains native validation, deployment, and the limits on account code.
-- [Starknet Version Notes](https://docs.starknet.io/learn/cheatsheets/version-notes): Records the protocol upgrade that added P-256 operations.
+- [Starknet Version Notes](https://docs.starknet.io/learn/cheatsheets/version-notes): Lists the P-256 operations added by v0.12.3.
 - [Cairo ECDSA Reference](https://docs.starknet.io/build/corelib/core-starknet-secp256_trait): Describes the secp256k1 and P-256 operations available to account code.
 - [Braavos Hardware Signer](https://braavos.app/hardware-signer-innovative-security-feature-for-crypto-wallets/): Describes a P-256 wallet and its separate recovery rule.
 - [OpenZeppelin Cairo Accounts](https://docs.openzeppelin.com/contracts-cairo/4.x/accounts): Describes the different account implementations and their signing rules.
@@ -68,6 +68,7 @@ Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argen
 - [Argent Passkey Account Example](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/examples/webauthn/src/lib/poc.ts#L128-L146): Sets a WebAuthn owner and no guardian.
 - [Argent Account Deployments](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/deployments/account.txt): Lists the account class on mainnet.
 - [Falcon-512 Mainnet Transaction](https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3): Records the Falcon account paying its own fee.
+- [Starknet v0.12.3 Rollout Schedule](https://community.starknet.io/t/starknet-next-versions-v0-12-3-v0-13-0-and-sepolia-testnet-migration/106529): Gives separate target dates for Goerli and mainnet.
 
 ## Watch List
 

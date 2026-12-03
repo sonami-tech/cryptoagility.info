@@ -66,6 +66,7 @@ Source: [ACP-209](https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/20
 - [Fireblocks ML-DSA Verifier](https://github.com/fireblocks-labs/evm-ml-dsa-verifier): Measures 1,226,311 gas for one ML-DSA-44 check in Solidity, not counting the base transaction cost or calldata.
 - [Emin Gün Sirer on Quantum Readiness](https://x.com/el33th4xor/status/1866235573503230357): States that a lattice cryptography pull request exists but is not used. The post does not link the pull request.
 - [Crypto Briefing on Backup Cryptography](https://cryptobriefing.com/ava-labs-backup-cryptography-ai-security/): Reports internal hash-based research at Ava Labs with no timeline. This is a secondary source.
+- [Avalanche Post-Quantum Signing Scope](https://x.com/el33th4xor/status/2128527396370280708): Places C-Chain work in contract verifiers and native signing work on the P-Chain and X-Chain.
 
 ## Watch List
 

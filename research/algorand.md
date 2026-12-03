@@ -43,6 +43,7 @@ Source: [go-algorand v5.0.0 Consensus Parameters](https://raw.githubusercontent.
 - [go-algorand v5.1.1-stable release](https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable): Lists Falcon-512, `mldsa_verify`, a LogicSig post-quantum scheme, and hashed Ed25519 accounts as not yet enabled, and contains no protocol upgrade.
 - [go-algorand consensus versions](https://github.com/algorand/go-algorand/blob/master/protocol/consensus.go): Defines v42 as the version that enables Falcon-1024 signatures.
 - [go-algorand v5.0.0 Consensus Parameters](https://raw.githubusercontent.com/algorand/go-algorand/v5.0.0-stable/config/consensus.go#L1531-L1555): Shows the Falcon-1024 switch and the standard upgrade from v41 to v42.
+- [Mainnet Falcon-1024 Payment](https://mainnet-idx.algonode.cloud/v2/transactions/ALLHBOUWZ466DUIKM4WOKKUKVL5X3YZFGH4D5EHOIZXAZIAPGFQA): Records a native Falcon-1024 signature and a 3,000 microALGO sender fee.
 
 ## Watch List
 - [go-algorand releases](https://github.com/algorand/go-algorand/releases): Look for a consensus upgrade that moves Falcon-512, `mldsa_verify`, or new `pqsig` schemes out of the Not Yet Enabled section. Check the release feed at `https://github.com/algorand/go-algorand/releases.atom`.

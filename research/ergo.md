@@ -6,7 +6,7 @@ The rated path is the ErgoTree script that locks a box containing native ERG. A 
 
 ## Approach
 
-ErgoTree can use a built-in verifier in a box's own spend script. Sigma 6 added built-in methods through the normal miner-voted soft fork. The published SLH-DSA design sketch proposes adding a verifier by the same method. A user could lock an ordinary box with that check as its only spend rule.
+ErgoTree can use a built-in verifier in a box's own spend script. Sigma 6 added built-in methods through the normal miner-voted soft fork. The community SLH-DSA design sketch proposes adding a verifier by the same method. A user could lock an ordinary box with that check as its only spend rule.
 
 ## Why This Level
 

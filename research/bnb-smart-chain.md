@@ -6,7 +6,7 @@ The rated path is an ordinary BSC account spending BNB and paying its own fees. 
 
 ## Approach
 
-BEP-713 Phase 2 proposes a new transaction type and a rule that binds a post-quantum key to an existing account. The holder would use the old key once to bind the new key, then could require the new key. The client prototype tested an ML-DSA-44 transaction type with a key registry. Separate proposals add verifiers that only contracts can call.
+BEP-713 Phase 2 proposes a new transaction type and a rule that binds a post-quantum key to an existing account. The holder would use the old key once to bind the new key, then could require the new key. The closed client prototype tested an ML-DSA-44 transaction type with a key registry. Separate proposals add verifiers that only contracts can call.
 
 ## Why This Level
 

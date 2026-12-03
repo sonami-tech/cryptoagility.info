@@ -48,6 +48,7 @@ Source: [Subtensor Quantum-Resistant Wallet Design](https://github.com/RaoFounda
 - [Subtensor v488 Account Authorization](https://raw.githubusercontent.com/RaoFoundation/subtensor/v488/runtime/src/hashed_auth.rs): Applies the ordinary nonce and fee extension to fixed post-quantum accounts.
 - [Subtensor v488 Falcon Transfer Tests](https://raw.githubusercontent.com/RaoFoundation/subtensor/v488/runtime/src/falcon_tests.rs): Tests native TAO transfers with each fixed and rotating Falcon profile in the same signed v4 framing.
 - [Subtensor Runtime v486](https://github.com/RaoFoundation/subtensor/releases/tag/v486): Records a prior use of the versioned runtime upgrade process.
+- [Mainnet Fixed-Wallet ML-DSA-65 Transfer](https://bittensor.ai/explorer/extrinsic/9484708-23): Records a TAO transfer with the fee paid by the sender.
 
 ## Watch List
 

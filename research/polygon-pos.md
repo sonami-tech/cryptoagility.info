@@ -59,6 +59,7 @@ Source: [Polygon Account Abstraction Proposals Comparison](https://forum.polygon
 - [EIP-8355: Precompiles for ML-DSA Verification](https://eips.ethereum.org/EIPS/eip-8355): The Ethereum draft whose input layout the Bor ML-DSA draft follows, at different addresses.
 - [Fireblocks EVM ML-DSA Verifier](https://github.com/fireblocks-labs/evm-ml-dsa-verifier): Measures the gas cost of an unaudited Solidity ML-DSA-44 verifier.
 - [Polygon Account Abstraction Proposals Comparison](https://forum.polygon.technology/t/account-abstraction-proposals-comparison/13595/5): Distinguishes the EOA upgrade under discussion from possible future native account abstraction.
+- [Polygon Post-Quantum Verifier Tests](https://x.com/0xPolygon/status/2128574481497034859): Reports devnet checks that smart contracts can call.
 
 ## Watch List
 
