@@ -4,7 +4,7 @@
 The rated path is an ordinary Cosmos SDK transaction that moves native INJ. Mainnet records show that Cosmos and Ethereum-style secp256k1 ECDSA keys can each authorize a send and pay its fee. The last public node code also permits Ed25519 in the Cosmos handler. Validator signatures, bridge keys, and EVM contract checks are separate.
 
 ## Approach
-In the published v1.20.0 handler, the normal Cosmos path checks the account’s public key, charges verification gas by key type, and uses the same fee deduction for each type. Injective stopped publishing node source before the v1.21.0 upgrade. Its quantum infrastructure announcement does not specify ordinary user signing.
+In the published v1.20.0 handler, the normal Cosmos path checks the account’s public key, charges verification gas by key type, and uses the same fee deduction for each type. Injective stopped publishing node source code on September 9, 2026. Its quantum infrastructure announcement does not specify ordinary user signing.
 
 ## Why This Level
 Level 2 applies. The last public mainnet handler, v1.20.3-safeharbor.2, is the evidence: the account's stored key authorizes an ordinary Cosmos transaction, and the same fee rule applies to each key type, including Ed25519. Published code keeps counting after a chain closes its source, until public evidence shows the path changed. No live Ed25519-only spend was verified, so Ed25519 does not count toward the current schemes. This matches Celestia and ASI Alliance, which are Level 2 on code alone.
@@ -26,7 +26,7 @@ Source: [Injective Core Transaction Handler](https://raw.githubusercontent.com/I
 
 > Starting from `09-09-2026` source code will no longer be published.
 
-Source: [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936), accessed 2026-11-30.
+Source: [Injective v1.20.4 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.20.4-1789748350), accessed 2026-12-03.
 
 > Quantum-proof infra is coming to Injective
 
@@ -48,7 +48,7 @@ Source: [Injective Quantum Announcement](https://x.com/injective/status/21096206
 - [Quantum-Resistant Infrastructure Announcement](https://x.com/injective/status/2109620612054253814): Confirms development and leaves the scope open.
 - [EVM Equivalence](https://docs.injective.network/developers-evm/evm-equivalence.md): Lists gas units for smart-account setup and ordinary transfers.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Gives the software verification benchmark, not a full Injective payment cost.
-- [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936): States that Injective no longer publishes the node source.
+- [Injective v1.20.4 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.20.4-1789748350): Gives the cutoff for node source publication.
 
 - [Last Public Mainnet Handler](https://github.com/InjectiveFoundation/injective-core/blob/v1.20.3-safeharbor.2/injective-chain/app/ante/ante.go#L199-L256): Shows the Ed25519 gas branch in the last published mainnet release.
 - [Cosmos Key Transfer](https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283): Records a Cosmos secp256k1 key paying for its own INJ send.

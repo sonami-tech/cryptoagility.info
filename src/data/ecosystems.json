@@ -4429,8 +4429,8 @@
         "url": "https://raw.githubusercontent.com/InjectiveFoundation/injective-core/v1.20.0/injective-chain/app/ante/ante.go"
       },
       {
-        "title": "The v1.21.0 mainnet release says node source is no longer published.",
-        "url": "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936"
+        "title": "The v1.20.4 mainnet release gives the cutoff for node source publication.",
+        "url": "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.20.4-1789748350"
       },
       {
         "title": "The last public mainnet handler lets Ed25519 pass its gas check.",
@@ -4445,7 +4445,7 @@
         "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5"
       }
     ],
-    "ratingNotes": "Node source is closed after v1.21.0. The last published mainnet release, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path."
+    "ratingNotes": "Injective stopped publishing node source code on September 9, 2026. The last published mainnet release, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path."
   },
   {
     "name": "Sei",
