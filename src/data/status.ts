@@ -11,7 +11,7 @@ export const LEVEL_INFO: Record<
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40',
     dot: 'bg-emerald-400',
     description:
-      "Any user can add and use verifiers for signature schemes of their choice as the protocol's spend rule for native funds, without permission or a protocol change for each scheme. Users must be able to authorize transfers and pay fees from those funds with only the chosen scheme and keys they control. No one can spend those funds or change their spend rule without authorization under that signing policy. Independent maintenance of shared verifier code is an exception: treat it as chain-upgrade authority and disclose it. A bypass through the owner's old key still fails, including through shared code. Setup must be practical, and full transfers must fit the chain's limits and obtain timely inclusion at an affordable fee under heavy demand.",
+      'Any user can deploy any new signature scheme and secure funds with it at practical cost. No fork, vote, or permission is needed.',
   },
   L2: {
     label: 'Level 2',
