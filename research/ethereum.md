@@ -36,6 +36,10 @@ Source: [fireblocks-labs/evm-ml-dsa-verifier](https://github.com/fireblocks-labs
 
 Source: [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), accessed 2026-11-30.
 
+> A separate proposal is needed to apply a corresponding restriction to the `ecRecover` precompile.
+
+Source: [EIP-7851: Code-Controlled EOA Delegation](https://eips.ethereum.org/EIPS/eip-7851), accessed 2026-12-02. The draft lets wallet code permanently disable an account's ECDSA key. Token contracts that check ECDSA signatures directly, such as `permit`, would still accept the old key.
+
 ## Sources
 - [Pectra Mainnet Announcement](https://blog.ethereum.org/2025/04/23/pectra-mainnet): Pectra included EIP-7702, and the owner of the EOA can always replace or revoke a delegation with the original key.
 - [Fusaka Mainnet Announcement](https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement): Fusaka added the secp256r1 (P-256) precompile through EIP-7951 and described network upgrades as hard forks that node operators must adopt.
@@ -52,6 +56,7 @@ Source: [EIP-8141: Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), 
 - [ERC-4337: Account Abstraction Using Alt Mempool](https://eips.ethereum.org/EIPS/eip-4337): Smart accounts validate user operations with their own logic, which allows different signature schemes without a fork.
 - [fireblocks-labs/evm-ml-dsa-verifier](https://github.com/fireblocks-labs/evm-ml-dsa-verifier): An unaudited Solidity ML-DSA-44 verifier costs 1,226,311 gas per verification, before the 21,000 base cost and calldata.
 - [Cointrol-Limited/QuantumAccount](https://github.com/Cointrol-Limited/QuantumAccount): An ERC-4337 account verifies Falcon signatures. The README reports one mainnet transaction with an older Keccak variant and about 4.7 million gas for the current SHAKE256 Falcon-512 version.
+- [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851): Draft that lets an account permanently disable its ECDSA key.
 
 ## Watch List
 - [EIP-8081 commit history](https://github.com/ethereum/EIPs/commits/master/EIPS/eip-8081.md): Check the Hegotá inclusion lists and activation table for EIP-8141 status changes, post-quantum verifier EIPs, and mainnet timestamps.

@@ -5,7 +5,7 @@
     "level": 3,
     "state": "In Development",
     "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
-    "pqSchemes": "The Daisugi developer network tests leanSPHINCS account signatures. Drafts propose Falcon and ML-DSA verifiers.",
+    "pqSchemes": "The Daisugi developer network tests leanSPHINCS account signatures. Drafts propose Falcon and ML-DSA verifiers. Draft EIP-7851 would let an account permanently disable its ECDSA key, but token contracts that check ECDSA directly, such as permit approvals, would still accept it.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum on Devnet",
     "mechanism": "EIP-8141 proposes a new transaction type with programmable spend and fee approval.",
@@ -84,6 +84,10 @@
         "title": "Cointrol reports a mainnet wallet pilot with its Keccak-based Falcon variant.",
         "url": "https://github.com/Cointrol-Limited/QuantumAccount",
         "date": "unknown"
+      },
+      {
+        "title": "EIP-7851 proposes a one-way switch that disables an account's ECDSA key.",
+        "url": "https://eips.ethereum.org/EIPS/eip-7851"
       }
     ],
     "ratingNotes": "Contract wallets can drop the classical owner key, but arbitrary verification has not met the Level 1 cost test."
