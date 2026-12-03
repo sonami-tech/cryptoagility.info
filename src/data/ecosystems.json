@@ -3212,9 +3212,13 @@
         "title": "A testnet demo documents a lock that requires both HAETAE and QR-UOV signatures.",
         "url": "https://github.com/jordanmack/ckb-hybrid-pq-lock",
         "date": "2026-11-26"
+      },
+      {
+        "title": "The mainnet record shows the cell that holds the SLH-DSA lock code and the multisig lock that can upgrade it.",
+        "url": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a"
       }
     ],
-    "ratingNotes": "Level 1 applies because any user can deploy a new lock and use it for their own funds with no network upgrade."
+    "ratingNotes": "Level 1 applies because any user can deploy a new lock and use it for their own funds with no network upgrade. The mainnet SLH-DSA lock code can still be upgraded by a secp256k1 multisig as a precaution against bugs. Users can pin the code to remove this path."
   },
   {
     "name": "Hyperliquid",

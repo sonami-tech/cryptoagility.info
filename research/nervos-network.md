@@ -12,6 +12,8 @@ Anyone can publish a compiled RISC-V verifier and use it as the lock on new cell
 
 Level 1 applies. The cell’s own lock is the spend rule, so a user can add a verifier with no vote or network upgrade. Mainnet replay measured the JoyID lock at about 6.8 million cycles versus about 1.6 million for the default lock. A documented SLH-DSA spend paid a size-based fee and used a lock variant that fits the default transaction pool cycle limit.
 
+The mainnet SLH-DSA lock is referenced by type hash. Its [code cell](https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a) sits under a secp256k1 multisig, so its maintainers can upgrade the code as a precaution against bugs. Under the precedents, a maintainer key on shared script code is treated like the chain's own upgrade process and does not fail the live test. A user can remove the path by pinning the code by data hash. As of 2026-12-02, no mainnet cell does so.
+
 ## Evidence
 
 > The signature algorithm and hash function used in the Lock Script are not hardcoded by the CKB protocol.
@@ -52,6 +54,7 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 - [SHRINCS Lock Prototype](https://talk.nervos.org/t/shrincs-324-byte-stateful-post-quantum-signatures/10740): Records a testnet implementation of a stateful signature scheme.
 - [ML-DSA and Falcon Locks](https://github.com/toastmanAu/ckb-mldsa-lock): Documents ML-DSA and Falcon locks on testnet.
 - [Hybrid Post-Quantum Lock](https://github.com/jordanmack/ckb-hybrid-pq-lock): Documents a testnet lock that requires both HAETAE and QR-UOV signatures.
+- [SLH-DSA Lock Code Cell](https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a): Holds the upgradable lock code under a secp256k1 multisig.
 
 ## Watch List
 
@@ -63,5 +66,6 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 
 ## Open Questions
 
+- When will the SLH-DSA lock code be made non-upgradable, or will users pin it by data hash?
 - Do mainstream wallets support a version of the SLH-DSA lock pinned by data hash?
 - What fees and cycle counts do ordinary transfers with multiple lock groups incur under SLH-DSA and newer lock designs?
