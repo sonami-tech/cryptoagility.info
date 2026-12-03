@@ -66,6 +66,7 @@ The table's Where It Stands column has two short Title Case labels. `scripts/che
 
 - **`statusNow` says what users have today on the rated path.** Use "One Classical Scheme", "Multiple Classical Schemes", "Classical and Post-Quantum Live", or "Post-Quantum Only". Use "Classical Schemes Only" when public sources do not show the count. Count only schemes that `currentSchemes` lists as able to spend alone. Leave out contract-only verifiers and schemes with no confirmed mainnet spend. "Live" in a label has the same meaning as in the Level section.
 - **`statusNext` names the furthest current work toward a new scheme on the rated path.** For post-quantum work, use "Post-Quantum" plus the stage, such as "Proposed", "in Development", "Prototype", "on Devnet", "on Testnet", or "Planned". For classical work, or work that prepares for a new scheme, name the kind of work and its stage, such as "Account Abstraction Planned". Say when the work is independent of the chain's developers.
+  - Use "Post-Quantum Announced" when the chain announces post-quantum work and the context points to user spending, but the scope is still open. Keep progress at No Public Plan unless other evidence meets a progress stage.
   - Use "No Plan" when no work is public.
   - Use "Post-Quantum via Contracts" when a contract-only path is the only post-quantum option.
   - Use a specific label when the standard set would mislead, such as "Will Follow Bitcoin" or "EraVM Set to Retire".

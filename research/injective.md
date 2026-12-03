@@ -9,7 +9,7 @@ In the published v1.20.0 handler, the normal Cosmos path checks the account’s 
 ## Why This Level
 Level 2 applies. The last public mainnet handler, v1.20.3-safeharbor.2, is the evidence: the account's stored key authorizes an ordinary Cosmos transaction, and the same fee rule applies to each key type, including Ed25519. Published code keeps counting after a chain closes its source, until public evidence shows the path changed. No live Ed25519-only spend was verified, so Ed25519 does not count toward the current schemes. This matches Celestia and ASI Alliance, which are Level 2 on code alone.
 
-Progress is No Public Plan. The October announcement names no scheme, timeline, specification, or testnet, and it does not say it covers user signing. Validator and bridge signatures are out of scope, and post-quantum readiness alone does not count. The CypherOS testnet is for shielded transfers, not a new signer.
+Progress is No Public Plan. Injective first announced quantum-resistant infrastructure in reply to a call to move users' funds away from exposed keys. It later said development was underway. The context points to user funds, and the scope for user signatures is still open. Where It Stands shows Post-Quantum Announced. The CypherOS testnet covers transfer privacy.
 
 ## Evidence
 > Injective defines its custom `Account` type that uses Ethereum's ECDSA secp256k1 curve for keys.
@@ -28,7 +28,11 @@ Source: [Injective Core Transaction Handler](https://raw.githubusercontent.com/I
 
 Source: [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936), accessed 2026-11-30.
 
-> Quantum-resistant infrastructure is coming to $INJ
+> Quantum-proof infra is coming to Injective
+
+Source: [Injective Reply About Quantum Protection](https://x.com/injective/status/2107989312520536513), accessed 2026-12-02.
+
+> Quantum-resistant infrastructure is coming to $INJ Development is officially in progress
 
 Source: [Injective Quantum Announcement](https://x.com/injective/status/2109620612054253814), accessed 2026-12-02.
 
@@ -40,7 +44,8 @@ Source: [Injective Quantum Announcement](https://x.com/injective/status/21096206
 - [Audit Snapshot Signature Checks](https://raw.githubusercontent.com/code-423n4/2026-02-injective/main/injective-chain/app/ante/sig_verification.go): Shows that the ordinary checks use the account's public key.
 - [Audit Snapshot Codec](https://raw.githubusercontent.com/code-423n4/2026-02-injective/main/injective-chain/codec/codec.go): Registers standard SDK and Injective key types.
 - [Native EVM Launch](https://injective.com/blog/welcome-to-the-injective-era-native-evm-mainnet-launch-opens-new-frontiers-for-finance): Describes the EVM execution path.
-- [Quantum-Resistant Infrastructure Announcement](https://x.com/injective/status/2109620612054253814): Announces work without specifying user signing.
+- [Injective Reply About Quantum Protection](https://x.com/injective/status/2107989312520536513): Shows that the first announcement answered a call to protect users' funds.
+- [Quantum-Resistant Infrastructure Announcement](https://x.com/injective/status/2109620612054253814): Confirms development and leaves the scope open.
 - [EVM Equivalence](https://docs.injective.network/developers-evm/evm-equivalence.md): Lists gas units for smart-account setup and ordinary transfers.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Gives the software verification benchmark, not a full Injective payment cost.
 - [Injective v1.21.0 Mainnet Release](https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936): States that Injective no longer publishes the node source.

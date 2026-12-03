@@ -4371,12 +4371,12 @@
     "level": 2,
     "state": "No Public Plan",
     "currentSchemes": "Wallets use secp256k1 ECDSA with Cosmos or Ethereum-style keys. The last published code also accepts Ed25519, but no Ed25519 mainnet spend is confirmed.",
-    "pqSchemes": "Injective announced quantum-resistant infrastructure work. It named no scheme, timeline, or testnet, and did not say it covers user signing.",
+    "pqSchemes": "Injective announced quantum-resistant infrastructure in response to a call to protect users' funds. The team says work is underway. Its scope for user signatures is still open.",
     "statusNow": "One Classical Scheme",
     "statusNext": "Post-Quantum Announced",
     "mechanism": "The last published handler checks each account's stored key and uses the same fee rule for every key type.",
     "contractWorkaround": "EVM smart accounts can run custom checks. A Solidity P-256 check costs about 330,000 gas.",
-    "summary": "Published code shows a shared signer check, but the quantum announcement does not name a plan for user signing.",
+    "summary": "Published code shows a shared signer check. Injective announced post-quantum work and has yet to publish a plan for user signing.",
     "keyMilestones": [
       {
         "date": "2025-11-11",
@@ -4409,7 +4409,11 @@
         "url": "https://injective.com/blog/welcome-to-the-injective-era-native-evm-mainnet-launch-opens-new-frontiers-for-finance"
       },
       {
-        "title": "Injective announces work on quantum-resistant infrastructure.",
+        "title": "Injective replies to a call to protect users' funds.",
+        "url": "https://x.com/injective/status/2107989312520536513"
+      },
+      {
+        "title": "Injective says quantum-resistant infrastructure is in development.",
         "url": "https://x.com/injective/status/2109620612054253814"
       },
       {
