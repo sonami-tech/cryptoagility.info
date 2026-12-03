@@ -27,6 +27,6 @@ Static React, TypeScript, Vite, and Tailwind site. Commands are in `package.json
 - Back every rating with primary sources in the entry's `sources`. `scripts/check-data.mjs` enforces the minimum on build.
 - Re-rate every ecosystem under the current rules when a rule changes.
 - Apply the rulings in `research/precedents.md`. Record each new ruling there.
-- Include every blockchain in the CoinMarketCap top 100. Leave out tokens that have no chain of their own, such as stablecoins.
+- Use the CoinMarketCap snapshot and cutoff in `src/data/ecosystems.ts`. Rate distinct live chains with public user spending and retain selected chains outside the cutoff. Leave out tokens that have no live chain of their own.
 - Keep each description field short and plain.
 - Update requests come in through GitHub issues.

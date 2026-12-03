@@ -2,7 +2,7 @@ import { LevelBadge, ProgressMeter, StateBadge } from './components/Badges'
 import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
 import breaksTimeline from './assets/breaks-timeline.svg'
-import { ISSUES_URL, RESEARCH_DATE, RULES_URL } from './data/ecosystems'
+import { COVERAGE, ISSUES_URL, RULES_URL } from './data/ecosystems'
 import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
 import type { AgilityLevel } from './data/types'
 import { PROGRESS_STATES } from './data/types'
@@ -162,8 +162,11 @@ export default function App() {
                 .
               </p>
               <p>
-                Ratings are based on public sources as of {RESEARCH_DATE}. The list includes every blockchain in the
-                CoinMarketCap top 100, plus other notable chains.{' '}
+                We use the{' '}
+                <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+                  CoinMarketCap top {COVERAGE.cutoff} assets
+                </a>{' '}
+                as of {COVERAGE.date} to find live chains that users can spend on. We also list other notable chains.{' '}
                 <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   Request an update
                 </a>

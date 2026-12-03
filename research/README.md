@@ -8,7 +8,7 @@ Keep only stable facts: the approach the chain takes and the evidence for it. Cu
 
 - `precedents.md`: rulings on edge cases. Apply them to every ecosystem.
 - `upstream.md`: shared sources that many chains inherit, such as EIPs and the Cosmos SDK. Check them once per update.
-- `excluded.md`: top-100 assets left out because they have no live chain of their own. Check here before researching an asset.
+- `excluded.md`: past coverage decisions and assets to recheck. The ranking and cutoff are in `src/data/ecosystems.ts`.
 
 ## File Format
 

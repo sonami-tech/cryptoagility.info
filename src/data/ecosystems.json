@@ -5446,5 +5446,831 @@
       }
     ],
     "ratingNotes": "The live SLH-DSA check can protect contract funds, but it cannot authorize a native transaction."
+  },
+  {
+    "name": "Zero",
+    "ticker": "ZRO",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary transactions in Zero's EVM Zone use secp256k1 ECDSA. Atlas recovers an Ethereum-style wallet address for withdrawal approval.",
+    "pqSchemes": "LayerZero develops post-quantum proofs and signature aggregation. This work does not establish a new user spending key on Zero.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The EVM Zone uses Ethereum's transaction types for user spending. Atlas has a separate owner signature rule for withdrawals to the EVM Zone.",
+    "contractWorkaround": null,
+    "summary": "Zero uses Ethereum-style signing for native transfers and Atlas withdrawals.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "LayerZero describes signed Ethereum transactions, ZRO fees, and Atlas withdrawal settlement.",
+        "url": "https://docs.layerzero.network/chain/evm-zone"
+      },
+      {
+        "title": "Atlas specifies how it verifies wallet signatures.",
+        "url": "https://docs.atlas.layerzero.network/api/authentication"
+      },
+      {
+        "title": "LayerZero describes its lattice-based proof system.",
+        "url": "https://layerzero.network/blog/introducing-akita"
+      }
+    ],
+    "ratingNotes": "The rating covers user signatures. Proofs that verify zone execution and instruction keys that can place trades do not authorize user withdrawals."
+  },
+  {
+    "name": "Terra Classic",
+    "ticker": "LUNC",
+    "level": 2,
+    "state": "Planned",
+    "currentSchemes": "Ordinary LUNC transactions use secp256k1 ECDSA. The last fully published release also accepts Ed25519 and P-256. Mainnet sends with those keys still need confirmation.",
+    "pqSchemes": "A core contributor’s draft proposes ML-DSA for wallet transfers. It is open for discussion before a formal proposal.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "Post-Quantum Proposed",
+    "mechanism": "The Cosmos application verifies the stored account key and charges the first signer. Additional key types reuse the bank send and fee rules.",
+    "contractWorkaround": null,
+    "summary": "Terra Classic uses a Cosmos bank transaction for native LUNC spending.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Terra Classic connects its account verifier to the Cosmos SDK.",
+        "url": "https://raw.githubusercontent.com/classic-terra/core/v4.2.0/app/app.go#L288-L298"
+      },
+      {
+        "title": "The Terra Classic wallet library implements account signing.",
+        "url": "https://github.com/classic-terra/terra.js"
+      },
+      {
+        "title": "Terra Classic’s fee code debits the first signer.",
+        "url": "https://raw.githubusercontent.com/classic-terra/core/v4.2.0/custom/auth/ante/fee.go#L99-L124"
+      },
+      {
+        "title": "The SDK added Ed25519 to user transaction signing.",
+        "url": "https://github.com/cosmos/cosmos-sdk/pull/24030"
+      },
+      {
+        "title": "The SDK verifier supports Ed25519 and P-256.",
+        "url": "https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.53.6/x/auth/ante/sigverify.go#L567-L603"
+      },
+      {
+        "title": "A Terra Classic contributor proposes a post-quantum wallet migration.",
+        "url": "https://discourse.luncgoblins.com/t/post-quantum-roadmap-rfc-pre-formal-discussion/486"
+      },
+      {
+        "title": "The draft describes parallel signing with classical and post-quantum keys.",
+        "url": "https://raw.githubusercontent.com/fragwuerdig/core/docs/pq/docs/pq-roadmap-rfc/05-roadmap-phases.md#phase-b-wallettx-path-pq-enabled"
+      },
+      {
+        "title": "The later patch pins a nonpublic SDK fork.",
+        "url": "https://raw.githubusercontent.com/classic-terra/core/v4.2.1-patch.1/go.mod#L276"
+      }
+    ],
+    "ratingNotes": "Mainnet release v4.2.0 supports alternate keys in the same spend and fee rules. The v4.2.1 patch uses a private SDK fork."
+  },
+  {
+    "name": "Monad",
+    "ticker": "MON",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can call a P-256 verifier.",
+    "pqSchemes": "A Monad draft names ML-DSA for native accounts that can retire the old key.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "Post-Quantum Proposed",
+    "mechanism": "The draft adds a new transaction type and stores a replaceable set of authenticators in each account.",
+    "contractWorkaround": null,
+    "summary": "Monad proposes native accounts that can replace their signing scheme without changing address.",
+    "keyMilestones": [
+      {
+        "date": "2026-08-21",
+        "event": "Monad researchers published the draft for replaceable account authentication."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Monad draft defines flexible account authentication and a new transaction type.",
+        "url": "https://forum.monad.xyz/t/flexible-and-upgradeable-account-authentication/526",
+        "date": "2026-08-21"
+      },
+      {
+        "title": "Monad publishes its post-quantum roadmap.",
+        "url": "https://monad.xyz/blog/post-quantum-roadmap"
+      },
+      {
+        "title": "Monad documents its P-256 contract verifier.",
+        "url": "https://docs.monad.xyz/developer-essentials/precompiles"
+      }
+    ],
+    "ratingNotes": "The draft changes the account record and transaction envelope. The live P-256 contract verifier leaves native sender recovery unchanged."
+  },
+  {
+    "name": "Gnosis Chain",
+    "ticker": "GNO",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can call a P-256 verifier.",
+    "pqSchemes": "Gnosis demonstrated a Falcon check for a Safe transfer using its separate Ethereum Economic Zone test network.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The current chain uses Ethereum-style recovery for the sender and charges gas in xDAI. Safe wallets can set contract-level signing rules.",
+    "contractWorkaround": null,
+    "summary": "Gnosis Chain uses ECDSA for native xDAI transfers. GNO is the staking token.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Gnosis documents its network and xDAI gas token.",
+        "url": "https://docs.gnosischain.com/about/specs/"
+      },
+      {
+        "title": "The Gnosis Fusaka specification lists EIP-7951.",
+        "url": "https://github.com/gnosischain/specs/blob/master/network-upgrades/fusaka.md"
+      },
+      {
+        "title": "Gnosis describes the Falcon test network demo and its rollup migration.",
+        "url": "https://www.gnosis.io/blog/building-one-ethereum-at-gnosis-chain"
+      },
+      {
+        "title": "Gnosis documents Safe and smart account infrastructure.",
+        "url": "https://docs.gnosischain.com/technicalguides/account-abstraction/Safe%20and%20supported%20AA%20infra%20providers/"
+      }
+    ],
+    "ratingNotes": "The Falcon demo uses a contract and a separate test network. It does not establish a path to new native xDAI signatures."
+  },
+  {
+    "name": "Plasma",
+    "ticker": "XPL",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary XPL transactions use secp256k1 ECDSA.",
+    "pqSchemes": "No public plan covers post-quantum XPL spending.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The Reth-based execution layer uses Ethereum transaction signing. A protocol-sponsored stablecoin transfer has a separate fee path.",
+    "contractWorkaround": null,
+    "summary": "Plasma uses the standard Ethereum sender key for native XPL transfers.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Plasma documents its live network and XPL currency.",
+        "url": "https://docs.plasma.to/docs/plasma-chain/network-information/connect-to-plasma"
+      },
+      {
+        "title": "Plasma explains its Reth execution layer and Ethereum compatibility.",
+        "url": "https://docs.plasma.to/docs/plasma-chain/architecture/execution"
+      },
+      {
+        "title": "Plasma describes the features it adds to Ethereum-style execution.",
+        "url": "https://docs.plasma.to/docs/plasma-chain/network-information/differences-ethereum-and-plasma"
+      }
+    ],
+    "ratingNotes": "Stablecoin fee sponsorship changes who pays. It does not add a native signing scheme for XPL spending."
+  },
+  {
+    "name": "Beam",
+    "ticker": "BEAM",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can call a P-256 verifier.",
+    "pqSchemes": "No public plan covers post-quantum BEAM transfers.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "Beam runs Avalanche's EVM with BEAM for gas. Its game accounts can use contract wallets.",
+    "contractWorkaround": null,
+    "summary": "Beam uses EVM signatures for native transfers on its gaming chain.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Beam documents its Avalanche network and EVM implementation.",
+        "url": "https://docs.onbeam.com/chain/builder/network-overview"
+      },
+      {
+        "title": "Beam lists its public mainnet and native currency.",
+        "url": "https://docs.onbeam.com/chain/get-started/rpc"
+      },
+      {
+        "title": "Beam describes its gas and fee rules.",
+        "url": "https://docs.onbeam.com/chain/get-started/gas"
+      },
+      {
+        "title": "Beam documents game wallet operations.",
+        "url": "https://docs.onbeam.com/sdk/player-service/operations/introduction"
+      },
+      {
+        "title": "Avalanche defines the P-256 contract verifier that Beam uses.",
+        "url": "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/204-precompile-secp256r1/README.md"
+      }
+    ],
+    "ratingNotes": "Game account features operate above the native sender rule. They do not establish a new signature scheme that pays the native fee."
+  },
+  {
+    "name": "THORChain",
+    "ticker": "RUNE",
+    "level": 2,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary RUNE transactions use secp256k1 ECDSA. The released code also accepts Ed25519 and P-256. Mainnet sends using those keys still need confirmation.",
+    "pqSchemes": "No public plan covers post-quantum RUNE spending.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "THORNode checks the account’s stored key and charges the native fee to the same signer across key types.",
+    "contractWorkaround": null,
+    "summary": "THORChain uses the Cosmos account signer for native RUNE transfers.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "THORChain documents the fee on native transactions.",
+        "url": "https://dev.thorchain.org/concepts/fees.html"
+      },
+      {
+        "title": "The developer guide shows how to submit signed THORChain transactions.",
+        "url": "https://dev.thorchain.org/concepts/sending-transactions.html"
+      },
+      {
+        "title": "THORNode publishes its transaction checks.",
+        "url": "https://gitlab.com/thorchain/thornode/-/raw/v3.21.2/app/ante.go"
+      },
+      {
+        "title": "THORNode deducts the fee from the first signer.",
+        "url": "https://gitlab.com/thorchain/thornode/-/raw/v3.21.2/x/thorchain/handler_send.go"
+      },
+      {
+        "title": "The SDK release supports account signature checks across key types.",
+        "url": "https://github.com/cosmos/cosmos-sdk/blob/v0.53.0/x/auth/ante/sigverify.go"
+      }
+    ],
+    "ratingNotes": "The SDK verifier supports additional keys within the same send and fee rules. Vault signatures are separate."
+  },
+  {
+    "name": "Immutable Chain",
+    "ticker": "IMX",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary IMX transactions use secp256k1 ECDSA.",
+    "pqSchemes": "No public plan covers post-quantum signing on Immutable Chain.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The live chain uses EVM sender recovery. Passport uses smart contract wallets and can sponsor gas.",
+    "contractWorkaround": null,
+    "summary": "Immutable Chain uses EVM signatures for native IMX spending.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Immutable identifies its live EVM chain and IMX gas coin.",
+        "url": "https://docs.immutable.com/docs/products/immutable-chain/overview"
+      },
+      {
+        "title": "Immutable lists execution differences from Ethereum.",
+        "url": "https://docs.immutable.com/docs/products/immutable-chain/differences-from-ethereum"
+      },
+      {
+        "title": "Immutable documents the legacy chain retirement and asset migration.",
+        "url": "https://docs.immutable.com/docs/products/immutable-chain/immutable-x-deprecation"
+      },
+      {
+        "title": "Immutable explains Passport wallet authentication.",
+        "url": "https://docs.immutable.com/docs/products/passport/architecture"
+      },
+      {
+        "title": "Immutable’s execution client defines the native sender check.",
+        "url": "https://github.com/immutable/immutable-geth/blob/v1.0.0-beta.18/core/types/transaction_signing.go"
+      }
+    ],
+    "ratingNotes": "Legacy Immutable X had a separate signing path and was retired. Passport sponsorship does not add a native signer on the current chain."
+  },
+  {
+    "name": "Decred",
+    "ticker": "DCR",
+    "level": 2,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary outputs use secp256k1 ECDSA. The script engine also accepts Ed25519 and Decred Schnorr. Ordinary mainnet spends with the alternate scripts still need confirmation.",
+    "pqSchemes": "The Decred documentation describes adding quantum-safe schemes through its alternate signature opcode. There is no public rollout plan.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "An output can select an alternate signature check. The chosen key can unlock the output, and the standard input and output amounts cover the fee.",
+    "contractWorkaround": null,
+    "summary": "Decred has a built-in way for outputs to select a signature scheme.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Decred explains the alternate signature opcode and its intended use for new schemes.",
+        "url": "https://docs.decred.org/research/elliptic-curve-signature-algorithms/"
+      },
+      {
+        "title": "Decred lists the alternate signature opcodes.",
+        "url": "https://devdocs.decred.org/developer-guides/transactions/txscript/opcodes/"
+      },
+      {
+        "title": "Decred's node implements alternate-key payment scripts.",
+        "url": "https://github.com/decred/dcrd/blob/master/txscript/stdaddr/addressv0.go"
+      },
+      {
+        "title": "Decred describes how its consensus upgrades are activated.",
+        "url": "https://docs.decred.org/governance/consensus-rule-voting/overview/"
+      }
+    ],
+    "ratingNotes": "The alternate signature opcode and existing fee rule can support another verifier through a consensus upgrade. An older key has no authority over a dedicated alternate-key output."
+  },
+  {
+    "name": "Kaia",
+    "ticker": "KAIA",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Native transfers use secp256k1 ECDSA. Accounts can rotate keys and assign roles. Contracts can call a P-256 verifier.",
+    "pqSchemes": "BTQ announced post-quantum protection for stablecoin activity on Kaia and LINE NEXT's wallet. The agreement does not specify a native KAIA signer.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "Post-Quantum Announced",
+    "mechanism": "Kaia can replace the key stored for an account. Its native transaction check still recovers a secp256k1 public key from the signature.",
+    "contractWorkaround": null,
+    "summary": "Kaia supports account key rotation within its current classical scheme.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Kaia documents its account key types and roles.",
+        "url": "https://docs.kaia.io/learn/accounts/"
+      },
+      {
+        "title": "Kaia's node code defines public keys for its account signer.",
+        "url": "https://github.com/kaiachain/kaia/blob/v1.0.3/blockchain/types/accountkey/public_key.go"
+      },
+      {
+        "title": "Kaia’s Osaka upgrade adds a P-256 contract verifier.",
+        "url": "https://github.com/kaiachain/kaia/releases/tag/v2.2.2"
+      },
+      {
+        "title": "BTQ announced an agreement with Kaia for wallet and stablecoin protection.",
+        "url": "https://www.prnewswire.com/news-releases/btq-technologies-to-bring-post-quantum-security-to-line-nexts-unifi-wallet-under-commercial-agreement-with-kaia-dlt-foundation-302894062.html",
+        "date": "2026-09-30"
+      }
+    ],
+    "ratingNotes": "Changing keys or signing roles keeps the same signature scheme. The stablecoin agreement does not establish an upgrade to ordinary KAIA spending."
+  },
+  {
+    "name": "Conflux",
+    "ticker": "CFX",
+    "level": 3,
+    "state": "No Public Plan",
+    "currentSchemes": "Core Space and eSpace use secp256k1 ECDSA for ordinary transactions. Contracts can call a P-256 verifier.",
+    "pqSchemes": "Conflux discussed flexible account authorization in an early draft. There is no current public post-quantum spending plan.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "Core Space and eSpace share the ledger but have different transaction formats. The flexible authorization draft would change account spending rules.",
+    "contractWorkaround": null,
+    "summary": "Conflux uses one native signing scheme across both spaces.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "The Conflux draft proposes flexible account authorization.",
+        "url": "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-45.md"
+      },
+      {
+        "title": "Conflux documents the P-256 contract verifier.",
+        "url": "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-167.md"
+      },
+      {
+        "title": "The Conflux hard fork notice lists the verifier and execution changes.",
+        "url": "https://forum.conflux.fun/t/conflux-v3-1-0-testnet-hardfork-upgrade-announcement-aug-3-2026/23982"
+      },
+      {
+        "title": "Conflux publishes its Core Space and eSpace execution code.",
+        "url": "https://github.com/Conflux-Chain/conflux-rust"
+      },
+      {
+        "title": "Conflux explains how both spaces share one ledger.",
+        "url": "https://doc.confluxnetwork.org/docs/general/conflux-basics/spaces/"
+      }
+    ],
+    "ratingNotes": "The early flexible authorization draft discusses changing how accounts authorize spending. The P-256 precompile serves contracts and leaves native signatures unchanged."
+  },
+  {
+    "name": "SOON Mainnet",
+    "ticker": "ETH",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "User transactions use Ed25519 on the Solana Virtual Machine.",
+    "pqSchemes": "No public plan covers a post-quantum user signer on SOON Mainnet.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The runtime checks a Solana-style transaction signature for the spending account and fee payer.",
+    "contractWorkaround": null,
+    "summary": "SOON Mainnet uses Solana-style signing on an Ethereum rollup.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "SOON describes its Ethereum rollup and Solana execution model.",
+        "url": "https://docs.soo.network/introduction/soon-mainnet"
+      },
+      {
+        "title": "SOON shows how users build and sign Solana-style transactions.",
+        "url": "https://docs.soo.network/developers/writing-to-network"
+      },
+      {
+        "title": "SOON publishes the mainnet connection and explorer details.",
+        "url": "https://docs.soo.network/developers/network-info"
+      },
+      {
+        "title": "SOON’s client implements Ed25519 signature verification.",
+        "url": "https://github.com/soonlabs/agave/blob/master/perf/src/sigverify.rs"
+      },
+      {
+        "title": "SOON documents the validation steps for submitted transactions.",
+        "url": "https://docs.soo.network/rpc/components/sendTransaction"
+      },
+      {
+        "title": "SOON’s explorer records a transfer with one signer paying the fee.",
+        "url": "https://explorer.soo.network/tx/Ui86Kb3zxMwKuicnAJ5meLLK1BMnWj4roHxCsgCzQFPhFCDYqMGfhxhW4JepsQf9xC8sVmiSoXDs95yesiYnXvp",
+        "date": "2026-12-01"
+      }
+    ],
+    "ratingNotes": "Ethereum settlement does not set the rollup's account signature. The Solana roadmap does not establish adoption by SOON."
+  },
+  {
+    "name": "Jasmy Chain",
+    "ticker": "JASMY",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can call a P-256 verifier.",
+    "pqSchemes": "No public plan covers post-quantum transaction signing.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The chain uses EVM wallet signatures and charges the sender in JASMY. A new native scheme would need a change to those rules.",
+    "contractWorkaround": null,
+    "summary": "Jasmy Chain supports public transfers and uses the usual EVM sender key.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "JasmyLab describes EVM wallets, bridge deposits, and live apps.",
+        "url": "https://jasmylab.com/products/jasmy-chain-en"
+      },
+      {
+        "title": "Jasmyscan records an execution upgrade on the public chain.",
+        "url": "https://explorer.jasmyscan.net/block/8474"
+      },
+      {
+        "title": "Jasmyscan records a wallet transfer.",
+        "url": "https://explorer.jasmyscan.net/tx/0x5c5929f105b45c9092d999976c23c9e18a53d5e032da3cce2179f1d570fa7c3e"
+      }
+    ],
+    "ratingNotes": "The public chain and its applications establish a spending path. They do not establish a second scheme or an upgrade path for it."
+  },
+  {
+    "name": "Arweave",
+    "ticker": "AR",
+    "level": 2,
+    "state": "No Public Plan",
+    "currentSchemes": "Native AR transfers support RSA-PSS and secp256k1 ECDSA.",
+    "pqSchemes": "No public plan covers post-quantum AR transfers.",
+    "statusNow": "Multiple Classical Schemes",
+    "statusNext": "No Plan",
+    "mechanism": "The 2.9 upgrade added ECDSA to format 2 transfers. A user can move AR to a new address and pay fees with its ECDSA key.",
+    "contractWorkaround": null,
+    "summary": "Arweave added ECDSA as an alternative to RSA for native AR transfers.",
+    "keyMilestones": [
+      {
+        "date": "2025-02-03",
+        "event": "Arweave activated the upgrade that added ECDSA transfers."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Arweave documents RSA and ECDSA transaction signing.",
+        "url": "https://docs.arweave.org/developers/development/overview/ecdsa-keys"
+      },
+      {
+        "title": "The 2.9.1 release records the hard fork that added ECDSA.",
+        "url": "https://github.com/ArweaveTeam/arweave/releases/tag/N.2.9.1",
+        "date": "2025-01-27"
+      },
+      {
+        "title": "Arweave's node API defines the native transaction and its fee field.",
+        "url": "https://docs.arweave.org/developers/arweave-node-server/http-api"
+      },
+      {
+        "title": "Arweave's node code verifies both schemes and defines the format 2 signing data.",
+        "url": "https://github.com/ArweaveTeam/arweave/blob/N.2.9.1/apps/arweave/src/ar_tx.erl"
+      },
+      {
+        "title": "Arweave records a confirmed ECDSA transfer.",
+        "url": "https://arweave.net/tx/i7YMaURIk0NVDUZcjaWRYIKRcNoPeC6adXreSx7x59I/status"
+      }
+    ],
+    "ratingNotes": "Both schemes use the same balances, format 2 transfer fields, and fee debit. ECDSA changes the key and signature encoding, including public-key recovery."
+  },
+  {
+    "name": "IOTA Rebased",
+    "ticker": "IOTA",
+    "level": 2,
+    "state": "Partially Live",
+    "currentSchemes": "Native transactions support Ed25519 and ECDSA on secp256k1 and P-256. The protocol also supports passkeys and programmable Move authenticators.",
+    "pqSchemes": "Programmable accounts are live. The IOTA Foundation reports testing post-quantum schemes for account use. A mainnet post-quantum spend remains unconfirmed.",
+    "statusNow": "Multiple Classical Schemes",
+    "statusNext": "Post-Quantum in Development",
+    "mechanism": "Users can rotate an abstract account's Move authenticator. The authenticator approves the transaction, and the account can pay gas from its own IOTA.",
+    "contractWorkaround": null,
+    "summary": "IOTA Layer 1 lets an account replace its signing rule with a Move function.",
+    "keyMilestones": [
+      {
+        "date": "2026-07-01",
+        "event": "The IOTA Foundation confirmed that programmable accounts were live on mainnet."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IOTA documents the standard transaction signature formats.",
+        "url": "https://docs.iota.org/developer/cryptography/transaction-auth/signatures"
+      },
+      {
+        "title": "IOTA describes live Move authenticators, rotation, and gas limits.",
+        "url": "https://docs.iota.org/developer/move/explanations/account-abstraction/components"
+      },
+      {
+        "title": "IOTA explains how an abstract account funds and pays for its own transactions.",
+        "url": "https://docs.iota.org/developer/tutorials/account-abstraction/basic-authentication-flow"
+      },
+      {
+        "title": "The IOTA Foundation reports live account abstraction and testing of post-quantum schemes.",
+        "url": "https://blog.iota.org/update-q2-2026/",
+        "date": "2026-07-01"
+      },
+      {
+        "title": "IOTA specifies the account abstraction rules.",
+        "url": "https://github.com/iotaledger/IIPs/blob/main/iips/IIP-0009/IIP-0009.md"
+      },
+      {
+        "title": "IOTA’s protocol 19 release added passkey authentication.",
+        "url": "https://github.com/iotaledger/iota/releases/tag/v1.16.2"
+      }
+    ],
+    "ratingNotes": "A new verifier fits the existing abstract account and fee rules. Level 1 requires evidence that new schemes fit the authenticator gas limit at practical cost."
+  },
+  {
+    "name": "IOTA EVM",
+    "ticker": "IOTA",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary IOTA EVM transactions use secp256k1 ECDSA.",
+    "pqSchemes": "IOTA's Layer 1 account work does not change IOTA EVM transaction signing.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "IOTA EVM uses Ethereum-style sender recovery on its own execution ledger. A new native scheme would need a change to that rule.",
+    "contractWorkaround": null,
+    "summary": "IOTA EVM uses the EVM signing rules on a separate ledger from IOTA Layer 1.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "IOTA documents its live Layer 2 and bridge.",
+        "url": "https://docs.iota.org/developer/iota-evm/getting-started/networks-and-chains"
+      },
+      {
+        "title": "The IOTA EVM explorer records transactions on the separate ledger.",
+        "url": "https://explorer.evm.iota.org/"
+      },
+      {
+        "title": "IOTA publishes the Wasp execution client.",
+        "url": "https://github.com/iotaledger/wasp"
+      },
+      {
+        "title": "IOTA explains how an EVM account authorizes a withdrawal or transfer.",
+        "url": "https://docs.iota.org/developer/iota-evm/explanations/how-accounts-work"
+      }
+    ],
+    "ratingNotes": "The Layer 1 Move authenticator does not replace sender recovery on this chain."
+  },
+  {
+    "name": "Akash",
+    "ticker": "AKT",
+    "level": 2,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary Cosmos transactions use secp256k1 ECDSA. The released code also supports Ed25519 and P-256. Mainnet sends with those keys still need confirmation.",
+    "pqSchemes": "Cosmos SDK has a post-quantum key type upstream. Akash has no public plan to enable it for AKT spending.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "Akash verifies transfers with the registered account key and charges the first signer by default. Additional key types reuse those rules.",
+    "contractWorkaround": null,
+    "summary": "The Akash chain still supports native sends while the AKT migration to Solana is underway.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Akash documents native AKT transfers and account keys.",
+        "url": "https://akash.network/docs/developers/akt/queries-and-transactions/"
+      },
+      {
+        "title": "The Akash application pins its Cosmos SDK dependency.",
+        "url": "https://github.com/akash-network/node/blob/v2.3.0/go.mod"
+      },
+      {
+        "title": "Akash describes its Solana migration and the separate future cutover.",
+        "url": "https://akash.network/blog/november-2026-at-akash/",
+        "date": "2026-12-01"
+      },
+      {
+        "title": "Akash documents the mainnet upgrade to Cosmos SDK 0.53.",
+        "url": "https://akash.network/blog/akash-mainnet-14-the-core-overhaul-that-changes-everything/"
+      },
+      {
+        "title": "The Akash SDK verifies transactions across account key types.",
+        "url": "https://github.com/akash-network/cosmos-sdk/blob/v0.53.8-akash.1/x/auth/ante/sigverify.go#L575-L591"
+      },
+      {
+        "title": "Cosmos documents the upstream post-quantum account key.",
+        "url": "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys"
+      }
+    ],
+    "ratingNotes": "The SDK upgrade supports other classical signers. Akash has not committed to the newer post-quantum key. Native spending remains live pending a separate cutover."
+  },
+  {
+    "name": "Zama Gateway",
+    "ticker": "ETH",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary ETH transfers use secp256k1 ECDSA.",
+    "pqSchemes": "Zama's confidentiality protocol does not show a new native signer for ETH transfers.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The Gateway uses the Arbitrum transaction signer and charges gas in ETH. Its encryption protocol serves applications on host chains.",
+    "contractWorkaround": null,
+    "summary": "Users can bridge and transfer ETH on the Gateway. Confidential app payments take place on host chains.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Zama documents the public ETH and ZAMA bridges.",
+        "url": "https://docs.zama.org/protocol/protocol-apps/zama-token"
+      },
+      {
+        "title": "The explorer records a successful direct ETH transfer.",
+        "url": "https://explorer.mainnet.zama.org/tx/0x202c1b14cdd2ea7f9fa550b8a79cb23905f9e24e600fbfe73357c1c7919fa3db",
+        "date": "2026-12-02"
+      },
+      {
+        "title": "Conduit publishes the Gateway rollup's mainnet configuration.",
+        "url": "https://hub.conduit.xyz/zama-gateway-mainnet"
+      },
+      {
+        "title": "Zama explains what the Gateway does for host-chain applications.",
+        "url": "https://docs.zama.org/protocol/protocol/overview/gateway"
+      }
+    ],
+    "ratingNotes": "The Gateway's confidentiality functions are separate from the wallet signature that spends ETH and pays gas."
+  },
+  {
+    "name": "Theta Mainnet",
+    "ticker": "THETA",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Native THETA and TFUEL transfers use secp256k1 ECDSA and pay fees in TFUEL.",
+    "pqSchemes": "No public plan covers post-quantum signing for Theta transfers.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "The native send handler checks an ECDSA signature. The EVM path uses the same scheme.",
+    "contractWorkaround": null,
+    "summary": "Theta uses a single classical scheme for native transfers.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Theta's send handler verifies the sender and charges fees.",
+        "url": "https://github.com/thetatoken/theta-protocol-ledger/blob/v4.1.3/ledger/execution/tx_send.go#L75-L91"
+      },
+      {
+        "title": "Theta's signing code defines its recoverable ECDSA signatures.",
+        "url": "https://github.com/thetatoken/theta-protocol-ledger/blob/v4.1.3/crypto/signatureutils.go#L28-L35"
+      },
+      {
+        "title": "Theta explains the main chain and its separate Metachain subchains.",
+        "url": "https://docs.thetatoken.org/docs/theta-metachain-overview"
+      }
+    ],
+    "ratingNotes": "Guardian signatures and analytics subchain transactions do not authorize a user's mainnet funds."
+  },
+  {
+    "name": "Sonic",
+    "ticker": "S",
+    "level": 3,
+    "state": "No Public Plan",
+    "currentSchemes": "Native transactions use secp256k1 ECDSA. Contracts can call a P-256 verifier.",
+    "pqSchemes": "Sonic Labs discusses switching transaction signatures to a post-quantum scheme. It gives no account migration proposal.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "Post-Quantum Announced",
+    "mechanism": "The current client recovers the sender from an ECDSA signature. A new native scheme would need a change to the transaction signer.",
+    "contractWorkaround": null,
+    "summary": "Sonic discusses post-quantum transaction signatures and still uses ECDSA to spend S.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Sonic's client code defines the transaction sender and signature recovery.",
+        "url": "https://github.com/0xsoniclabs/go-ethereum/blob/1d388d218ec0/core/types/transaction_signing.go#L479-L500"
+      },
+      {
+        "title": "The Brio release adds a built-in P-256 verifier for contracts.",
+        "url": "https://github.com/0xsoniclabs/sonic/releases/tag/v2.2.0"
+      },
+      {
+        "title": "Sonic Labs discusses replacing transaction and consensus signatures.",
+        "url": "https://www.soniclabs.com/blog/sonics-road-to-quantum-resistance/"
+      },
+      {
+        "title": "Sonic describes account delegation through EIP-7702.",
+        "url": "https://docs.soniclabs.com/technology/pectra-compatibility/account-abstraction"
+      }
+    ],
+    "ratingNotes": "The public discussion shows a path. It leaves open how a new key would authorize spending and gas without the older key."
+  },
+  {
+    "name": "NeuroWeb",
+    "ticker": "NEURO",
+    "level": 2,
+    "state": "No Public Plan",
+    "currentSchemes": "The Substrate runtime accepts Sr25519, Ed25519, and secp256k1 ECDSA. The EVM path uses secp256k1 ECDSA. Mainnet spending has not been checked for each Substrate variant.",
+    "pqSchemes": "NeuroWeb has no public plan to add a post-quantum account signer.",
+    "statusNow": "Classical Schemes Only",
+    "statusNext": "No Plan",
+    "mechanism": "A Substrate transfer verifies a signature against the sender's account and charges that account. The runtime uses the same rule across signature types.",
+    "contractWorkaround": null,
+    "summary": "OriginTrail's NeuroWeb can check several key types on one native transfer path.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "NeuroWeb publishes the runtime's signer types and transaction extensions.",
+        "url": "https://github.com/OriginTrail/neuroweb/blob/v.1.6.0/runtime/src/lib.rs#L1259-L1309"
+      },
+      {
+        "title": "The pinned Polkadot SDK shows how each variant verifies the sender account ID.",
+        "url": "https://github.com/paritytech/polkadot-sdk/blob/298f676c91d64f15f38ea7fd78f125c5889ab09c/substrate/primitives/runtime/src/lib.rs#L447-L458"
+      },
+      {
+        "title": "NeuroWeb documents its public wallet networks.",
+        "url": "https://docs.neuroweb.ai/neuroweb-technical-information/rpc-endpoints"
+      },
+      {
+        "title": "The NeuroWeb bridge guide shows that users need NEURO to pay fees.",
+        "url": "https://docs.neuroweb.ai/ethereum-neuroweb-trac-bridge"
+      }
+    ],
+    "ratingNotes": "The signed transfer and fee rules work across key variants. The upstream Polkadot proposal does not establish NeuroWeb adoption."
+  },
+  {
+    "name": "Onyx Layer 1",
+    "ticker": "XCN",
+    "level": 3,
+    "state": "Planned",
+    "currentSchemes": "The public EVM wallet path signs XCN transfers with secp256k1 ECDSA.",
+    "pqSchemes": "The Onyx team says it plans a post-quantum user key type. It names FN-DSA and lists ML-DSA as a fallback.",
+    "statusNow": "Classical Schemes Only",
+    "statusNext": "Post-Quantum Planned",
+    "mechanism": "The public wallet path uses EVM sender signatures. The team has yet to specify how its planned key will approve native transfers and fees.",
+    "contractWorkaround": null,
+    "summary": "Onyx plans a post-quantum account key for the Layer 1 formerly called Goliath.",
+    "keyMilestones": [],
+    "sources": [
+      {
+        "title": "Onyx documents chain 327 and native XCN fees.",
+        "url": "https://docs.onyx.org/readme/chain-info"
+      },
+      {
+        "title": "The Onyx quick start describes the public wallet path.",
+        "url": "https://docs.onyx.org/readme/quick-start"
+      },
+      {
+        "title": "The Onyx team describes its user key plan in a Tangem interview.",
+        "url": "https://tangem.com/en/blog/post/onyx-interview/#qa"
+      },
+      {
+        "title": "Onyx publishes the live Layer 1 explorer.",
+        "url": "https://onyxscan.org/"
+      }
+    ],
+    "ratingNotes": "The team names a user key upgrade. Public details do not yet show that the key fits the current spend and fee rules unchanged."
+  },
+  {
+    "name": "Ronin",
+    "ticker": "RON",
+    "level": null,
+    "state": "No Public Plan",
+    "currentSchemes": "Ordinary RON transactions use secp256k1 ECDSA. The P-256 verifier serves contracts.",
+    "pqSchemes": "The OP Stack has a post-quantum roadmap. Ronin has not publicly committed to its user-signing changes.",
+    "statusNow": "One Classical Scheme",
+    "statusNext": "No Plan",
+    "mechanism": "Ronin uses the OP Stack with gas paid in RON. A new native scheme would need a change to the rollup's sender rule.",
+    "contractWorkaround": null,
+    "summary": "Ronin kept RON spending and EVM signatures when it moved to an Ethereum rollup.",
+    "keyMilestones": [
+      {
+        "date": "2026-05-13",
+        "event": "Ronin announced completion of its OP Stack migration."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ronin documents its current execution stack.",
+        "url": "https://docs.roninchain.com/developers/nodes/"
+      },
+      {
+        "title": "The Ronin quick start shows ordinary wallet transactions.",
+        "url": "https://docs.roninchain.com/developers/quickstart/write"
+      },
+      {
+        "title": "Ronin confirms the rollup migration and that RON remains the gas coin.",
+        "url": "https://blog.roninchain.com/p/ronin-is-home"
+      },
+      {
+        "title": "Ronin documents the P-256 verifier change in Karst.",
+        "url": "https://blog.roninchain.com/p/the-karst-upgrade-goes-live-october"
+      }
+    ],
+    "ratingNotes": "The move and contract verifier leave the native sender rule in place. Ronin schedules its own network upgrades."
   }
 ]

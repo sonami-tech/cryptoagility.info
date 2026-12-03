@@ -1,6 +1,15 @@
 # Excluded Assets
 
-Top-100 assets that the site does not rate, because they have no live chain of their own. Check this list before researching an asset. Recheck an entry when its project launches its own chain. The rule is in `precedents.md`.
+Past decisions on assets outside the site's chain coverage. The ranking and cutoff are in `src/data/ecosystems.ts`. Recheck entries when a project opens a chain to the public. The rules are in `precedents.md`.
+
+## Coverage Checks
+
+- [Telcoin](https://www.prnewswire.com/news-releases/telcoin-network-mainnet-is-live-the-telecom-industrys-trust-layer-for-money-and-ai-302955999.html) and [Vision](https://blog.vision.now/visionchain-phase1-eng/) opened restricted mainnets. Recheck when the public can spend on them.
+- [SOON's svmBNB](https://x.com/soon_svm/status/2122953662553031089) and [Onyx Layer 3](https://blog.onyx.org/deprecating-the-onyx-layer-3-to-focus-on-layer-1-2e7594b51d98) announced shutdowns. The projects' other live mainnets are covered.
+- [ENS](https://ens.domains/blog/post/ens-staying-on-ethereum) stopped development of Namechain. ENS stays on Ethereum.
+- [Floki's Valhalla](https://valhalla.game/faq) uses opBNB. The game does not run its own chain.
+
+## Asset Notes
 
 | Asset | Ticker | Reason | Source |
 |---|---|---|---|
@@ -15,9 +24,8 @@ Top-100 assets that the site does not rate, because they have no live chain of t
 | Falcon Finance | FF | FF is a protocol token on Ethereum and BNB Smart Chain, not the native token of its own chain. | [Source](https://docs.falcon.finance/resources/smart-contracts) |
 | First Digital USD | FDUSD | FDUSD is a stablecoin issued on existing chains, not on a chain of its own. | [Source](https://defillama.com/stablecoin/first-digital-usd) |
 | Global Dollar | USDG | Paxos issues USDG as a stablecoin on existing chains, not on a chain of its own. | [Source](https://www.paxos.com/newsroom/paxos-introduces-global-dollar-usdg) |
-| Jupiter | JUP | JUP is a governance token on Solana, not the native or gas token of Jupiter's GUM Network. | [Source](https://docs.gum.ag/fees) |
+| Jupiter | JUP | Jupiter's GUM Network launched as an invite-only beta. Recheck when ordinary users can sign and spend on the live network. | [Source](https://docs.gum.ag/fees) |
 | JUST | JST | JST is a governance token on TRON, where TRX is the native gas token. | [Source](https://docs.justlend.org/governance/tokenomics/) |
-| LayerZero | ZRO | ZRO is the planned gas token of LayerZero's Zero chain. Recheck once Zero mainnet is confirmed live. | [Source](https://layerzero.network/blog/stake-zro-on-zero) |
 | Morpho | MORPHO | MORPHO is a lending protocol's governance token on existing chains such as Ethereum and Base. | [Source](https://docs.morpho.org/learn/governance/morpho-token/) |
 | Nexo | NEXO | NEXO is a token on Ethereum, and the Nexo platform does not run its own blockchain. | [Source](https://nexo.com/blog/what-is-nexo-token) |
 | Ondo | ONDO | Ondo replaced its planned chain with Ondo Network, which settles on existing chains. | [Source](https://ondo.finance/blog/introducing-the-ondo-network) |
