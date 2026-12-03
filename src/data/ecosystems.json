@@ -780,9 +780,9 @@
     "ticker": "STRK",
     "level": 2,
     "state": "Partially Live",
-    "currentSchemes": "Every account is native code. Most use Stark-curve ECDSA, and accounts can also use built-in secp256k1 and P-256 checks.",
+    "currentSchemes": "Every account is native code. Most use Stark-curve ECDSA, and accounts can also use built-in secp256k1 and P-256 checks. An experimental Falcon-512 account has spent STRK on mainnet and paid its own fee.",
     "pqSchemes": "An experimental Falcon-512 account made a mainnet transfer. ML-DSA and hybrid Falcon accounts run on test networks.",
-    "statusNow": "Multiple Classical Schemes",
+    "statusNow": "Classical and Post-Quantum Live",
     "statusNext": "Post-Quantum Mainnet Demo",
     "mechanism": "New built-in verifiers reuse native account validation and the standard fee debit. Accounts can also use Cairo verifiers within validation limits.",
     "contractWorkaround": "A Falcon-512 check costs about 24 million L2 gas, compared with about 1.5 million for a basic transfer. ML-DSA-44 and SLH-DSA exceed the validation limit.",
@@ -849,9 +849,13 @@
       {
         "title": "Argent lists its account classes deployed on mainnet.",
         "url": "https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/deployments/account.txt"
+      },
+      {
+        "title": "The mainnet transaction record shows a Falcon-512 account sending STRK and paying its own fee.",
+        "url": "https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3"
       }
     ],
-    "ratingNotes": "Custom Cairo verification is the case for Level 1, but tests do not show practical cost for arbitrary schemes."
+    "ratingNotes": "Custom Cairo verification is the case for Level 1, but tests do not show practical cost for arbitrary schemes. The Falcon account is experimental and unaudited. Its mainnet transfer cost about 2 STRK, about 51 times a basic transfer."
   },
   {
     "name": "Solana",

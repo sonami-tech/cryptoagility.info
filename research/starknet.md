@@ -36,6 +36,8 @@ Source: [StarkWare Account Migration Register](https://quantum.starkware.co/road
 
 Source: [StarkWare Falcon-512 Account Record](https://quantum.starkware.co/roadmap?record=R2#surface-reader), accessed 2026-11-30.
 
+The [mainnet transaction](https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3) succeeded in block 12,156,522 on 2026-07-22. It used 63,932,548 L2 gas and 224 L1 data gas, and the Falcon account paid 1.926 STRK with no paymaster. A basic STRK transfer about 15 minutes earlier used 1,247,040 L2 gas. At the 90-day median and highest observed L2 gas prices, the same Falcon transfer would cost about $0.04 and $0.07. Accessed 2026-12-02.
+
 > The fee for a transaction is charged atomically with the transaction execution on L2
 
 Source: [Starknet Fees](https://docs.starknet.io/learn/protocol/fees), accessed 2026-11-30.
@@ -63,6 +65,7 @@ Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argen
 - [Argent Signer Types](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/docs/signers_and_signatures.md): Lists P-256 and WebAuthn as account signer types.
 - [Argent Passkey Account Example](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/examples/webauthn/src/lib/poc.ts#L128-L146): Sets a WebAuthn owner and no guardian.
 - [Argent Account Deployments](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/deployments/account.txt): Lists the account class on mainnet.
+- [Falcon-512 Mainnet Transaction](https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3): Records the Falcon account paying its own fee.
 
 ## Watch List
 
