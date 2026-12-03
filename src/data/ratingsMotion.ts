@@ -1,9 +1,16 @@
 import { LOGO_RADIUS, LOGO_SIZE, type MapMarker } from './ratingsChart'
 
+function direction(seed: number, step: number) {
+  let hash = seed ^ Math.imul(step, 0x9e3779b9)
+  hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d)
+  hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b)
+  return ((hash ^ (hash >>> 16)) >>> 0) / 2 ** 32 * 2 * Math.PI
+}
+
 export function createMotion(markers: MapMarker[]) {
   return markers.map((anchor) => {
-    const phase = (anchor.seed % 6283) / 1000
-    return { anchor, phase, x: anchor.x, y: anchor.y, vx: Math.cos(phase) * 12, vy: Math.sin(phase) * 12 }
+    const heading = direction(anchor.seed, 0)
+    return { anchor, x: anchor.x, y: anchor.y, vx: Math.cos(heading) * 4, vy: Math.sin(heading) * 4 }
   })
 }
 
@@ -23,10 +30,18 @@ export function advanceMotion(bodies: Body[], dt: number, time: number, held?: s
   const pinned = bodies.find((body) => body.anchor.chain.name === held)
   for (const body of bodies) {
     if (body === pinned) continue
-    const { x, y, phase, anchor } = body
-    // A slow current and a light pull toward the starting point keep the clusters together.
-    body.vx += (Math.cos(time * 0.9 + phase) * 19 + (anchor.x - x) * 0.65 - body.vx * 0.85) * dt
-    body.vy += (Math.sin(time * 1.1 + phase) * 19 + (anchor.y - y) * 0.65 - body.vy * 0.85) * dt
+    const { x, y, anchor } = body
+    const course = time / (2.5 + (anchor.seed % 27) / 10) + (anchor.seed % 101) / 101
+    const step = Math.floor(course)
+    const fraction = course - step
+    const blend = fraction * fraction * (3 - 2 * fraction)
+    // Blend independently seeded headings so the drift changes course without a sudden jerk.
+    const previous = direction(anchor.seed, step)
+    const next = direction(anchor.seed, step + 1)
+    const driftX = Math.cos(previous) * (1 - blend) + Math.cos(next) * blend
+    const driftY = Math.sin(previous) * (1 - blend) + Math.sin(next) * blend
+    body.vx += (driftX * 10 + (anchor.x - x) * 0.85 - body.vx * 1.65) * dt
+    body.vy += (driftY * 10 + (anchor.y - y) * 0.85 - body.vy * 1.65) * dt
     body.x += body.vx * dt
     body.y += body.vy * dt
     confine(body)
