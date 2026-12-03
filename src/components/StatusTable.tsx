@@ -1,17 +1,12 @@
 import { RatingDetails } from './RatingDetails'
-import { RatingsChart } from './RatingsChart'
+import { RatingsFilters } from './RatingsFilters'
+import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { Fragment, useMemo, useState } from 'react'
 import { ecosystems, ISSUES_URL } from '../data/ecosystems'
-import { LEVEL_INFO, STATE_INFO, levelKey } from '../data/status'
-import type { Ecosystem, ProgressState } from '../data/types'
+import { LEVEL_INFO, levelKey } from '../data/status'
+import type { Ecosystem } from '../data/types'
 import { PROGRESS_STATES } from '../data/types'
 import { LevelBadge, ProgressMeter, StateBadge } from './Badges'
-
-type LevelFilter = 'All' | keyof typeof LEVEL_INFO
-type StateFilter = 'All' | ProgressState
-
-const LEVEL_FILTERS: LevelFilter[] = ['All', 'L1', 'L2', 'L3', 'None']
-const STATE_FILTERS: StateFilter[] = ['All', ...[...PROGRESS_STATES].reverse()]
 
 type SortKey = 'name' | 'level' | 'state'
 type SortDir = 'ascending' | 'descending'
@@ -74,41 +69,16 @@ function Chevron({ open }: { open: boolean }) {
   )
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition lg:px-3 lg:text-sm ${
-        active
-          ? 'bg-slate-100 text-slate-900 ring-slate-100'
-          : 'bg-slate-900 text-slate-300 ring-slate-700 hover:ring-slate-500'
-      }`}
-    >
-      {children}
-    </button>
-  )
-}
-
 export function StatusTable() {
-  const [view, setView] = useState<'Table' | 'Chart'>('Table')
-  const [paused, setPaused] = useState(false)
-  const [level, setLevel] = useState<LevelFilter>('All')
-  const [state, setState] = useState<StateFilter>('All')
+  const [filters, updateFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
   const [open, setOpen] = useState<string | null>(null)
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT)
+  const rows = useMemo(() => matchingEcosystems(ecosystems, filters).sort(compare(sort)), [filters, sort])
 
-  const matchLevel = (e: Ecosystem, f: LevelFilter) => f === 'All' || levelKey(e.level) === f
-  const matchState = (e: Ecosystem, f: StateFilter) => f === 'All' || e.state === f
-
-  const rows = useMemo(
-    () =>
-      ecosystems
-        .filter((e) => matchLevel(e, level) && matchState(e, state))
-        .sort(compare(sort)),
-    [level, state, sort],
-  )
+  function setFilters(next: RatingFilters) {
+    updateFilters(next)
+    setOpen(null)
+  }
 
   const sortBy = (key: SortKey) =>
     setSort((s) =>
@@ -117,67 +87,10 @@ export function StatusTable() {
         : { key, dir: FIRST_DIR[key] },
     )
 
-  // Counts reflect the other active filter so users see what each choice will show.
-  const levelCount = (f: LevelFilter) => ecosystems.filter((e) => matchLevel(e, f) && matchState(e, state)).length
-  const stateCount = (f: StateFilter) => ecosystems.filter((e) => matchLevel(e, level) && matchState(e, f)).length
-
   return (
     <div>
-      <div className="mb-5 inline-flex gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1" role="group" aria-label="Ratings view">
-        {(['Table', 'Chart'] as const).map((option) => (
-          <button type="button" key={option} aria-pressed={view === option} onClick={() => setView(option)}
-            className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${view === option ? 'bg-slate-100 text-slate-950' : 'text-slate-300 hover:bg-slate-800'}`}>
-            {option}
-          </button>
-        ))}
-      </div>
-      <div className="mb-4 space-y-2 sm:space-y-3">
-        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by agility level">
-          {LEVEL_FILTERS.map((f) => (
-            <Chip
-              key={f}
-              active={level === f}
-              onClick={() => {
-                setLevel(f)
-                setOpen(null)
-              }}
-            >
-              {f !== 'All' && <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${LEVEL_INFO[f].dot}`} />}
-              {f === 'All' ? 'All' : LEVEL_INFO[f].label} <span className="opacity-60">({levelCount(f)})</span>
-            </Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by progress state">
-          {STATE_FILTERS.map((f) => (
-            <Chip
-              key={f}
-              active={state === f}
-              onClick={() => {
-                setState(f)
-                setOpen(null)
-              }}
-            >
-              {f !== 'All' && <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${STATE_INFO[f].bar}`} />}
-              {f === 'All' ? (
-                'All'
-              ) : (
-                // Full labels fit on one row only at the page's widest layout. Short labels and the small chip size keep the row on one line on tablets in portrait.
-                <>
-                  <span className="min-[1152px]:hidden">{STATE_INFO[f].short}</span>
-                  <span className="hidden min-[1152px]:inline">{f}</span>
-                </>
-              )}{' '}
-              <span className="opacity-60">({stateCount(f)})</span>
-            </Chip>
-          ))}
-        </div>
-      </div>
-
-      {view === 'Chart' ? (
-        <RatingsChart key={`${level}/${state}`} ecosystems={rows} allChains={ecosystems} paused={paused} toggleMotion={() => setPaused((previous) => !previous)} />
-      ) : (
-        <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
-      )}
+      <RatingsFilters filters={filters} onChange={setFilters} />
+      <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
       <p className="mt-3 text-xs text-slate-500">
         Something out of date? Missing your favorite chain?{' '}
         <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">

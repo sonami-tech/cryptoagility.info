@@ -1,4 +1,5 @@
 import { LevelBadge, ProgressMeter, StateBadge } from './components/Badges'
+import { RatingsMap } from './components/RatingsChart'
 import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
 import breaksTimeline from './assets/breaks-timeline.svg'
@@ -15,7 +16,7 @@ function Section({ id, title, intro, children }: {
 }) {
   return (
     <section id={id} className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-20">
-      <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
+      <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
       {intro && <div className="mt-4 text-slate-300">{intro}</div>}
       <div className="mt-8">{children}</div>
     </section>
@@ -159,6 +160,8 @@ export default function App() {
                 <a href="#ratings" className="text-sky-300 hover:underline">
                   How to Read the Ratings
                 </a>
+                . Explore the{' '}
+                <a href="#map" className="text-sky-300 hover:underline">Crypto Agility Map</a>
                 .
               </p>
               <p>
@@ -176,6 +179,10 @@ export default function App() {
           }
         >
           <StatusTable />
+        </Section>
+
+        <Section id="map" title="Crypto Agility Map">
+          <RatingsMap labelledBy="map-title" />
         </Section>
 
         <Section id="ratings" title="How to Read the Ratings">

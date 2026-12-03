@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Ecosystem } from '../data/types'
+import { ecosystems as allChains } from '../data/ecosystems'
 import { LEVEL_INFO, levelKey } from '../data/status'
-import { MAP_AXES, MAP_WIDTH, MARKER_FONT, MARKER_HEIGHT, createRatingsMap, type MapMarker } from '../data/ratingsChart'
+import { MAP_AXES, MAP_WIDTH, MARKER_FONT, MARKER_HEIGHT, createRatingsMap, type MapMarker, type RatingsMap as MapLayout } from '../data/ratingsChart'
 import { chainLogo } from '../data/chainLogos'
 import { LevelBadge, StateBadge } from './Badges'
 import { RatingDetails } from './RatingDetails'
+import { RatingsFilters } from './RatingsFilters'
+import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { RatingsMapArtwork, type MapBounds } from './RatingsMapArtwork'
 
 function ChainDialog({ chain, close }: { chain: Ecosystem; close: () => void }) {
@@ -70,8 +73,37 @@ function MarkerButton({ marker, bounds, active, setActive, select }: {
 const AXIS_HELP = 'Crypto agility measures how easily a chain can adopt a new signature scheme.'
 const POSITION_HELP = 'Chains cluster by rating. Spacing within a rating keeps names readable.'
 
-export function RatingsChart({ ecosystems, allChains, paused, toggleMotion }: {
-  ecosystems: Ecosystem[]; allChains: Ecosystem[]; paused: boolean; toggleMotion: () => void
+// Keep the prerendered map and first client render identical until the browser can measure the labels.
+const initialMap = createRatingsMap(allChains, (label) => label.length * 9)
+
+export function RatingsMap({ labelledBy }: { labelledBy: string }) {
+  const [filters, setFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
+  const [paused, setPaused] = useState(false)
+  const [map, setMap] = useState(initialMap)
+
+  useEffect(() => {
+    let mounted = true
+    void document.fonts.ready.then(() => {
+      if (!mounted) return
+      const context = document.createElement('canvas').getContext('2d')
+      if (!context) return
+      context.font = MARKER_FONT
+      setMap(createRatingsMap(allChains, (label) => context.measureText(label).width))
+    })
+    return () => { mounted = false }
+  }, [])
+
+  return (
+    <>
+      <RatingsFilters filters={filters} onChange={setFilters} />
+      <RatingsChart key={`${filters.level}/${filters.state}`} ecosystems={matchingEcosystems(allChains, filters)}
+        map={map} labelledBy={labelledBy} paused={paused} toggleMotion={() => setPaused((value) => !value)} />
+    </>
+  )
+}
+
+function RatingsChart({ ecosystems, map, labelledBy, paused, toggleMotion }: {
+  ecosystems: Ecosystem[]; map: MapLayout; labelledBy: string; paused: boolean; toggleMotion: () => void
 }) {
   const [selected, setSelected] = useState<Ecosystem>()
   const [active, setActive] = useState<string>()
@@ -89,11 +121,6 @@ export function RatingsChart({ ecosystems, allChains, paused, toggleMotion }: {
     else quadrantButton.current?.focus()
   }, [zoom])
 
-  const map = useMemo(() => {
-    const context = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
-    if (context) context.font = MARKER_FONT
-    return createRatingsMap(allChains, (label) => context?.measureText(label).width ?? label.length * 9)
-  }, [allChains])
   const showing = new Set(ecosystems.map((chain) => chain.name))
   const markers = map.markers.filter((marker) => showing.has(marker.chain.name))
   const quadrants = map.quadrants.map((q, i) => ({ ...q, markers: markers.filter((marker) => marker.quadrant === i) }))
@@ -123,11 +150,10 @@ export function RatingsChart({ ecosystems, allChains, paused, toggleMotion }: {
     </div>
   </>
   return (
-    <figure aria-labelledby="chart-title" className="rounded-2xl border border-slate-800 bg-slate-900/60">
+    <figure aria-labelledby={labelledBy} className="rounded-2xl border border-slate-800 bg-slate-900/60">
       <figcaption className="flex flex-wrap items-start justify-between gap-3 p-4 md:p-5">
         <div>
-          <h3 id="chart-title" className="text-xl font-semibold text-white">Crypto Agility Map</h3>
-          <p className="mt-1 text-sm text-slate-300">{AXIS_HELP}</p>
+          <p className="text-sm text-slate-300">{AXIS_HELP}</p>
           <p className="text-sm text-slate-400">{POSITION_HELP}</p>
         </div>
         <div className="flex flex-wrap gap-2">
