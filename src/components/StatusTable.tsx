@@ -173,7 +173,7 @@ export function StatusTable() {
       </div>
 
       {view === 'Chart' ? (
-        <RatingsChart key={`${level}/${state}`} ecosystems={rows} />
+        <RatingsChart key={`${level}/${state}`} ecosystems={rows} allChains={ecosystems} />
       ) : (
         <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
       )}
