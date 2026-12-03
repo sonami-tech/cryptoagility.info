@@ -38,7 +38,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 
 - **Level 3 is every chain that is not Level 1, Level 2, or None.**
 - **None means no public path.** The chain has no plan, work, or discussion toward a new scheme on the rated path. It also has no past upgrade that added a new scheme that is still live. Discussion counts only when it comes from core developers or official channels.
-- **A scheme added after launch is at least Level 3 evidence, but not proof of Level 2.** A documented upgrade after launch that added a scheme that can spend alone on the rated path shows a path while that path stays live. GateChain's EVM module is the example. Any scheme added after launch, classical or post-quantum, is a reason to test for Level 2. Scheme count and post-quantum use do not set a level on their own.
+- **A scheme added after launch is at least Level 3 evidence, but not proof of Level 2.** A documented upgrade after launch that added a scheme that can spend alone on the rated path shows a path while that path stays live. GateChain's EVM module is the example. Any scheme added after launch, classical or post-quantum, is a reason to test for Level 2. Post-quantum use does not set a level on its own.
 
 ### Retiring Paths and Shared Stacks
 
