@@ -43,7 +43,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 ### Retiring Paths and Shared Stacks
 
 - **A path set to retire keeps its level until it closes.** Note the retirement in the rating notes. Re-rate when the path closes or when the upgrade process can no longer change it. A stated plan to ship new features elsewhere does not close the path. ZKsync Era is the example.
-- **A chain that follows a stack's upgrades gets the stack's answer.** Upstream support counts only after the chain enables it or documents that it adopts it. Unichain follows the Superchain upgrades. World Chain has not committed to adopting the stack's plan.
+- **A chain that follows a stack's upgrades gets the stack's answer.** Code the chain already runs on its rated path is Level evidence, whoever wrote it. An upstream plan counts toward Level or Progress only after the chain documents that it follows the plan or the stack upgrades that cover it. Unichain follows the Superchain upgrades. World Chain has not committed to adopting the stack's plan.
 
 ## Progress
 
