@@ -52,6 +52,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 - **A verifier live for contracts only does not count as a live scheme on the rated path.** Filecoin's P-256 verifier is an example.
 - **Years of use of the original scheme alone do not make a chain Mature.**
 - **A scheme added long ago, with no further roadmap, does not keep progress high.** Cronos POS added P-256 in 2021 and has no further plan, so its progress is No Public Plan.
+- **Planned needs a current, published roadmap or proposal that covers how users authorize spending on the rated path.** It need not name the new scheme. An announcement that does not cover this path, or a request for a study, is not a roadmap or proposal. Record it in `keyMilestones`.
 - **A Level None chain has progress No Public Plan.** A Level 3 chain cannot be Partially Live or higher.
 
 ## Details
