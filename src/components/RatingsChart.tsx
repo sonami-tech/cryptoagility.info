@@ -159,9 +159,10 @@ function RatingsChart({ ecosystems, map, labelledBy }: {
             <div className="absolute inset-0 hidden lg:block">{interactiveMarkers(markers, bounds)}</div>
             <div className="absolute inset-0 lg:hidden">
               {quadrants.map((q, i) => (
-                <div key={q.name} className="absolute grid place-items-center px-2 text-center"
+                <div key={q.name} className="absolute"
                   style={{ left: `${q.x / MAP_WIDTH * 100}%`, top: `${q.y / map.height * 100}%`, width: '50%', height: `${q.height / map.height * 100}%` }}>
-                  <span className="pointer-events-none z-10 max-w-36 rounded-sm bg-slate-950/95 px-1 text-xs font-semibold" style={{ color: q.ink }}>{q.name}</span>
+                  <span className={`pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] rounded-sm bg-slate-950/95 px-1 text-xs font-semibold ${q.x > 0 ? 'right-2 text-right' : 'left-2'} ${q.y === map.split ? 'bottom-2' : 'top-2'}`}
+                    style={{ color: q.ink }}>{q.name}</span>
                   {q.markers.length > 0 && (
                     <button type="button" aria-label={`${q.name}: ${q.markers.length} ${q.markers.length === 1 ? 'chain' : 'chains'}`}
                       onClick={(event) => { quadrantButton.current = event.currentTarget; updateZoom(i) }}

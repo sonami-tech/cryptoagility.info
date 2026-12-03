@@ -49,7 +49,9 @@ export function RatingsMapArtwork({ map, markers, bounds, svgRef }: {
           <text x={MAP_WIDTH - 23} y={map.split - 12} textAnchor="end">{MAP_AXES.right}</text>
         </g>
         {map.quadrants.map((q) => (
-          <text key={q.name} x={q.x + 23} y={q.y + 38} fill={q.ink} fontSize="16" fontWeight="700">{q.name}</text>
+          <text key={q.name} x={q.x > 0 ? q.x + q.width - 23 : q.x + 23}
+            y={q.y === map.split ? q.y + q.height - 18 : q.y + 30}
+            textAnchor={q.x > 0 ? 'end' : 'start'} fill={q.ink} fontSize="16" fontWeight="700">{q.name}</text>
         ))}
       </>}
       {markers.map((marker) => <Logo key={marker.chain.name} marker={marker} clip={clip} ink={map.quadrants[marker.quadrant].ink} />)}
