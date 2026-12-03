@@ -10,7 +10,9 @@ Lotus checks BLS messages as a block aggregate and accepts individually signed m
 
 ## Why This Level
 
-Level 3 applies. The first rule that needs a new design is which accounts can authorize a top-level, fee-paying message. The verifier registry does not grant a new account a sender path: the BLS path requires an aggregate, and the standalone path allows only secp256k1 or Ethereum authorization. The public account abstraction proposal would replace native message and gas validation with a new VM entry point. The two live key types and the verifier registry are the best case for Level 2, but neither shows a plug-in for a third scheme. The last addition to the sender list, FIP-0055, required a new Ethereum account model and transaction format, even though it reused secp256k1.
+Level 3 applies. The first rule that needs a new design is which accounts can authorize a top-level, fee-paying message. The verifier registry does not grant a new account a sender path: the BLS path requires an aggregate, and the standalone path allows only secp256k1 or Ethereum authorization. The maintainer's account abstraction discussion from 2022 would replace native message and gas validation with a new VM entry point. It never became a FIP, so it shows a path for Level 3 but is not a current plan. The two live key types and the verifier registry are the best case for Level 2, but neither shows a plug-in for a third scheme. The last addition to the sender list, FIP-0055, required a new Ethereum account model and transaction format, even though it reused secp256k1.
+
+Progress is No Public Plan. The funding request asks for a roadmap and a prototype as deliverables, which shows that no current plan exists. A request for a study is not a roadmap or proposal.
 
 ## Evidence
 

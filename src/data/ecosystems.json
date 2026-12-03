@@ -4162,12 +4162,12 @@
     "name": "Filecoin",
     "ticker": "FIL",
     "level": 3,
-    "state": "Planned",
+    "state": "No Public Plan",
     "currentSchemes": "Native wallets can use secp256k1 ECDSA or BLS. Contracts can also call a built-in P-256 verifier.",
     "pqSchemes": "A public funding request seeks a quantum migration plan and prototype. No scheme is chosen.",
     "statusNow": "Multiple Classical Schemes",
     "statusNext": "Post-Quantum Study Requested",
-    "mechanism": "A new scheme needs an account path that can authorize top-level messages and pay gas. The account abstraction proposal changes that rule.",
+    "mechanism": "A new scheme needs an account path that can authorize top-level messages and pay gas. A 2022 account abstraction proposal would change that rule, but it never became a formal proposal.",
     "contractWorkaround": "Contracts can use the built-in P-256 check. Its proposal calls a pure Solidity P-256 check often impractical.",
     "summary": "Filecoin has two native key types but no documented way to plug in a third. A funding request seeks a quantum migration study and prototype.",
     "keyMilestones": [
@@ -4234,7 +4234,7 @@
         "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0055.md"
       }
     ],
-    "ratingNotes": "The verifier registry and two native schemes are the case for Level 2, but neither shows a plug-in for a new fee-paying sender."
+    "ratingNotes": "The verifier registry and two native schemes are the case for Level 2, but neither shows a plug-in for a new fee-paying sender. The funding request asks for a roadmap, so no current plan exists yet."
   },
   {
     "name": "Bitcoin SV",
