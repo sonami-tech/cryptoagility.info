@@ -93,6 +93,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 export function StatusTable() {
   const [view, setView] = useState<'Table' | 'Chart'>('Table')
+  const [paused, setPaused] = useState(false)
   const [level, setLevel] = useState<LevelFilter>('All')
   const [state, setState] = useState<StateFilter>('All')
   const [open, setOpen] = useState<string | null>(null)
@@ -173,7 +174,7 @@ export function StatusTable() {
       </div>
 
       {view === 'Chart' ? (
-        <RatingsChart key={`${level}/${state}`} ecosystems={rows} allChains={ecosystems} />
+        <RatingsChart key={`${level}/${state}`} ecosystems={rows} allChains={ecosystems} paused={paused} toggleMotion={() => setPaused((previous) => !previous)} />
       ) : (
         <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
       )}

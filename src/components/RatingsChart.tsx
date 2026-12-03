@@ -70,11 +70,12 @@ function MarkerButton({ marker, bounds, active, setActive, select }: {
 const AXIS_HELP = 'Crypto agility measures how easily a chain can adopt a new signature scheme.'
 const POSITION_HELP = 'Chains cluster by rating. Spacing within a rating keeps names readable.'
 
-export function RatingsChart({ ecosystems, allChains }: { ecosystems: Ecosystem[]; allChains: Ecosystem[] }) {
+export function RatingsChart({ ecosystems, allChains, paused, toggleMotion }: {
+  ecosystems: Ecosystem[]; allChains: Ecosystem[]; paused: boolean; toggleMotion: () => void
+}) {
   const [selected, setSelected] = useState<Ecosystem>()
   const [active, setActive] = useState<string>()
   const [zoom, setZoom] = useState<number>()
-  const [paused, setPaused] = useState(false)
   const [download, setDownload] = useState<'idle' | 'busy' | 'error'>('idle')
   const artwork = useRef<SVGSVGElement>(null)
   const quadrantButton = useRef<HTMLButtonElement>(null)
@@ -130,7 +131,7 @@ export function RatingsChart({ ecosystems, allChains }: { ecosystems: Ecosystem[
           <p className="text-sm text-slate-400">{POSITION_HELP}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} className="map-motion-control rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:border-sky-400">Pause Motion</button>
+          <button type="button" aria-pressed={paused} onClick={toggleMotion} className="map-motion-control rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:border-sky-400">Pause Motion</button>
           <button type="button" disabled={download === 'busy'} onClick={saveImage} className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:border-sky-400 disabled:opacity-60">{download === 'busy' ? 'Preparing Image' : 'Download Image'}</button>
         </div>
         {download === 'error' && <p role="alert" className="w-full text-sm text-amber-300">The image could not be saved. Please try again.</p>}
