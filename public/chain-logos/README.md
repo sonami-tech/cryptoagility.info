@@ -109,11 +109,10 @@ These images are used for network identification. Unless noted below, no separat
 | `x-layer.webp` | `XLayer_Icon_WhenLessThan40px_Black.png` from the [OKX logo kit](https://raw.githubusercontent.com/okx/xlayer-docs/main/media-kit/XLayer-logo-kit.zip). This variant is for display below 40 px wide. |
 | `zama-gateway.webp` | [Zama network icon](https://raw.githubusercontent.com/blockscout/frontend-configs/d1aa75bd7a51d8e4b0b7ef50ed9f81a120c47387/configs/network-icons/zama.svg) selected by the [Gateway explorer](https://explorer.mainnet.zama.org/). |
 
-## Intentional Gaps
+## Ticker Badges
 
-- **Canton Network:** Its [trademark terms](https://www.canton.network/brand-kit-trademark-use) restrict changes of scale. The chart and its export resize marks.
-- **Pi Network:** Its [trademark guidelines](https://minepi.com/pi-trademark-guidelines/) do not grant general logo use on a comparison site.
-- **Quant Fusion and Zero:** Only publisher marks were verified for [Quant’s Fusion rollup](https://docs.overledger.dev/docs/fusion-rollup) and [LayerZero’s Zero](https://docs.layerzero.network/chain). Do not substitute the Fusion blockchain or Zerion’s ZERO Network.
+- **Canton Network:** The map uses `canton-network-badge.svg`. The [Canton trademark terms](https://www.canton.network/brand-kit-trademark-use) restrict resizing its logo.
+- **Pi Network:** The map uses `pi-network-badge.svg`. The [Pi trademark guidelines](https://minepi.com/pi-trademark-guidelines/) restrict logo use to Pi community identification and restrict resizing.
 
 ## CoinMarketCap
 
@@ -210,12 +209,7 @@ The chart uses these CoinMarketCap images where we verified a match for the netw
 | NeuroWeb | [34681.png](cmc/34681.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/neuroweb/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/34681.png) |
 | Onyx Layer 1 | [18679.png](cmc/18679.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/onyxcoin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/18679.png) |
 | Ronin | [14101.png](cmc/14101.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/ronin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/14101.png) |
+| Quant Fusion | [3155.png](cmc/3155.png) | [Quant](https://coinmarketcap.com/currencies/quant/) | [Quant project icon](https://s2.coinmarketcap.com/static/img/coins/64x64/3155.png) |
+| Zero | [26997.png](cmc/26997.png) | [LayerZero](https://coinmarketcap.com/currencies/layerzero/) | [LayerZero project icon](https://s2.coinmarketcap.com/static/img/coins/64x64/26997.png) |
 
-CoinMarketCap’s [chain list](https://dapi.coinmarketcap.com/dex/v1/chain/list) maps some networks to a shared project or token mark. Canton Network and Pi Network have CoinMarketCap images. The map uses initials under the trademark limits listed above.
-
-For the following chains, we use existing network artwork or initials. We could not verify a suitable CoinMarketCap image for each of them:
-
-- Cronos POS
-- Quant Fusion
-- Zero
-- Jasmy Chain
+CoinMarketCap’s [chain list](https://dapi.coinmarketcap.com/dex/v1/chain/list) maps some networks to a shared project or token mark. Cronos POS and Jasmy Chain use network artwork from the project sources above.

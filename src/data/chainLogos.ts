@@ -20,6 +20,7 @@ const files = new Map<string, string>([
   ['Bittensor', 'cmc/22974.png'],
   ['BitTorrent Chain', 'cmc/16086.png'],
   ['BNB Smart Chain', 'cmc/1839.png'],
+  ['Canton Network', 'canton-network-badge.svg'],
   ['Cardano', 'cmc/2010.png'],
   ['Celestia', 'cmc/22861.png'],
   ['Conflux', 'cmc/7334.png'],
@@ -62,10 +63,12 @@ const files = new Map<string, string>([
   ['NeuroWeb', 'cmc/34681.png'],
   ['Onyx Layer 1', 'cmc/18679.png'],
   ['Optimism', 'cmc/11840.png'],
+  ['Pi Network', 'pi-network-badge.svg'],
   ['Plasma', 'cmc/36645.png'],
   ['Polkadot', 'cmc/6636.png'],
   ['Polygon PoS', 'cmc/28321.png'],
   ['QRL', 'cmc/1712.png'],
+  ['Quant Fusion', 'cmc/3155.png'],
   ['Ronin', 'cmc/14101.png'],
   ['Sei', 'cmc/23149.png'],
   ['Shibarium', 'cmc/11865.png'],
@@ -92,10 +95,12 @@ const files = new Map<string, string>([
   ['XRP Ledger', 'cmc/52.png'],
   ['Zama Gateway', 'cmc/39332.png'],
   ['Zcash', 'cmc/1437.png'],
+  ['Zero', 'cmc/26997.png'],
   ['ZKsync Era', 'cmc/24091.png'],
 ])
 
-export function chainLogo(e: Ecosystem): string | undefined {
+export function chainLogo(e: Ecosystem): string {
   const file = files.get(e.name)
-  return file ? `${import.meta.env.BASE_URL}chain-logos/${file}` : undefined
+  if (!file) throw new Error(`Missing icon for ${e.name}.`)
+  return `${import.meta.env.BASE_URL}chain-logos/${file}`
 }

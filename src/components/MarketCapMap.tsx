@@ -1,7 +1,8 @@
 import { useId, useMemo, useRef, useState } from 'react'
-import { COVERAGE, ecosystems, marketQuote } from '../data/ecosystems'
+import { chainLogo } from '../data/chainLogos'
+import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
-  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, CAP_SCORE_TICKS, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
+  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, CAP_SCORE_TICKS, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap, type MarketCapMarker,
   MAP_WIDTH, marketCapLabel, marketCapTick, scoreX,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
@@ -18,6 +19,8 @@ const SOURCE = `Market caps come from CoinMarketCap for ${COVERAGE.date}.`
 const map = createMarketCapMap(ecosystems)
 const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: CAP_HEIGHT }
 const levels: AgilityLevel[] = [3, 2, 1]
+const marketCapNotes = ecosystems.flatMap((chain) => chain.marketCapNote ? [{ chain, ...chain.marketCapNote }] : [])
+  .sort((a, b) => a.chain.name.localeCompare(b.chain.name, 'en'))
 
 const SCORE_GUIDE_TITLE = 'How the Score Works'
 const toolbarButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-sky-300 disabled:opacity-50'
@@ -44,6 +47,19 @@ function ScoreGuide() {
           </tbody>
         </table>
       </div>
+      {marketCapNotes.length > 0 && <div className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-300">
+        <h4 className="font-semibold text-slate-100">Market Cap Coverage</h4>
+        <p className="mt-1">CoinMarketCap ranks assets. The ratings table also covers selected chains outside the top {COVERAGE.cutoff}. The chains below stay in the table and have no point on the map for {COVERAGE.date}.</p>
+        <ul className="mt-3 space-y-2">
+          {marketCapNotes.map(({ chain, reason, url }) => <li key={chain.name} className="flex items-start gap-2">
+            <img src={chainLogo(chain)} alt="" width="24" height="24" className="size-6 shrink-0 rounded-full bg-white object-cover" />
+            <div>
+              <a href={url} target="_blank" rel="noreferrer" className="font-semibold text-sky-300 hover:underline">{chain.name}</a>
+              <p>{reason}</p>
+            </div>
+          </li>)}
+        </ul>
+      </div>}
     </>
   )
 }
@@ -59,7 +75,7 @@ export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
 }
 
 function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledBy: string }) {
-  const [selected, setSelected] = useState<Ecosystem>()
+  const [selected, setSelected] = useState<MarketCapMarker>()
   const [active, setActive] = useState<string>()
   const [showScoreGuide, setShowScoreGuide] = useState(false)
   const [download, setDownload] = useState<'idle' | 'busy' | 'error'>('idle')
@@ -70,9 +86,7 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
     const names = new Set(chains.map((chain) => chain.name))
     return map.markers.filter(({ chain }) => names.has(chain.name))
   }, [chains])
-  useRatingsMotion(plot, markers, active ?? selected?.name)
-  const unplotted = chains.filter((chain) => chain.marketCapAsset === null).toSorted((a, b) => a.name.localeCompare(b.name, 'en'))
-  const selectedQuote = selected && marketQuote(selected)
+  useRatingsMotion(plot, markers, active ?? selected?.chain.name)
   const { left, right, top, bottom } = CAP_PLOT
   const downloadLabel = download === 'busy' ? 'Preparing Image' : 'Download Image'
 
@@ -122,7 +136,7 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
           <label className="block px-4 pb-3 text-sm text-slate-200 lg:hidden">
             View Chain Details
             <select className="mt-1 block w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-slate-100" value=""
-              onChange={(event) => setSelected(markers.find(({ chain }) => chain.name === event.currentTarget.value)?.chain)}>
+              onChange={(event) => setSelected(markers.find(({ chain }) => chain.name === event.currentTarget.value))}>
               <option value="" disabled>Select a Chain</option>
               {markers.toSorted((a, b) => a.chain.name.localeCompare(b.chain.name, 'en')).map(({ chain }) => (
                 <option key={chain.name} value={chain.name}>{chain.name}</option>
@@ -147,8 +161,8 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
                   </g>)}
                 </g>
                 <g fill="#f8fafc" fontSize="25" fontWeight="700">
-                  <text x={left} y={top - 15}>Market Cap (USD)</text>
-                  <text x={(left + right) / 2} y={CAP_HEIGHT - 13} textAnchor="middle">Agility Score →</text>
+                  <text transform={`translate(20 ${(top + bottom) / 2}) rotate(90)`} textAnchor="middle" dominantBaseline="middle">Market Cap (USD)</text>
+                  <text x={(left + right) / 2} y={CAP_HEIGHT - 13} textAnchor="middle">Agility Score</text>
                 </g>
                 {markers.map(({ chain, x, y, exactX, exactY }) => (
                   <g key={chain.name} stroke="#91a5c1" strokeWidth="1.5">
@@ -167,25 +181,16 @@ function MarketCapChart({ chains, labelledBy }: { chains: Ecosystem[]; labelledB
         </> : <p className="border-t border-slate-800 p-6 text-center text-sm text-slate-400">
           {chains.length ? 'The matching chains have no verified market cap for this date.' : 'No ecosystems match these filters.'}
         </p>}
-        {unplotted.length > 0 && <div className="border-t border-slate-800 p-4">
-          <h3 className="mb-2 text-sm font-semibold text-slate-100">Chains Without a Verified Market Cap</h3>
-          <ul className="flex flex-wrap gap-2">
-            {unplotted.map((chain) => <li key={chain.name}>
-              <button type="button" aria-haspopup="dialog" onClick={() => setSelected(chain)}
-                className="rounded-full border border-slate-700 px-3 py-1.5 text-sm text-slate-100 hover:border-sky-400">{chain.name}</button>
-            </li>)}
-          </ul>
-        </div>}
       </figure>
       {showScoreGuide && <MapDialog heading={SCORE_GUIDE_TITLE} close={() => setShowScoreGuide(false)}>
         <ScoreGuide />
       </MapDialog>}
-      {selected && <ChainDialog chain={selected} close={() => setSelected(undefined)}>
+      {selected && <ChainDialog chain={selected.chain} close={() => setSelected(undefined)}>
         <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-300">
-          <div><dt className="font-semibold text-slate-100">Agility Score</dt><dd>{agilityScore(selected)} / 100</dd></div>
-          <div><dt className="font-semibold text-slate-100">Asset Market Cap</dt><dd>{selectedQuote ? <>
-            {marketCapLabel.format(selectedQuote.usd)} (<a href={`https://coinmarketcap.com/currencies/${selectedQuote.asset}/historical-data/`} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">{selectedQuote.symbol}</a>)
-          </> : 'Unavailable'}</dd></div>
+          <div><dt className="font-semibold text-slate-100">Agility Score</dt><dd>{selected.score} / 100</dd></div>
+          <div><dt className="font-semibold text-slate-100">Asset Market Cap</dt><dd>
+            {marketCapLabel.format(selected.quote.usd)} (<a href={`https://coinmarketcap.com/currencies/${selected.quote.asset}/historical-data/`} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">{selected.quote.symbol}</a>)
+          </dd></div>
         </dl>
       </ChainDialog>}
     </>

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { LevelBadge, StateBadge } from './Badges'
 import { RatingDetails } from './RatingDetails'
-import type { MapMarker } from '../data/marketCapChart'
+import type { MarketCapMarker } from '../data/marketCapChart'
 import { LEVEL_INFO, levelKey } from '../data/status'
 import type { Ecosystem } from '../data/types'
 
@@ -26,9 +26,14 @@ export function MapDialog({ heading, close, children }: { heading: string; close
   return (
     <dialog ref={dialog} aria-labelledby={titleId} onCancel={dismiss}
       className="fixed inset-0 m-auto max-h-[85dvh] w-[min(54rem,94vw)] overflow-auto rounded-2xl border border-slate-700 bg-slate-950 p-5 text-slate-200 shadow-2xl backdrop:bg-black/75 sm:p-8">
-      <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
         <h3 id={titleId} tabIndex={-1} ref={title} className="text-xl font-semibold">{heading}</h3>
-        <button type="button" onClick={dismiss} className="rounded-lg bg-slate-800 px-3 py-1 text-sm">Close</button>
+        <button type="button" onClick={dismiss} aria-label="Close" title="Close"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-300 transition hover:border-sky-400 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300">
+          <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
       </div>
       {children}
     </dialog>
@@ -49,11 +54,11 @@ export function ChainDialog({ chain, close, children }: { chain: Ecosystem; clos
 }
 
 export function MarkerButton({ marker, bounds, active, setActive, select, metrics }: {
-  marker: MapMarker
+  marker: MarketCapMarker
   bounds: MapBounds
   active: boolean
   setActive: (name: string | undefined) => void
-  select: (chain: Ecosystem) => void
+  select: (marker: MarketCapMarker) => void
   metrics: string
 }) {
   const { chain, radius } = marker
@@ -67,7 +72,7 @@ export function MarkerButton({ marker, bounds, active, setActive, select, metric
       onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setActive(chain.name) }}
       onBlur={() => setActive(undefined)}
       onKeyDown={(event) => { if (event.key === 'Escape') setActive(undefined) }}
-      onClick={() => { setActive(undefined); select(chain) }}
+      onClick={() => { setActive(undefined); select(marker) }}
       className={`absolute rounded-full focus-visible:outline-2 focus-visible:outline-sky-300 ${active ? 'z-10 bg-white/10' : ''}`}
       data-moving-button={chain.name}
       style={{ left: `${left}%`, top: `${top}%`,

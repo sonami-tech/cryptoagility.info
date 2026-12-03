@@ -24,10 +24,16 @@ for (const e of ecosystems) {
   if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
   names.add(e.name)
   const asset = e.marketCapAsset
-  if (asset !== null) {
+  if (asset === null) {
+    const note = e.marketCapNote
+    if (typeof note?.reason !== 'string' || !note.reason || !/^https:\/\//.test(note.url)) {
+      errors.push(`${e.name}: explain the missing market cap and link to its source.`)
+    }
+  } else {
     if (typeof asset !== 'string' || !Object.hasOwn(marketCaps, asset)) {
       errors.push(`${e.name}: expected a market cap asset reference or an explicit null.`)
     }
+    if (e.marketCapNote !== undefined) errors.push(`${e.name}: remove the missing market cap note.`)
     usedAssets.add(asset)
   }
   if (![1, 2, 3, null].includes(e.level)) errors.push(`${e.name}: invalid level ${e.level}.`)

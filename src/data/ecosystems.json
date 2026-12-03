@@ -457,6 +457,10 @@
       "name": "Base",
       "ticker": "ETH",
       "marketCapAsset": null,
+      "marketCapNote": {
+        "reason": "Base uses ETH for fees. CoinMarketCap lists no separate Base market cap for this date.",
+        "url": "https://coinmarketcap.com/currencies/base/"
+      },
       "level": 3,
       "state": "Planned",
       "currentSchemes": "Ordinary transactions use secp256k1 ECDSA. Contracts can also call a built-in P-256 verifier.",
@@ -2844,6 +2848,10 @@
       "name": "QRL",
       "ticker": "QRL",
       "marketCapAsset": null,
+      "marketCapNote": {
+        "reason": "CoinMarketCap reported no positive circulating market cap for QRL on this date.",
+        "url": "https://coinmarketcap.com/currencies/quantum-resistant-ledger/historical-data/"
+      },
       "level": 3,
       "state": "In Development",
       "currentSchemes": "Mainnet uses stateful XMSS, a hash-based scheme.",
@@ -5804,6 +5812,10 @@
       "name": "Arc",
       "ticker": "USDC",
       "marketCapAsset": null,
+      "marketCapNote": {
+        "reason": "Arc uses USDC for fees. CoinMarketCap lists no separate Arc market cap for this date.",
+        "url": "https://coinmarketcap.com/currencies/arc-token/"
+      },
       "level": 3,
       "state": "Planned",
       "currentSchemes": "Native transactions use secp256k1 ECDSA. Contracts can also call built-in P-256 and SLH-DSA verifiers.",
@@ -6633,6 +6645,10 @@
       "name": "NeuroWeb",
       "ticker": "NEURO",
       "marketCapAsset": null,
+      "marketCapNote": {
+        "reason": "CoinMarketCap reported no positive circulating market cap for NEURO on this date.",
+        "url": "https://coinmarketcap.com/currencies/neuroweb/historical-data/"
+      },
       "level": 2,
       "state": "No Public Plan",
       "currentSchemes": "The Substrate runtime accepts Sr25519, Ed25519, and secp256k1 ECDSA. The EVM path uses secp256k1 ECDSA. Mainnet spending has not been checked for each Substrate variant.",

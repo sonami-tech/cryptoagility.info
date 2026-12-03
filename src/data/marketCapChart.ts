@@ -30,7 +30,7 @@ export type MapMarker = {
 
 export const MARKET_CAP_MAP_TITLE = 'Crypto Agility by Market Cap'
 export const MAP_WIDTH = 1320
-export const CAP_PLOT = { left: 114, right: MAP_WIDTH - 26, top: 52, bottom: 787 }
+export const CAP_PLOT = { left: 148, right: MAP_WIDTH - 26, top: 52, bottom: 787 }
 export const CAP_HEIGHT = 863
 export const CAP_LOGO_RADIUS = 14
 export const CAP_SCORE_TICKS = [0, 25, 50, 75, 100]
@@ -39,7 +39,7 @@ export const marketCapTick = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 0,
 })
 
-type MarketCapMarker = MapMarker & { quote: NonNullable<ReturnType<typeof marketQuote>>; score: number; exactX: number; exactY: number }
+export type MarketCapMarker = MapMarker & { quote: NonNullable<ReturnType<typeof marketQuote>>; score: number; exactX: number; exactY: number }
 
 // Pack in concentric rings around each exact coordinate. Leader lines show the offset.
 const spacing = CAP_LOGO_RADIUS * 2 + 2
