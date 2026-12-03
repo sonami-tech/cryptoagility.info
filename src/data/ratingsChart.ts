@@ -26,10 +26,6 @@ const BANDS = [
   { level: 'L1', left: 1116, right: 1296 },
 ] as const
 
-export function chainInitials(name: string) {
-  return name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase()
-}
-
 function seed(name: string) {
   let n = 0
   for (const char of name) n = Math.imul(n, 31) + char.codePointAt(0)!

@@ -158,14 +158,16 @@ function RatingsChart({ ecosystems, map, labelledBy }: {
             <RatingsMapArtwork map={map} markers={markers} svgRef={artwork} />
             <div className="absolute inset-0 hidden lg:block">{interactiveMarkers(markers, bounds)}</div>
             <div className="absolute inset-0 lg:hidden">
-              {quadrants.map((q, i) => q.markers.length > 0 && (
-                <button key={q.name} type="button" aria-label={`${q.name}: ${q.markers.length} chains`}
-                  onClick={(event) => { quadrantButton.current = event.currentTarget; updateZoom(i) }}
-                  className="absolute flex flex-col items-center justify-center gap-1.5 px-2 text-center hover:bg-slate-950/30 focus-visible:outline-2 focus-visible:outline-sky-300"
+              {quadrants.map((q, i) => (
+                <div key={q.name} className="absolute grid place-items-center px-2 text-center"
                   style={{ left: `${q.x / MAP_WIDTH * 100}%`, top: `${q.y / map.height * 100}%`, width: '50%', height: `${q.height / map.height * 100}%` }}>
-                  <span className="rounded-full border border-slate-300/50 bg-slate-950/90 px-3 py-1 text-sm font-bold text-white">{q.markers.length}</span>
-                  <span className="max-w-36 rounded-sm bg-slate-950/95 px-1 text-xs font-semibold" style={{ color: q.ink }}>{q.name}</span>
-                </button>
+                  <span className="pointer-events-none z-10 max-w-36 rounded-sm bg-slate-950/95 px-1 text-xs font-semibold" style={{ color: q.ink }}>{q.name}</span>
+                  {q.markers.length > 0 && (
+                    <button type="button" aria-label={`${q.name}: ${q.markers.length} ${q.markers.length === 1 ? 'chain' : 'chains'}`}
+                      onClick={(event) => { quadrantButton.current = event.currentTarget; updateZoom(i) }}
+                      className="absolute inset-0 hover:bg-slate-950/30 focus-visible:outline-2 focus-visible:outline-sky-300" />
+                  )}
+                </div>
               ))}
             </div>
           </div>

@@ -13,8 +13,8 @@ export function useRatingsMotion(plot: RefObject<HTMLDivElement | null>, markers
     if (motion.current?.markers !== markers) motion.current = { markers, bodies: createMotion(markers), time: 0 }
     const state = motion.current
     const byName = new Map(state.bodies.map((body) => [body.anchor.chain.name, body]))
-    const art = [...root.querySelectorAll<SVGElement>('[data-moving-logo], [data-moving-label]')].map((node) => ({
-      node, body: byName.get((node.dataset.movingLogo ?? node.dataset.movingLabel)!)!,
+    const art = [...root.querySelectorAll<SVGElement>('[data-moving-logo]')].map((node) => ({
+      node, body: byName.get(node.dataset.movingLogo!)!,
     }))
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-moving-button]')].map((node) => ({
       node, body: byName.get(node.dataset.movingButton!)!,
