@@ -12,6 +12,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 
 - **Level rates capability: what the design allows.** Progress is a separate rating.
 - **A new scheme is live when only it can spend.** A user can hold the native coin under the new scheme alone and send it with no old-scheme signature, not even from a fee payer. No path remains that a broken old key could still spend. Rate the quickest path to this state that passes the level tests and is open to any user.
+- **A key that can change a spend rule counts by who holds it.** If the account owner's old-scheme key can change or bypass the rule, it is an old-scheme spending path. If a maintainer key can upgrade shared script or contract code, treat it like the chain's own upgrade process, which is out of scope. Note it in the rating notes when deployed use depends on such a key.
 
 ### Level 1
 
