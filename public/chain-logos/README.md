@@ -114,3 +114,108 @@ These images are used for network identification. Unless noted below, no separat
 - **Canton Network:** Its [trademark terms](https://www.canton.network/brand-kit-trademark-use) restrict changes of scale. The chart and its export resize marks.
 - **Pi Network:** Its [trademark guidelines](https://minepi.com/pi-trademark-guidelines/) do not grant general logo use on a comparison site.
 - **Quant Fusion and Zero:** Only publisher marks were verified for [Quant’s Fusion rollup](https://docs.overledger.dev/docs/fusion-rollup) and [LayerZero’s Zero](https://docs.layerzero.network/chain). Do not substitute the Fusion blockchain or Zerion’s ZERO Network.
+
+## CoinMarketCap
+
+The chart uses these CoinMarketCap images where we verified a match for the network or its project. The images are saved locally. Some originals were resized for the map. The source does not grant trademark rights.
+
+| Network | Local File | Listing | Original Artwork |
+| --- | --- | --- | --- |
+| Ethereum | [1027.png](cmc/1027.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/ethereum/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png) |
+| Base | [27716.png](cmc/27716.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/base/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/27716.png) |
+| Optimism | [11840.png](cmc/11840.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/optimism-ethereum/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/11840.png) |
+| Arbitrum One | [11841.png](cmc/11841.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/arbitrum/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/11841.png) |
+| ZKsync Era | [24091.png](cmc/24091.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/zksync/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/24091.png) |
+| BNB Smart Chain | [1839.png](cmc/1839.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bnb/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png) |
+| Avalanche C-Chain | [5805.png](cmc/5805.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/avalanche/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/5805.png) |
+| TRON | [1958.png](cmc/1958.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/tron/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1958.png) |
+| Polygon PoS | [28321.png](cmc/28321.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/polygon-ecosystem-token/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/28321.png) |
+| Starknet | [22691.png](cmc/22691.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/starknet-token/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/22691.png) |
+| Solana | [5426.png](cmc/5426.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/solana/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png) |
+| Sui | [20947.png](cmc/20947.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/sui/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/20947.png) |
+| Aptos | [21794.png](cmc/21794.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/aptos/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/21794.png) |
+| TON | [11419.png](cmc/11419.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/gram/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/11419.png) |
+| Hedera | [4642.png](cmc/4642.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/hedera/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4642.png) |
+| Internet Computer | [8916.png](cmc/8916.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/internet-computer/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/8916.png) |
+| NEAR | [6535.png](cmc/6535.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/near-protocol/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/6535.png) |
+| Algorand | [4030.png](cmc/4030.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/algorand/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4030.png) |
+| XRP Ledger | [52.png](cmc/52.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/xrp/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/52.png) |
+| Stellar | [512.png](cmc/512.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/stellar/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/512.png) |
+| Cardano | [2010.png](cmc/2010.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/cardano/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/2010.png) |
+| Midnight | [39064.png](cmc/39064.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/midnight-network/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/39064.png) |
+| World Mobile Token | [13769.png](cmc/13769.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/world-mobile-token/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/13769.png) |
+| Ergo | [1762.png](cmc/1762.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/ergo/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1762.png) |
+| Alephium | [14878.png](cmc/14878.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/alephium/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/14878.png) |
+| Polkadot | [6636.png](cmc/6636.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/polkadot-new/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/6636.png) |
+| Cosmos Hub | [3794.png](cmc/3794.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/cosmos/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/3794.png) |
+| Tezos | [2011.png](cmc/2011.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/tezos/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/2011.png) |
+| Mina | [8646.png](cmc/8646.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/mina/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/8646.png) |
+| QRL | [1712.png](cmc/1712.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/quantum-resistant-ledger/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1712.png) |
+| Bitcoin | [1.png](cmc/1.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bitcoin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1.png) |
+| Litecoin | [2.png](cmc/2.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/litecoin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/2.png) |
+| Dogecoin | [74.png](cmc/74.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/dogecoin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/74.png) |
+| Bitcoin Cash | [1831.png](cmc/1831.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bitcoin-cash/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1831.png) |
+| Zcash | [1437.png](cmc/1437.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/zcash/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1437.png) |
+| Monero | [328.png](cmc/328.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/monero/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/328.png) |
+| Kaspa | [20396.png](cmc/20396.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/kaspa/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/20396.png) |
+| Nervos Network | [4948.png](cmc/4948.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/nervos-network/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4948.png) |
+| Hyperliquid | [32196.png](cmc/32196.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/hyperliquid/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/32196.png) |
+| Bittensor | [22974.png](cmc/22974.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bittensor/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/22974.png) |
+| Cronos EVM | [3635.png](cmc/3635.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/cronos/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/3635.png) |
+| MemeCore | [35491.png](cmc/35491.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/memecore/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/35491.png) |
+| X Layer | [3897.png](cmc/3897.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/okb/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/3897.png) |
+| Mantle | [27075.png](cmc/27075.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/mantle/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/27075.png) |
+| Ethereum Classic | [1321.png](cmc/1321.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/ethereum-classic/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1321.png) |
+| XDC Network | [2634.png](cmc/2634.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/xdc-network/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/128x128/2634.png) |
+| Flare | [7950.png](cmc/7950.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/flare/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/7950.png) |
+| VeChain | [3077.png](cmc/3077.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/vechain/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/3077.png) |
+| Stacks | [4847.png](cmc/4847.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/stacks/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4847.png) |
+| Dash | [131.png](cmc/131.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/dash/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/131.png) |
+| Filecoin | [2280.png](cmc/2280.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/filecoin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/2280.png) |
+| Bitcoin SV | [3602.png](cmc/3602.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bitcoin-sv/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/3602.png) |
+| Celestia | [22861.png](cmc/22861.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/celestia/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/22861.png) |
+| Injective | [7226.png](cmc/7226.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/injective/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/7226.png) |
+| Sei | [23149.png](cmc/23149.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/sei/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/23149.png) |
+| ASI Alliance (Fetch.ai) | [3773.png](cmc/3773.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/artificial-superintelligence-alliance/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/3773.png) |
+| Kite | [38828.png](cmc/38828.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/kite/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/38828.png) |
+| Stable | [38892.png](cmc/38892.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/stable/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/38892.png) |
+| Aster Chain | [36341.png](cmc/36341.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/aster/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/36341.png) |
+| Lighter | [39125.png](cmc/39125.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/lighter/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/39125.png) |
+| Unichain | [7083.png](cmc/7083.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/uniswap/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/7083.png) |
+| World Chain | [13502.png](cmc/13502.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/worldcoin-org/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/13502.png) |
+| Shibarium | [11865.png](cmc/11865.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bone-shibaswap/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/11865.png) |
+| BitTorrent Chain | [16086.png](cmc/16086.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bittorrent-new/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/16086.png) |
+| GateChain | [4269.png](cmc/4269.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/gatetoken/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4269.png) |
+| Morph | [11092.png](cmc/11092.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/bitget-token-new/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/11092.png) |
+| KuCoin Community Chain | [2087.png](cmc/2087.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/kucoin-token/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/2087.png) |
+| Arc | [40977.png](cmc/40977.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/arc-token/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/40977.png) |
+| Terra Classic | [4172.png](cmc/4172.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/terra-luna/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4172.png) |
+| Monad | [30495.png](cmc/30495.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/monad/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/30495.png) |
+| Gnosis Chain | [1659.png](cmc/1659.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/gnosis-gno/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1659.png) |
+| Plasma | [36645.png](cmc/36645.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/plasma-xpl/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/36645.png) |
+| Beam | [28298.png](cmc/28298.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/onbeam/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/28298.png) |
+| THORChain | [4157.png](cmc/4157.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/thorchain/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/4157.png) |
+| Immutable Chain | [10603.png](cmc/10603.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/immutable-x/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/10603.png) |
+| Decred | [1168.png](cmc/1168.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/decred/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1168.png) |
+| Kaia | [32880.png](cmc/32880.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/kaia/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/32880.png) |
+| Conflux | [7334.png](cmc/7334.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/conflux-network/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/7334.png) |
+| SOON Mainnet | [36542.png](cmc/36542.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/soon/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/36542.png) |
+| Arweave | [5632.png](cmc/5632.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/arweave/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/5632.png) |
+| IOTA Rebased | [1720.png](cmc/1720.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/iota/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1720.png) |
+| IOTA EVM | [1720.png](cmc/1720.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/iota/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/1720.png) |
+| Akash | [7431.png](cmc/7431.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/akash-network/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/7431.png) |
+| Zama Gateway | [39332.png](cmc/39332.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/zama/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/39332.png) |
+| Theta Mainnet | [2416.png](cmc/2416.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/theta-network/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/2416.png) |
+| Sonic | [32684.png](cmc/32684.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/sonic/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/32684.png) |
+| NeuroWeb | [34681.png](cmc/34681.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/neuroweb/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/34681.png) |
+| Onyx Layer 1 | [18679.png](cmc/18679.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/onyxcoin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/18679.png) |
+| Ronin | [14101.png](cmc/14101.png) | [CoinMarketCap listing](https://coinmarketcap.com/currencies/ronin/) | [Source image](https://s2.coinmarketcap.com/static/img/coins/64x64/14101.png) |
+
+CoinMarketCap’s [chain list](https://dapi.coinmarketcap.com/dex/v1/chain/list) maps some networks to a shared project or token mark. Canton Network and Pi Network have CoinMarketCap images. The map uses initials under the trademark limits listed above.
+
+For the following chains, we use existing network artwork or initials. We could not verify a suitable CoinMarketCap image for each of them:
+
+- Cronos POS
+- Quant Fusion
+- Zero
+- Jasmy Chain
