@@ -155,8 +155,7 @@ export default function App() {
           id="status"
           title="Ecosystems at a Glance"
           intro={
-            // Two columns on wide screens let the intro span the table and keep lines short enough to read.
-            <div className="grid gap-4 lg:grid-cols-2 lg:gap-10">
+            <div className="space-y-4">
               <p>
                 Each chain has two ratings. Level shows how easily its design can switch cryptography (Level 1 is the
                 most agile). Progress shows how far it is on its roadmap. See{' '}
@@ -187,7 +186,7 @@ export default function App() {
           alias="map"
           title={MARKET_CAP_MAP_TITLE}
           intro={
-            <p className="max-w-prose">
+            <p>
               The map compares each chain’s Agility Score with its asset’s circulating market cap in US dollars.
               The score combines Agility Level and Progress on a scale from 0 to 100.
             </p>
