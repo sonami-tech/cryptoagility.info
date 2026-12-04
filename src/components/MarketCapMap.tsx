@@ -131,15 +131,15 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
 
   return (
     <>
-      <figure aria-labelledby={labelledBy} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
-        <figcaption className="space-y-2 px-4 py-2 md:px-5">
-          <div className="grid gap-1 min-[760px]:flex min-[760px]:items-center min-[760px]:justify-end min-[760px]:gap-4">
+      <figure aria-labelledby={labelledBy} className="@container overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+        <figcaption className="mb-3 space-y-2">
+          <div className="grid gap-1 @min-[720px]:flex @min-[720px]:items-center @min-[720px]:justify-end @min-[720px]:gap-4">
             <div className="flex flex-wrap items-center justify-end gap-x-3">
               <AxisSwitch label="Log Agility Score" checked={scales.score === 'log'} change={(checked) => changeScale('score', checked)} />
               <AxisSwitch label="Log Market Cap" checked={scales.cap === 'log'} change={(checked) => changeScale('cap', checked)} />
             </div>
             <div className="flex items-center justify-end gap-2">
-              {markers.length > 0 && <p className="mr-auto text-xs text-slate-400 min-[760px]:hidden">Swipe to see the rest of the chart.</p>}
+              {markers.length > 0 && <p className="mr-auto text-xs text-slate-400 @min-[720px]:hidden">Swipe to see the rest of the chart.</p>}
               <button type="button" aria-label={SCORE_GUIDE_TITLE} title={SCORE_GUIDE_TITLE} aria-haspopup="dialog"
                 onClick={() => { setActive(undefined); setShowScoreGuide(true) }} className={toolbarButton}>
                 <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
