@@ -23,9 +23,16 @@ export interface Milestone {
   event: string
 }
 
+export interface MarketCapQuote {
+  symbol: string
+  usd: number
+}
+
 export interface Ecosystem {
   name: string
   ticker: string
+  marketCapAsset: string | null
+  marketCapNote?: { reason: string; url: string }
   level: AgilityLevel
   state: ProgressState
   currentSchemes: string

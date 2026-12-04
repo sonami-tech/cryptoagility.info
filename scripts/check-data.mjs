@@ -1,4 +1,4 @@
-// Validates src/data/ecosystems.json and research/ before each build.
+// Validates ecosystem data, market caps, and research/ before each build.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const MIN_SOURCES = 3
@@ -6,7 +6,7 @@ const MAX_STATUS = 36
 const STATES = ['No Public Plan', 'Planned', 'In Development', 'Partially Live', 'Fully Operational', 'Mature']
 // research/ files that are not about one ecosystem.
 const SHARED_RESEARCH = ['README.md', 'precedents.md', 'upstream.md', 'excluded.md']
-const data = JSON.parse(readFileSync(new URL('../src/data/ecosystems.json', import.meta.url), 'utf8'))
+const { ecosystems, marketCaps, snapshotDate } = JSON.parse(readFileSync(new URL('../src/data/ecosystems.json', import.meta.url), 'utf8'))
 const researchDir = new URL('../research/', import.meta.url)
 
 // Must match the naming rule in research/README.md.
@@ -15,9 +15,27 @@ const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const errors = []
 const names = new Set()
 const files = new Set()
-for (const e of data) {
+const usedAssets = new Set()
+if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshotDate) || Number.isNaN(Date.parse(snapshotDate)) ||
+  new Date(snapshotDate).toISOString().slice(0, 10) !== snapshotDate) {
+  errors.push('Expected a valid ISO snapshot date.')
+}
+for (const e of ecosystems) {
   if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
   names.add(e.name)
+  const asset = e.marketCapAsset
+  if (asset === null) {
+    const note = e.marketCapNote
+    if (typeof note?.reason !== 'string' || !note.reason || !/^https:\/\//.test(note.url)) {
+      errors.push(`${e.name}: explain the missing market cap and link to its source.`)
+    }
+  } else {
+    if (typeof asset !== 'string' || !Object.hasOwn(marketCaps, asset)) {
+      errors.push(`${e.name}: expected a market cap asset reference or an explicit null.`)
+    }
+    if (e.marketCapNote !== undefined) errors.push(`${e.name}: remove the missing market cap note.`)
+    usedAssets.add(asset)
+  }
   if (![1, 2, 3, null].includes(e.level)) errors.push(`${e.name}: invalid level ${e.level}.`)
   if (!STATES.includes(e.state)) errors.push(`${e.name}: invalid state ${e.state}.`)
   // The Where It Stands labels must stay short enough to scan.
@@ -38,6 +56,14 @@ for (const e of data) {
   if (!existsSync(new URL(file, researchDir))) errors.push(`${e.name}: missing research/${file}.`)
 }
 
+for (const [asset, quote] of Object.entries(marketCaps)) {
+  if (!/^[a-z0-9-]+$/.test(asset) || !quote || !Number.isFinite(quote.usd) || quote.usd <= 0 ||
+    typeof quote.symbol !== 'string' || !quote.symbol) {
+    errors.push(`${asset}: expected a valid USD market cap and symbol.`)
+  }
+  if (!usedAssets.has(asset)) errors.push(`${asset}: market cap has no matching ecosystem.`)
+}
+
 for (const f of readdirSync(researchDir)) {
   if (f.endsWith('.md') && !files.has(f) && !SHARED_RESEARCH.includes(f)) {
     errors.push(`research/${f}: no matching ecosystem in src/data/ecosystems.json.`)
@@ -48,4 +74,4 @@ if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log(`Data check passed for ${data.length} ecosystems.`)
+console.log(`Data check passed for ${ecosystems.length} ecosystems.`)

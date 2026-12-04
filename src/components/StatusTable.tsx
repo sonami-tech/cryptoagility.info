@@ -1,15 +1,12 @@
+import { RatingDetails } from './RatingDetails'
+import { RatingsFilters } from './RatingsFilters'
+import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { Fragment, useMemo, useState } from 'react'
 import { ecosystems, ISSUES_URL } from '../data/ecosystems'
-import { LEVEL_INFO, STATE_INFO, levelKey } from '../data/status'
-import type { Ecosystem, ProgressState } from '../data/types'
+import { LEVEL_INFO, levelKey } from '../data/status'
+import type { Ecosystem } from '../data/types'
 import { PROGRESS_STATES } from '../data/types'
 import { LevelBadge, ProgressMeter, StateBadge } from './Badges'
-
-type LevelFilter = 'All' | keyof typeof LEVEL_INFO
-type StateFilter = 'All' | ProgressState
-
-const LEVEL_FILTERS: LevelFilter[] = ['All', 'L1', 'L2', 'L3', 'None']
-const STATE_FILTERS: StateFilter[] = ['All', ...[...PROGRESS_STATES].reverse()]
 
 type SortKey = 'name' | 'level' | 'state'
 type SortDir = 'ascending' | 'descending'
@@ -72,39 +69,16 @@ function Chevron({ open }: { open: boolean }) {
   )
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset transition lg:px-3 lg:text-sm ${
-        active
-          ? 'bg-slate-100 text-slate-900 ring-slate-100'
-          : 'bg-slate-900 text-slate-300 ring-slate-700 hover:ring-slate-500'
-      }`}
-    >
-      {children}
-    </button>
-  )
-}
-
 export function StatusTable() {
-  const [level, setLevel] = useState<LevelFilter>('All')
-  const [state, setState] = useState<StateFilter>('All')
+  const [filters, updateFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
   const [open, setOpen] = useState<string | null>(null)
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT)
+  const rows = useMemo(() => matchingEcosystems(ecosystems, filters).sort(compare(sort)), [filters, sort])
 
-  const matchLevel = (e: Ecosystem, f: LevelFilter) => f === 'All' || levelKey(e.level) === f
-  const matchState = (e: Ecosystem, f: StateFilter) => f === 'All' || e.state === f
-
-  const rows = useMemo(
-    () =>
-      ecosystems
-        .filter((e) => matchLevel(e, level) && matchState(e, state))
-        .sort(compare(sort)),
-    [level, state, sort],
-  )
+  function setFilters(next: RatingFilters) {
+    updateFilters(next)
+    setOpen(null)
+  }
 
   const sortBy = (key: SortKey) =>
     setSort((s) =>
@@ -113,54 +87,30 @@ export function StatusTable() {
         : { key, dir: FIRST_DIR[key] },
     )
 
-  // Counts reflect the other active filter so users see what each choice will show.
-  const levelCount = (f: LevelFilter) => ecosystems.filter((e) => matchLevel(e, f) && matchState(e, state)).length
-  const stateCount = (f: StateFilter) => ecosystems.filter((e) => matchLevel(e, level) && matchState(e, f)).length
-
   return (
     <div>
-      <div className="mb-4 space-y-2 sm:space-y-3">
-        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by agility level">
-          {LEVEL_FILTERS.map((f) => (
-            <Chip
-              key={f}
-              active={level === f}
-              onClick={() => {
-                setLevel(f)
-                setOpen(null)
-              }}
-            >
-              {f !== 'All' && <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${LEVEL_INFO[f].dot}`} />}
-              {f === 'All' ? 'All' : LEVEL_INFO[f].label} <span className="opacity-60">({levelCount(f)})</span>
-            </Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 lg:gap-2" role="group" aria-label="Filter by progress state">
-          {STATE_FILTERS.map((f) => (
-            <Chip
-              key={f}
-              active={state === f}
-              onClick={() => {
-                setState(f)
-                setOpen(null)
-              }}
-            >
-              {f !== 'All' && <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${STATE_INFO[f].bar}`} />}
-              {f === 'All' ? (
-                'All'
-              ) : (
-                // Full labels fit on one row only at the page's widest layout. Short labels and the small chip size keep the row on one line on tablets in portrait.
-                <>
-                  <span className="min-[1152px]:hidden">{STATE_INFO[f].short}</span>
-                  <span className="hidden min-[1152px]:inline">{f}</span>
-                </>
-              )}{' '}
-              <span className="opacity-60">({stateCount(f)})</span>
-            </Chip>
-          ))}
-        </div>
-      </div>
+      <RatingsFilters filters={filters} onChange={setFilters} />
+      <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
+      <p className="mt-3 text-xs text-slate-500">
+        Something out of date? Missing your favorite chain?{' '}
+        <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+          Request an update
+        </a>
+        .
+      </p>
+    </div>
+  )
+}
 
+function RatingsList({ rows, sort, sortBy, open, setOpen }: {
+  rows: Ecosystem[]
+  sort: Sort
+  sortBy: (key: SortKey) => void
+  open: string | null
+  setOpen: (name: string | null) => void
+}) {
+  return (
+    <>
       <div className="mb-3 flex items-center gap-1.5 md:hidden" role="group" aria-label="Sort ecosystems">
         {SORT_COLUMNS.map((c) => {
           const active = sort.key === c.key
@@ -275,7 +225,7 @@ export function StatusTable() {
                   {isOpen && (
                     <tr className="block border-b border-slate-800/70 bg-slate-950/60 md:table-row">
                       <td colSpan={5} className="block px-4 py-5 md:table-cell">
-                        <Details e={e} />
+                        <RatingDetails e={e} />
                       </td>
                     </tr>
                   )}
@@ -285,77 +235,6 @@ export function StatusTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-slate-500">
-        Something out of date? Missing your favorite chain?{' '}
-        <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-          Request an update
-        </a>
-        .
-      </p>
-    </div>
-  )
-}
-
-function Details({ e }: { e: Ecosystem }) {
-  return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <div className="space-y-3">
-        <p className="text-slate-200">{e.summary}</p>
-        <dl className="space-y-2 text-sm">
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Schemes</dt>
-            <dd className="text-slate-300">{e.currentSchemes}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Post-Quantum Work</dt>
-            <dd className="text-slate-300">{e.pqSchemes}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">How New Schemes Are Added</dt>
-            <dd className="text-slate-300">{e.mechanism}</dd>
-          </div>
-          {e.contractWorkaround && (
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Contract Workaround</dt>
-              <dd className="text-slate-300">{e.contractWorkaround}</dd>
-            </div>
-          )}
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Rating Notes</dt>
-            <dd className="text-slate-400">{e.ratingNotes}</dd>
-          </div>
-        </dl>
-      </div>
-      <div className="space-y-4">
-        {e.keyMilestones.length > 0 && (
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Key Milestones</h4>
-            <ol className="mt-2 space-y-1.5 border-l border-slate-700 pl-4 text-sm">
-              {e.keyMilestones.map((m) => (
-                <li key={m.date + m.event}>
-                  <span className="font-mono text-xs text-emerald-300">{m.date}</span>{' '}
-                  <span className="text-slate-300">{m.event}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-        <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Sources <span className="text-slate-600">({e.sources.length})</span>
-          </h4>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm marker:text-slate-600">
-            {e.sources.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-                  {s.title}
-                </a>
-                {s.date && s.date !== 'unknown' && <span className="text-xs text-slate-500"> ({s.date})</span>}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </div>
+    </>
   )
 }

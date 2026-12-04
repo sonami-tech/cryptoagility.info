@@ -89,7 +89,7 @@ export function Hero() {
           <div className="mt-8">
             <LevelDistribution />
           </div>
-          {/* The main action comes first. The two section links stay together and wrap below it when space runs out. */}
+          {/* Keep the section links together when they wrap below the main action. */}
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
               href="#status"
@@ -97,7 +97,10 @@ export function Hero() {
             >
               Compare Chains
             </a>
-            <div className="flex gap-5 text-sm font-semibold">
+            <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
+              <a href="#market-cap-map" className="py-2 text-slate-300 underline-offset-4 transition hover:text-white hover:underline">
+                Market Cap Map
+              </a>
               <a href="#ratings" className="py-2 text-slate-300 underline-offset-4 transition hover:text-white hover:underline">
                 How to Read
               </a>
