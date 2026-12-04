@@ -24,6 +24,7 @@ Past decisions on assets outside the site's chain coverage. The ranking and cuto
 | Falcon Finance | FF | FF is a protocol token on Ethereum and BNB Smart Chain, not the native token of its own chain. | [Source](https://docs.falcon.finance/resources/smart-contracts) |
 | First Digital USD | FDUSD | FDUSD is a stablecoin issued on existing chains, not on a chain of its own. | [Source](https://defillama.com/stablecoin/first-digital-usd) |
 | Global Dollar | USDG | Paxos issues USDG as a stablecoin on existing chains, not on a chain of its own. | [Source](https://www.paxos.com/newsroom/paxos-introduces-global-dollar-usdg) |
+| Horizen | ZEN | Horizen retired its Layer 3 on November 5, 2026. ZEN is an ERC-20 token on Base, which has its own rating. | [Layer 3 Shutdown](https://blog.horizen.io/changes-for-horizen), [ZEN Migration](https://docs.horizen.io/migration/overview) |
 | Jupiter | JUP | Jupiter's GUM Network launched as an invite-only beta. Recheck when ordinary users can sign and spend on the live network. | [Source](https://docs.gum.ag/fees) |
 | JUST | JST | JST is a governance token on TRON, where TRX is the native gas token. | [Source](https://docs.justlend.org/governance/tokenomics/) |
 | Morpho | MORPHO | MORPHO is a lending protocol's governance token on existing chains such as Ethereum and Base. | [Source](https://docs.morpho.org/learn/governance/morpho-token/) |
