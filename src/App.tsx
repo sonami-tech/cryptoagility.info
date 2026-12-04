@@ -163,15 +163,14 @@ export default function App() {
                 <a href="#ratings" className="text-sky-300 hover:underline">
                   How to Read the Ratings
                 </a>
-                . Explore the{' '}
-                <a href="#market-cap-map" className="text-sky-300 hover:underline">{MARKET_CAP_MAP_TITLE}</a>.
+                .
               </p>
               <p>
                 We use the{' '}
                 <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   CoinMarketCap top {COVERAGE.cutoff} assets
                 </a>{' '}
-                to find live chains that users can spend on. We also list other notable chains.{' '}
+                to find live chains that users can spend on. We also list other notable chains. Something out of date?{' '}
                 <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   Request an update
                 </a>
