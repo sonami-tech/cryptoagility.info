@@ -182,7 +182,17 @@ export default function App() {
           <StatusTable />
         </Section>
 
-        <Section id="market-cap-map" alias="map" title={MARKET_CAP_MAP_TITLE}>
+        <Section
+          id="market-cap-map"
+          alias="map"
+          title={MARKET_CAP_MAP_TITLE}
+          intro={
+            <p className="max-w-prose">
+              The map compares each chain’s Agility Score with its asset’s circulating market cap in US dollars.
+              The score combines Agility Level and Progress on a scale from 0 to 100.
+            </p>
+          }
+        >
           <MarketCapMap labelledBy="market-cap-map-title" />
         </Section>
 
