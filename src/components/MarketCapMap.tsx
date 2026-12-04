@@ -132,34 +132,31 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
   return (
     <>
       <figure aria-labelledby={labelledBy} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
-        <figcaption className="grid grid-cols-[1fr_auto] items-start gap-3 p-4 md:p-5">
-          <p className="self-center text-sm text-slate-300">{AXIS_HELP}</p>
-          <div className="flex gap-2 sm:row-span-2">
-            <button type="button" aria-label={downloadLabel} title={downloadLabel}
-              disabled={download === 'busy' || markers.length === 0} onClick={saveImage} className={toolbarButton}>
-              <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                {download === 'busy'
-                  ? <path className="origin-center motion-safe:animate-spin" d="M12 3a9 9 0 1 1-9 9" />
-                  : <path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />}
-              </svg>
-            </button>
-            <button type="button" aria-label={SCORE_GUIDE_TITLE} title={SCORE_GUIDE_TITLE} aria-haspopup="dialog"
-              onClick={() => { setActive(undefined); setShowScoreGuide(true) }} className={toolbarButton}>
-              <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-                <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
-              </svg>
-            </button>
+        <figcaption className="space-y-2 px-4 py-2 md:px-5">
+          <div className="grid gap-1 min-[760px]:flex min-[760px]:items-center min-[760px]:justify-end min-[760px]:gap-4">
+            <div className="flex items-center justify-end gap-2">
+              {markers.length > 0 && <p className="mr-auto text-xs text-slate-400 min-[760px]:hidden">Swipe to see the rest of the chart.</p>}
+              <button type="button" aria-label={downloadLabel} title={downloadLabel}
+                disabled={download === 'busy' || markers.length === 0} onClick={saveImage} className={toolbarButton}>
+                <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  {download === 'busy'
+                    ? <path className="origin-center motion-safe:animate-spin" d="M12 3a9 9 0 1 1-9 9" />
+                    : <path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />}
+                </svg>
+              </button>
+              <button type="button" aria-label={SCORE_GUIDE_TITLE} title={SCORE_GUIDE_TITLE} aria-haspopup="dialog"
+                onClick={() => { setActive(undefined); setShowScoreGuide(true) }} className={toolbarButton}>
+                <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
+                </svg>
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center justify-end gap-x-3">
+              <AxisSwitch label="Log Agility Score" checked={scales.score === 'log'} change={(checked) => changeScale('score', checked)} />
+              <AxisSwitch label="Log Market Cap" checked={scales.cap === 'log'} change={(checked) => changeScale('cap', checked)} />
+            </div>
           </div>
-          <div className="col-span-2 text-sm text-slate-300 sm:col-span-1">
-            <p>{POSITION_HELP}</p>
-            <p className="text-slate-400">Market caps come from <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">CoinMarketCap</a> for {COVERAGE.date}.</p>
-          </div>
-          {download === 'error' && <p role="alert" className="col-span-2 text-sm text-amber-300">The image could not be saved. Please try again.</p>}
-          {markers.length > 0 && <p className="col-span-2 text-xs text-slate-400 min-[760px]:hidden">Swipe to see the rest of the chart.</p>}
-          <div className="col-span-2 flex flex-wrap items-center justify-end gap-x-3 border-t border-slate-800 pt-1">
-            <AxisSwitch label="Log Agility Score" checked={scales.score === 'log'} change={(checked) => changeScale('score', checked)} />
-            <AxisSwitch label="Log Market Cap" checked={scales.cap === 'log'} change={(checked) => changeScale('cap', checked)} />
-          </div>
+          {download === 'error' && <p role="alert" className="text-sm text-amber-300">The image could not be saved. Please try again.</p>}
         </figcaption>
         {markers.length > 0 ? <>
           <div className="overflow-x-auto">
