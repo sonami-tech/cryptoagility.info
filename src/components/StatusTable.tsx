@@ -1,9 +1,10 @@
 import { RatingDetails } from './RatingDetails'
 import { RatingsFilters } from './RatingsFilters'
+import { UpdatePrompt } from './UpdatePrompt'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { Fragment, useMemo, useState } from 'react'
 import { chainLogo } from '../data/chainLogos'
-import { ecosystems, ISSUES_URL } from '../data/ecosystems'
+import { ecosystems } from '../data/ecosystems'
 import { LEVEL_INFO, levelKey } from '../data/status'
 import type { Ecosystem } from '../data/types'
 import { PROGRESS_STATES } from '../data/types'
@@ -92,13 +93,7 @@ export function StatusTable() {
     <div>
       <RatingsFilters filters={filters} onChange={setFilters} />
       <RatingsList rows={rows} sort={sort} sortBy={sortBy} open={open} setOpen={setOpen} />
-      <p className="mt-3 text-xs text-slate-500">
-        Something out of date? Missing your favorite chain?{' '}
-        <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-          Request an update
-        </a>
-        .
-      </p>
+      <UpdatePrompt />
     </div>
   )
 }

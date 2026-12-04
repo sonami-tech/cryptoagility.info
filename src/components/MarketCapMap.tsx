@@ -11,6 +11,7 @@ import { PROGRESS_STATES, type AgilityLevel, type Ecosystem } from '../data/type
 import { ChainDialog, MapDialog, MarkerButton } from './MapInteractions'
 import { RatingsFilters } from './RatingsFilters'
 import { MapLogo } from './MapLogo'
+import { UpdatePrompt } from './UpdatePrompt'
 import { useRatingsMotion } from './useRatingsMotion'
 
 const defaultScales: MarketCapScales = { score: 'linear', cap: 'log' }
@@ -81,6 +82,7 @@ export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
       <RatingsFilters filters={filters} onChange={setFilters} />
       <MarketCapChart key={`${filters.level}/${filters.state}`} chains={matchingEcosystems(ecosystems, filters)}
         labelledBy={labelledBy} scales={scales} changeScales={setScales} />
+      <UpdatePrompt />
     </>
   )
 }
