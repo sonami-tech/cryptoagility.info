@@ -6,7 +6,7 @@ The rated path is a bank send of native CRO on Cronos POS. A user can sign and p
 
 ## Approach
 
-The governance-approved Draco II upgrade added P-256 as a user key. P-256 derives a different address, but the same account and bank-send rules apply. The v9 ML-DSA change verifies cross-chain headers, not user transactions.
+The governance-approved Draco II upgrade added P-256 as a user key. P-256 derives a different address, but the same account and bank-send rules apply. PR #1328 adds ML-DSA-65 verification for cross-chain headers. The separate SDK integration in PR #1329 adds ML-DSA-65 account keys and meters them in the existing transaction signature checks.
 
 ## Why This Level
 
@@ -44,7 +44,10 @@ Source: [Draco II Proposal](https://github.com/crypto-org-chain/chain-main/discu
 - [Cronos POS v8 Application](https://raw.githubusercontent.com/crypto-org-chain/chain-main/v8.0.1/app/app.go): Shows the SDK signature gas check selected by the application.
 - [Cronos POS v8 Dependencies](https://raw.githubusercontent.com/crypto-org-chain/chain-main/v8.0.1/go.mod): Pins the SDK used by the release.
 - [Pinned Cosmos SDK Signature Checks](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/74750d6b782e/x/auth/ante/sigverify.go): Includes Ed25519 in the gas check. This alone does not establish account-level use.
-- [Cronos POS v9 Cross-Chain Verification Change](https://github.com/crypto-org-chain/chain-main/pull/1328): Limits the ML-DSA change to cross-chain header verification.
+- [Cronos POS v9 Cross-Chain Verification Change](https://github.com/crypto-org-chain/chain-main/pull/1328): Adds ML-DSA-65 verification for IBC headers.
+- [Cronos POS SDK v0.55 Integration](https://github.com/crypto-org-chain/chain-main/pull/1329): Adds ML-DSA-65 to the account key types.
+- [Pinned v9 Account Key Notes](https://raw.githubusercontent.com/crypto-org-chain/chain-main/4d7525f650d1f2178b2ab2f63172740b5d3421cd/doc/release-notes/v9.md#ml-dsa-65-account-keys): Describe account key setup and signature verification gas.
+- [Pinned SDK Signature Checks](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/a2a4acb99c6fe818d7e56cfbd035790865f562d8/x/auth/ante/sigverify.go): Meter ML-DSA-65 account signatures in the existing transaction checks.
 - [Draco II Application Code](https://raw.githubusercontent.com/crypto-org-chain/chain-main/v3.3.2/app/app.go): Uses the SDK’s standard account and bank transaction checks.
 - [Cosmos SDK 0.44.4 Transaction Signature Checks](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.44.4/x/auth/ante/sigverify.go): Checks that the key matches the signer address and meters P-256 verification.
 - [Cosmos SDK 0.44.4 Transaction Builder](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.44.4/x/auth/tx/builder.go): Defaults to the first signer for fee payment.

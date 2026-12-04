@@ -4050,14 +4050,14 @@
       "evaluatedOn": "2026-12-03",
       "marketCapAsset": "cronos",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "Native CRO accounts can use secp256k1 or P-256 ECDSA. The validation code also accepts Ed25519, but no Ed25519 mainnet spend is confirmed.",
-      "pqSchemes": "The 2021 Draco II upgrade added P-256. No further user scheme is planned.",
+      "pqSchemes": "Cronos POS is developing ML-DSA-65 for ordinary account transactions. A separate change adds verification for cross-chain headers.",
       "statusNow": "Multiple Classical Schemes",
-      "statusNext": "No Plan",
+      "statusNext": "Post-Quantum in Development",
       "mechanism": "Draco II added P-256 to the existing bank-send signature check. The first signer still pays the fee by default.",
       "contractWorkaround": null,
-      "summary": "Cronos POS added P-256 without changing how users send CRO and pay fees. It has no current plan for another user scheme.",
+      "summary": "Cronos POS added P-256 to its existing spend and fee rules. An open pull request adds ML-DSA-65 account signing.",
       "keyMilestones": [
         {
           "date": "2021-12-07",
@@ -4065,7 +4065,11 @@
         },
         {
           "date": "2026-11-20",
-          "event": "Version 9 work added ML-DSA for cross-chain headers only."
+          "event": "Cronos POS opened a pull request to verify ML-DSA-65 cross-chain headers."
+        },
+        {
+          "date": "2026-11-24",
+          "event": "Cronos POS opened a separate SDK integration pull request for ML-DSA-65 account signing."
         }
       ],
       "sources": [
@@ -4094,8 +4098,16 @@
           "url": "https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/74750d6b782e/x/auth/ante/sigverify.go"
         },
         {
-          "title": "The v9 change limits its ML-DSA work to cross-chain header verification.",
+          "title": "The cross-chain header change adds ML-DSA-65 verification for IBC.",
           "url": "https://github.com/crypto-org-chain/chain-main/pull/1328"
+        },
+        {
+          "title": "The open SDK integration pull request adds ML-DSA-65 account signing.",
+          "url": "https://github.com/crypto-org-chain/chain-main/pull/1329"
+        },
+        {
+          "title": "The draft v9 release notes describe ML-DSA-65 account keys and verification gas.",
+          "url": "https://raw.githubusercontent.com/crypto-org-chain/chain-main/4d7525f650d1f2178b2ab2f63172740b5d3421cd/doc/release-notes/v9.md#ml-dsa-65-account-keys"
         },
         {
           "title": "The Draco II application uses the standard SDK account signature checks.",
