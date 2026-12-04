@@ -26,6 +26,18 @@ function Section({ id, alias, title, intro, children }: {
   )
 }
 
+function InlineUpdatePrompt() {
+  return (
+    <span className="inline-block text-[clamp(0.75em,3.9vw,1em)] whitespace-nowrap">
+      Something out of date?{' '}
+      <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+        Request an update
+      </a>
+      .
+    </span>
+  )
+}
+
 function WhyItMatters() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
@@ -169,11 +181,8 @@ export default function App() {
                 <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   CoinMarketCap top {COVERAGE.cutoff} assets
                 </a>{' '}
-                to find live chains that users can spend on. We also list other notable chains. Something out of date?{' '}
-                <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
-                  Request an update
-                </a>
-                .
+                to find live chains that users can spend on. We also list other notable chains.{' '}
+                <InlineUpdatePrompt />
               </p>
             </div>
           }
@@ -188,7 +197,8 @@ export default function App() {
           intro={
             <p>
               The map compares each chain’s Agility Score with its asset’s circulating market cap in US dollars.
-              The score combines Agility Level and Progress on a scale from 0 to 100.
+              The score combines Agility Level and Progress on a scale from 0 to 100.{' '}
+              <InlineUpdatePrompt />
             </p>
           }
         >
