@@ -12,17 +12,20 @@ const researchDir = new URL('../research/', import.meta.url)
 // Must match the naming rule in research/README.md.
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
+const isIsoDate = (date) => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+  !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date
+
 const errors = []
 const names = new Set()
 const files = new Set()
 const usedAssets = new Set()
-if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshotDate) || Number.isNaN(Date.parse(snapshotDate)) ||
-  new Date(snapshotDate).toISOString().slice(0, 10) !== snapshotDate) {
+if (!isIsoDate(snapshotDate)) {
   errors.push('Expected a valid ISO snapshot date.')
 }
 for (const e of ecosystems) {
   if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
   names.add(e.name)
+  if (!isIsoDate(e.evaluatedOn)) errors.push(`${e.name}: evaluatedOn must be a valid ISO date (YYYY-MM-DD).`)
   const asset = e.marketCapAsset
   if (asset === null) {
     const note = e.marketCapNote

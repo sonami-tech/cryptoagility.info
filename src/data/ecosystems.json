@@ -362,6 +362,7 @@
     {
       "name": "Ethereum",
       "ticker": "ETH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "ethereum",
       "level": 3,
       "state": "In Development",
@@ -456,9 +457,10 @@
     {
       "name": "Base",
       "ticker": "ETH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": null,
       "marketCapNote": {
-        "reason": "Base uses ETH for fees. CoinMarketCap lists no separate Base market cap for this date.",
+        "reason": "Base uses ETH for fees. CoinMarketCap lists no separate Base market cap in the snapshot.",
         "url": "https://coinmarketcap.com/currencies/base/"
       },
       "level": 3,
@@ -547,6 +549,7 @@
     {
       "name": "Optimism",
       "ticker": "OP",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "optimism-ethereum",
       "level": 3,
       "state": "Planned",
@@ -625,6 +628,7 @@
     {
       "name": "Arbitrum One",
       "ticker": "ARB",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "arbitrum",
       "level": 3,
       "state": "No Public Plan",
@@ -720,6 +724,7 @@
     {
       "name": "ZKsync Era",
       "ticker": "ZK",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "zksync",
       "level": 2,
       "state": "No Public Plan",
@@ -826,6 +831,7 @@
     {
       "name": "BNB Smart Chain",
       "ticker": "BNB",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bnb",
       "level": 3,
       "state": "In Development",
@@ -935,6 +941,7 @@
     {
       "name": "Avalanche C-Chain",
       "ticker": "AVAX",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "avalanche",
       "level": 3,
       "state": "No Public Plan",
@@ -1023,6 +1030,7 @@
     {
       "name": "TRON",
       "ticker": "TRX",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "tron",
       "level": 3,
       "state": "In Development",
@@ -1094,6 +1102,7 @@
     {
       "name": "Polygon PoS",
       "ticker": "POL",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "polygon-ecosystem-token",
       "level": null,
       "state": "No Public Plan",
@@ -1170,6 +1179,7 @@
     {
       "name": "Starknet",
       "ticker": "STRK",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "starknet-token",
       "level": 2,
       "state": "Partially Live",
@@ -1265,6 +1275,7 @@
     {
       "name": "Solana",
       "ticker": "SOL",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "solana",
       "level": 3,
       "state": "In Development",
@@ -1395,6 +1406,7 @@
     {
       "name": "Sui",
       "ticker": "SUI",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "sui",
       "level": 2,
       "state": "In Development",
@@ -1482,6 +1494,7 @@
     {
       "name": "Aptos",
       "ticker": "APT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "aptos",
       "level": 2,
       "state": "In Development",
@@ -1577,6 +1590,7 @@
     {
       "name": "TON",
       "ticker": "GRAM",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "gram",
       "level": 2,
       "state": "No Public Plan",
@@ -1664,6 +1678,7 @@
     {
       "name": "Hedera",
       "ticker": "HBAR",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "hedera",
       "level": 2,
       "state": "Planned",
@@ -1739,6 +1754,7 @@
     {
       "name": "Internet Computer",
       "ticker": "ICP",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "internet-computer",
       "level": 2,
       "state": "No Public Plan",
@@ -1819,6 +1835,7 @@
     {
       "name": "NEAR",
       "ticker": "NEAR",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "near-protocol",
       "level": 2,
       "state": "Fully Operational",
@@ -1926,6 +1943,7 @@
     {
       "name": "Algorand",
       "ticker": "ALGO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "algorand",
       "level": 2,
       "state": "Partially Live",
@@ -2001,6 +2019,7 @@
     {
       "name": "XRP Ledger",
       "ticker": "XRP",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "xrp",
       "level": 2,
       "state": "In Development",
@@ -2068,6 +2087,7 @@
     {
       "name": "Stellar",
       "ticker": "XLM",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "stellar",
       "level": 2,
       "state": "Planned",
@@ -2155,6 +2175,7 @@
     {
       "name": "Cardano",
       "ticker": "ADA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "cardano",
       "level": 3,
       "state": "In Development",
@@ -2246,6 +2267,7 @@
     {
       "name": "Midnight",
       "ticker": "NIGHT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "midnight-network",
       "level": 2,
       "state": "Partially Live",
@@ -2333,6 +2355,7 @@
     {
       "name": "World Mobile Token",
       "ticker": "WMTX",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "world-mobile-token",
       "level": null,
       "state": "No Public Plan",
@@ -2408,6 +2431,7 @@
     {
       "name": "Ergo",
       "ticker": "ERG",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "ergo",
       "level": 2,
       "state": "No Public Plan",
@@ -2483,6 +2507,7 @@
     {
       "name": "Alephium",
       "ticker": "ALPH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "alephium",
       "level": 2,
       "state": "Partially Live",
@@ -2554,6 +2579,7 @@
     {
       "name": "Polkadot",
       "ticker": "DOT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "polkadot-new",
       "level": 2,
       "state": "Planned",
@@ -2641,6 +2667,7 @@
     {
       "name": "Cosmos Hub",
       "ticker": "ATOM",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "cosmos",
       "level": 2,
       "state": "In Development",
@@ -2744,6 +2771,7 @@
     {
       "name": "Tezos",
       "ticker": "XTZ",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "tezos",
       "level": 2,
       "state": "In Development",
@@ -2835,6 +2863,7 @@
     {
       "name": "Mina",
       "ticker": "MINA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "mina",
       "level": 3,
       "state": "No Public Plan",
@@ -2922,9 +2951,10 @@
     {
       "name": "QRL",
       "ticker": "QRL",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": null,
       "marketCapNote": {
-        "reason": "CoinMarketCap reported no positive circulating market cap for QRL on this date.",
+        "reason": "CoinMarketCap reported no positive circulating market cap for QRL in the snapshot.",
         "url": "https://coinmarketcap.com/currencies/quantum-resistant-ledger/historical-data/"
       },
       "level": 3,
@@ -2987,6 +3017,7 @@
     {
       "name": "Bitcoin",
       "ticker": "BTC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bitcoin",
       "level": 3,
       "state": "In Development",
@@ -3102,6 +3133,7 @@
     {
       "name": "Litecoin",
       "ticker": "LTC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "litecoin",
       "level": 3,
       "state": "No Public Plan",
@@ -3173,6 +3205,7 @@
     {
       "name": "Dogecoin",
       "ticker": "DOGE",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "dogecoin",
       "level": 3,
       "state": "In Development",
@@ -3232,6 +3265,7 @@
     {
       "name": "Bitcoin Cash",
       "ticker": "BCH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bitcoin-cash",
       "level": 3,
       "state": "In Development",
@@ -3319,6 +3353,7 @@
     {
       "name": "Zcash",
       "ticker": "ZEC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "zcash",
       "level": 3,
       "state": "In Development",
@@ -3395,6 +3430,7 @@
     {
       "name": "Monero",
       "ticker": "XMR",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "monero",
       "level": 3,
       "state": "In Development",
@@ -3474,6 +3510,7 @@
     {
       "name": "Kaspa",
       "ticker": "KAS",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "kaspa",
       "level": 2,
       "state": "No Public Plan",
@@ -3561,6 +3598,7 @@
     {
       "name": "Nervos Network",
       "ticker": "CKB",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "nervos-network",
       "level": 1,
       "state": "Mature",
@@ -3715,6 +3753,7 @@
     {
       "name": "Hyperliquid",
       "ticker": "HYPE",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "hyperliquid",
       "level": null,
       "state": "No Public Plan",
@@ -3772,6 +3811,7 @@
     {
       "name": "Canton Network",
       "ticker": "CC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "canton-network",
       "level": 2,
       "state": "In Development",
@@ -3839,6 +3879,7 @@
     {
       "name": "Bittensor",
       "ticker": "TAO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bittensor",
       "level": 2,
       "state": "Fully Operational",
@@ -3906,6 +3947,7 @@
     {
       "name": "Cronos EVM",
       "ticker": "CRO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "cronos",
       "level": 2,
       "state": "In Development",
@@ -3997,6 +4039,7 @@
     {
       "name": "Cronos POS",
       "ticker": "CRO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "cronos",
       "level": 2,
       "state": "No Public Plan",
@@ -4064,6 +4107,7 @@
     {
       "name": "MemeCore",
       "ticker": "M",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "memecore",
       "level": null,
       "state": "No Public Plan",
@@ -4116,6 +4160,7 @@
     {
       "name": "Pi Network",
       "ticker": "PI",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "pi",
       "level": 2,
       "state": "No Public Plan",
@@ -4192,6 +4237,7 @@
     {
       "name": "X Layer",
       "ticker": "OKB",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "okb",
       "level": null,
       "state": "No Public Plan",
@@ -4247,6 +4293,7 @@
     {
       "name": "Mantle",
       "ticker": "MNT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "mantle",
       "level": 3,
       "state": "Planned",
@@ -4306,6 +4353,7 @@
     {
       "name": "Ethereum Classic",
       "ticker": "ETC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "ethereum-classic",
       "level": 3,
       "state": "Planned",
@@ -4369,6 +4417,7 @@
     {
       "name": "XDC Network",
       "ticker": "XDC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "xdc-network",
       "level": 3,
       "state": "Planned",
@@ -4440,6 +4489,7 @@
     {
       "name": "Flare",
       "ticker": "FLR",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "flare",
       "level": 3,
       "state": "No Public Plan",
@@ -4503,6 +4553,7 @@
     {
       "name": "VeChain",
       "ticker": "VET",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "vechain",
       "level": null,
       "state": "No Public Plan",
@@ -4561,6 +4612,7 @@
     {
       "name": "Stacks",
       "ticker": "STX",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "stacks",
       "level": 3,
       "state": "Planned",
@@ -4617,6 +4669,7 @@
     {
       "name": "Dash",
       "ticker": "DASH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "dash",
       "level": 3,
       "state": "In Development",
@@ -4680,6 +4733,7 @@
     {
       "name": "Filecoin",
       "ticker": "FIL",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "filecoin",
       "level": 3,
       "state": "No Public Plan",
@@ -4759,6 +4813,7 @@
     {
       "name": "Bitcoin SV",
       "ticker": "BSV",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bitcoin-sv",
       "level": null,
       "state": "No Public Plan",
@@ -4811,6 +4866,7 @@
     {
       "name": "Celestia",
       "ticker": "TIA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "celestia",
       "level": 2,
       "state": "No Public Plan",
@@ -4882,6 +4938,7 @@
     {
       "name": "Injective",
       "ticker": "INJ",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "injective",
       "level": 2,
       "state": "No Public Plan",
@@ -4973,6 +5030,7 @@
     {
       "name": "Sei",
       "ticker": "SEI",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "sei",
       "level": 2,
       "state": "Planned",
@@ -5060,6 +5118,7 @@
     {
       "name": "ASI Alliance (Fetch.ai)",
       "ticker": "FET",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "artificial-superintelligence-alliance",
       "level": 2,
       "state": "No Public Plan",
@@ -5135,6 +5194,7 @@
     {
       "name": "Kite",
       "ticker": "KITE",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "kite",
       "level": null,
       "state": "No Public Plan",
@@ -5183,6 +5243,7 @@
     {
       "name": "Stable",
       "ticker": "STABLE",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "stable",
       "level": null,
       "state": "No Public Plan",
@@ -5256,6 +5317,7 @@
     {
       "name": "Aster Chain",
       "ticker": "ASTER",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "aster",
       "level": null,
       "state": "No Public Plan",
@@ -5304,6 +5366,7 @@
     {
       "name": "Lighter",
       "ticker": "LIT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "lighter",
       "level": 3,
       "state": "In Development",
@@ -5367,6 +5430,7 @@
     {
       "name": "Unichain",
       "ticker": "UNI",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "uniswap",
       "level": 3,
       "state": "Planned",
@@ -5453,6 +5517,7 @@
     {
       "name": "World Chain",
       "ticker": "WLD",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "worldcoin-org",
       "level": null,
       "state": "No Public Plan",
@@ -5525,6 +5590,7 @@
     {
       "name": "Shibarium",
       "ticker": "SHIB",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bone-shibaswap",
       "level": null,
       "state": "No Public Plan",
@@ -5588,6 +5654,7 @@
     {
       "name": "BitTorrent Chain",
       "ticker": "BTT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bittorrent-new",
       "level": null,
       "state": "No Public Plan",
@@ -5645,6 +5712,7 @@
     {
       "name": "GateChain",
       "ticker": "GT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "gatetoken",
       "level": 3,
       "state": "No Public Plan",
@@ -5712,6 +5780,7 @@
     {
       "name": "Morph",
       "ticker": "BGB",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "bitget-token-new",
       "level": null,
       "state": "No Public Plan",
@@ -5784,6 +5853,7 @@
     {
       "name": "KuCoin Community Chain",
       "ticker": "KCS",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "kucoin-token",
       "level": null,
       "state": "No Public Plan",
@@ -5842,6 +5912,7 @@
     {
       "name": "Quant Fusion",
       "ticker": "QNT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "quant",
       "level": null,
       "state": "No Public Plan",
@@ -5901,9 +5972,10 @@
     {
       "name": "Arc",
       "ticker": "USDC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": null,
       "marketCapNote": {
-        "reason": "Arc uses USDC for fees. CoinMarketCap lists no separate Arc market cap for this date.",
+        "reason": "Arc uses USDC for fees. CoinMarketCap lists no separate Arc market cap in the snapshot.",
         "url": "https://coinmarketcap.com/currencies/arc-token/"
       },
       "level": 3,
@@ -5992,6 +6064,7 @@
     {
       "name": "Zero",
       "ticker": "ZRO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "layerzero",
       "level": null,
       "state": "No Public Plan",
@@ -6022,6 +6095,7 @@
     {
       "name": "Terra Classic",
       "ticker": "LUNC",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "terra-luna",
       "level": 2,
       "state": "Planned",
@@ -6072,6 +6146,7 @@
     {
       "name": "Monad",
       "ticker": "MON",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "monad",
       "level": 3,
       "state": "Planned",
@@ -6108,6 +6183,7 @@
     {
       "name": "Gnosis Chain",
       "ticker": "GNO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "gnosis-gno",
       "level": null,
       "state": "No Public Plan",
@@ -6142,6 +6218,7 @@
     {
       "name": "Plasma",
       "ticker": "XPL",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "plasma-xpl",
       "level": null,
       "state": "No Public Plan",
@@ -6172,6 +6249,7 @@
     {
       "name": "Beam",
       "ticker": "BEAM",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "onbeam",
       "level": null,
       "state": "No Public Plan",
@@ -6210,6 +6288,7 @@
     {
       "name": "THORChain",
       "ticker": "RUNE",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "thorchain",
       "level": 2,
       "state": "No Public Plan",
@@ -6248,6 +6327,7 @@
     {
       "name": "Immutable Chain",
       "ticker": "IMX",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "immutable-x",
       "level": null,
       "state": "No Public Plan",
@@ -6286,6 +6366,7 @@
     {
       "name": "Decred",
       "ticker": "DCR",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "decred",
       "level": 2,
       "state": "No Public Plan",
@@ -6320,6 +6401,7 @@
     {
       "name": "Kaia",
       "ticker": "KAIA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "kaia",
       "level": null,
       "state": "No Public Plan",
@@ -6355,6 +6437,7 @@
     {
       "name": "Conflux",
       "ticker": "CFX",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "conflux-network",
       "level": 3,
       "state": "No Public Plan",
@@ -6393,6 +6476,7 @@
     {
       "name": "SOON Mainnet",
       "ticker": "ETH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "soon",
       "level": null,
       "state": "No Public Plan",
@@ -6436,6 +6520,7 @@
     {
       "name": "Jasmy Chain",
       "ticker": "JASMY",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "jasmy",
       "level": null,
       "state": "No Public Plan",
@@ -6466,6 +6551,7 @@
     {
       "name": "Arweave",
       "ticker": "AR",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "arweave",
       "level": 2,
       "state": "No Public Plan",
@@ -6510,6 +6596,7 @@
     {
       "name": "IOTA Rebased",
       "ticker": "IOTA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "iota",
       "level": 2,
       "state": "Partially Live",
@@ -6558,6 +6645,7 @@
     {
       "name": "IOTA EVM",
       "ticker": "IOTA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "iota",
       "level": null,
       "state": "No Public Plan",
@@ -6592,6 +6680,7 @@
     {
       "name": "Akash",
       "ticker": "AKT",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "akash-network",
       "level": 2,
       "state": "No Public Plan",
@@ -6635,6 +6724,7 @@
     {
       "name": "Zama Gateway",
       "ticker": "ETH",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "zama",
       "level": null,
       "state": "No Public Plan",
@@ -6670,6 +6760,7 @@
     {
       "name": "Theta Mainnet",
       "ticker": "THETA",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "theta-network",
       "level": null,
       "state": "No Public Plan",
@@ -6700,6 +6791,7 @@
     {
       "name": "Sonic",
       "ticker": "S",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "sonic",
       "level": 3,
       "state": "No Public Plan",
@@ -6734,9 +6826,10 @@
     {
       "name": "NeuroWeb",
       "ticker": "NEURO",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": null,
       "marketCapNote": {
-        "reason": "CoinMarketCap reported no positive circulating market cap for NEURO on this date.",
+        "reason": "CoinMarketCap reported no positive circulating market cap for NEURO in the snapshot.",
         "url": "https://coinmarketcap.com/currencies/neuroweb/historical-data/"
       },
       "level": 2,
@@ -6772,6 +6865,7 @@
     {
       "name": "Onyx Layer 1",
       "ticker": "XCN",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "onyxcoin",
       "level": 3,
       "state": "Planned",
@@ -6806,6 +6900,7 @@
     {
       "name": "Ronin",
       "ticker": "RON",
+      "evaluatedOn": "2026-12-03",
       "marketCapAsset": "ronin",
       "level": null,
       "state": "No Public Plan",

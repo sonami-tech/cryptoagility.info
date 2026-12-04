@@ -3,7 +3,6 @@ import type { Ecosystem, MarketCapQuote } from './types'
 
 export const COVERAGE = {
   cutoff: 150,
-  date: new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(data.snapshotDate)),
   rankingUrl: `https://coinmarketcap.com/historical/${data.snapshotDate.replaceAll('-', '')}/`,
 }
 

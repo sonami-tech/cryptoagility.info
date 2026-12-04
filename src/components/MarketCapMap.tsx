@@ -47,7 +47,7 @@ function ScoreGuide() {
       <p className="mt-4 text-sm text-slate-300">Linear scales give equal space to equal differences. Log scales give equal space to equal ratios. Score 0 has its own lane.</p>
       {marketCapNotes.length > 0 && <div className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-300">
         <h4 className="font-semibold text-slate-100">Market Cap Coverage</h4>
-        <p className="mt-1">CoinMarketCap ranks assets. The ratings table also covers selected chains outside the top {COVERAGE.cutoff}. The chains below stay in the table and have no point on the map for {COVERAGE.date}.</p>
+        <p className="mt-1">CoinMarketCap ranks assets. The ratings table also covers selected chains outside the top {COVERAGE.cutoff}. The chains below appear only in the table.</p>
         <ul className="mt-3 space-y-2">
           {marketCapNotes.map(({ chain, reason, url }) => <li key={chain.name} className="flex items-start gap-2">
             <img src={chainLogo(chain)} alt="" width="24" height="24" className="size-6 shrink-0 rounded-full bg-white object-cover" />
@@ -188,7 +188,7 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
             </div>
           </div>
         </> : <p className="border-t border-slate-800 p-6 text-center text-sm text-slate-400">
-          {chains.length ? 'The matching chains have no verified market cap for this date.' : 'No ecosystems match these filters.'}
+          {chains.length ? 'The matching chains have no verified market cap in the snapshot.' : 'No ecosystems match these filters.'}
         </p>}
       </figure>
       {showScoreGuide && <MapDialog heading={SCORE_GUIDE_TITLE} close={() => setShowScoreGuide(false)}>

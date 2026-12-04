@@ -2,6 +2,7 @@ import { RatingDetails } from './RatingDetails'
 import { RatingsFilters } from './RatingsFilters'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { Fragment, useMemo, useState } from 'react'
+import { chainLogo } from '../data/chainLogos'
 import { ecosystems, ISSUES_URL } from '../data/ecosystems'
 import { LEVEL_INFO, levelKey } from '../data/status'
 import type { Ecosystem } from '../data/types'
@@ -143,7 +144,7 @@ function RatingsList({ rows, sort, sortBy, open, setOpen }: {
         <table className="w-full text-left text-sm md:table-fixed">
           {/* Fixed widths stop the columns from shifting when a row's details open. */}
           <colgroup>
-            <col className="md:w-[16%] lg:w-[22%]" />
+            <col className="md:w-[22%]" />
             <col className="md:w-40" />
             <col className="md:w-46 lg:w-48" />
             <col />
@@ -189,8 +190,13 @@ function RatingsList({ rows, sort, sortBy, open, setOpen }: {
                     className="grid cursor-pointer grid-cols-[auto_1fr_auto] gap-x-2 gap-y-2 border-b border-slate-800/70 px-4 py-3 transition hover:bg-slate-800/40 md:table-row md:p-0"
                   >
                     <td className="col-span-2 md:px-4 md:py-3">
-                      <div className="font-semibold text-slate-100">{e.name}</div>
-                      <div className="text-xs text-slate-500">{e.ticker}</div>
+                      <div className="flex items-center gap-2">
+                        <img src={chainLogo(e)} alt="" width="24" height="24" loading="lazy" className="size-6 shrink-0 rounded-full bg-white object-cover" />
+                        <div>
+                          <div className="font-semibold text-slate-100">{e.name}</div>
+                          <div className="text-xs text-slate-500">{e.ticker}</div>
+                        </div>
+                      </div>
                     </td>
                     <td className="col-start-1 flex items-center md:table-cell md:px-4 md:py-3">
                       <LevelBadge level={e.level} />

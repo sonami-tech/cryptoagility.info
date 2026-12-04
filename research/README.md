@@ -41,6 +41,7 @@ Source: [Title](https://example.com/permalink), accessed YYYY-MM-DD.
 
 ## Rules
 
+- After each research pass, set `evaluatedOn` in `src/data/ecosystems.json` to the review date (`YYYY-MM-DD`) for every ecosystem you reviewed, even if its rating stayed the same.
 - Quote exact text. Keep quotes short.
 - Prefer stable links: pinned commits, versioned docs, and numbered proposals.
 - The Watch List names the places to check on each update, so they do not need to be found again.

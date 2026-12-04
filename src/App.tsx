@@ -171,7 +171,7 @@ export default function App() {
                 <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   CoinMarketCap top {COVERAGE.cutoff} assets
                 </a>{' '}
-                as of {COVERAGE.date} to find live chains that users can spend on. We also list other notable chains.{' '}
+                to find live chains that users can spend on. We also list other notable chains.{' '}
                 <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
                   Request an update
                 </a>

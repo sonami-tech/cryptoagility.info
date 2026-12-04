@@ -1,11 +1,19 @@
 import type { Ecosystem } from '../data/types'
 
+const evaluationDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+
 export function RatingDetails({ e }: { e: Ecosystem }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="space-y-3">
         <p className="text-slate-200">{e.summary}</p>
         <dl className="space-y-2 text-sm">
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Last Evaluated</dt>
+            <dd className="text-slate-300">
+              <time dateTime={e.evaluatedOn}>{evaluationDate.format(new Date(e.evaluatedOn))}</time>
+            </dd>
+          </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Schemes</dt>
             <dd className="text-slate-300">{e.currentSchemes}</dd>

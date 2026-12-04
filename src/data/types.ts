@@ -31,6 +31,7 @@ export interface MarketCapQuote {
 export interface Ecosystem {
   name: string
   ticker: string
+  evaluatedOn: string
   marketCapAsset: string | null
   marketCapNote?: { reason: string; url: string }
   level: AgilityLevel
