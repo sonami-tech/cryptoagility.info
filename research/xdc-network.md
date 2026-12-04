@@ -40,6 +40,7 @@ Source: [XDC Innovation Labs Quantum Roadmap](https://xdc.network/quantum-roadma
 - [XDPoSChain v2.7.1 Transaction Signing](https://raw.githubusercontent.com/XinFinOrg/XDPoSChain/v2.7.1/core/types/transaction_signing.go): The mainnet client shows how nodes recover the sender.
 - [XDC Developer Migration Proposal](https://www.xdc.dev/gary/securing-xdc-with-post-quantum-signatures-2j86): The proposal describes transaction types, key registration, and legacy compatibility.
 - [XDC Innovation Labs Quantum Roadmap](https://xdc.network/quantum-roadmap.html): The research plan identifies candidate schemes, built-in verifiers, and account abstraction as intended work.
+- [XDPoSChain v2.9.2-testnet Release](https://github.com/XinFinOrg/XDPoSChain/releases/tag/v2.9.2-testnet): Lists P-256 code and states that Prague activation was unscheduled in that release.
 - [XDPoSChain v3.0.0-testnet-2 Release](https://github.com/XinFinOrg/XDPoSChain/releases/tag/v3.0.0-testnet-2): The release identifies the build as testnet-only.
 - [XDPoSChain v3.0.0-testnet-2 Built-In Contracts](https://raw.githubusercontent.com/XinFinOrg/XDPoSChain/v3.0.0-testnet-2/core/vm/contracts.go): The tagged code associates P-256 verification with the Osaka fork rules.
 - [Etherspot on XDC](https://www.xdc.dev/alexandra_etherspot/account-abstraction-is-live-on-the-xdc-mainnet-with-etherspot-k8m): The announcement describes ERC-4337 contract wallets on XDC.

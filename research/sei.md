@@ -39,7 +39,7 @@ Source: [Sei Cosmos Transaction Execution](https://raw.githubusercontent.com/sei
 ## Sources
 - [Network Guide](https://docs.sei.io/learn/dev-chains): Identifies Sei mainnet.
 - [Sei Labs SIP-5 Explanation](https://www.seilabs.io/research/sip-5-a-post-quantum-upgrade-path-for-sei): Explains the proposed account migration.
-- [SIP-5](https://raw.githubusercontent.com/sei-protocol/sips/main/sips/sip-5.md): Specifies ML-DSA-44, the key registry, and cutoff rules. The evidence quote uses the pinned proposal.
+- [SIP-5](https://raw.githubusercontent.com/sei-protocol/sips/main/sips/sip-5.md): Specifies ML-DSA-44, new EVM transaction types, the key registry, and cutoff rules. The evidence quote uses the pinned proposal.
 - [SIP-3](https://raw.githubusercontent.com/sei-protocol/sips/main/sips/sip-3.md): Defines the plan to retire Cosmos transactions.
 - [P-256 Guide](https://docs.sei.io/evm/precompiles/p256-precompile): Describes the built-in check for EVM contracts.
 - [v6.2.0 Changelog](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.2.0/CHANGELOG.md): Records the return of the P-256 contract verifier.

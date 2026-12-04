@@ -39,7 +39,8 @@ Source: [Subtensor Quantum-Resistant Wallet Design](https://github.com/RaoFounda
 ## Sources
 
 - [Bittensor Wallet Crypto Types](https://www.bittensor.com/docs/guides/wallet-crypto-types): Lists native key types, account modes, and the separate EVM signing path.
-- [Subtensor Runtime v488](https://github.com/RaoFoundation/subtensor/releases/tag/v488): Records the runtime changes for the new wallets.
+- [Subtensor Runtime v488](https://github.com/RaoFoundation/subtensor/releases/tag/v488): Records the code release for the new wallets. The mainnet wallet flag switched on later, under runtime 490.
+- [Mainnet Block 9484619](https://taostats.io/block/9484619): Identifies the block where the [archival RPC](https://archive.chain.opentensor.ai) records the wallet flag changing to enabled.
 - [Taostats Quantum Wallets](https://taostats.io/docs/concepts/protocol-changes/quantum-wallets): Records mainnet activation and explains the pause control.
 - [Bittensor Contract Deployment Guide](https://www.bittensor.com/docs/guides/evm/deploy-a-contract): Shows how EVM contracts can receive native TAO.
 - [ZKNox ETHFALCON](https://github.com/ZKNoxHQ/ETHFALCON): Provides a reference EVM benchmark for experimental Falcon verification.

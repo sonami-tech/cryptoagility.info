@@ -2512,7 +2512,7 @@
       "level": 2,
       "state": "Partially Live",
       "currentSchemes": "Addresses can use secp256k1, P-256, Ed25519, WebAuthn passkeys, or Schnorr.",
-      "pqSchemes": "The Danube upgrade added P-256, Ed25519, and passkeys. Official wallet passkey support is in progress. No post-quantum project is confirmed.",
+      "pqSchemes": "The Danube upgrade added P-256, Ed25519, and passkeys. The roadmap lists wallet passkey support as planned and Core dApp support as ongoing. No post-quantum project is confirmed.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Passkey Wallets Pending",
       "mechanism": "A network upgrade can add a key type to the existing P2PK lock. Transaction inputs still pay gas.",
@@ -3274,7 +3274,7 @@
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum Prototype",
       "mechanism": "The draft reuses the existing signature check and fee rules. The normal upgrade process has a six-month lock-in window.",
-      "contractWorkaround": "Quantumroot vaults use one-time hash signatures of about 1.3 KB per input, compared with 141 bytes for Schnorr.",
+      "contractWorkaround": "Quantumroot vaults use one-time hash signatures. The developer estimates 1.3 KB per input for a typical two-input spend. A standard Schnorr input is 141 bytes.",
       "summary": "Bitcoin Cash is testing a signature registry that keeps existing outputs. The standing upgrade process takes six months from lock-in.",
       "keyMilestones": [
         {
@@ -3819,7 +3819,7 @@
       "pqSchemes": "Digital Asset reports experimental ML-DSA signing in partner tests. It is not yet live for Canton Coin.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum in Partner Tests",
-      "mechanism": "A protocol upgrade can add a typed verifier to the existing party signature check. Participant traffic fees stay the same.",
+      "mechanism": "A protocol upgrade can add a typed verifier to the existing party signature check. The same participant traffic balance pays the fees. Larger signatures can increase the charge.",
       "contractWorkaround": null,
       "summary": "Canton supports several native schemes and can add more by upgrade. ML-DSA is in testing.",
       "keyMilestones": [
@@ -3884,7 +3884,7 @@
       "level": 2,
       "state": "Fully Operational",
       "currentSchemes": "Native wallets can use Sr25519, Ed25519, ML-DSA-65, Falcon-512, or Falcon-1024. EVM wallets use secp256k1 ECDSA.",
-      "pqSchemes": "Runtime 488 enabled ML-DSA-65 and Falcon wallets on mainnet. Mainnet transaction 9484708-23 shows a fixed ML-DSA-65 wallet sending TAO and paying its own fee.",
+      "pqSchemes": "Runtime 488 deployed the post-quantum wallet code. The mainnet switch enabled these wallets under runtime 490. Transaction 9484708-23 shows a fixed ML-DSA-65 wallet sending TAO and paying its own fee.",
       "statusNow": "Classical and Post-Quantum Live",
       "statusNext": null,
       "mechanism": "A runtime upgrade can add a verifier to the fixed-wallet proof rule. The same account pays fees.",
@@ -3893,7 +3893,11 @@
       "keyMilestones": [
         {
           "date": "2026-11-05",
-          "event": "Runtime 488 added ML-DSA and Falcon wallets on mainnet."
+          "event": "Runtime 488 deployed ML-DSA-65 and Falcon wallet code on mainnet."
+        },
+        {
+          "date": "2026-11-11",
+          "event": "Mainnet enabled post-quantum wallets under runtime 490 at block 9484619."
         }
       ],
       "sources": [
@@ -3940,6 +3944,10 @@
         {
           "title": "The mainnet record shows a sender-paid transfer from a fixed ML-DSA-65 wallet.",
           "url": "https://bittensor.ai/explorer/extrinsic/9484708-23"
+        },
+        {
+          "title": "Taostats records the mainnet block where the wallet switch turned on.",
+          "url": "https://taostats.io/block/9484619"
         }
       ],
       "ratingNotes": "The first post-quantum wallet upgrade added an authorization path and optional rotation, but another fixed-wallet scheme can reuse the live path."
@@ -4434,12 +4442,12 @@
           "event": "A developer proposed transaction types for new schemes."
         },
         {
-          "date": "2026-10-22",
-          "event": "XDC Labs listed ML-DSA and Falcon on its roadmap."
+          "date": "2026-10-06",
+          "event": "A testnet client release included P-256 code with activation unscheduled."
         },
         {
-          "date": "2026-10-27",
-          "event": "A testnet client added P-256 code."
+          "date": "2026-10-22",
+          "event": "XDC Labs listed ML-DSA and Falcon on its roadmap."
         }
       ],
       "sources": [
@@ -4482,6 +4490,10 @@
           "title": "ZKNOX reports gas costs for Falcon checks in EVM contract code.",
           "url": "https://raw.githubusercontent.com/ZKNoxHQ/ETHFALCON/main/doc/benchmarks.md",
           "date": "unknown"
+        },
+        {
+          "title": "The October 6 testnet release includes P-256 code and leaves Prague activation unscheduled.",
+          "url": "https://github.com/XinFinOrg/XDPoSChain/releases/tag/v2.9.2-testnet"
         }
       ],
       "ratingNotes": "Built-in contract verifiers are the strongest case for Level 2, but they do not authorize native senders."
@@ -4664,7 +4676,7 @@
           "date": "2026-10-15"
         }
       ],
-      "ratingNotes": "Clarity verifiers suggest Level 2, but they cannot authorize native account spending or transaction fees."
+      "ratingNotes": "Clarity verifiers run inside contracts. Standard accounts still use recoverable ECDSA for native spending and fees."
     },
     {
       "name": "Dash",
@@ -4700,7 +4712,7 @@
           "url": "https://docs.dash.org/en/stable/docs/core/guide/transactions.html"
         },
         {
-          "title": "DIP-20 describes the added Script operations and their limits.",
+          "title": "DIP-20 describes the added Script operations.",
           "url": "https://github.com/dashpay/dips/blob/master/dip-0020.md"
         },
         {
@@ -4728,7 +4740,7 @@
           "url": "https://www.dash.org/dcg/"
         }
       ],
-      "ratingNotes": "The prototype is experimental and has no release commitment, which is the case for None and for No Public Plan."
+      "ratingNotes": "The public prototype shows how Dash Core could add Schnorr. It needs a new output spending rule and has no release commitment."
     },
     {
       "name": "Filecoin",
@@ -4821,7 +4833,7 @@
       "pqSchemes": "No new built-in scheme is planned. An independent project tested an ML-DSA-44 script lock locally.",
       "statusNow": "One Classical Scheme",
       "statusNext": "No Plan",
-      "mechanism": "A protocol rule change would need to add a new scheme.",
+      "mechanism": "A new built-in verifier would need a protocol rule change. Existing scripts can define custom spending checks.",
       "contractWorkaround": "Script can lock funds with a custom verifier. A local ML-DSA-44 test needed a 509 KB transaction.",
       "summary": "Bitcoin SV has one built-in signature scheme and no plan to add another.",
       "keyMilestones": [
@@ -5040,7 +5052,7 @@
       "statusNext": "Post-Quantum Proposed",
       "mechanism": "Cosmos bank sends reuse the same signer field and fee rule for alternate keys. SIP-5 proposes a new EVM transaction format.",
       "contractWorkaround": "Contract wallets can use the built-in P-256 check. A Solidity ML-DSA-44 check costs about 1.23 million gas.",
-      "summary": "Sei’s Cosmos bank sends can use alternate keys without changing how fees are paid. The EVM migration would need new transaction types.",
+      "summary": "Sei’s Cosmos bank sends can use alternate keys under the same fee rule. SIP-3 moves Sei to EVM-only transactions. SIP-5 separately proposes new transaction types for post-quantum signing.",
       "keyMilestones": [
         {
           "date": "2025-10",
@@ -5375,7 +5387,7 @@
       "statusNow": "One Classical Scheme",
       "statusNext": "Contract Accounts on Devnet",
       "mechanism": "The Lighter EVM upgrade adds a new Core controller domain with authenticated contract calls.",
-      "contractWorkaround": "An Ethereum contract wallet can request withdrawals with a 6,900 gas P-256 check. This path lacks fast withdrawals and transfers.",
+      "contractWorkaround": "An Ethereum contract wallet can request withdrawals with a 6,900 gas P-256 check. Its API keys can transfer funds between accounts with the same owner. Fast withdrawals and transfers to another owner require an Ethereum wallet signature.",
       "summary": "Lighter has one account control scheme. A devnet adds contract control, which allows new schemes.",
       "keyMilestones": [
         {
@@ -5421,7 +5433,7 @@
           "url": "https://eips.ethereum.org/EIPS/eip-7951"
         },
         {
-          "title": "The API key guide lists the actions that need master approval.",
+          "title": "The API key guide lists same-owner transfers and the operations that require the wallet signature.",
           "url": "https://docs.lighter.xyz/developers/integration-guides/api-keys.md#permissions"
         }
       ],

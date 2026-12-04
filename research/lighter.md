@@ -47,7 +47,7 @@ Source: [Lighter API Key Permissions](https://docs.lighter.xyz/developers/integr
 - [Multi-Signature and Smart Wallets](https://docs.lighter.xyz/developers/integration-guides/multi-signature-wallets): Describes the Ethereum contract route and its limits.
 - [Priority Transactions](https://docs.lighter.xyz/developers/reference/priority-transactions): Explains Ethereum calls for key changes and withdrawals.
 - [Axiom Lighter EVM Announcement](https://www.axiom.xyz/blog/lighter-evm-devnet): Documents the EVM rollout design, Ethereum fork target, and path to mainnet.
-- [Lighter API Key Permissions](https://docs.lighter.xyz/developers/integration-guides/api-keys.md#permissions): Lists the transfer and fee approvals that still need the master key.
+- [Lighter API Key Permissions](https://docs.lighter.xyz/developers/integration-guides/api-keys.md#permissions): Lists same-owner transfers and the operations that still need the master key.
 - [Lighter EVM Changelog](https://docs.lighter.xyz/evm/changelog.md): Records releases and changes to Core account interoperability.
 - [EIP-7951](https://eips.ethereum.org/EIPS/eip-7951): Defines P-256 contract verification and its gas cost.
 

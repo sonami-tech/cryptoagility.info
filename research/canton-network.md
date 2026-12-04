@@ -53,7 +53,7 @@ Source: [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/g
 - [Quanton Funding Proposal](https://github.com/canton-foundation/canton-dev-fund/pull/222): Records the separate proposal for post-quantum verification and its closure.
 - [Canton Ledger API Signature Schema](https://github.com/digital-asset/canton/blob/v3.7.5/community/ledger-api-proto/src/main/protobuf/com/daml/ledger/api/v2/crypto.proto): Defines ML-DSA-65 in the existing signature and public key fields.
 - [Canton Signature Verifier](https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala#L337-L379): Checks different key types through the same verifier entry point.
-- [Synchronizer Traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic): Explains the participant traffic balance used for fees.
+- [Synchronizer Traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic): Explains the participant traffic balance and the traffic charge per byte.
 - [Logical Synchronizer Upgrades](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade): Defines the standing process for activating a new protocol version.
 - [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade#high-level-overview): Shows that participant traffic accounting survives a protocol upgrade.
 

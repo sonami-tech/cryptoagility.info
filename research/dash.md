@@ -10,7 +10,7 @@ Dash Core defines the available signature checks. DIP-20 added a check for signe
 
 ## Why This Level
 
-Level 3 starts at the rule that interprets a Core output's spend condition. Pull request 8089 gives Pay-to-Taproot its own output rule, with a key path and a script path that proves inclusion in a committed tree. This changes what the output commits to. The strongest case for None is that the prototype is experimental and has no release commitment. It still qualifies as public Core developer work.
+Level 3 starts at the rule that interprets a Core output's spend condition. Pull request 8089 gives Pay-to-Taproot its own output rule, with a key path and a script path that proves inclusion in a committed tree. This changes what the output commits to. The public Core prototype shows a new spending path. A release commitment is still open.
 
 ## Evidence
 
