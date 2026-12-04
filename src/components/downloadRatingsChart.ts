@@ -10,9 +10,7 @@ async function dataUrl(href: string) {
   })
 }
 
-export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, total: number, axisHelp: string, positionHelp: string, labels: {
-  title: string; filename: string; source: string; scope: string
-}) {
+export async function downloadRatingsChart(svg: SVGSVGElement, { title, filename }: { title: string; filename: string }) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   if (!context) throw new Error('Canvas is unavailable.')
@@ -25,10 +23,10 @@ export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, 
   const image = new Image()
   const source = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' })
   const artwork = URL.createObjectURL(source)
-  const top = 134
+  const top = 80
   const margin = 24
   const fullWidth = width + margin * 2
-  const fullHeight = top + height + 47
+  const fullHeight = top + height + margin
   canvas.width = fullWidth * 2
   canvas.height = fullHeight * 2
   context.scale(2, 2)
@@ -42,17 +40,10 @@ export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, 
     URL.revokeObjectURL(artwork)
   }
   context.fillStyle = '#f8fafc'
-  context.font = '750 33px system-ui, sans-serif'
-  context.fillText(labels.title, margin, 44)
-  context.fillStyle = '#cbd5e1'
-  context.font = '500 16px system-ui, sans-serif'
-  const scope = visible === total ? `All ${total} ${labels.scope}` : `${visible} of ${total} ${labels.scope}`
-  context.textAlign = 'right'
-  context.fillText(scope, fullWidth - margin, 44)
-  context.textAlign = 'left'
-  context.fillText(axisHelp, margin, 78)
-  context.fillText(positionHelp, margin, 105)
-  context.fillText(labels.source, margin, top + height + 25)
+  context.font = '750 38px system-ui, sans-serif'
+  context.textAlign = 'center'
+  context.textBaseline = 'middle'
+  context.fillText(title, fullWidth / 2, top / 2)
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Could not create the map PNG.')), 'image/png')
@@ -61,7 +52,7 @@ export async function downloadRatingsChart(svg: SVGSVGElement, visible: number, 
   const url = URL.createObjectURL(blob)
   try {
     link.href = url
-    link.download = labels.filename
+    link.download = filename
     document.body.append(link)
     link.click()
   } finally {

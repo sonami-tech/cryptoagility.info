@@ -124,7 +124,7 @@ export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem
   }
   const zeroLane = { left, center: ZERO_SCORE_X, width: ZERO_LANE_RIGHT - left, divider: ZERO_LANE_RIGHT }
   return {
-    markers, total: members.length, zeroLane,
+    markers, zeroLane,
     positiveScoreCenter: (ZERO_LANE_RIGHT + right) / 2,
     ticks: ticks.map((usd) => ({ usd, y: capY(usd) })),
     scoreTicks: scores.map((score) => ({ score, x: scoreX(score) })),

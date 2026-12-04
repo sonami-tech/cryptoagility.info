@@ -13,9 +13,6 @@ import { RatingsFilters } from './RatingsFilters'
 import { MapLogo } from './MapLogo'
 import { useRatingsMotion } from './useRatingsMotion'
 
-const AXIS_HELP = 'Higher scores are on the right. Larger market caps are at the top.'
-const POSITION_HELP = 'Logos shift to make room. Chain details show exact values.'
-const SOURCE = `Market caps come from CoinMarketCap for ${COVERAGE.date}.`
 const defaultScales: MarketCapScales = { score: 'linear', cap: 'log' }
 const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: CAP_HEIGHT }
 const levels: AgilityLevel[] = [3, 2, 1]
@@ -120,8 +117,8 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
     try {
       const { downloadRatingsChart } = await import('./downloadRatingsChart')
       const suffix = [scales.score === 'log' && '-log-score', scales.cap === 'linear' && '-linear-cap'].filter(Boolean).join('')
-      await downloadRatingsChart(svg, markers.length, map.total, AXIS_HELP, POSITION_HELP, {
-        title: MARKET_CAP_MAP_TITLE, source: SOURCE, scope: 'Plotted Chains', filename: `crypto-agility-by-market-cap${suffix}.png`,
+      await downloadRatingsChart(svg, {
+        title: MARKET_CAP_MAP_TITLE, filename: `crypto-agility-by-market-cap${suffix}.png`,
       })
       setDownload('idle')
     } catch {
