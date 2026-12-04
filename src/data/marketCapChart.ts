@@ -43,8 +43,7 @@ export const marketCapTick = new Intl.NumberFormat('en-US', {
 
 export type MarketCapMarker = MapMarker & { quote: NonNullable<ReturnType<typeof marketQuote>>; score: number }
 type AxisScale = 'linear' | 'log'
-type AxisOptions = { scale: AxisScale; inverted: boolean }
-export type MarketCapAxes = { score: AxisOptions; cap: AxisOptions }
+export type MarketCapScales = { score: AxisScale; cap: AxisScale }
 
 // Pack in concentric rings around each exact coordinate.
 const spacing = CAP_LOGO_RADIUS * 2 + 3
@@ -67,7 +66,7 @@ function mapSeed(name: string) {
 }
 
 function capAxis(first: number, last: number, scale: AxisScale) {
-  const yAt = (fraction: number) => CAP_PLOT.top + 28 + fraction * (CAP_PLOT.bottom - CAP_PLOT.top - 56)
+  const yAt = (fraction: number) => CAP_PLOT.bottom - 28 - fraction * (CAP_PLOT.bottom - CAP_PLOT.top - 56)
   if (scale === 'log') {
     const start = Math.floor(Math.log10(first))
     const end = Math.max(start + 1, Math.log10(last) + 0.05)
@@ -83,7 +82,7 @@ function capAxis(first: number, last: number, scale: AxisScale) {
   return { capY, ticks: Array.from({ length: steps + 1 }, (_, i) => i * step) }
 }
 
-export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem[], axes: MarketCapAxes) {
+export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem[], scales: MarketCapScales) {
   const members = chains.flatMap((chain) => {
     const quote = marketQuote(chain)
     if (!quote) return []
@@ -91,17 +90,14 @@ export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem
   }).sort((a, b) => a.quote.usd - b.quote.usd || a.seed - b.seed)
   const { left, right, top, bottom } = CAP_PLOT
   // The full snapshot sets both axes. Filters only change which logos are packed.
-  const { capY, ticks } = capAxis(members[0]?.quote.usd ?? 1e6, members.at(-1)?.quote.usd ?? 1e12, axes.cap.scale)
-  const scores = SCORE_TICKS[axes.score.scale]
-  const projectScore = axes.score.scale === 'log' ? Math.log10 : (score: number) => score
+  const { capY, ticks } = capAxis(members[0]?.quote.usd ?? 1e6, members.at(-1)?.quote.usd ?? 1e12, scales.cap)
+  const scores = SCORE_TICKS[scales.score]
+  const projectScore = scales.score === 'log' ? Math.log10 : (score: number) => score
   const minScore = projectScore(scores[0])
   const scoreSpan = projectScore(scores[scores.length - 1]) - minScore
   const scoreX = (score: number) => score === 0 ? ZERO_SCORE_X :
     ZERO_LANE_RIGHT + 64 + (projectScore(score) - minScore) / scoreSpan * (right - ZERO_LANE_RIGHT - 104)
   const visible = new Set(visibleChains.map((chain) => chain.name))
-  // Mirror the finished layout so flipping either axis preserves the spacing.
-  const xAt = (x: number) => axes.score.inverted ? left + right - x : x
-  const yAt = (y: number) => axes.cap.inverted ? top + bottom - y : y
   const markers: MarketCapMarker[] = []
   const radius = CAP_LOGO_RADIUS
   const reach = radius + DRIFT
@@ -115,22 +111,22 @@ export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem
       const x = exactX + offset.x
       const y = exactY + offset.y
       return x >= laneLeft + radius && x <= laneRight - radius && y >= top + radius && y <= bottom - radius
-        && markers.every((other) => Math.hypot(other.x - xAt(x), other.y - yAt(y)) >= spacing)
+        && markers.every((other) => Math.hypot(other.x - x, other.y - y) >= spacing)
     })
     if (!slot) throw new Error(`No room to plot ${member.chain.name} on the market-cap map.`)
-    const x = xAt(exactX + slot.x)
-    const y = yAt(exactY + slot.y)
+    const x = exactX + slot.x
+    const y = exactY + slot.y
     markers.push({ ...member, x, y, radius, limits: {
-      left: Math.max(axes.score.inverted ? xAt(laneRight) : laneLeft, x - reach),
-      right: Math.min(axes.score.inverted ? xAt(laneLeft) : laneRight, x + reach),
+      left: Math.max(laneLeft, x - reach),
+      right: Math.min(laneRight, x + reach),
       top: Math.max(top, y - reach), bottom: Math.min(bottom, y + reach),
     } })
   }
-  const zeroLane = { left: xAt(axes.score.inverted ? ZERO_LANE_RIGHT : left), center: xAt(ZERO_SCORE_X), width: ZERO_LANE_RIGHT - left, divider: xAt(ZERO_LANE_RIGHT) }
+  const zeroLane = { left, center: ZERO_SCORE_X, width: ZERO_LANE_RIGHT - left, divider: ZERO_LANE_RIGHT }
   return {
     markers, total: members.length, zeroLane,
-    positiveScoreCenter: xAt((ZERO_LANE_RIGHT + right) / 2),
-    ticks: ticks.map((usd) => ({ usd, y: yAt(capY(usd)) })),
-    scoreTicks: scores.map((score) => ({ score, x: xAt(scoreX(score)) })),
+    positiveScoreCenter: (ZERO_LANE_RIGHT + right) / 2,
+    ticks: ticks.map((usd) => ({ usd, y: capY(usd) })),
+    scoreTicks: scores.map((score) => ({ score, x: scoreX(score) })),
   }
 }

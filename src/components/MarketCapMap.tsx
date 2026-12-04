@@ -3,7 +3,7 @@ import { chainLogo } from '../data/chainLogos'
 import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
   CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
-  MAP_WIDTH, marketCapLabel, marketCapTick, type MarketCapAxes, type MarketCapMarker,
+  MAP_WIDTH, marketCapLabel, marketCapTick, type MarketCapScales, type MarketCapMarker,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { LEVEL_INFO, levelKey } from '../data/status'
@@ -13,12 +13,10 @@ import { RatingsFilters } from './RatingsFilters'
 import { MapLogo } from './MapLogo'
 import { useRatingsMotion } from './useRatingsMotion'
 
+const AXIS_HELP = 'Higher scores are on the right. Larger market caps are at the top.'
 const POSITION_HELP = 'Logos shift to make room. Chain details show exact values.'
 const SOURCE = `Market caps come from CoinMarketCap for ${COVERAGE.date}.`
-const defaultAxes: MarketCapAxes = {
-  score: { scale: 'linear', inverted: false },
-  cap: { scale: 'log', inverted: false },
-}
+const defaultScales: MarketCapScales = { score: 'linear', cap: 'log' }
 const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: CAP_HEIGHT }
 const levels: AgilityLevel[] = [3, 2, 1]
 const marketCapNotes = ecosystems.flatMap((chain) => chain.marketCapNote ? [{ chain, ...chain.marketCapNote }] : [])
@@ -69,7 +67,7 @@ function ScoreGuide() {
 
 function AxisSwitch({ label, checked, change }: { label: string; checked: boolean; change: (checked: boolean) => void }) {
   return (
-    <label className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-medium text-slate-200">
+    <label className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 text-xs font-medium text-slate-200 sm:text-sm">
       <input type="checkbox" role="switch" checked={checked} className="peer sr-only"
         onChange={(event) => change(event.currentTarget.checked)} />
       <span aria-hidden="true" className="relative h-5 w-9 shrink-0 rounded-full bg-slate-700 transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-sky-600 peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-300 motion-reduce:transition-none motion-reduce:after:transition-none" />
@@ -80,18 +78,18 @@ function AxisSwitch({ label, checked, change }: { label: string; checked: boolea
 
 export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
   const [filters, setFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
-  const [axes, setAxes] = useState(defaultAxes)
+  const [scales, setScales] = useState(defaultScales)
   return (
     <>
       <RatingsFilters filters={filters} onChange={setFilters} />
       <MarketCapChart key={`${filters.level}/${filters.state}`} chains={matchingEcosystems(ecosystems, filters)}
-        labelledBy={labelledBy} axes={axes} changeAxes={setAxes} />
+        labelledBy={labelledBy} scales={scales} changeScales={setScales} />
     </>
   )
 }
 
-function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
-  chains: Ecosystem[]; labelledBy: string; axes: MarketCapAxes; changeAxes: (axes: MarketCapAxes) => void
+function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
+  chains: Ecosystem[]; labelledBy: string; scales: MarketCapScales; changeScales: (scales: MarketCapScales) => void
 }) {
   const [selected, setSelected] = useState<MarketCapMarker>()
   const [active, setActive] = useState<string>()
@@ -100,7 +98,7 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
   const plot = useRef<HTMLDivElement>(null)
   const artwork = useRef<SVGSVGElement>(null)
   const clip = useId()
-  const map = useMemo(() => createMarketCapMap(ecosystems, chains, axes), [chains, axes])
+  const map = useMemo(() => createMarketCapMap(ecosystems, chains, scales), [chains, scales])
   const { markers, zeroLane } = map
   const highlightedName = showScoreGuide ? undefined : selected?.chain.name ?? active
   const highlighted = markers.find(({ chain }) => chain.name === highlightedName)
@@ -108,12 +106,11 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
   const logos = highlighted ? [...markers.filter((marker) => marker !== highlighted), highlighted] : markers
   useRatingsMotion(plot, markers, highlightedName)
   const { left, right, top, bottom } = CAP_PLOT
-  const axisHelp = `Higher scores are on the ${axes.score.inverted ? 'left' : 'right'}. Larger market caps are at the ${axes.cap.inverted ? 'top' : 'bottom'}.`
   const downloadLabel = download === 'busy' ? 'Preparing Image' : 'Download Image'
 
-  function changeAxis(axis: keyof MarketCapAxes, option: Partial<MarketCapAxes[keyof MarketCapAxes]>) {
+  function changeScale(axis: keyof MarketCapScales, checked: boolean) {
     setActive(undefined)
-    changeAxes({ ...axes, [axis]: { ...axes[axis], ...option } })
+    changeScales({ ...scales, [axis]: checked ? 'log' : 'linear' })
   }
 
   async function saveImage() {
@@ -122,9 +119,8 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
     setDownload('busy')
     try {
       const { downloadRatingsChart } = await import('./downloadRatingsChart')
-      const suffix = [axes.score.scale === 'log' && '-log-score', axes.cap.scale === 'linear' && '-linear-cap',
-        axes.score.inverted && '-inverted-score', axes.cap.inverted && '-inverted-cap'].filter(Boolean).join('')
-      await downloadRatingsChart(svg, markers.length, map.total, axisHelp, POSITION_HELP, {
+      const suffix = [scales.score === 'log' && '-log-score', scales.cap === 'linear' && '-linear-cap'].filter(Boolean).join('')
+      await downloadRatingsChart(svg, markers.length, map.total, AXIS_HELP, POSITION_HELP, {
         title: MARKET_CAP_MAP_TITLE, source: SOURCE, scope: 'Plotted Chains', filename: `crypto-agility-by-market-cap${suffix}.png`,
       })
       setDownload('idle')
@@ -137,7 +133,7 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
     <>
       <figure aria-labelledby={labelledBy} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
         <figcaption className="grid grid-cols-[1fr_auto] items-start gap-3 p-4 md:p-5">
-          <p className="self-center text-sm text-slate-300">{axisHelp}</p>
+          <p className="self-center text-sm text-slate-300">{AXIS_HELP}</p>
           <div className="flex gap-2 sm:row-span-2">
             <button type="button" aria-label={downloadLabel} title={downloadLabel}
               disabled={download === 'busy' || markers.length === 0} onClick={saveImage} className={toolbarButton}>
@@ -158,33 +154,14 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
             <p>{POSITION_HELP}</p>
             <p className="text-slate-400">Market caps come from <a href={COVERAGE.rankingUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">CoinMarketCap</a> for {COVERAGE.date}.</p>
           </div>
-          <div className="col-span-2 grid gap-x-6 gap-y-3 border-t border-slate-800 pt-3 sm:grid-cols-2">
-            {(['score', 'cap'] as const).map((axis) => (
-              <fieldset key={axis} className="min-w-0">
-                <legend className="text-xs font-semibold text-slate-400">{axis === 'score' ? 'Agility Score Axis' : 'Market Cap Axis'}</legend>
-                <div className="flex flex-wrap gap-x-4">
-                  <AxisSwitch label="Log Scale" checked={axes[axis].scale === 'log'}
-                    change={(checked) => changeAxis(axis, { scale: checked ? 'log' : 'linear' })} />
-                  <AxisSwitch label="Invert Axis" checked={axes[axis].inverted}
-                    change={(inverted) => changeAxis(axis, { inverted })} />
-                </div>
-              </fieldset>
-            ))}
-          </div>
           {download === 'error' && <p role="alert" className="col-span-2 text-sm text-amber-300">The image could not be saved. Please try again.</p>}
+          {markers.length > 0 && <p className="col-span-2 text-xs text-slate-400 min-[760px]:hidden">Swipe to see the rest of the chart.</p>}
+          <div className="col-span-2 flex flex-wrap items-center justify-end gap-x-3 border-t border-slate-800 pt-1">
+            <AxisSwitch label="Log Agility Score" checked={scales.score === 'log'} change={(checked) => changeScale('score', checked)} />
+            <AxisSwitch label="Log Market Cap" checked={scales.cap === 'log'} change={(checked) => changeScale('cap', checked)} />
+          </div>
         </figcaption>
         {markers.length > 0 ? <>
-          <label className="block w-full px-4 pb-3 text-sm text-slate-200 sm:max-w-xs">
-            View Chain Details
-            <select className="mt-1 block w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-slate-100" value=""
-              onChange={(event) => setSelected(markers.find(({ chain }) => chain.name === event.currentTarget.value))}>
-              <option value="" disabled>Select a Chain</option>
-              {markers.toSorted((a, b) => a.chain.name.localeCompare(b.chain.name, 'en')).map(({ chain }) => (
-                <option key={chain.name} value={chain.name}>{chain.name}</option>
-              ))}
-            </select>
-          </label>
-          <p className="px-4 pb-2 text-xs text-slate-400 min-[760px]:hidden">Swipe to see the rest of the chart.</p>
           <div className="overflow-x-auto">
             <div ref={plot} className="relative min-w-[720px]">
               <svg xmlns="http://www.w3.org/2000/svg" ref={artwork} aria-hidden="true" viewBox={`0 0 ${MAP_WIDTH} ${CAP_HEIGHT}`} className="block w-full" fontFamily="system-ui, sans-serif">
@@ -205,8 +182,8 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
                 <path d={`M ${zeroLane.divider} ${top} V ${bottom}`} stroke="#6c809e" strokeDasharray="5 5" />
                 <g fill="#f8fafc" fontSize="25" fontWeight="700">
                   <text x={zeroLane.center} y={top - 15} textAnchor="middle">Score 0</text>
-                  <text transform={`translate(20 ${(top + bottom) / 2}) rotate(90)`} textAnchor="middle" dominantBaseline="middle">Market Cap (USD, {axes.cap.scale === 'log' ? 'Log Scale' : 'Linear Scale'})</text>
-                  <text x={map.positiveScoreCenter} y={CAP_HEIGHT - 13} textAnchor="middle">Agility Score ({axes.score.scale === 'log' ? 'Log Scale' : 'Linear Scale'})</text>
+                  <text transform={`translate(20 ${(top + bottom) / 2}) rotate(90)`} textAnchor="middle" dominantBaseline="middle">Market Cap (USD, {scales.cap === 'log' ? 'Log Scale' : 'Linear Scale'})</text>
+                  <text x={map.positiveScoreCenter} y={CAP_HEIGHT - 13} textAnchor="middle">Agility Score ({scales.score === 'log' ? 'Log Scale' : 'Linear Scale'})</text>
                 </g>
                 {logos.map((marker) => <MapLogo key={marker.chain.name} marker={marker} clip={clip} enlarged={marker === highlighted} />)}
               </svg>
