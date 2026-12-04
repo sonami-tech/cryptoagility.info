@@ -35,6 +35,15 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 - **A built-in verifier that only contracts can call does not make a chain Level 2.** Examples are P-256 precompiles such as RIP-7212 and EIP-7951. The native transaction signer decides the level. Base and Optimism set this pattern.
 - **EIP-7702 delegation does not add a scheme.** The original ECDSA key keeps control of the account.
 
+### Level 2 Method Maturity Pilot
+
+- **Rate the method once.** Name the rated path and track parallel methods separately. Use the first distinct classical or post-quantum scheme to pass the pilot. It must first become usable on that path after the chain's mainnet launch. Launch schemes and schemes previously usable on that path form the baseline.
+- **Verify the addition.** Cite versioned rules and mainnet activation. For a bundled release, show a reproducible split from the same pre-upgrade state. The replacement alone must preserve ordinary spending and fees, expose reusable integration rules, and reject the new scheme. Adding only its verifier, encoding, and registration through the normal upgrade rules must reproduce the shipped consensus rules. An inseparable redesign establishes a new baseline.
+- **Verify one year of use.** In each of four consecutive full UTC quarters after activation under the same method, verify at least 100 qualifying transactions across at least 10 UTC days, and either at least 1% of ordinary native transfer transactions on the chain or at least 1,000 qualifying transactions. For quarters 1–2 and 3–4 separately, verify that two independently controlled users or services each used the scheme in both quarters. Separate addresses alone do not show separate control.
+- **Use reproducible counts.** Count finalized ordinary native transfer transactions across all schemes for the share. A qualifying transaction is one of these transfers where the added scheme alone authorizes spending and fees through the named path and method, with no legacy bypass. Count batches once and exclude known tests and staged activity from both counts. Cite the dates, data, counting method, and evidence of separate control. If the share is unknown, the 1,000-transaction test still applies. Mark inconclusive evidence as unverified.
+- **Keep a dated result.** Keep maturity while the method is open for upgrades and at least one scheme it added still lets users spend and pay fees on its own. Otherwise keep the result as history. Falling volume and retirement of the first qualifying scheme need no retest. Material changes to shared integration, activation, spend, or fee rules require a fresh addition and usage period. A confirmed mainnet failure of shared authorization restarts the usage period after verified repair. Routine fixes preserve the result. Withdraw maturity if the evidence is invalid unless another addition already passed.
+- **Keep the pilot separate.** Validate the thresholds on chain data before publishing method maturity. Level, Progress, and map scores keep their current rules.
+
 ### Level 3 and None
 
 - **Level 3 is every chain that is not Level 1, Level 2, or None.**
