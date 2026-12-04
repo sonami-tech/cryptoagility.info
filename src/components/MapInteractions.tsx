@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { LevelBadge, StateBadge } from './Badges'
 import { RatingDetails } from './RatingDetails'
+import { chainLogo } from '../data/chainLogos'
 import type { MarketCapMarker } from '../data/marketCapChart'
 import { LEVEL_INFO, levelKey } from '../data/status'
 import type { Ecosystem } from '../data/types'
@@ -44,6 +45,7 @@ export function ChainDialog({ chain, close, children }: { chain: Ecosystem; clos
   return (
     <MapDialog heading={chain.name} close={close}>
       <div className="mb-4 flex flex-wrap items-center gap-2">
+        <img src={chainLogo(chain)} alt="" width="36" height="36" className="size-9 shrink-0 rounded-full bg-white object-cover" />
         <LevelBadge level={chain.level} />
         <StateBadge state={chain.state} />
       </div>
@@ -73,11 +75,11 @@ export function MarkerButton({ marker, bounds, active, setActive, select, metric
       onBlur={() => setActive(undefined)}
       onKeyDown={(event) => { if (event.key === 'Escape') setActive(undefined) }}
       onClick={() => { setActive(undefined); select(marker) }}
-      className={`absolute rounded-full focus-visible:outline-2 focus-visible:outline-sky-300 ${active ? 'z-10 bg-white/10' : ''}`}
+      className={`absolute rounded-full focus-visible:outline-2 focus-visible:outline-sky-300 ${active ? 'z-10 focus-visible:outline-offset-8' : ''}`}
       data-moving-button={chain.name}
       style={{ left: `${left}%`, top: `${top}%`,
         width: `${radius * 2 / bounds.width * 100}%`, height: `${radius * 2 / bounds.height * 100}%`, transform: 'translate(-50%, -50%)' }}>
-      {active && <span aria-hidden="true" className={`pointer-events-none absolute w-max max-w-52 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-left text-xs text-slate-200 shadow-lg ${left > 70 ? 'right-0' : 'left-0'} ${top < 20 ? 'top-full mt-1' : 'bottom-full mb-1'}`}>
+      {active && <span aria-hidden="true" className={`pointer-events-none absolute w-max max-w-52 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-left text-xs text-slate-200 shadow-lg ${left > 70 ? 'right-0' : 'left-0'} ${top < 20 ? 'top-full mt-2.5' : 'bottom-full mb-2.5'}`}>
         <span className="block font-semibold">{chain.name}</span>
         {level.label} · {chain.state}
         <span className="block">{metrics}</span>

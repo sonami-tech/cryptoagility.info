@@ -17,15 +17,8 @@ export function useRatingsMotion(plot: RefObject<HTMLDivElement | null>, markers
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-moving-button]')].map((node) => ({
       node, body: byName.get(node.dataset.movingButton!)!,
     }))
-    const leaders = [...root.querySelectorAll<SVGLineElement>('[data-moving-leader]')].map((node) => ({
-      node, body: byName.get(node.dataset.movingLeader!)!,
-    }))
     function paint() {
       for (const { node, body } of art) node.setAttribute('transform', `translate(${body.x} ${body.y})`)
-      for (const { node, body } of leaders) {
-        node.x2.baseVal.value = body.x
-        node.y2.baseVal.value = body.y
-      }
       for (const { node, body } of buttons) {
         const diameter = body.anchor.radius * 2
         const x = (body.x - body.anchor.x) / diameter * 100 - 50

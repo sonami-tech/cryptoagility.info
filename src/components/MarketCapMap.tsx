@@ -3,7 +3,7 @@ import { chainLogo } from '../data/chainLogos'
 import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
   CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
-  MAP_WIDTH, marketCapLabel, marketCapTick, type MarketCapAxes, type MarketCapGroup, type MarketCapPoint,
+  MAP_WIDTH, marketCapLabel, marketCapTick, type MarketCapAxes, type MarketCapMarker,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
 import { LEVEL_INFO, levelKey } from '../data/status'
@@ -13,7 +13,7 @@ import { RatingsFilters } from './RatingsFilters'
 import { MapLogo } from './MapLogo'
 import { useRatingsMotion } from './useRatingsMotion'
 
-const POSITION_HELP = 'Bubbles count nearby chains. Dots mark the exact positions of individual logos.'
+const POSITION_HELP = 'Logos shift to make room. Chain details show exact values.'
 const SOURCE = `Market caps come from CoinMarketCap for ${COVERAGE.date}.`
 const defaultAxes: MarketCapAxes = {
   score: { scale: 'linear', inverted: false },
@@ -78,25 +78,6 @@ function AxisSwitch({ label, checked, change }: { label: string; checked: boolea
   )
 }
 
-function GroupDialog({ group, close, select }: { group: MarketCapGroup; close: () => void; select: (point: MarketCapPoint) => void }) {
-  return (
-    <MapDialog heading={`Chains at Score ${group.score}`} close={close}>
-      <ul className="divide-y divide-slate-800 border-y border-slate-800">
-        {group.members.map((point) => (
-          <li key={point.chain.name}>
-            <button type="button" aria-haspopup="dialog" onClick={() => select(point)}
-              className="flex min-h-11 w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left text-sm hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-sky-300">
-              <img src={chainLogo(point.chain)} alt="" width="28" height="28" className="size-7 shrink-0 rounded-full bg-white object-cover" />
-              <span className="min-w-0 flex-1 font-semibold text-slate-100">{point.chain.name}</span>
-              <span className="shrink-0 text-slate-400 tabular-nums">{marketCapLabel.format(point.quote.usd)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </MapDialog>
-  )
-}
-
 export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
   const [filters, setFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
   const [axes, setAxes] = useState(defaultAxes)
@@ -112,8 +93,7 @@ export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
 function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
   chains: Ecosystem[]; labelledBy: string; axes: MarketCapAxes; changeAxes: (axes: MarketCapAxes) => void
 }) {
-  const [selected, setSelected] = useState<MarketCapPoint>()
-  const [group, setGroup] = useState<MarketCapGroup>()
+  const [selected, setSelected] = useState<MarketCapMarker>()
   const [active, setActive] = useState<string>()
   const [showScoreGuide, setShowScoreGuide] = useState(false)
   const [download, setDownload] = useState<'idle' | 'busy' | 'error'>('idle')
@@ -121,8 +101,12 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
   const artwork = useRef<SVGSVGElement>(null)
   const clip = useId()
   const map = useMemo(() => createMarketCapMap(ecosystems, chains, axes), [chains, axes])
-  const { points, markers, groups, zeroLane } = map
-  useRatingsMotion(plot, markers, active ?? selected?.chain.name)
+  const { markers, zeroLane } = map
+  const highlightedName = showScoreGuide ? undefined : selected?.chain.name ?? active
+  const highlighted = markers.find(({ chain }) => chain.name === highlightedName)
+  // Draw the enlarged logo above its neighbors and keep the button order fixed.
+  const logos = highlighted ? [...markers.filter((marker) => marker !== highlighted), highlighted] : markers
+  useRatingsMotion(plot, markers, highlightedName)
   const { left, right, top, bottom } = CAP_PLOT
   const axisHelp = `Higher scores are on the ${axes.score.inverted ? 'left' : 'right'}. Larger market caps are at the ${axes.cap.inverted ? 'top' : 'bottom'}.`
   const downloadLabel = download === 'busy' ? 'Preparing Image' : 'Download Image'
@@ -140,7 +124,7 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
       const { downloadRatingsChart } = await import('./downloadRatingsChart')
       const suffix = [axes.score.scale === 'log' && '-log-score', axes.cap.scale === 'linear' && '-linear-cap',
         axes.score.inverted && '-inverted-score', axes.cap.inverted && '-inverted-cap'].filter(Boolean).join('')
-      await downloadRatingsChart(svg, points.length, map.total, axisHelp, POSITION_HELP, {
+      await downloadRatingsChart(svg, markers.length, map.total, axisHelp, POSITION_HELP, {
         title: MARKET_CAP_MAP_TITLE, source: SOURCE, scope: 'Plotted Chains', filename: `crypto-agility-by-market-cap${suffix}.png`,
       })
       setDownload('idle')
@@ -156,7 +140,7 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
           <p className="self-center text-sm text-slate-300">{axisHelp}</p>
           <div className="flex gap-2 sm:row-span-2">
             <button type="button" aria-label={downloadLabel} title={downloadLabel}
-              disabled={download === 'busy' || points.length === 0} onClick={saveImage} className={toolbarButton}>
+              disabled={download === 'busy' || markers.length === 0} onClick={saveImage} className={toolbarButton}>
               <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 {download === 'busy'
                   ? <path className="origin-center motion-safe:animate-spin" d="M12 3a9 9 0 1 1-9 9" />
@@ -164,7 +148,7 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
               </svg>
             </button>
             <button type="button" aria-label={SCORE_GUIDE_TITLE} title={SCORE_GUIDE_TITLE} aria-haspopup="dialog"
-              onClick={() => setShowScoreGuide(true)} className={toolbarButton}>
+              onClick={() => { setActive(undefined); setShowScoreGuide(true) }} className={toolbarButton}>
               <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
                 <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
               </svg>
@@ -189,13 +173,13 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
           </div>
           {download === 'error' && <p role="alert" className="col-span-2 text-sm text-amber-300">The image could not be saved. Please try again.</p>}
         </figcaption>
-        {points.length > 0 ? <>
-          <label className="block px-4 pb-3 text-sm text-slate-200 lg:hidden">
+        {markers.length > 0 ? <>
+          <label className="block w-full px-4 pb-3 text-sm text-slate-200 sm:max-w-xs">
             View Chain Details
             <select className="mt-1 block w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-slate-100" value=""
-              onChange={(event) => setSelected(points.find(({ chain }) => chain.name === event.currentTarget.value))}>
+              onChange={(event) => setSelected(markers.find(({ chain }) => chain.name === event.currentTarget.value))}>
               <option value="" disabled>Select a Chain</option>
-              {points.toSorted((a, b) => a.chain.name.localeCompare(b.chain.name, 'en')).map(({ chain }) => (
+              {markers.toSorted((a, b) => a.chain.name.localeCompare(b.chain.name, 'en')).map(({ chain }) => (
                 <option key={chain.name} value={chain.name}>{chain.name}</option>
               ))}
             </select>
@@ -224,32 +208,9 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
                   <text transform={`translate(20 ${(top + bottom) / 2}) rotate(90)`} textAnchor="middle" dominantBaseline="middle">Market Cap (USD, {axes.cap.scale === 'log' ? 'Log Scale' : 'Linear Scale'})</text>
                   <text x={map.positiveScoreCenter} y={CAP_HEIGHT - 13} textAnchor="middle">Agility Score ({axes.score.scale === 'log' ? 'Log Scale' : 'Linear Scale'})</text>
                 </g>
-                {groups.map(({ members, x, y, radius, exactX, exactY }) => (
-                  <g key={members[0].chain.name}>
-                    <path d={`M ${exactX} ${members[0].exactY} V ${members[members.length - 1].exactY} M ${exactX} ${exactY} L ${x} ${y}`}
-                      stroke="#91a5c1" strokeWidth="1.5" fill="none" />
-                    <circle cx={x} cy={y} r={radius} fill="#27425f" stroke="#93b2d5" strokeWidth="2" />
-                    <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#f8fafc" fontSize="23" fontWeight="700">{members.length}</text>
-                  </g>
-                ))}
-                {markers.map(({ chain, x, y, exactX, exactY }) => (
-                  <g key={chain.name} stroke="#91a5c1" strokeWidth="1.5">
-                    <line data-moving-leader={chain.name} x1={exactX} y1={exactY} x2={x} y2={y} />
-                    <circle cx={exactX} cy={exactY} r="2" fill="#91a5c1" />
-                  </g>
-                ))}
-                {markers.map((marker) => <MapLogo key={marker.chain.name} marker={marker} clip={clip} />)}
+                {logos.map((marker) => <MapLogo key={marker.chain.name} marker={marker} clip={clip} enlarged={marker === highlighted} />)}
               </svg>
               <div className="absolute inset-0">
-                {groups.map((item) => {
-                  const { members, x, y, radius, score } = item
-                  const name = `${members.length} Chains at Score ${score}`
-                  const range = `${marketCapLabel.format(members[0].quote.usd)} to ${marketCapLabel.format(members[members.length - 1].quote.usd)}`
-                  return <button key={members[0].chain.name} type="button" aria-haspopup="dialog" aria-label={`${name}, ${range}`}
-                    title={`${name}: ${range}`} onClick={() => setGroup(item)}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-300"
-                    style={{ left: `${x / MAP_WIDTH * 100}%`, top: `${y / CAP_HEIGHT * 100}%`, width: `${radius * 2 / MAP_WIDTH * 100}%`, height: `${radius * 2 / CAP_HEIGHT * 100}%` }} />
-                })}
                 {markers.map((marker) => <MarkerButton key={marker.chain.name} marker={marker} bounds={bounds} active={active === marker.chain.name}
                   setActive={setActive} select={setSelected} metrics={`${marker.score}/100 · ${marketCapLabel.format(marker.quote.usd)} (${marker.quote.symbol})`} />)}
               </div>
@@ -262,7 +223,6 @@ function MarketCapChart({ chains, labelledBy, axes, changeAxes }: {
       {showScoreGuide && <MapDialog heading={SCORE_GUIDE_TITLE} close={() => setShowScoreGuide(false)}>
         <ScoreGuide />
       </MapDialog>}
-      {group && <GroupDialog group={group} close={() => setGroup(undefined)} select={setSelected} />}
       {selected && <ChainDialog chain={selected.chain} close={() => setSelected(undefined)}>
         <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-300">
           <div><dt className="font-semibold text-slate-100">Agility Score</dt><dd>{selected.score} / 100</dd></div>

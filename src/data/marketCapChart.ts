@@ -33,27 +33,23 @@ export const CAP_PLOT = { left: 148, right: MAP_WIDTH - 26, top: 52, bottom: 787
 const ZERO_LANE_RIGHT = CAP_PLOT.left + 170
 const ZERO_SCORE_X = (CAP_PLOT.left + ZERO_LANE_RIGHT) / 2
 export const CAP_HEIGHT = 863
-export const CAP_LOGO_RADIUS = 14
-const GROUP_RADIUS = 28
-const GROUP_SPAN = GROUP_RADIUS * 2
-const DRIFT = 5
+export const CAP_LOGO_RADIUS = 8
+const DRIFT = 4
 const SCORE_TICKS = { linear: [10, 25, 50, 75, 100], log: [10, 20, 50, 100] }
 export const marketCapLabel = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 export const marketCapTick = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1,
 })
 
-export type MarketCapPoint = { chain: Ecosystem; seed: number; quote: NonNullable<ReturnType<typeof marketQuote>>; score: number; exactX: number; exactY: number }
-export type MarketCapMarker = MapMarker & MarketCapPoint
-export type MarketCapGroup = { members: MarketCapPoint[]; x: number; y: number; radius: number; exactX: number; exactY: number; score: number }
-export type AxisScale = 'linear' | 'log'
+export type MarketCapMarker = MapMarker & { quote: NonNullable<ReturnType<typeof marketQuote>>; score: number }
+type AxisScale = 'linear' | 'log'
 type AxisOptions = { scale: AxisScale; inverted: boolean }
 export type MarketCapAxes = { score: AxisOptions; cap: AxisOptions }
 
-// Pack in concentric rings around each exact coordinate. Leader lines show the offset.
-const spacing = CAP_LOGO_RADIUS * 2 + 2
+// Pack in concentric rings around each exact coordinate.
+const spacing = CAP_LOGO_RADIUS * 2 + 3
 const offsets = [{ x: 0, y: 0 }]
-for (let ring = 1; ring <= 22; ring++) {
+for (let ring = 1; ring <= 40; ring++) {
   const radius = spacing * ring / 4
   for (let i = 0; i < ring * 8; i++) {
     const heading = i / (ring * 8) * 2 * Math.PI
@@ -87,34 +83,6 @@ function capAxis(first: number, last: number, scale: AxisScale) {
   return { capY, ticks: Array.from({ length: steps + 1 }, (_, i) => i * step) }
 }
 
-// A group covers at most one bubble's height at the same score.
-function groupPoints(points: MarketCapPoint[]) {
-  const byScore = new Map<number, MarketCapPoint[]>()
-  for (const point of points) {
-    const column = byScore.get(point.score)
-    if (column) column.push(point)
-    else byScore.set(point.score, [point])
-  }
-  const groups: Omit<MarketCapGroup, 'x' | 'y'>[] = []
-  const singles: MarketCapPoint[] = []
-  for (const column of byScore.values()) {
-    for (let start = 0; start < column.length;) {
-      const first = column[start]
-      let end = start + 1
-      while (end < column.length && column[end].exactY - first.exactY <= GROUP_SPAN) end++
-      const members = column.slice(start, end)
-      if (members.length >= 3) {
-        groups.push({ members, score: first.score, exactX: first.exactX, exactY: (first.exactY + column[end - 1].exactY) / 2, radius: GROUP_RADIUS })
-        start = end
-      } else {
-        singles.push(first)
-        start++
-      }
-    }
-  }
-  return { groups, singles }
-}
-
 export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem[], axes: MarketCapAxes) {
   const members = chains.flatMap((chain) => {
     const quote = marketQuote(chain)
@@ -122,7 +90,7 @@ export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem
     return [{ chain, quote, score: agilityScore(chain), seed: mapSeed(chain.name) }]
   }).sort((a, b) => a.quote.usd - b.quote.usd || a.seed - b.seed)
   const { left, right, top, bottom } = CAP_PLOT
-  // The full snapshot sets both axes. Filters only change points and groups.
+  // The full snapshot sets both axes. Filters only change which logos are packed.
   const { capY, ticks } = capAxis(members[0]?.quote.usd ?? 1e6, members.at(-1)?.quote.usd ?? 1e12, axes.cap.scale)
   const scores = SCORE_TICKS[axes.score.scale]
   const projectScore = axes.score.scale === 'log' ? Math.log10 : (score: number) => score
@@ -131,58 +99,36 @@ export function createMarketCapMap(chains: Ecosystem[], visibleChains: Ecosystem
   const scoreX = (score: number) => score === 0 ? ZERO_SCORE_X :
     ZERO_LANE_RIGHT + 64 + (projectScore(score) - minScore) / scoreSpan * (right - ZERO_LANE_RIGHT - 104)
   const visible = new Set(visibleChains.map((chain) => chain.name))
-  const points = members.filter(({ chain }) => visible.has(chain.name)).map((member) => ({
-    ...member, exactX: scoreX(member.score), exactY: capY(member.quote.usd),
-  }))
-  const { groups, singles } = groupPoints(points)
-  const packed: { x: number; y: number; radius: number; moving: boolean }[] = []
-
-  function place({ exactX, exactY, score }: Pick<MarketCapPoint, 'exactX' | 'exactY' | 'score'>, radius: number, moving: boolean) {
-    const laneLeft = score === 0 ? left : ZERO_LANE_RIGHT
-    const laneRight = score === 0 ? ZERO_LANE_RIGHT : right
+  // Mirror the finished layout so flipping either axis preserves the spacing.
+  const xAt = (x: number) => axes.score.inverted ? left + right - x : x
+  const yAt = (y: number) => axes.cap.inverted ? top + bottom - y : y
+  const markers: MarketCapMarker[] = []
+  const radius = CAP_LOGO_RADIUS
+  const reach = radius + DRIFT
+  for (const member of members) {
+    if (!visible.has(member.chain.name)) continue
+    const exactX = scoreX(member.score)
+    const exactY = capY(member.quote.usd)
+    const laneLeft = (member.score === 0 ? left : ZERO_LANE_RIGHT) + 2
+    const laneRight = (member.score === 0 ? ZERO_LANE_RIGHT : right) - 2
     const slot = offsets.find((offset) => {
       const x = exactX + offset.x
       const y = exactY + offset.y
-      return x >= laneLeft + radius + 2 && x <= laneRight - radius - 2 && y >= top + radius && y <= bottom - radius
-        && packed.every((other) => {
-          const padding = moving === other.moving ? 2 : 2 + DRIFT * Math.SQRT2
-          return Math.hypot(other.x - x, other.y - y) >= radius + other.radius + padding
-        })
+      return x >= laneLeft + radius && x <= laneRight - radius && y >= top + radius && y <= bottom - radius
+        && markers.every((other) => Math.hypot(other.x - xAt(x), other.y - yAt(y)) >= spacing)
     })
-    if (!slot) throw new Error(`No room to plot a marker at score ${score} on the market-cap map.`)
-    const x = exactX + slot.x
-    const y = exactY + slot.y
-    packed.push({ x, y, radius, moving })
-    const reach = radius + DRIFT
-    return { x, y, radius, limits: {
-      left: Math.max(laneLeft + 2, x - reach), right: Math.min(laneRight - 2, x + reach),
+    if (!slot) throw new Error(`No room to plot ${member.chain.name} on the market-cap map.`)
+    const x = xAt(exactX + slot.x)
+    const y = yAt(exactY + slot.y)
+    markers.push({ ...member, x, y, radius, limits: {
+      left: Math.max(axes.score.inverted ? xAt(laneRight) : laneLeft, x - reach),
+      right: Math.min(axes.score.inverted ? xAt(laneLeft) : laneRight, x + reach),
       top: Math.max(top, y - reach), bottom: Math.min(bottom, y + reach),
-    } }
+    } })
   }
-
-  // Mirror the finished layout so flipping either axis preserves groups and spacing.
-  const xAt = (x: number) => axes.score.inverted ? left + right - x : x
-  const yAt = (y: number) => axes.cap.inverted ? top + bottom - y : y
-  const orientExact = <T extends Pick<MarketCapPoint, 'exactX' | 'exactY'>>(item: T) => ({
-    ...item, exactX: xAt(item.exactX), exactY: yAt(item.exactY),
-  })
-  function orientPosition({ x, y, radius, limits }: ReturnType<typeof place>) {
-    return { x: xAt(x), y: yAt(y), radius, limits: {
-      left: xAt(axes.score.inverted ? limits.right : limits.left),
-      right: xAt(axes.score.inverted ? limits.left : limits.right),
-      top: yAt(axes.cap.inverted ? limits.bottom : limits.top),
-      bottom: yAt(axes.cap.inverted ? limits.top : limits.bottom),
-    } }
-  }
-
-  // Count bubbles get first choice of positions. Single logos drift around them.
-  const bubbles = groups.map((group) => ({
-    ...orientExact(group), ...orientPosition(place(group, group.radius, false)), members: group.members.map(orientExact),
-  }))
-  const markers = singles.map((point) => ({ ...orientExact(point), ...orientPosition(place(point, CAP_LOGO_RADIUS, true)) }))
   const zeroLane = { left: xAt(axes.score.inverted ? ZERO_LANE_RIGHT : left), center: xAt(ZERO_SCORE_X), width: ZERO_LANE_RIGHT - left, divider: xAt(ZERO_LANE_RIGHT) }
   return {
-    points: points.map(orientExact), markers, groups: bubbles, total: members.length, zeroLane,
+    markers, total: members.length, zeroLane,
     positiveScoreCenter: xAt((ZERO_LANE_RIGHT + right) / 2),
     ticks: ticks.map((usd) => ({ usd, y: yAt(capY(usd)) })),
     scoreTicks: scores.map((score) => ({ score, x: xAt(scoreX(score)) })),
