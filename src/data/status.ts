@@ -54,7 +54,7 @@ export const STATE_INFO: Record<
     short: 'No Plan',
     badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/40',
     bar: 'bg-slate-500',
-    description: 'No roadmap or work toward a new signing scheme for users is publicly visible.',
+    description: 'No roadmap, work, or live added scheme for users is publicly visible.',
   },
   Planned: {
     short: 'Planned',
@@ -66,24 +66,24 @@ export const STATE_INFO: Record<
     short: 'Development',
     badge: 'bg-orange-400/15 text-orange-300 ring-orange-400/40',
     bar: 'bg-orange-400',
-    description: 'Code, specs, or test networks are in active development.',
+    description: 'Code, specs, or test networks are in active development, or a new verifier has shipped with no confirmed use.',
   },
   'Partially Live': {
     short: 'Partial',
     badge: 'bg-yellow-300/15 text-yellow-200 ring-yellow-300/40',
     bar: 'bg-yellow-300',
-    description: 'Part of the roadmap is live on mainnet.',
+    description: 'A new signing scheme has been used on mainnet. A documented route for every user is still missing.',
   },
   'Fully Operational': {
     short: 'Operational',
     badge: 'bg-lime-400/15 text-lime-300 ring-lime-400/40',
     bar: 'bg-lime-400',
-    description: 'The roadmap is live on mainnet, and users can use it today.',
+    description: 'A new signing scheme is live on mainnet, and any user can use it today.',
   },
   Mature: {
     short: 'Mature',
     badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40 shadow-[0_0_12px_rgba(52,211,153,0.35)]',
     bar: 'bg-emerald-400',
-    description: 'The capability has been live for years and is proven in production.',
+    description: 'New signing schemes have seen steady use on mainnet for at least three years.',
   },
 }

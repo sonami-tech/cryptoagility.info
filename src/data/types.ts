@@ -41,7 +41,7 @@ export interface Ecosystem {
   // Table column: what users have today, then the current work (null when nothing is pending).
   statusNow: string
   statusNext: string | null
-  // Milestone date for a scheme added after launch that is still live. It sets a minimum map score.
+  // Date of the first confirmed transfer by a scheme added after launch. Required for Partially Live and above.
   liveAddition?: string
   mechanism: string
   // Evidence on contract alternatives and their limits.

@@ -41,6 +41,8 @@ for (const e of ecosystems) {
   }
   if (![1, 2, 3, null].includes(e.level)) errors.push(`${e.name}: invalid level ${e.level}.`)
   if (!STATES.includes(e.state)) errors.push(`${e.name}: invalid state ${e.state}.`)
+  // Level None has no path to a new scheme, so it cannot make progress.
+  if (e.level === null && e.state !== 'No Public Plan') errors.push(`${e.name}: Level None must be No Public Plan.`)
   // The Where It Stands labels must stay short enough to scan.
   if (typeof e.statusNow !== 'string' || !e.statusNow || e.statusNow.length > MAX_STATUS) {
     errors.push(`${e.name}: statusNow must be 1 to ${MAX_STATUS} characters.`)
@@ -48,10 +50,17 @@ for (const e of ecosystems) {
   if (e.statusNext !== null && (typeof e.statusNext !== 'string' || !e.statusNext || e.statusNext.length > MAX_STATUS)) {
     errors.push(`${e.name}: statusNext must be null or 1 to ${MAX_STATUS} characters.`)
   }
-  // The live-addition score minimum applies only to Level 1 and Level 2, and its date must match a milestone.
-  if (e.liveAddition !== undefined && (![1, 2].includes(e.level) || !isIsoDate(e.liveAddition) ||
-    !e.keyMilestones?.some((m) => m.date === e.liveAddition))) {
-    errors.push(`${e.name}: liveAddition must be a milestone date on a Level 1 or Level 2 chain.`)
+  // A confirmed qualifying transfer backs Partially Live and above, and its date must match a milestone.
+  const needsAddition = ['Partially Live', 'Fully Operational', 'Mature'].includes(e.state)
+  if (needsAddition && e.liveAddition === undefined) {
+    errors.push(`${e.name}: ${e.state} needs a liveAddition date.`)
+  }
+  if (!needsAddition && e.liveAddition !== undefined) {
+    errors.push(`${e.name}: remove liveAddition, which only backs Partially Live and above.`)
+  }
+  if (e.liveAddition !== undefined && (e.level === null || !isIsoDate(e.liveAddition) ||
+    e.liveAddition > e.evaluatedOn || !e.keyMilestones?.some((m) => m.date === e.liveAddition))) {
+    errors.push(`${e.name}: liveAddition must be a past milestone date on a Level 1, 2, or 3 chain.`)
   }
   if (!Array.isArray(e.sources) || e.sources.length < MIN_SOURCES) {
     errors.push(`${e.name}: needs at least ${MIN_SOURCES} sources.`)

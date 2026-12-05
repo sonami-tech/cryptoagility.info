@@ -131,7 +131,7 @@ function RatingGuide() {
       </div>
       <div>
         <h3 className="text-xl font-semibold text-white">Progress States</h3>
-        <p className="mt-1 text-slate-400">Progress shows how far each chain has come on its own roadmap toward a new signing scheme for users.</p>
+        <p className="mt-1 text-slate-400">Progress shows how far each chain has come toward a new signing scheme for users, through its roadmap or a scheme it has already added.</p>
         <ol className="mt-4 divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-slate-900/60">
           {PROGRESS_STATES.map((s) => (
             <li key={s} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-6">
@@ -170,7 +170,7 @@ export default function App() {
             <div className="space-y-4">
               <p>
                 Each chain has two ratings. Level shows how easily its design can switch cryptography (Level 1 is the
-                most agile). Progress shows how far it is on its roadmap toward a new signing scheme. See{' '}
+                most agile). Progress shows how far it has come toward a new signing scheme. See{' '}
                 <a href="#ratings" className="text-sky-300 hover:underline">
                   How to Read the Ratings
                 </a>

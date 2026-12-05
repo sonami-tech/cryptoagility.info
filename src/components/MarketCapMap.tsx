@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState } from 'react'
 import { chainLogo } from '../data/chainLogos'
 import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
-  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, LIVE_ADDITION_FLOOR, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
+  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
   MAP_WIDTH, marketCapLabel, marketCapTick, type MarketCapScales, type MarketCapMarker,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
@@ -21,13 +21,6 @@ const marketCapNotes = ecosystems.flatMap((chain) => chain.marketCapNote ? [{ ch
   .sort((a, b) => a.chain.name.localeCompare(b.chain.name, 'en'))
 
 const SCORE_GUIDE_TITLE = 'How the Score Works'
-// A placeholder date stands in for a live addition. It shows the minimum score next to No Public Plan.
-const [firstState, ...laterStates] = PROGRESS_STATES
-const SCORE_ROWS = [
-  { label: firstState, state: firstState, liveAddition: undefined },
-  { label: `${firstState} With Live Addition`, state: firstState, liveAddition: '2000-01-01' },
-  ...laterStates.map((state) => ({ label: state, state, liveAddition: undefined })),
-]
 const toolbarButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-sky-300 disabled:opacity-50'
 
 function ScoreGuide() {
@@ -43,16 +36,16 @@ function ScoreGuide() {
             </tr>
           </thead>
           <tbody>
-            {SCORE_ROWS.map(({ label, state, liveAddition }) => (
-              <tr key={label} className="border-t border-slate-800">
-                <th scope="row" className="py-1 text-left font-medium">{label}</th>
-                {levels.map((level) => <td key={level} className="text-center tabular-nums">{agilityScore({ level, state, liveAddition })}</td>)}
+            {PROGRESS_STATES.map((state) => (
+              <tr key={state} className="border-t border-slate-800">
+                <th scope="row" className="py-1 text-left font-medium">{state}</th>
+                {levels.map((level) => <td key={level} className="text-center tabular-nums">{agilityScore({ level, state })}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-sm text-slate-300">A live addition is a scheme added after launch that users can spend with on mainnet. It gives Level 1 and Level 2 a minimum of {LIVE_ADDITION_FLOOR}.</p>
+      <p className="mt-4 text-sm text-slate-300">A scheme added after launch also counts toward Progress. It is In Development once its verifier ships, Partially Live once a transfer uses it, Fully Operational once any user has a documented route, and Mature after three years of steady use.</p>
       <p className="mt-4 text-sm text-slate-300">Linear scales give equal space to equal differences. Log scales give equal space to equal ratios. Score 0 has its own lane.</p>
       {marketCapNotes.length > 0 && <div className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-300">
         <h4 className="font-semibold text-slate-100">Market Cap Coverage</h4>
