@@ -25,6 +25,7 @@ Source: [Primary evidence](https://docs.arweave.org/developers/development/overv
 - [Arweave's node API defines the native transaction and its fee field.](https://docs.arweave.org/developers/arweave-node-server/http-api)
 - [Arweave's node code verifies both schemes and defines the format 2 signing data.](https://github.com/ArweaveTeam/arweave/blob/N.2.9.1/apps/arweave/src/ar_tx.erl)
 - [Arweave records a confirmed ECDSA transfer.](https://arweave.net/tx/i7YMaURIk0NVDUZcjaWRYIKRcNoPeC6adXreSx7x59I/status)
+- [First ECDSA Transfer](https://arweave.net/tx/G1Z4TdCsibbAdTBQRs-LEazAf5A16gv-aHpHgMgorlA): A format 2 transfer with an empty owner field moved 0.1 AR to another address and paid its own fee in block 1,602,527 on February 3, 2025. It is the earliest transfer in the ECDSA settled set that ships with node release N.2.9.8.
 
 ## Watch List
 

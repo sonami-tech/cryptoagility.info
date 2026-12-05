@@ -6,11 +6,11 @@ The rated path is a native Era smart account that holds ETH, starts its own tran
 
 ## Approach
 
-Default accounts check secp256k1 ECDSA. Era v24 added the P-256 verifier without making a new account or fee model for it. Clave's native account can start with only a P-256 owner and validator and no optional modules. It uses the built-in verifier and pays the bootloader from its own ETH balance.
+Default accounts check secp256k1 ECDSA. Native accounts can run their own verifier, and Era v24 later added a built-in P-256 verifier without a new account or fee model. Clave's native account can start with only a P-256 owner and validator and no optional modules. It pays the bootloader from its own ETH balance. Clave's validator called a P-256 verifier contract before v24 and now calls the built-in verifier.
 
 ## Why This Level
 
-Level 2 reuses Era's `validateTransaction` and `payForTransaction` rules and the same transaction format. Clave's code checks the passkey under those rules. Its secp256k1 path requires a registered owner and cannot spend from a passkey-only account. The ZKsync Improvement Proposal process can activate further built-in verifiers. Clave provides the passkey-only evidence. The ZKsync WebAuthn tutorial retains a secp256k1 owner. Custom native verifiers are the strongest case for Level 1. Full transfer fees, limits, and timely inclusion under heavy demand remain open.
+Level 2 reuses Era's `validateTransaction` and `payForTransaction` rules and the same transaction format. Clave's code checks the passkey under those rules. Its secp256k1 path requires a registered owner and cannot spend from a passkey-only account. The ZKsync Improvement Proposal process can activate further built-in verifiers. Clave provides the passkey-only evidence, including a January 2024 mainnet transfer from an account with no secp256k1 owner or module. That transfer ran a P-256 verifier deployed as an ordinary contract, which is feasibility evidence for custom native verifiers. The ZKsync WebAuthn tutorial retains a secp256k1 owner. Custom native verifiers are the strongest case for Level 1. Full transfer fees, limits, and timely inclusion under heavy demand remain open.
 
 Matter Labs announced on 2026-09-04 that the EraVM execution environment will retire, with the transition starting within six months. Funds in smart accounts will need action. EraVM now gets security maintenance only, and new features ship on Atlas. The ZKsync OS FAQ says native EraVM account abstraction is not supported there. The ZIP process still upgrades EraVM, as ZIP-20 shows, so Level 2 stays until the native account path closes. That retirement is the case for None.
 
@@ -70,6 +70,9 @@ Source: [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governanc
 - [About ZKsync Era](https://docs.zksync.io/zksync-network/zksync-era): Identifies EraVM as Era's execution environment.
 - [ZIP-18](https://forum.zknation.io/t/zip-18-resubmission-of-the-zksync-v31-upgrade/1163): Distinguishes Era protocol changes from ZKsync OS changes in the v31 upgrade.
 - [Clave Native Account](https://github.com/getclave/clave-contracts/blob/0719581143537dde145291a6ea45ac308c2d0f6c/contracts/ClaveImplementation.sol): Shows P-256 initialization, optional modules, direct ETH spending, and fee payment.
+- [Passkey-Only Transfer](https://explorer.zksync.io/tx/0x40e9130d48a4290dc2737cba834feb19d660eb33b6809f62f337f15179441983): Records a January 25, 2024, ETH transfer from Clave account `0x7b14…2b4a` with its own fee and no paymaster. The transaction trace shows the account calling validator `0xCD3D…B8BB`, which called verifier contract `0x840F…Ff20`.
+- [Clave Account Implementation](https://explorer.zksync.io/address/0xdd4dD37B22Fc16DBFF3daB6Ecd681798c459f275#contract): Verified source of the account code at that transfer. At block 24963277, `k1ListOwners()` and `listModules()` on the account return empty arrays, and `r1ListOwners()` returns one key.
+- [Clave Passkey Validator, January 2024](https://github.com/getclave/clave-contracts/blob/a22d48ab5c932f94dd90e4eae6303a35770b1762/contracts/validators/PasskeyValidatorConstant.sol): Sets the P-256 verifier to the deployed contract at `0x840F…Ff20`. It matches the [verified validator](https://explorer.zksync.io/address/0xCD3D81a81cF5c0207716077c32E0Da64c91Db8BB#contract).
 - [Clave Validation Handler](https://github.com/getclave/clave-contracts/blob/0719581143537dde145291a6ea45ac308c2d0f6c/contracts/handlers/ValidationHandler.sol): Shows that secp256k1 validation requires a registered secp256k1 owner.
 - [Clave Passkey Validator](https://github.com/getclave/clave-contracts/blob/0719581143537dde145291a6ea45ac308c2d0f6c/contracts/validators/PasskeyValidator.sol): Uses the built-in P-256 verifier.
 - [Clave Upgrade Manager](https://raw.githubusercontent.com/getclave/clave-contracts/0719581143537dde145291a6ea45ac308c2d0f6c/contracts/managers/UpgradeManager.sol): Restricts upgrade authorization to the account itself.
@@ -87,6 +90,5 @@ Source: [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governanc
 
 ## Open Questions
 
-- Can a mainnet transaction confirm a Clave account with a P-256 owner, no other keys or modules, and fees paid from its own balance?
 - What does a full-strength custom signature cost on Era mainnet, including account validation, execution, and data fees, compared with a matched default-account transfer?
 - Can a custom verifier fit sequencer validation limits without a built-in verifier or a classical fallback key?

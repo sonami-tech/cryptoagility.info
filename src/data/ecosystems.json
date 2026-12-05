@@ -724,7 +724,7 @@
     {
       "name": "ZKsync Era",
       "ticker": "ZK",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-04",
       "marketCapAsset": "zksync",
       "level": 2,
       "state": "No Public Plan",
@@ -732,13 +732,18 @@
       "pqSchemes": "P-256 is live. No further native scheme is planned.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "EraVM Set to Retire",
+      "liveAddition": "2024-01-25",
       "mechanism": "A protocol upgrade adds a verifier under the existing account validation and fee rules. An account can use a P-256 passkey as its only key.",
       "contractWorkaround": null,
-      "summary": "Era v24 added P-256 to the native smart account path. Clave’s account code shows how a passkey alone can authorize an ETH transfer and pay its fees.",
+      "summary": "A Clave account controlled only by a P-256 passkey sent ETH on Era mainnet in January 2024 through a verifier contract. Era v24 later added a built-in P-256 verifier.",
       "keyMilestones": [
         {
           "date": "2023-03-24",
           "event": "Matter Labs opened Era mainnet to the public with protocol-level smart account validation."
+        },
+        {
+          "date": "2024-01-25",
+          "event": "A Clave account controlled only by a P-256 passkey sent ETH on mainnet and paid its own fee."
         },
         {
           "date": "2024-06-07",
@@ -777,6 +782,10 @@
         {
           "title": "Matter Labs publishes the P-256 system contract gas charge.",
           "url": "https://raw.githubusercontent.com/matter-labs/era-contracts/main/system-contracts/contracts/precompiles/P256Verify.yul"
+        },
+        {
+          "title": "The Era mainnet record shows a passkey-only Clave account sending ETH and paying its own fee.",
+          "url": "https://explorer.zksync.io/tx/0x40e9130d48a4290dc2737cba834feb19d660eb33b6809f62f337f15179441983"
         },
         {
           "title": "The Era mainnet record gives gas use for an empty-input ETH transfer.",
@@ -1590,7 +1599,7 @@
     {
       "name": "TON",
       "ticker": "GRAM",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-04",
       "marketCapAsset": "gram",
       "level": 2,
       "state": "No Public Plan",
@@ -1754,7 +1763,7 @@
     {
       "name": "Internet Computer",
       "ticker": "ICP",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-04",
       "marketCapAsset": "internet-computer",
       "level": 2,
       "state": "No Public Plan",
@@ -2431,7 +2440,7 @@
     {
       "name": "Ergo",
       "ticker": "ERG",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-04",
       "marketCapAsset": "ergo",
       "level": 2,
       "state": "No Public Plan",
@@ -3510,7 +3519,7 @@
     {
       "name": "Kaspa",
       "ticker": "KAS",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-04",
       "marketCapAsset": "kaspa",
       "level": 2,
       "state": "No Public Plan",
@@ -6575,7 +6584,7 @@
     {
       "name": "Arweave",
       "ticker": "AR",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-04",
       "marketCapAsset": "arweave",
       "level": 2,
       "state": "No Public Plan",
@@ -6583,16 +6592,21 @@
       "pqSchemes": "No public plan covers post-quantum AR transfers.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "No Plan",
+      "liveAddition": "2025-02-03",
       "mechanism": "The 2.9 upgrade added ECDSA to format 2 transfers. A user can move AR to a new address and pay fees with its ECDSA key.",
       "contractWorkaround": null,
       "summary": "Arweave added ECDSA as an alternative to RSA for native AR transfers.",
       "keyMilestones": [
         {
           "date": "2025-02-03",
-          "event": "Arweave activated the upgrade that added ECDSA transfers."
+          "event": "Arweave activated the upgrade that added ECDSA transfers. The first ECDSA transfer settled that day."
         }
       ],
       "sources": [
+        {
+          "title": "Arweave records the first ECDSA transfer, which paid its own fee.",
+          "url": "https://arweave.net/tx/G1Z4TdCsibbAdTBQRs-LEazAf5A16gv-aHpHgMgorlA"
+        },
         {
           "title": "Arweave documents RSA and ECDSA transaction signing.",
           "url": "https://docs.arweave.org/developers/development/overview/ecdsa-keys"

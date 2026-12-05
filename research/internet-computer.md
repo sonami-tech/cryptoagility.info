@@ -71,4 +71,5 @@ Source: [ICRC-1 Transfer Rule](https://github.com/dfinity/ICRC-1/tree/main/stand
 - The roadmap milestone list did not render, so no one has checked it directly for a user signature item. The forum thread and the changelog show no official plan.
 - The canister path may meet Level 1. Settle this with an end-to-end demonstration: a controllerless canister that holds ICP, receives an anonymous request with an ML-DSA signature, and transfers. Record its cycle cost and the audit status of its verifier.
 - Verify the release dates for secp256k1 ECDSA and Ed25519 WebAuthn. The changelog puts the WebAuthn release out of date order.
+- RSA in WebAuthn arrived after Genesis, in spec 0.18.1. Is there a public ICP transfer signed directly by an RSA WebAuthn key? Internet Identity transfers use canister signatures and do not show it. Ed25519 in WebAuthn, added in 0.62.0, reuses a launch algorithm and does not count as a new scheme.
 - An anonymous call needs no signature, so a canister that accepts them pays for every ingress message. The cost of spam and the use of `inspect_message` as a filter are not measured.
