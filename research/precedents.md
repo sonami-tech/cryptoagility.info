@@ -78,6 +78,13 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 - **Count Mature usage reproducibly.** Identify the signing method of each counted transfer. A total for a lock or account type that supports several methods does not count by itself. Count each transfer once and cite the dates, data, and counting method. Exclude only activity that the sender, the chain, or its project documents as a test. Small or automated transfers count. A sample that meets the bar by itself is enough, because it is a lower bound. Proof of separate users is not required. Counts that are missing or unverified leave the chain at Fully Operational.
 - **Record the date of the earliest confirmed qualifying transfer in `liveAddition`.** Match it to a `keyMilestones` entry and list the transfer in `sources`. Every chain rated Partially Live, Fully Operational, or Mature needs this field.
 
+## Map Score
+
+- **The map score is Progress points plus a flexibility bonus.** Level 1 gets the full bonus, Level 2 gets half, and Level 3 and None get none. The weights are in `SCORE_WEIGHTS` in `src/data/marketCapChart.ts`.
+- **Level 3 earns little at every stage.** Each new scheme on Level 3 needs another structural change, so a Level 3 plan repeats the same method, and years of use of one addition say little about the next. A Mature Level 3 chain scores below a Partially Live Level 2 chain, and a Partially Live Level 3 chain scores below a Level 2 chain In Development.
+- **Plans and development on Level 1 and Level 2 earn real credit.** They take more engineering up front.
+- **Live and usable schemes earn the most.** The largest step at every level is the move to Partially Live, and the next is the move to Fully Operational.
+
 ## Details
 
 - **`currentSchemes` lists the schemes that can spend alone on the rated path.** Name contract-only verifiers separately. Say when code accepts a scheme but no mainnet spend is confirmed.

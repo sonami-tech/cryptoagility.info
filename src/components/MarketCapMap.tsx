@@ -26,7 +26,7 @@ const toolbarButton = 'inline-flex size-11 shrink-0 items-center justify-center 
 function ScoreGuide() {
   return (
     <>
-      <p className="mb-3 text-sm text-slate-300">Progress earns up to 50 points. Level 1 adds a bonus of up to 50 points, and Level 2 adds half of it. The bonus grows most once a new scheme is live. Level 3 gets no bonus, and None scores 0.</p>
+      <p className="mb-3 text-sm text-slate-300">Progress earns up to 30 points. Level 1 adds a bonus of up to 70 points, and Level 2 adds half of it. The bonus rewards the engineering a flexible design needs, and it grows most once a new scheme is live. Level 3 gets no bonus, and None scores 0.</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-slate-300">
           <thead>

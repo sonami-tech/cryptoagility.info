@@ -2,13 +2,14 @@ import { marketQuote } from './ecosystems'
 import { levelKey } from './status'
 import type { Ecosystem, ProgressState } from './types'
 
+// Level 3 gets no bonus, so its plans earn little. The largest step at every level is going live.
 const SCORE_WEIGHTS = {
   'No Public Plan': [0, 0],
-  Planned: [10, 4],
-  'In Development': [20, 10],
-  'Partially Live': [30, 30],
-  'Fully Operational': [40, 40],
-  Mature: [50, 50],
+  Planned: [5, 16],
+  'In Development': [8, 28],
+  'Partially Live': [18, 46],
+  'Fully Operational': [26, 60],
+  Mature: [30, 70],
 } satisfies Record<ProgressState, [progress: number, flexibilityBonus: number]>
 
 const LEVEL_MULTIPLIER = { None: 0, L3: 0, L2: 0.5, L1: 1 }
@@ -35,7 +36,7 @@ const ZERO_SCORE_X = (CAP_PLOT.left + ZERO_LANE_RIGHT) / 2
 export const CAP_HEIGHT = 863
 export const CAP_LOGO_RADIUS = 8
 const DRIFT = 4
-const SCORE_TICKS = { linear: [10, 25, 50, 75, 100], log: [10, 20, 50, 100] }
+const SCORE_TICKS = { linear: [5, 25, 50, 75, 100], log: [5, 10, 20, 50, 100] }
 export const marketCapLabel = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 export const marketCapTick = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1,
