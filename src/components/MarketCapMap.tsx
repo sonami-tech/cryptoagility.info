@@ -21,12 +21,19 @@ const marketCapNotes = ecosystems.flatMap((chain) => chain.marketCapNote ? [{ ch
   .sort((a, b) => a.chain.name.localeCompare(b.chain.name, 'en'))
 
 const SCORE_GUIDE_TITLE = 'How the Score Works'
+// A placeholder date stands in for a live addition. It shows the minimum score next to No Public Plan.
+const [firstState, ...laterStates] = PROGRESS_STATES
+const SCORE_ROWS = [
+  { label: firstState, state: firstState, liveAddition: undefined },
+  { label: `${firstState} With Live Addition`, state: firstState, liveAddition: '2000-01-01' },
+  ...laterStates.map((state) => ({ label: state, state, liveAddition: undefined })),
+]
 const toolbarButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-sky-300 disabled:opacity-50'
 
 function ScoreGuide() {
   return (
     <>
-      <p className="mb-3 text-sm text-slate-300">Progress earns up to 50 points. Level 1 and Level 2 earn a larger bonus once upgrades go live.</p>
+      <p className="mb-3 text-sm text-slate-300">Progress earns up to 50 points. Level 1 adds a bonus of up to 50 points, and Level 2 adds half of it. The bonus grows most once a new scheme is live. Level 3 gets no bonus, and None scores 0.</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-slate-300">
           <thead>
@@ -36,16 +43,16 @@ function ScoreGuide() {
             </tr>
           </thead>
           <tbody>
-            {PROGRESS_STATES.map((state) => (
-              <tr key={state} className="border-t border-slate-800">
-                <th scope="row" className="py-1 text-left font-medium">{state}</th>
-                {levels.map((level) => <td key={level} className="text-center tabular-nums">{agilityScore({ level, state })}</td>)}
+            {SCORE_ROWS.map(({ label, state, liveAddition }) => (
+              <tr key={label} className="border-t border-slate-800">
+                <th scope="row" className="py-1 text-left font-medium">{label}</th>
+                {levels.map((level) => <td key={level} className="text-center tabular-nums">{agilityScore({ level, state, liveAddition })}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-sm text-slate-300">A Level 1 or Level 2 chain scores at least {LIVE_ADDITION_FLOOR} when a scheme added after launch is live on mainnet.</p>
+      <p className="mt-4 text-sm text-slate-300">A live addition is a scheme added after launch that users can spend with on mainnet. It gives Level 1 and Level 2 a minimum of {LIVE_ADDITION_FLOOR}.</p>
       <p className="mt-4 text-sm text-slate-300">Linear scales give equal space to equal differences. Log scales give equal space to equal ratios. Score 0 has its own lane.</p>
       {marketCapNotes.length > 0 && <div className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-300">
         <h4 className="font-semibold text-slate-100">Market Cap Coverage</h4>
