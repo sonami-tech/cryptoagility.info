@@ -52,6 +52,7 @@ Source: [CIP-10: Coordinated Network Upgrades](https://github.com/celestiaorg/CI
 - [SDK P-256 Public Key](https://raw.githubusercontent.com/celestiaorg/cosmos-sdk/v0.52.12/crypto/keys/secp256r1/pubkey.go): Binds the P-256 account address to the key type and defines its verifier.
 - [SDK Transaction Builder](https://raw.githubusercontent.com/celestiaorg/cosmos-sdk/v0.52.12/x/auth/tx/builder.go): Shows that the first signer pays when no other payer is set.
 - [CIP-10: Coordinated Network Upgrades](https://github.com/celestiaorg/CIPs/blob/main/cips/cip-010.md): Defines the standing activation process for new software versions.
+- Launch Key Check (December 5, 2026): celestia-app v1.0.0 at genesis on October 31, 2023, already registered P-256, so it is a launch scheme. The default signature check rejects Ed25519. No finished addition exists.
 
 ## Watch List
 - [Celestia App Releases](https://github.com/celestiaorg/celestia-app/releases): Check release notes for new account types and SDK changes.

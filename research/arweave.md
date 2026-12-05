@@ -30,3 +30,7 @@ Source: [Primary evidence](https://docs.arweave.org/developers/development/overv
 ## Watch List
 
 - [Arweave Node Releases](https://github.com/ArweaveTeam/arweave/releases): Check for new transaction signature schemes.
+
+## Open Questions
+
+- Is G1Z4TdCs… the earliest ECDSA transfer? It is the earliest in the settled set shipped with N.2.9.8. Mature cannot be tested before 2028 Q1.

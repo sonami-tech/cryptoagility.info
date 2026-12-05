@@ -28,6 +28,7 @@ Source: [Primary evidence](https://github.com/cosmos/cosmos-sdk/pull/24030), acc
 - [A Terra Classic contributor proposes a post-quantum wallet migration.](https://discourse.luncgoblins.com/t/post-quantum-roadmap-rfc-pre-formal-discussion/486)
 - [The draft describes parallel signing with classical and post-quantum keys.](https://raw.githubusercontent.com/fragwuerdig/core/docs/pq/docs/pq-roadmap-rfc/05-roadmap-phases.md#phase-b-wallettx-path-pq-enabled)
 - [The later patch pins a nonpublic SDK fork.](https://raw.githubusercontent.com/classic-terra/core/v4.2.1-patch.1/go.mod#L276)
+- [v14_1 Upgrade](https://raw.githubusercontent.com/classic-terra/documents/main/proposals/v14_1-proposal.md): Mainnet halted at height 28,214,400 on April 17, 2026, for the Cosmos SDK 0.53 upgrade, which accepts Ed25519 account signatures. P-256 was already accepted on columbus-5, so it is treated as a launch scheme. No Ed25519 transfer is confirmed, so the rating is In Development.
 
 ## Watch List
 

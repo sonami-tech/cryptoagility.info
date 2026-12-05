@@ -68,3 +68,4 @@ Source: [Sui Address Derivation](https://github.com/MystenLabs/sui/blob/b368eb85
 - The 1.57 SUI cost comes from an independent project, not from Sui. The project does not say clearly which network produced the figure, and its default testnet package does not accept FIPS 205 signatures. Treat the figure as unverified until a reproducible measurement exists.
 - Check when the signing guide documents the ML-DSA-65 flag and public key format already implemented in the client.
 - The seed-proof migration for already exposed Ed25519 keys is deferred. Existing accounts depend on adding a post-quantum alias with their current key, so dormant accounts have no path yet.
+- zkLogin spends carry an ephemeral launch-scheme signature, so they fail the live test. Passkeys re-encode P-256, a launch scheme. Re-test when protocol 145 enables ML-DSA-65 on mainnet.

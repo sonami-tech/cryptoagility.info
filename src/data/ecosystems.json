@@ -724,18 +724,17 @@
     {
       "name": "ZKsync Era",
       "ticker": "ZK",
-      "evaluatedOn": "2026-12-04",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "zksync",
       "level": 2,
-      "state": "No Public Plan",
-      "currentSchemes": "Default accounts use secp256k1 ECDSA. Native smart accounts can also use the built-in P-256 verifier, including passkeys.",
+      "state": "In Development",
+      "currentSchemes": "Default accounts use secp256k1 ECDSA. Native smart accounts can call the built-in P-256 verifier, but no passkey-only spend through it is confirmed.",
       "pqSchemes": "P-256 is live. No further native scheme is planned.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "EraVM Set to Retire",
-      "liveAddition": "2024-01-25",
       "mechanism": "A protocol upgrade adds a verifier under the existing account validation and fee rules. An account can use a P-256 passkey as its only key.",
       "contractWorkaround": null,
-      "summary": "A Clave account controlled only by a P-256 passkey sent ETH on Era mainnet in January 2024 through a verifier contract. Era v24 later added a built-in P-256 verifier.",
+      "summary": "Era v24 added a built-in P-256 verifier for native accounts. No confirmed transfer yet shows a passkey-only account using it.",
       "keyMilestones": [
         {
           "date": "2023-03-24",
@@ -743,7 +742,7 @@
         },
         {
           "date": "2024-01-25",
-          "event": "A Clave account controlled only by a P-256 passkey sent ETH on mainnet and paid its own fee."
+          "event": "A Clave account controlled only by a P-256 passkey sent ETH on mainnet through its own verifier contract."
         },
         {
           "date": "2024-06-07",
@@ -835,7 +834,7 @@
           "date": "unknown"
         }
       ],
-      "ratingNotes": "EraVM is set to retire and now gets security maintenance only. Its successor does not support native EraVM accounts, which is the case for None. Full-transfer costs and limits for custom native verifiers remain open."
+      "ratingNotes": "EraVM is set to retire and now gets security maintenance only. Its successor does not support native EraVM accounts, which is the case for None. Full-transfer costs and limits for custom native verifiers remain open. The January 2024 Clave transfer shows a P-256 key spending alone, so Where It Stands counts two schemes. It used a verifier the user deployed, so it gives no Progress credit at Level 2."
     },
     {
       "name": "BNB Smart Chain",
@@ -1188,7 +1187,7 @@
     {
       "name": "Starknet",
       "ticker": "STRK",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "starknet-token",
       "level": 2,
       "state": "Partially Live",
@@ -1196,13 +1195,18 @@
       "pqSchemes": "An experimental Falcon-512 account made a mainnet transfer. ML-DSA and hybrid Falcon accounts run on test networks.",
       "statusNow": "Classical and Post-Quantum Live",
       "statusNext": "Post-Quantum Mainnet Demo",
+      "liveAddition": "2024-12-25",
       "mechanism": "New built-in verifiers reuse native account validation and the standard fee debit. Accounts can also use Cairo verifiers within validation limits.",
       "contractWorkaround": null,
-      "summary": "Starknet added P-256 without a new spend or fee model. A Falcon-only account has spent STRK on mainnet.",
+      "summary": "Starknet added P-256 without a new spend or fee model, and a P-256-only account has spent on mainnet. A Falcon-only account has also spent STRK through its own verifier.",
       "keyMilestones": [
         {
           "date": "2023-11-19",
           "event": "Starknet scheduled v0.12.3, including P-256 operations, for Goerli on this date."
+        },
+        {
+          "date": "2024-12-25",
+          "event": "An account controlled only by a WebAuthn P-256 key sent ETH on mainnet through the built-in check and paid its own fee."
         },
         {
           "date": "2026-11-16",
@@ -1277,6 +1281,10 @@
         {
           "title": "Starknet lists November 19 as the scheduled Goerli rollout date for v0.12.3.",
           "url": "https://community.starknet.io/t/starknet-next-versions-v0-12-3-v0-13-0-and-sepolia-testnet-migration/106529"
+        },
+        {
+          "title": "Starkscan records an ETH transfer from an account whose only owner is a WebAuthn P-256 key, with its own fee.",
+          "url": "https://starkscan.co/tx/0x35ed7bab8d6070da09e005ae7560c18e698bf6e4c841e94792343974cb1381d"
         }
       ],
       "ratingNotes": "An experimental Falcon account paid 1.926 STRK for a mainnet transfer and used about 51 times the L2 gas of a nearby basic transfer. A prepared-key ML-DSA-44 benchmark fit the validation cap. The measured SLH-DSA-SHAKE-128s verifier exceeded it. Full fees and timely inclusion across representative schemes under heavy demand remain open."
@@ -1415,7 +1423,7 @@
     {
       "name": "Sui",
       "ticker": "SUI",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "sui",
       "level": 2,
       "state": "In Development",
@@ -1503,14 +1511,15 @@
     {
       "name": "Aptos",
       "ticker": "APT",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "aptos",
       "level": 2,
-      "state": "In Development",
-      "currentSchemes": "Aptos supports Ed25519, secp256k1, P-256 passkeys, multi-key accounts, and keyless logins.",
+      "state": "Fully Operational",
+      "currentSchemes": "Aptos supports Ed25519, secp256k1, P-256 passkeys, and multi-key accounts. Keyless logins also need an Aptos training signature. No passkey-only spend is confirmed.",
       "pqSchemes": "Native SLH-DSA is merged and enabled on devnet. It is off on testnet and mainnet.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum on Devnet",
+      "liveAddition": "2024-04-11",
       "mechanism": "A new key type reuses the stored authentication key and the rule that the sender pays by default. Governance enables it with a feature flag.",
       "contractWorkaround": "A Move vault can gate withdrawals with its own check. The cited gas schedule prices native verification. Full vault withdrawal cost remains open.",
       "summary": "Aptos users can pick among several native schemes and rotate keys in place. SLH-DSA is enabled on devnet.",
@@ -1528,6 +1537,10 @@
           "event": "The P-256 passkey proposal opened for public review. It later received the number AIP-66."
         },
         {
+          "date": "2024-04-11",
+          "event": "An account controlled only by a secp256k1 key sent APT and paid its own fee."
+        },
+        {
           "date": "2025-12-09",
           "event": "AIP-137 proposed opt-in SLH-DSA-SHA2-128s for Aptos accounts."
         },
@@ -1542,8 +1555,20 @@
       ],
       "sources": [
         {
+          "title": "The Aptos mainnet record shows an account controlled only by a secp256k1 key sending APT and paying its own fee.",
+          "url": "https://explorer.aptoslabs.com/txn/547323352?network=mainnet"
+        },
+        {
           "title": "AIP-55 specifies multiple native key types and mixed-scheme threshold accounts.",
           "url": "https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-055-multikey-accounts.md"
+        },
+        {
+          "title": "AIP-49 adds secp256k1 ECDSA as a transaction authenticator.",
+          "url": "https://raw.githubusercontent.com/aptos-foundation/AIPs/main/aips/aip-049-secp256k1-ecdsa-for-transaction-authentication.md"
+        },
+        {
+          "title": "The Aptos SDK guide shows how to create a secp256k1 account and sign with it.",
+          "url": "https://aptos.dev/build/sdks/ts-sdk/account"
         },
         {
           "title": "AIP-66 specifies P-256 WebAuthn accounts.",
@@ -1599,17 +1624,17 @@
     {
       "name": "TON",
       "ticker": "GRAM",
-      "evaluatedOn": "2026-12-04",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "gram",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "Standard wallets use Ed25519. A custom wallet can use the built-in P-256 check as its sole spending rule.",
       "pqSchemes": "Independent teams built experimental SLH-DSA and XMSS-style wallets. No official plan exists.",
-      "statusNow": "Multiple Classical Schemes",
+      "statusNow": "One Classical Scheme",
       "statusNext": "Independent Post-Quantum Tests",
       "mechanism": "A wallet can swap the verifier and still check external requests and pay fees from its own balance. Validators enable new built-in verifiers by a network version vote.",
       "contractWorkaround": null,
-      "summary": "TON wallets can use more than one built-in scheme, and upgrades add more. No official work on a new scheme exists.",
+      "summary": "TON added a built-in P-256 check in 2023 that a wallet can use as its only spend rule. No confirmed transfer uses it yet, and no official post-quantum work exists.",
       "keyMilestones": [
         {
           "date": "2023-12-20",
@@ -1687,21 +1712,30 @@
     {
       "name": "Hedera",
       "ticker": "HBAR",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "hedera",
       "level": 2,
-      "state": "Planned",
+      "state": "Mature",
       "currentSchemes": "Accounts use Ed25519 or secp256k1 ECDSA, including threshold keys.",
       "pqSchemes": "Hedera targets an opt-in FN-DSA key in 2027, with ML-DSA as a fallback. A community ML-DSA prototype closed without merging.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum Planned for 2027",
+      "liveAddition": "2022-05-02",
       "mechanism": "The normal node upgrade adds a verifier and key type. The current account key still authorizes HBAR debits and fees.",
       "contractWorkaround": "A contract can hold HBAR behind a custom check. A Solidity ML-DSA-44 benchmark measured the verifier alone.",
-      "summary": "Hedera users can choose between two native schemes and rotate keys in place. A post-quantum key is planned for 2027.",
+      "summary": "Hedera added ECDSA secp256k1 account keys in 2022, and users can rotate keys in place. A post-quantum key is planned for 2027.",
       "keyMilestones": [
         {
           "date": "2021-11-15",
           "event": "HIP-222 proposed native secp256k1 ECDSA keys, which later shipped in service release v0.21.0."
+        },
+        {
+          "date": "2022-01-13",
+          "event": "Mainnet enabled ECDSA secp256k1 account keys in release v0.21.0."
+        },
+        {
+          "date": "2022-05-02",
+          "event": "An account with only an ECDSA secp256k1 key sent HBAR on mainnet and paid its own fee."
         },
         {
           "date": "2026-04-10",
@@ -1713,6 +1747,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The Hedera mainnet record shows an ECDSA secp256k1 account sending 100 HBAR and paying its own fee.",
+          "url": "https://mainnet-public.mirrornode.hedera.com/api/v1/transactions/0.0.890956-1651505441-852218395"
+        },
         {
           "title": "HIP-222 specifies native secp256k1 keys and records their release.",
           "url": "https://raw.githubusercontent.com/hiero-ledger/hiero-improvement-proposals/main/HIP/hip-222.md"
@@ -1756,6 +1794,10 @@
         {
           "title": "The native transfer guide requires the debit and fee-paying accounts to sign.",
           "url": "https://docs.hedera.com/native/accounts/transfer.md"
+        },
+        {
+          "title": "The mirror node lists the self-paid HBAR transfers of an ECDSA-only account used in the usage count.",
+          "url": "https://mainnet-public.mirrornode.hedera.com/api/v1/transactions?account.id=0.0.2332553&transactiontype=CRYPTOTRANSFER"
         }
       ],
       "ratingNotes": "Custom contract checks still need a native fee payer."
@@ -1763,17 +1805,17 @@
     {
       "name": "Internet Computer",
       "ticker": "ICP",
-      "evaluatedOn": "2026-12-04",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "internet-computer",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "Requests can be signed with Ed25519, secp256k1, P-256, or WebAuthn keys.",
       "pqSchemes": "No project to add a new user scheme is on the roadmap. A community ML-DSA-44 canister verifier exists.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "No Plan",
       "mechanism": "A protocol upgrade adds a key type. Users pick it when they create an identity.",
       "contractWorkaround": "A controllerless canister can hold ICP behind an ML-DSA-44 check of about 3.8 million instructions. No matched native benchmark exists.",
-      "summary": "Internet Computer supports several native schemes and adds more by upgrade. It has no current roadmap item for another.",
+      "summary": "Internet Computer added RSA keys for WebAuthn by upgrade in 2021. No confirmed transfer uses one yet, and no other scheme is on the roadmap.",
       "keyMilestones": [
         {
           "date": "2021-03-04",
@@ -1844,7 +1886,7 @@
     {
       "name": "NEAR",
       "ticker": "NEAR",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "near-protocol",
       "level": 2,
       "state": "Fully Operational",
@@ -1852,6 +1894,7 @@
       "pqSchemes": "ML-DSA-65 is live on mainnet for signing and key rotation. NEAR Mobile documents ML-DSA-65 support in new vaults. Contracts can call a built-in ML-DSA-65 verifier.",
       "statusNow": "Classical and Post-Quantum Live",
       "statusNext": null,
+      "liveAddition": "2026-08-26",
       "mechanism": "Protocol upgrades add key types to the same access-key rule. The sending account still pays for a transfer.",
       "contractWorkaround": "An older benchmark measured guest Wasm signature checks at about 21 to 26 times the runtime of native checks.",
       "summary": "An existing account removed its Ed25519 key, then sent NEAR and paid its fee with ML-DSA-65 alone.",
@@ -1863,6 +1906,10 @@
         {
           "date": "2026-07-20",
           "event": "NEAR announced mainnet support for ML-DSA-65 transactions and in-place key rotation."
+        },
+        {
+          "date": "2026-08-26",
+          "event": "An account with only an ML-DSA-65 key sent 1.93 NEAR on mainnet and paid its own fee."
         },
         {
           "date": "2026-11-06",
@@ -1878,6 +1925,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The NEAR mainnet record shows an account with only an ML-DSA-65 key sending NEAR and paying its own fee.",
+          "url": "https://nearblocks.io/txns/BaR4UqHw3fe9nEcM2qTW15MheApALXsa1TeUvUUXQRG1"
+        },
         {
           "title": "NEAR outlines its user signing and wallet plans.",
           "url": "https://www.near.org/blog/making-near-protocol-post-quantum-safe"
@@ -1952,14 +2003,15 @@
     {
       "name": "Algorand",
       "ticker": "ALGO",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "algorand",
       "level": 2,
-      "state": "Partially Live",
+      "state": "Fully Operational",
       "currentSchemes": "Accounts use Ed25519 or Falcon-1024. Existing accounts can rekey to Falcon and keep their address.",
       "pqSchemes": "Falcon-1024 is live on mainnet. Falcon-512 and an ML-DSA opcode are in the code but not enabled.",
       "statusNow": "Classical and Post-Quantum Live",
       "statusNext": "More Post-Quantum Pending",
+      "liveAddition": "2025-09-25",
       "mechanism": "A consensus upgrade enables a scheme in the existing signature envelope and sets its fee charge. Users can rekey in place.",
       "contractWorkaround": null,
       "summary": "Algorand adds schemes by consensus upgrade and lets users rekey in place. Falcon-1024 is live, while Falcon-512 and mixed multisig are pending.",
@@ -1973,8 +2025,12 @@
           "event": "The Algorand Foundation published plans for native Falcon accounts."
         },
         {
-          "date": "2026-08",
+          "date": "2026-08-22",
           "event": "The v42 consensus upgrade made native Falcon-1024 accounts and rekeying available on mainnet."
+        },
+        {
+          "date": "2026-08-22",
+          "event": "A Falcon-1024 account sent 0.11 ALGO on mainnet and paid its own 3,000 microALGO fee."
         },
         {
           "date": "2026-10-24",
@@ -1986,6 +2042,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The Algorand mainnet record shows a Falcon-1024 account sending ALGO and paying its own fee.",
+          "url": "https://allo.info/tx/FGIBAT7WRFHU6TVZXCJLZKSACXD2XC4RRNJP3F47DHJP4NCJSIJA"
+        },
         {
           "title": "The account guide explains native Falcon signing and rekeying.",
           "url": "https://dev.algorand.co/concepts/accounts/post-quantum/"
@@ -2028,18 +2088,23 @@
     {
       "name": "XRP Ledger",
       "ticker": "XRP",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "xrp",
       "level": 2,
-      "state": "In Development",
+      "state": "Mature",
       "currentSchemes": "Accounts use Ed25519 or secp256k1 ECDSA. Users can replace regular keys without moving funds.",
       "pqSchemes": "A draft amendment adds ML-DSA-44, and it has been tested on AlphaNet. Ripple targets 2028.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum on Devnet",
+      "liveAddition": "2015-09-25",
       "mechanism": "The standing amendment process adds a verifier. The sending account still authorizes the same Payment and pays its fee.",
       "contractWorkaround": null,
-      "summary": "The draft ML-DSA-44 scheme fits existing XRP payment rules. It is in testing.",
+      "summary": "XRP Ledger added Ed25519 beside secp256k1 in 2015. A draft ML-DSA-44 scheme fits the same payment rules and is in testing.",
       "keyMilestones": [
+        {
+          "date": "2015-09-25",
+          "event": "An XRP payment signed only by an Ed25519 master key settled on mainnet."
+        },
         {
           "date": "2025-07-08",
           "event": "A draft proposal for ML-DSA-44 was opened in the XRP Ledger standards forum."
@@ -2054,6 +2119,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The XRP Ledger record shows an XRP payment signed only by an Ed25519 master key, with its own fee.",
+          "url": "https://livenet.xrpl.org/transactions/B8DD1FBC26B5C5CE3FDCF0FA0263689756EE7D2AE8EDBBB36361A65DB1FE8604"
+        },
         {
           "title": "The account key reference lists both native signing schemes.",
           "url": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys"
@@ -2089,6 +2158,10 @@
         {
           "title": "SignerListSet documents how to remove a signer list.",
           "url": "https://xrpl.org/docs/references/protocol/transactions/types/signerlistset"
+        },
+        {
+          "title": "Ripple's full-history server answers the ledger queries used in the usage sample.",
+          "url": "https://xrpl.org/docs/tutorials/public-servers"
         }
       ],
       "ratingNotes": "The larger keys and signatures might suggest Level 3, but they fit the existing variable-length fields."
@@ -2276,17 +2349,17 @@
     {
       "name": "Midnight",
       "ticker": "NIGHT",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "midnight-network",
       "level": 2,
-      "state": "Partially Live",
+      "state": "In Development",
       "currentSchemes": "Public outputs use Schnorr by default or ECDSA by choice, both on secp256k1. Shielded outputs use a separate proof.",
       "pqSchemes": "ECDSA went live in the Ledger 9 upgrade. ML-DSA-65 is proposed, and SLH-DSA is under study.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum Proposed",
       "mechanism": "The ML-DSA-65 draft reuses the tagged key and signature fields, the output owner check, and DUST fees.",
       "contractWorkaround": "A Compact contract can enforce a custom check, but proving one P-256 check took about 7.5 seconds.",
-      "summary": "Ledger 9 added opt-in ECDSA verification. A draft adds ML-DSA-65 without changing how funds are spent or fees are paid.",
+      "summary": "Ledger 9 added opt-in ECDSA verification, but NIGHT cannot be spent on mainnet until the bridge opens. A draft adds ML-DSA-65 without changing how funds are spent or fees are paid.",
       "keyMilestones": [
         {
           "date": "2026-05-14",
@@ -2440,7 +2513,7 @@
     {
       "name": "Ergo",
       "ticker": "ERG",
-      "evaluatedOn": "2026-12-04",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "ergo",
       "level": 2,
       "state": "No Public Plan",
@@ -2516,17 +2589,17 @@
     {
       "name": "Alephium",
       "ticker": "ALPH",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "alephium",
       "level": 2,
-      "state": "Partially Live",
+      "state": "In Development",
       "currentSchemes": "Addresses can use secp256k1, P-256, Ed25519, WebAuthn passkeys, or Schnorr.",
       "pqSchemes": "The Danube upgrade added P-256, Ed25519, and passkeys. The roadmap lists wallet passkey support as planned and Core dApp support as ongoing. No post-quantum project is confirmed.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Passkey Wallets Pending",
       "mechanism": "A network upgrade can add a key type to the existing P2PK lock. Transaction inputs still pay gas.",
       "contractWorkaround": "A script can be the sole spend rule, but no full-strength custom verifier has been measured.",
-      "summary": "A P2PK output spends only under its selected key type. A new verifier can reuse that output and its fee rule.",
+      "summary": "A P2PK output spends only under its selected key type, and Danube added P-256 and Ed25519 types. No confirmed transfer uses them yet.",
       "keyMilestones": [
         {
           "date": "2023-03-30",
@@ -2588,7 +2661,7 @@
     {
       "name": "Polkadot",
       "ticker": "DOT",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "polkadot-new",
       "level": 2,
       "state": "Planned",
@@ -2676,21 +2749,26 @@
     {
       "name": "Cosmos Hub",
       "ticker": "ATOM",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "cosmos",
       "level": 2,
-      "state": "In Development",
+      "state": "Partially Live",
       "currentSchemes": "Wallets use secp256k1 ECDSA. The Hub also verifies Ed25519 and P-256 keys.",
       "pqSchemes": "Cosmos SDK 0.55 adds ML-DSA-65 accounts. The Hub is preparing the upgrade.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum Awaits Upgrade",
+      "liveAddition": "2026-08-14",
       "mechanism": "A Gaia upgrade adds the verifier to the existing account signature check. The first signer still pays the fee by default.",
       "contractWorkaround": "CosmWasm contracts can hold ATOM behind a custom check. No cost data exists for a full verifier.",
-      "summary": "Cosmos Hub added Ed25519 to its existing bank-send path. The SDK’s ML-DSA-65 verifier also fits that path and needs a Gaia upgrade.",
+      "summary": "Cosmos Hub added Ed25519 to its existing bank-send path, and an Ed25519 account has spent ATOM. The SDK’s ML-DSA-65 verifier also fits that path and needs a Gaia upgrade.",
       "keyMilestones": [
         {
           "date": "2025-03-25",
           "event": "The Cosmos SDK merged Ed25519 signature support for user transactions."
+        },
+        {
+          "date": "2025-06-30",
+          "event": "Gaia v25 moved the Hub to Cosmos SDK 0.53, which accepts Ed25519 account signatures."
         },
         {
           "date": "2025-08",
@@ -2699,6 +2777,10 @@
         {
           "date": "2026-07-28",
           "event": "Cosmos SDK 0.55 shipped ML-DSA-65 user account support."
+        },
+        {
+          "date": "2026-08-14",
+          "event": "An account controlled only by an Ed25519 key sent ATOM on mainnet and paid its own fee."
         },
         {
           "date": "2026-10-28",
@@ -2773,6 +2855,10 @@
         {
           "title": "Cosmos SDK 0.55.0 Signature Verification",
           "url": "https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.55.0/x/auth/ante/sigverify.go"
+        },
+        {
+          "title": "The Hub records an ATOM send signed only by an Ed25519 key, with its own fee, at height 32,502,078.",
+          "url": "https://cosmos-api.w3coins.io/cosmos/tx/v1beta1/txs?query=tx.height=32502078"
         }
       ],
       "ratingNotes": "ML-DSA needs a new address, but the SDK guide shows the same bank send and fee rules apply."
@@ -2780,14 +2866,15 @@
     {
       "name": "Tezos",
       "ticker": "XTZ",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "tezos",
       "level": 2,
-      "state": "In Development",
+      "state": "Fully Operational",
       "currentSchemes": "Accounts use Ed25519, secp256k1, P-256, or BLS12-381.",
       "pqSchemes": "ML-DSA-44 accounts work on Quantumnet. The code is on mainnet but disabled.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum on Testnet",
+      "liveAddition": "2025-09-18",
       "mechanism": "An on-chain amendment adds a prefix and verifier. The implicit account still signs its own transfer and pays the fee.",
       "contractWorkaround": "A contract can hold tez behind its own check, but the full cost of a software verifier is unmeasured.",
       "summary": "Tezos supports four native schemes and adds more by on-chain vote. ML-DSA-44 runs on a test network.",
@@ -2795,6 +2882,10 @@
         {
           "date": "2023-03-29",
           "event": "The Mumbai amendment added BLS12-381 tz4 accounts to mainnet."
+        },
+        {
+          "date": "2025-09-18",
+          "event": "The first tez transfer signed only by a tz4 BLS key settled on mainnet."
         },
         {
           "date": "2026-06",
@@ -2810,6 +2901,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The Tezos mainnet record shows a tz4 BLS account sending tez and paying its own fees.",
+          "url": "https://tzkt.io/ooJ9XygpLuFqgLtXMMcMuPegi6XBBqzwXLQ6cHN6bFbthyQ1RFg"
+        },
         {
           "title": "Octez Accounts and Addresses",
           "url": "https://octez.tezos.com/docs/active/accounts.html"
@@ -2960,7 +3055,7 @@
     {
       "name": "QRL",
       "ticker": "QRL",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": null,
       "marketCapNote": {
         "reason": "CoinMarketCap reported no positive circulating market cap for QRL in the snapshot.",
@@ -3026,21 +3121,22 @@
     {
       "name": "Bitcoin",
       "ticker": "BTC",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "bitcoin",
       "level": 3,
-      "state": "In Development",
+      "state": "Mature",
       "currentSchemes": "Older outputs use ECDSA, and Taproot outputs use Schnorr. Both use secp256k1.",
       "pqSchemes": "SHRINCS has a draft spec and reference code. BIP 360 and BIP 361 propose new outputs and migration. No native post-quantum check is active.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum in Development",
+      "liveAddition": "2021-11-14",
       "mechanism": "BIP 360 proposes a new output model without the Schnorr key path. A separate upgrade would add a new signature check.",
       "contractWorkaround": "Two experimental hash-based methods have spent on mainnet, and both needed direct miner submission. StarkWare's one-time hash lock used 1,321 vB. Fireblocks' unaudited PQB pairs ECDSA with a one-time hash signature and used 1,508 vB, about 14 times a simple spend.",
       "summary": "Bitcoin supports ECDSA and Schnorr. Its proposed post-quantum path needs a new output rule and a new signature check.",
       "keyMilestones": [
         {
           "date": "2021-11-14",
-          "event": "Taproot activated and made Schnorr available for base-layer spends."
+          "event": "Taproot activated, and the first spend signed only by a Schnorr key confirmed three blocks later."
         },
         {
           "date": "2024-12",
@@ -3068,6 +3164,14 @@
         }
       ],
       "sources": [
+        {
+          "title": "Mainnet Observer publishes daily counts of Taproot key-path and script-path inputs.",
+          "url": "https://mainnet.observer"
+        },
+        {
+          "title": "The Bitcoin mainnet record shows the first Taproot key-path spend, with its fee paid from that input.",
+          "url": "https://mempool.space/tx/33e794d097969002ee05d336686fc03c9e15a597c1b9827669460fac98799036"
+        },
         {
           "title": "Bitcoin Core describes the Taproot upgrade and its Schnorr signature rules.",
           "url": "https://bitcoincore.org/en/releases/0.21.1/"
@@ -3142,25 +3246,30 @@
     {
       "name": "Litecoin",
       "ticker": "LTC",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "litecoin",
       "level": 3,
-      "state": "No Public Plan",
+      "state": "Partially Live",
       "currentSchemes": "Older outputs use ECDSA, and Taproot outputs use Schnorr. Both use secp256k1.",
       "pqSchemes": "No new scheme is proposed. A maintainer said Litecoin will follow Bitcoin.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Will Follow Bitcoin",
+      "liveAddition": "2023-06-16",
       "mechanism": "Taproot added Schnorr with a new output commitment. Its script upgrade hook still leaves a Schnorr key path.",
       "contractWorkaround": null,
-      "summary": "Litecoin supports ECDSA and Schnorr. A Core maintainer said Litecoin would follow Bitcoin’s lead on post-quantum signing.",
+      "summary": "Litecoin added Schnorr through Taproot in 2022, and users spend with it, but official tools give no route. A Core maintainer said Litecoin would follow Bitcoin on post-quantum signing.",
       "keyMilestones": [
         {
           "date": "2022-01-14",
           "event": "Litecoin Core's release candidate included Taproot and its activation process."
         },
         {
-          "date": "2022-05",
-          "event": "Taproot activated on mainnet and enabled Schnorr spends."
+          "date": "2022-05-05",
+          "event": "Taproot activated on mainnet at block 2,257,920 and enabled Schnorr spends."
+        },
+        {
+          "date": "2023-06-16",
+          "event": "A Taproot output spent by a Schnorr key path alone sent LTC on mainnet and paid its own fee."
         },
         {
           "date": "2025-03-11",
@@ -3207,6 +3316,10 @@
         {
           "title": "Bitcoin BIP 360 proposes a script-only output with a different commitment.",
           "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+        },
+        {
+          "title": "The Litecoin record shows a Taproot key-path spend with one Schnorr signature and its own fee.",
+          "url": "https://litecoinspace.org/tx/b71324301902dd692b1e85e3366b781002a19da572b817a9f17b910d99e354e9"
         }
       ],
       "ratingNotes": "Tapscript has a hook for new key types, but Taproot still accepts a Schnorr key-path spend."
@@ -3274,7 +3387,7 @@
     {
       "name": "Bitcoin Cash",
       "ticker": "BCH",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "bitcoin-cash",
       "level": 3,
       "state": "In Development",
@@ -3362,21 +3475,30 @@
     {
       "name": "Zcash",
       "ticker": "ZEC",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "zcash",
       "level": 3,
-      "state": "In Development",
+      "state": "Mature",
       "currentSchemes": "Transparent outputs use ECDSA. Shielded pools use RedJubjub and RedPallas.",
       "pqSchemes": "Zakura tested SLH-DSA transparent outputs on a development branch for NU8. Ironwood notes prepare funds for future recovery.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "Post-Quantum in Development",
+      "liveAddition": "2018-10-29",
       "mechanism": "The proposed SLH-DSA scheme needs a new transparent output commitment and spend rule.",
       "contractWorkaround": null,
-      "summary": "Zcash is testing a new transparent output for SLH-DSA. Existing shielded notes do not use that signature scheme.",
+      "summary": "Zcash added shielded spend signatures in 2018 and 2022. It is testing a new transparent output for SLH-DSA.",
       "keyMilestones": [
+        {
+          "date": "2018-10-29",
+          "event": "The first Sapling spend, signed with RedJubjub, confirmed on mainnet and paid its fee from the note."
+        },
         {
           "date": "2021-04-07",
           "event": "ZIP 316 specified how wallets can package transparent and shielded receivers in one address."
+        },
+        {
+          "date": "2022-05-31",
+          "event": "NU5 activated Orchard notes, which use RedPallas spend signatures."
         },
         {
           "date": "2026-07-28",
@@ -3388,6 +3510,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The Zcash mainnet record shows the first Sapling spend, with its fee paid from the shielded value.",
+          "url": "https://mainnet.zcashexplorer.app/transactions/80d6902f0a5ec4d6aa7db2ffddf75f05854d603565f0227ecd7dff58ba5c94cc"
+        },
         {
           "title": "The Zcash protocol specifies the transparent and shielded signature rules.",
           "url": "https://zips.z.cash/protocol/protocol.pdf",
@@ -3439,21 +3565,26 @@
     {
       "name": "Monero",
       "ticker": "XMR",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "monero",
       "level": 3,
-      "state": "In Development",
+      "state": "Mature",
       "currentSchemes": "Funds use CLSAG ring signatures over Ed25519.",
       "pqSchemes": "FCMP++ tests a new spend rule on a stressnet. Researchers are studying post-quantum candidates.",
       "statusNow": "One Classical Scheme",
       "statusNext": "New Spend Rule in Testing",
+      "liveAddition": "2020-10-18",
       "mechanism": "A fork replaces the CLSAG input authorization rule. FCMP++ separates membership, authorization, and double-spend checks.",
       "contractWorkaround": null,
-      "summary": "FCMP++ replaces the live ring-signature spend rule. Monero is testing the replacement on a stressnet.",
+      "summary": "Monero replaced MLSAG with CLSAG ring signatures in 2020, and every spend now uses CLSAG. FCMP++ would replace the spend rule again and is on a stressnet.",
       "keyMilestones": [
         {
           "date": "2020-10-17",
           "event": "A network upgrade introduced CLSAG to replace MLSAG for ordinary spends."
+        },
+        {
+          "date": "2020-10-18",
+          "event": "CLSAG became mandatory for new spends, and the first CLSAG transfer paid its own fee."
         },
         {
           "date": "2024-04-27",
@@ -3512,6 +3643,18 @@
           "title": "The Carrot staging change prepares for a future migration without adding a new signer.",
           "url": "https://github.com/seraphis-migration/monero/pull/456",
           "date": "2026-08-18"
+        },
+        {
+          "title": "The Monero record shows the first CLSAG transfer after the switch, with its fee paid from its input.",
+          "url": "https://xmrchain.net/tx/d36d1d00554cd1211dfdc7dc546074561c27840221863fcbeaf1306393b8801a"
+        },
+        {
+          "title": "Moneropedia names CLSAG as the ring signature that replaced MLSAG.",
+          "url": "https://www.getmonero.org/resources/moneropedia/clsag.html"
+        },
+        {
+          "title": "The official guide explains how to send XMR from the wallet.",
+          "url": "https://www.getmonero.org/resources/user-guides/make-payment.html"
         }
       ],
       "ratingNotes": "FCMP++ separates authorization, which is the case for Level 2. That separate check is not part of the live CLSAG path."
@@ -3519,7 +3662,7 @@
     {
       "name": "Kaspa",
       "ticker": "KAS",
-      "evaluatedOn": "2026-12-04",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "kaspa",
       "level": 2,
       "state": "No Public Plan",
@@ -3607,7 +3750,7 @@
     {
       "name": "Nervos Network",
       "ticker": "CKB",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "nervos-network",
       "level": 1,
       "state": "Mature",
@@ -3615,9 +3758,10 @@
       "pqSchemes": "An audited SLH-DSA (SPHINCS+) lock was used on mainnet in January 2026. ML-DSA, Falcon, SHRINCS, and hybrid HAETAE and QR-UOV locks run on testnet.",
       "statusNow": "Classical and Post-Quantum Live",
       "statusNext": "More Post-Quantum on Testnet",
+      "liveAddition": "2023-10-08",
       "mechanism": "Anyone can deploy a compiled RISC-V verifier and use it as their lock, with no upgrade.",
       "contractWorkaround": null,
-      "summary": "CKB lets any user deploy a new signature scheme and use it for their own funds. This has been live since 2019, and many schemes are in use, including passkeys and post-quantum SLH-DSA.",
+      "summary": "CKB lets any user deploy a new signature scheme and use it for their own funds. Passkeys and post-quantum SLH-DSA are in use on mainnet.",
       "keyMilestones": [
         {
           "date": "2019-11-15",
@@ -3626,6 +3770,10 @@
         {
           "date": "2022-06-01",
           "event": "Omnilock went live on mainnet with Bitcoin, Ethereum, EOS and Dogecoin signing methods."
+        },
+        {
+          "date": "2023-10-08",
+          "event": "A JoyID passkey account sent CKB to another account and paid its own fee."
         },
         {
           "date": "2023-11-06",
@@ -3649,6 +3797,10 @@
         }
       ],
       "sources": [
+        {
+          "title": "The CKB mainnet record shows a JoyID passkey account sending CKB and paying its own fee.",
+          "url": "https://explorer.nervos.org/transaction/0x404384c1985bd1ec9004c3cc06aaafd966e4093486be4231d4be3620e53754e6"
+        },
         {
           "title": "Nervos explains how custom locks determine who can spend a cell.",
           "url": "https://docs.nervos.org/docs/tech-explanation/lock-script",
@@ -3820,7 +3972,7 @@
     {
       "name": "Canton Network",
       "ticker": "CC",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "canton-network",
       "level": 2,
       "state": "In Development",
@@ -3888,7 +4040,7 @@
     {
       "name": "Bittensor",
       "ticker": "TAO",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "bittensor",
       "level": 2,
       "state": "Fully Operational",
@@ -3896,6 +4048,7 @@
       "pqSchemes": "Runtime 488 deployed the post-quantum wallet code. The mainnet switch enabled these wallets under runtime 490. Transaction 9484708-23 shows a fixed ML-DSA-65 wallet sending TAO and paying its own fee.",
       "statusNow": "Classical and Post-Quantum Live",
       "statusNext": null,
+      "liveAddition": "2026-11-11",
       "mechanism": "A runtime upgrade can add a verifier to the fixed-wallet proof rule. The same account pays fees.",
       "contractWorkaround": "An EVM contract can hold TAO and check a custom scheme. A Falcon-512 check costs about 500,000 gas, about 24 times a transfer.",
       "summary": "Fixed post-quantum wallets use ordinary signed transfers and pay their own fees. A mainnet ML-DSA-65 transfer confirms that path.",
@@ -3906,7 +4059,7 @@
         },
         {
           "date": "2026-11-11",
-          "event": "Mainnet enabled post-quantum wallets under runtime 490 at block 9484619."
+          "event": "Mainnet enabled post-quantum wallets under runtime 490, and a fixed ML-DSA-65 wallet sent TAO and paid its own fee."
         }
       ],
       "sources": [
@@ -3964,7 +4117,7 @@
     {
       "name": "Cronos EVM",
       "ticker": "CRO",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "cronos",
       "level": 2,
       "state": "In Development",
@@ -4056,13 +4209,13 @@
     {
       "name": "Cronos POS",
       "ticker": "CRO",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "cronos",
       "level": 2,
       "state": "In Development",
       "currentSchemes": "Native CRO accounts can use secp256k1 or P-256 ECDSA. The validation code also accepts Ed25519, but no Ed25519 mainnet spend is confirmed.",
       "pqSchemes": "Cronos POS is developing ML-DSA-65 for ordinary account transactions. A separate change adds verification for cross-chain headers.",
-      "statusNow": "Multiple Classical Schemes",
+      "statusNow": "One Classical Scheme",
       "statusNext": "Post-Quantum in Development",
       "mechanism": "Draco II added P-256 to the existing bank-send signature check. The first signer still pays the fee by default.",
       "contractWorkaround": null,
@@ -4766,7 +4919,7 @@
     {
       "name": "Filecoin",
       "ticker": "FIL",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "filecoin",
       "level": 3,
       "state": "No Public Plan",
@@ -4899,7 +5052,7 @@
     {
       "name": "Celestia",
       "ticker": "TIA",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "celestia",
       "level": 2,
       "state": "No Public Plan",
@@ -4971,7 +5124,7 @@
     {
       "name": "Injective",
       "ticker": "INJ",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "injective",
       "level": 2,
       "state": "No Public Plan",
@@ -5063,7 +5216,7 @@
     {
       "name": "Sei",
       "ticker": "SEI",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "sei",
       "level": 2,
       "state": "Planned",
@@ -5151,17 +5304,17 @@
     {
       "name": "ASI Alliance (Fetch.ai)",
       "ticker": "FET",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "artificial-superintelligence-alliance",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "The transaction verifier accepts secp256k1, P-256, and Ed25519 keys. No P-256 or Ed25519 mainnet spend is confirmed.",
       "pqSchemes": "No new user scheme is planned.",
       "statusNow": "One Classical Scheme",
       "statusNext": "No Plan",
       "mechanism": "An SDK upgrade added Ed25519 to the existing account signature check. The sending account can still pay its own fee.",
       "contractWorkaround": "CosmWasm contracts can run custom checks. The 60,000 SDK gas charge covers loading an uncached contract.",
-      "summary": "Fetchhub added Ed25519 without a new bank-send or fee rule. It has no plan for another user scheme.",
+      "summary": "Fetchhub added Ed25519 without a new bank-send or fee rule. No confirmed transfer uses it yet, and no other user scheme is planned.",
       "keyMilestones": [
         {
           "date": "2026-06-01",
@@ -5745,14 +5898,15 @@
     {
       "name": "GateChain",
       "ticker": "GT",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "gatetoken",
       "level": 3,
-      "state": "No Public Plan",
+      "state": "Fully Operational",
       "currentSchemes": "Native GT accounts use Ed25519. EVM accounts use secp256k1 ECDSA.",
       "pqSchemes": "No new native scheme is planned.",
       "statusNow": "Multiple Classical Schemes",
       "statusNext": "No Plan",
+      "liveAddition": "2021-05-21",
       "mechanism": "The Meteora upgrade added EVM accounts that sign with secp256k1 beside native Ed25519 accounts. Node votes activate upgrades.",
       "contractWorkaround": "Smart wallets can use a Solidity verifier. A P-256 check costs about 330,000 gas.",
       "summary": "GateChain added secp256k1 EVM accounts by upgrade in 2021. Public evidence does not show a plug-in rule for the next scheme.",
@@ -5764,9 +5918,17 @@
         {
           "date": "2021-03-11",
           "event": "GateChain added its EVM module."
+        },
+        {
+          "date": "2021-05-21",
+          "event": "After Gate announced the end of the stress test, a secp256k1 EVM account sent GT on mainnet and paid its own fee."
         }
       ],
       "sources": [
+        {
+          "title": "GateChain lists the public EVM endpoints that return the mainnet transfer from a secp256k1 account.",
+          "url": "https://github.com/gatechain/gatechain-docs/blob/45fd36fa94d9c629389b2bf321a541f70d9d000f/docs/en/integration/endpoints/index.md"
+        },
         {
           "title": "Gate confirms the mainnet launch, the Ethereum-compatible upgrade, and GT fees.",
           "url": "https://gateio.medium.com/gatechain-evm-is-now-live-ddb7db771332"
@@ -5806,6 +5968,10 @@
         {
           "title": "GateChain publishes compiled node binaries and setup files.",
           "url": "https://github.com/gatechain/node-binary"
+        },
+        {
+          "title": "GateScan records a GT transfer from a secp256k1 account with no contract code, paid with its own gas.",
+          "url": "https://www.gatescan.org/gatechain/en/tx/0x858432d59a1a6bf58544be51c6bbde00161b88d73a3e02e488c20e4332cde82b"
         }
       ],
       "ratingNotes": "The shared transaction envelope is the case for Level 2, but the node is binary-only, and the EVM module added a separate account path."
@@ -6128,18 +6294,23 @@
     {
       "name": "Terra Classic",
       "ticker": "LUNC",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "terra-luna",
       "level": 2,
-      "state": "Planned",
+      "state": "In Development",
       "currentSchemes": "Ordinary LUNC transactions use secp256k1 ECDSA. The last fully published release also accepts Ed25519 and P-256. Mainnet sends with those keys still need confirmation.",
       "pqSchemes": "A core contributor’s draft proposes ML-DSA for wallet transfers. It is open for discussion before a formal proposal.",
       "statusNow": "One Classical Scheme",
       "statusNext": "Post-Quantum Proposed",
       "mechanism": "The Cosmos application verifies the stored account key and charges the first signer. Additional key types reuse the bank send and fee rules.",
       "contractWorkaround": null,
-      "summary": "Terra Classic uses a Cosmos bank transaction for native LUNC spending.",
-      "keyMilestones": [],
+      "summary": "Terra Classic uses a Cosmos bank transaction for native LUNC spending. An upgrade added Ed25519, but no confirmed transfer uses it yet.",
+      "keyMilestones": [
+        {
+          "date": "2026-04-17",
+          "event": "The v14_1 upgrade moved mainnet to Cosmos SDK 0.53, which accepts Ed25519 account signatures."
+        }
+      ],
       "sources": [
         {
           "title": "Terra Classic connects its account verifier to the Cosmos SDK.",
@@ -6172,6 +6343,10 @@
         {
           "title": "The later patch pins a nonpublic SDK fork.",
           "url": "https://raw.githubusercontent.com/classic-terra/core/v4.2.1-patch.1/go.mod#L276"
+        },
+        {
+          "title": "The v14_1 proposal records the mainnet upgrade height and date.",
+          "url": "https://raw.githubusercontent.com/classic-terra/documents/main/proposals/v14_1-proposal.md"
         }
       ],
       "ratingNotes": "Mainnet release v4.2.0 supports alternate keys in the same spend and fee rules. The v4.2.1 patch uses a private SDK fork."
@@ -6321,18 +6496,23 @@
     {
       "name": "THORChain",
       "ticker": "RUNE",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "thorchain",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "Ordinary RUNE transactions use secp256k1 ECDSA. The released code also accepts Ed25519 and P-256. Mainnet sends using those keys still need confirmation.",
       "pqSchemes": "No public plan covers post-quantum RUNE spending.",
       "statusNow": "One Classical Scheme",
       "statusNext": "No Plan",
       "mechanism": "THORNode checks the account’s stored key and charges the native fee to the same signer across key types.",
       "contractWorkaround": null,
-      "summary": "THORChain uses the Cosmos account signer for native RUNE transfers.",
-      "keyMilestones": [],
+      "summary": "THORChain uses the Cosmos account signer for native RUNE transfers. An upgrade added Ed25519, but no confirmed transfer uses it yet.",
+      "keyMilestones": [
+        {
+          "date": "2025-07-31",
+          "event": "THORNode v3.9.0 reached mainnet with Cosmos SDK 0.53, which accepts Ed25519 account signatures."
+        }
+      ],
       "sources": [
         {
           "title": "THORChain documents the fee on native transactions.",
@@ -6353,6 +6533,10 @@
         {
           "title": "The SDK release supports account signature checks across key types.",
           "url": "https://github.com/cosmos/cosmos-sdk/blob/v0.53.0/x/auth/ante/sigverify.go"
+        },
+        {
+          "title": "The THORNode v3.9.0 release sets the mainnet upgrade block for the Cosmos SDK 0.53 update.",
+          "url": "https://gitlab.com/thorchain/thornode/-/releases/v3.9.0"
         }
       ],
       "ratingNotes": "The SDK verifier supports additional keys within the same send and fee rules. Vault signatures are separate."
@@ -6399,7 +6583,7 @@
     {
       "name": "Decred",
       "ticker": "DCR",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "decred",
       "level": 2,
       "state": "No Public Plan",
@@ -6584,10 +6768,10 @@
     {
       "name": "Arweave",
       "ticker": "AR",
-      "evaluatedOn": "2026-12-04",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "arweave",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "Fully Operational",
       "currentSchemes": "Native AR transfers support RSA-PSS and secp256k1 ECDSA.",
       "pqSchemes": "No public plan covers post-quantum AR transfers.",
       "statusNow": "Multiple Classical Schemes",
@@ -6634,17 +6818,17 @@
     {
       "name": "IOTA Rebased",
       "ticker": "IOTA",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "iota",
       "level": 2,
-      "state": "Partially Live",
+      "state": "Planned",
       "currentSchemes": "Native transactions support Ed25519 and ECDSA on secp256k1 and P-256. The protocol also supports passkeys and programmable Move authenticators.",
       "pqSchemes": "Programmable accounts are live. The IOTA Foundation reports testing post-quantum schemes for account use. A mainnet post-quantum spend remains unconfirmed.",
       "statusNow": "Multiple Classical Schemes",
-      "statusNext": "Post-Quantum in Development",
+      "statusNext": "Post-Quantum Planned",
       "mechanism": "Users can rotate an abstract account's Move authenticator. The authenticator approves the transaction, and the account can pay gas from its own IOTA.",
       "contractWorkaround": null,
-      "summary": "IOTA Layer 1 lets an account replace its signing rule with a Move function.",
+      "summary": "IOTA Layer 1 lets an account replace its signing rule with a Move function. The IOTA Foundation plans post-quantum account schemes, and no code is public yet.",
       "keyMilestones": [
         {
           "date": "2026-07-01",
@@ -6718,18 +6902,23 @@
     {
       "name": "Akash",
       "ticker": "AKT",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": "akash-network",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "Ordinary Cosmos transactions use secp256k1 ECDSA. The released code also supports Ed25519 and P-256. Mainnet sends with those keys still need confirmation.",
       "pqSchemes": "Cosmos SDK has a post-quantum key type upstream. Akash has no public plan to enable it for AKT spending.",
       "statusNow": "One Classical Scheme",
       "statusNext": "No Plan",
       "mechanism": "Akash verifies transfers with the registered account key and charges the first signer by default. Additional key types reuse those rules.",
       "contractWorkaround": null,
-      "summary": "The Akash chain still supports native sends while the AKT migration to Solana is underway.",
-      "keyMilestones": [],
+      "summary": "The Akash chain still supports native sends while the AKT migration to Solana is underway. An upgrade added Ed25519, but no confirmed transfer uses it yet.",
+      "keyMilestones": [
+        {
+          "date": "2025-10-28",
+          "event": "Mainnet 14 moved Akash to Cosmos SDK 0.53, which accepts Ed25519 account signatures."
+        }
+      ],
       "sources": [
         {
           "title": "Akash documents native AKT transfers and account keys.",
@@ -6864,7 +7053,7 @@
     {
       "name": "NeuroWeb",
       "ticker": "NEURO",
-      "evaluatedOn": "2026-12-03",
+      "evaluatedOn": "2026-12-05",
       "marketCapAsset": null,
       "marketCapNote": {
         "reason": "CoinMarketCap reported no positive circulating market cap for NEURO in the snapshot.",

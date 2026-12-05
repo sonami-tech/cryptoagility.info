@@ -53,6 +53,7 @@ Source: [Sei Cosmos Transaction Execution](https://raw.githubusercontent.com/sei
 - [Sei Cosmos Transaction Execution](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/app/ante/cosmos_delivertx.go): Runs the Cosmos signer and fee checks before executing the transaction.
 - [Sei Bank Send Handler](https://raw.githubusercontent.com/sei-protocol/sei-chain/v6.8.0/sei-cosmos/x/bank/keeper/msg_server.go#L26-L48): Shows the native bank send used by the rated path.
 - [Sei SIP-03 Migration Guide](https://docs.sei.io/learn/sip-03-exchange-migration): Documents native Cosmos transfers and distinguishes them from disabled IBC transfers.
+- Launch Key Check (December 5, 2026): sei-cosmos v0.1.376 already accepted P-256 and sr25519 before pacific-1 genesis on May 22, 2023. Both are launch schemes. No finished addition exists.
 
 ## Watch List
 - [Sei Improvement Proposals](https://github.com/sei-protocol/sips/tree/main/sips): Check for changes to SIP-3, SIP-5, and later signing specifications.

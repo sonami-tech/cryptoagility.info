@@ -54,6 +54,7 @@ Source: [Injective Quantum Announcement](https://x.com/injective/status/21096206
 - [Cosmos Key Transfer](https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283): Records a Cosmos secp256k1 key paying for its own INJ send.
 - [Ethereum-Style Key Transfer](https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5): Records an Ethereum-style key paying for its own INJ send.
 - [Mainnet Upgrade Record](https://injective-rest.publicnode.com/cosmos/upgrade/v1beta1/applied_plan/v1.20.3-safeharbor.2): Records deployment of the last mainnet release with published node source.
+- Ed25519 Check (December 5, 2026): The custom signature check accepts Ed25519 in the earliest public commit from November 18, 2022. Mainnet launched in November 2021 with no public code, so whether Ed25519 was there at launch is unverified. No Ed25519 transfer is confirmed.
 
 ## Watch List
 - [Injective Core Releases](https://github.com/InjectiveFoundation/injective-core/releases): Check release notes for native key types and signature verification changes.

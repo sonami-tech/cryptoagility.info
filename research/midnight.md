@@ -51,6 +51,7 @@ Source: [Keys and Addresses](https://raw.githubusercontent.com/midnightntwrk/mid
 - [Compact Limits](https://raw.githubusercontent.com/midnightntwrk/midnight-docs/main/docs/concepts/how-midnight-works/compact-limits.mdx): Describes constraints on circuits.
 - [Passport Proving Benchmark](https://github.com/midnightntwrk/passport/tree/main/experiments/acc-profile): Measures specific signature and withdrawal proving workloads.
 - [ML-DSA-65 Draft at Commit 0f21bfb](https://raw.githubusercontent.com/midnightntwrk/midnight-improvement-proposals/0f21bfb7f82acce54d1623cace6253d45737927e/mips/mip-xxxx-ml-dsa-signature-support/mip-xxxx-ml-dsa-signature-support.md): Specifies reuse of the unshielded spend structures and the existing DUST registration rules.
+- [Ledger 9 Release Notes](https://raw.githubusercontent.com/midnightntwrk/midnight-docs/main/docs/relnotes/ledger-9.mdx): The upgrade does not turn on the bridge that brings NIGHT to Midnight mainnet. Turning it on is a separate governance action. The [DUST guide](https://docs.midnight.network/guides/manage-dust) says the same. The ECDSA verifier shipped, but no NIGHT spend can exist yet, so the rating is In Development.
 
 ## Watch List
 - [Midnight Improvement Proposals](https://github.com/midnightntwrk/midnight-improvement-proposals/pulls): Check for changes to scheme tags, migration rules, and test vectors.

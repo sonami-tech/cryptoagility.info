@@ -66,6 +66,7 @@ Source: [KIP 13: Transaction Mass](https://raw.githubusercontent.com/kaspanet/ki
 - [Rusty Kaspa Script Classes](https://github.com/kaspanet/rusty-kaspa/blob/v2.0.0/crypto/txscript/src/script_class.rs): Shows that both public-key checks use the same output script version.
 - [Rusty Kaspa Fee Rule](https://raw.githubusercontent.com/kaspanet/rusty-kaspa/v2.0.0/consensus/src/processes/transaction_validator/tx_validation_in_utxo_context.rs): Calculates the fee from the same inputs and outputs regardless of signer.
 - [Rusty Kaspa Activation Rule](https://github.com/kaspanet/rusty-kaspa/blob/v2.0.0/consensus/core/src/config/params.rs): Uses the same activation check for Crescendo and Toccata.
+- [ECDSA Support](https://github.com/kaspanet/kaspad/pull/1657): ECDSA was merged on April 6, 2021, and shipped in v0.10.0 before mainnet launched in November 2021. It is a launch scheme.
 
 ## Watch List
 

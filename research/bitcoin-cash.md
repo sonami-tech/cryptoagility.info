@@ -55,6 +55,7 @@ Source: [Post-Quantum and Hybrid Signatures Draft](https://gitlab.com/mainnet-pa
 - [OPTN Wallet Quantumroot Tooling](https://github.com/OPTNLabs/OPTNWallet/pull/58): Distinguishes signing tools from support for spending the vault outputs.
 - [Cash Improvement Proposal Process](https://gitlab.com/im_uname/cash-improvement-proposals/-/raw/b9214b19/CHIPs.md): Defines the November lock-in and May activation in the standing process.
 - [Post-Quantum and Hybrid Signatures Draft, Deployment](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/raw/master/README.md#deployment): Specifies the normal activation method and mentions a possible off-cycle release.
+- Schnorr Ruling (December 5, 2026): Schnorr uses the same secp256k1 keys and outputs as ECDSA, so an ECDSA signature can still spend any output that Schnorr can spend. Under the distinct-scheme ruling in `precedents.md`, Schnorr is not a finished addition.
 
 ## Watch List
 

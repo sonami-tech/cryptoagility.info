@@ -59,6 +59,7 @@ Source: [nearcore 2.13.0 release](https://github.com/near/nearcore/releases/tag/
 - [ML-DSA-65 Mainnet Transfer](https://api.nearblocks.io/v3/txns/BaR4UqHw3fe9nEcM2qTW15MheApALXsa1TeUvUUXQRG1/receipts): Records the transfer signed by the remaining ML-DSA-65 key.
 - [Ed25519 Key Removal](https://api.nearblocks.io/v3/txns/JB8S3aNsJB7hQaKFrHi49S2Jcabz6Z7C7zKdFg7Hvg23/receipts): Records the removal of the original key from the same sender.
 - [NEP-667: External Contract Calls](https://github.com/near/NEPs/pull/667): Specifies contract-defined authorization and fee payment in a distinct transaction type.
+- [ML-DSA-65 Transfer](https://nearblocks.io/txns/BaR4UqHw3fe9nEcM2qTW15MheApALXsa1TeUvUUXQRG1): On August 26, 2026, in block 213,050,038, an account sent 1.93 NEAR and paid its own fee. Its only access key at that block was an ML-DSA-65 full-access key. secp256k1 was present at launch, so it is not a finished addition.
 
 ## Watch List
 - [nearcore releases](https://github.com/near/nearcore/releases): Look for new key types, new signature host functions, and changes to ML-DSA-65 fees. Check the release feed at `https://github.com/near/nearcore/releases.atom`.
@@ -77,3 +78,4 @@ Source: [nearcore 2.13.0 release](https://github.com/near/nearcore/releases/tag/
 - ML-DSA-65 keys from the CLI have no seed phrase. NEP-649 for seed-based derivation is still a draft.
 - If External Contract Calls ships, review whether a contract with a custom verifier can authorize transfers alone at practical cost, which bears on the Level 1 case.
 - Hardware wallet signing, validator keys, and seed-proof recovery are unfinished, while account signing, key rotation, universal accounts, and contract verification are live. Decide whether the unfinished items belong to the user signing roadmap that progress measures.
+- Is there an earlier ML-DSA-65-only transfer between July 20 and August 26, 2026?

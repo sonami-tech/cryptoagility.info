@@ -56,6 +56,9 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 - [Hybrid Post-Quantum Lock](https://github.com/jordanmack/ckb-hybrid-pq-lock): Documents a testnet lock that requires both HAETAE and QR-UOV signatures.
 - [SLH-DSA Lock Code Cell](https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a): Holds the upgradable lock code under a secp256k1 multisig.
 - [January Mainnet SLH-DSA Spend](https://explorer.nervos.org/transaction/0x053411de7a484d75a2f35402c5f621acc07f30eb43a0880ba67ad60f87c7013d): Records the input that used the SLH-DSA lock and its 45,392-shannon fee.
+- [First JoyID Transfer](https://explorer.nervos.org/transaction/0x404384c1985bd1ec9004c3cc06aaafd966e4093486be4231d4be3620e53754e6): On October 8, 2023, three inputs under one JoyID passkey lock sent 150 CKB to another JoyID account and paid a 6,000-shannon fee. It is the earliest qualifying transfer found.
+- [SLH-DSA Transfer](https://explorer.nervos.org/transaction/0xf00f8028a11a091ee98b707549ff1d17bd4af77a1c51162b4209b5c21a7865fd): On January 15, 2026, a single SLH-DSA input paid a 45,230-shannon fee.
+- Mature Usage Count (December 5, 2026): The count used the `mainnet.ckb.dev` indexer. A transfer counted when all inputs used one added lock, the outputs went to a different lock, and the inputs paid the fee. The JoyID witness mode identified P-256. Counts for 2023 Q4, 2026 Q1, 2026 Q2, and 2026 Q3 are full: 3,437, 10,780, 1,108, and 988. The other quarters are sampled lower bounds of 1,236 to 1,399. 2026 Q3 has JoyID 958, SLH-DSA 28, and Nostr 2, under 1% of at least 100,105 default-lock transfers. A recheck under the panel's later ruling, which counts transfers to any address, added 396 JoyID transfers back to the sender. Each one had all JoyID inputs, a P-256 witness mode, and a fee from its inputs. 2026 Q3 now has at least 1,384 qualifying transfers on 92 days, so every quarter meets the 1,000 test and Nervos is Mature.
 
 ## Watch List
 
@@ -70,3 +73,6 @@ Source: [Mainnet Script Replay](https://talk.nervos.org/t/what-recent-mainnet-tr
 - When will the SLH-DSA lock code be made non-upgradable, or will users pin it by data hash?
 - Do mainstream wallets support a version of the SLH-DSA lock pinned by data hash?
 - What fees and cycle counts do ordinary transfers with multiple lock groups incur under SLH-DSA and newer lock designs?
+- Do Omnilock’s Bitcoin, Ethereum, Tron, and Dogecoin methods count as distinct schemes? They all use secp256k1 ECDSA with different message hashing. This review treats them as re-encodings, which follows the distinct-scheme ruling in `precedents.md`. Mature does not depend on them.
+- Are UniPass V3 (2021) or Flashsigner (2022) locks earlier finished additions?
+- Confirm the JoyID witness mode values from a primary source.

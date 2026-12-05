@@ -51,6 +51,7 @@ Source: [Fetch SDK v0.20.0 Signature Checks](https://raw.githubusercontent.com/f
 - [Fetch SDK v0.19.4 Signature Checks](https://raw.githubusercontent.com/fetchai/cosmos-sdk/v0.19.4/x/auth/ante/sigverify.go): Rejects Ed25519 account signatures before the upgrade.
 - [Fetch SDK v0.20.0 Transaction Builder](https://raw.githubusercontent.com/fetchai/cosmos-sdk/v0.20.0/x/auth/tx/builder.go): Defaults to the first signer for fee payment.
 - [Fetchhub v0.14.1 Upgrade Guide](https://raw.githubusercontent.com/fetchai/genesis-fetchhub/main/fetchhub-4/8-software-upgrade-v0.14.1.md): Documents an earlier use of the same governance and software upgrade process.
+- [v0.15.0 Upgrade](https://raw.githubusercontent.com/fetchai/genesis-fetchhub/main/fetchhub-4/9-software-upgrade-v0.15.0.md): The upgrade at height 27,628,333 on June 1, 2026, added Ed25519 account signatures. P-256 arrived with fetchhub-4 in April 2022. A check of every validator’s Ed25519 key as an account found no stored account key. No transfer is confirmed, so the rating is In Development.
 
 ## Watch List
 - [Fetch Node Releases](https://github.com/fetchai/fetchd/releases): Check for account key changes or a new SDK version.

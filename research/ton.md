@@ -58,6 +58,7 @@ Source: [TON VM Gas Schedule](https://github.com/ton-blockchain/ton/blob/9914358
 - [TON Network Configuration](https://docs.ton.org/foundations/config#param-8-network-version): Documents the standing validator vote on the network version.
 - [TON External Messages](https://docs.ton.org/foundations/messages/external-in#accepting-message): Explains the gas credit and why the receiving wallet pays fees for an accepted request.
 - [TON VM Gas Schedule](https://github.com/ton-blockchain/ton/blob/99143587e6babb2e577eadea0fc741cb1b413fab/crypto/vm/vm.h#L138): Sets the P-256 verifier charge.
+- [Global Versions](https://raw.githubusercontent.com/ton-blockchain/ton/master/doc/GlobalVersions.md): Version 4 enabled `P256_CHKSIGNS` and `P256_CHKSIGNU` on mainnet on December 20, 2023. A wallet can use this built-in check as its only spend rule. No confirmed transfer uses it, so it rates In Development.
 
 ## Watch List
 - [TON node releases](https://github.com/ton-blockchain/ton/releases): Look for a new global version that adds a signature verifier to TVM. Check the feed at `https://github.com/ton-blockchain/ton/releases.atom`.
@@ -74,4 +75,6 @@ Source: [TON VM Gas Schedule](https://github.com/ton-blockchain/ton/blob/9914358
 - The SLH-DSA project's matched fees give a ratio of about 47 times a Wallet V5 transfer, and the XMSS project reports about 70 to 100 times. No fetched source states a ratio above 100 times. Confirm the baseline Wallet V5 fee at the next update.
 - Hash-based wallets cannot verify a signature within the 10,000 gas credit for external messages, so they must accept a message before they verify it. The XMSS project reports that a forged message costs the wallet about 0.04 GRAM. Check whether a TVM verifier or relayer flow removes this cost.
 - Is there a public mainnet transfer from a P-256-only wallet with no Ed25519 fallback?
-- Which wallet and transaction made the XMSS project's reported mainnet transfer? Its contract has no Ed25519 path, no code change path, and a relayer path that still needs the XMSS signature. A confirmed self-paid transfer would qualify TON for the live-addition minimum.
+- Which wallet and transaction made the XMSS project's reported mainnet transfer? Its contract has no Ed25519 path, no code change path, and a relayer path that still needs the XMSS signature. A confirmed self-paid transfer would show the XMSS wallet is live. It checks signatures in its own code, so it gives no Progress credit at Level 2.
+- The official `highload-wallet-secp256k1` contract checks only `ECRECOVER`. Look up mainnet accounts with its code hash and find a self-paid TON transfer. The XMSS wallet checks signatures in its own code and would not count at Level 2.
+- Is there a mainnet TON transfer from a wallet whose only spend rule is the built-in P-256 check? Until one is found, the check rates In Development.

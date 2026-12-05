@@ -78,6 +78,7 @@ Source: [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governanc
 - [Clave Upgrade Manager](https://raw.githubusercontent.com/getclave/clave-contracts/0719581143537dde145291a6ea45ac308c2d0f6c/contracts/managers/UpgradeManager.sol): Restricts upgrade authorization to the account itself.
 - [ZKsync WebAuthn Tutorial Contract](https://code.zksync.io/tutorials/signing-transactions-with-webauthn/building-the-contracts#understanding-webauthn-signature-validation): Shows the retained secp256k1 owner in that example.
 - [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governance-proposals/zksync-improvement-proposals-zips.md): Describes the standing governance route for Era protocol upgrades.
+- Built-In Verifier Search (December 5, 2026): A scan of all `R1AddValidator` events to block 73,239,294 found 19,881 accounts on the Clave validator that calls the v24 verifier. These accounts made 470 self-paid transactions. Of these, 48 are plain ETH sends and 37 call the verifier. All 37 had a recovery module or a secp256k1 owner, so none qualify. The sampled earlier sends used a paymaster.
 
 ## Watch List
 
@@ -92,3 +93,5 @@ Source: [ZKsync Improvement Proposals](https://docs.zknation.io/zksync-governanc
 
 - What does a full-strength custom signature cost on Era mainnet, including account validation, execution, and data fees, compared with a matched default-account transfer?
 - Can a custom verifier fit sequencer validation limits without a built-in verifier or a classical fallback key?
+- Is there a mainnet ETH transfer from a passkey-only account, with no module or secp256k1 owner, that called the v24 built-in verifier and paid its own fee? Until one is found, the shipped verifier rates In Development. The January 2024 Clave transfer used a user-deployed verifier, which does not count at Level 2. ZKsync SSO accounts were not checked.
+- Does official ZKsync documentation give a passkey-only route any user can follow? The WebAuthn tutorial keeps a secp256k1 owner, and the SSO pages return 404.

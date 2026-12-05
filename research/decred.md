@@ -24,6 +24,7 @@ Source: [Primary evidence](https://docs.decred.org/research/elliptic-curve-signa
 - [Decred lists the alternate signature opcodes.](https://devdocs.decred.org/developer-guides/transactions/txscript/opcodes/)
 - [Decred's node implements alternate-key payment scripts.](https://github.com/decred/dcrd/blob/master/txscript/stdaddr/addressv0.go)
 - [Decred describes how its consensus upgrades are activated.](https://docs.decred.org/governance/consensus-rule-voting/overview/)
+- Launch Key Check (December 5, 2026): The initial dcrd commit on February 7, 2016, already had `OP_CHECKSIGALT` with Ed25519 and Schnorr. Mainnet launched the next day, so both are launch schemes.
 
 ## Watch List
 

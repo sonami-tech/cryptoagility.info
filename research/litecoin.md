@@ -54,6 +54,8 @@ Source: [Litecoin Core Fee Check](https://github.com/litecoin-project/litecoin/b
 - [Litecoin Core Script Interpreter](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/script/interpreter.cpp): Defines the Taproot output commitment, its key path, and the Tapscript extension hook.
 - [Litecoin Core Fee Check](https://github.com/litecoin-project/litecoin/blob/v0.21.2/src/consensus/tx_verify.cpp): Calculates the base-layer fee from input and output values.
 - [Bitcoin BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki): Defines a script-only output that changes the Taproot commitment.
+- [Taproot Key-Path Spend](https://litecoinspace.org/tx/49c70f79250c36e779b1fe2c03cc10a9018bde95bd667dcdc9698103e8c7d0bb): In block 3,224,378 on December 4, 2026, one P2TR input with a single Schnorr witness paid a 99-litoshi fee. Taproot activated at block 2,257,920 on May 5, 2022.
+- [Earliest Key-Path Spend Found](https://litecoinspace.org/tx/b71324301902dd692b1e85e3366b781002a19da572b817a9f17b910d99e354e9): On June 16, 2023, in block 2,492,637, one P2TR input with a single 64-byte Schnorr signature paid a 147-litoshi fee. The scan sampled blocks from Taproot activation and read every block from 2,491,740 to 2,493,740.
 
 ## Watch List
 
@@ -65,3 +67,5 @@ Source: [Litecoin Core Fee Check](https://github.com/litecoin-project/litecoin/b
 ## Open Questions
 
 - Will Litecoin adopt a Bitcoin proposal as written, adapt it to its own network, or propose a different base-layer scheme?
+- Is there a key-path Taproot spend before June 16, 2023? The scan sampled blocks and is not exhaustive.
+- Official Litecoin documentation names Taproot and Schnorr validation but explains no way to spend with it. Litecoin Core cannot sign Taproot inputs. Sparrow-LTC can. The site rates Partially Live until an official route exists.

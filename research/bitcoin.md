@@ -79,6 +79,8 @@ Source: [PQB README](https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e2
 - [PQB Whitepaper](https://github.com/fireblocks-labs/pqb/blob/e99da3d2ed5d7e248bfdadb6f935ca837214572d/whitepaper/PQB.pdf): Documents the hybrid design, costs, and security assumptions.
 - [PQB Mainnet Spend](https://mempool.space/tx/0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757): Records the size, fee, and block of the published spend.
 - [PQB Explorer Mainnet Index](https://pqbexplorer.com/index/mainnet.json): Lists known PQB spends.
+- [First Taproot Key-Path Spend](https://mempool.space/tx/33e794d097969002ee05d336686fc03c9e15a597c1b9827669460fac98799036): In block 709,635 on November 14, 2021, one P2TR input with a single 64-byte Schnorr signature paid a 21,250-sat fee.
+- [Mature Usage Count](https://mainnet.observer): Daily data from Mainnet Observer counts transactions whose inputs all spend Taproot, minus script-path inputs. Each quarter from 2023 Q4 to 2026 Q3 has 2,255,094 to 19,406,166 such transactions, 3.6% to 38.7% of all transactions. Every day had at least 9,446. These are lower bounds for key-path-only transfers.
 
 ## Watch List
 

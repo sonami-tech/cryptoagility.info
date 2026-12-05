@@ -51,6 +51,7 @@ Source: [Octez Manager Operations](https://octez.tezos.com/docs/active/blocks_op
 - [Ushuaia Gas Unit Definitions](https://raw.githubusercontent.com/tezos/tezos-mirror/master/src/proto_025_PsUshuai/lib_protocol/gas_limit_repr.ml): Defines the units used by the gas model.
 - [Mainnet Transfer Receipt](https://api.tzkt.io/v1/operations/ooRTuLPR3jxSsJieDRyrWjhny6chX5UGHPRyi5LGeAqZTqAVnib): Records a `tz1` transfer as a gas comparison point.
 - [Quantumnet Transfer Receipt](https://quantumnet-tzkt.pqpark.dal.nomadic-labs.com/v1/operations/onpLX1AH12Kvty4iR5xdgLeqPvTTUb7PZWEq3dNJESZpV6UY7Pf): Records an applied transfer between two `tz5` accounts, not a contract spend.
+- [First tz4 Transfer](https://tzkt.io/ooJ9XygpLuFqgLtXMMcMuPegi6XBBqzwXLQ6cHN6bFbthyQ1RFg): On September 18, 2025, at level 10,271,840, tz4 account `tz4GdvBN…eChz` revealed its BLS key and sent 0.669 tez, paying both fees. A scan of all user accounts found 17 tz4 accounts and no earlier tz4 transfer. Every quarter from 2023 Q4 to 2025 Q2 had no qualifying transfers, so Mature is not met.
 
 ## Watch List
 

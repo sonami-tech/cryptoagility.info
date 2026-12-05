@@ -55,6 +55,7 @@ Source: [Cronos v1.9 SDK Key Codec](https://raw.githubusercontent.com/crypto-org
 - [Cronos v1.9 SDK Signature Gas Check](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/08c922856f55/x/auth/ante/sigverify.go): Adds ML-DSA-65 to the existing key check and gas accounting.
 - [Cronos v1.9 SDK Key Codec](https://raw.githubusercontent.com/crypto-org-chain/cosmos-sdk/08c922856f55/crypto/codec/proto.go): Registers ML-DSA-65 in the existing public-key field.
 - [Cronos v1.9 Ethermint Ante Handler](https://raw.githubusercontent.com/crypto-org-chain/ethermint/0dd0cab76d78/evmd/ante/handler_options.go#L194-L211): Uses the existing fee deduction and signature checks for Cosmos transactions.
+- Ed25519 Activation (December 5, 2026): The v1.8 upgrade at height 101,485,000 on October 22, 2026, moved to an SDK fork that accepts Ed25519 account signatures. P-256 was accepted at launch. The roadmap stage, In Development, already covers this.
 
 ## Watch List
 

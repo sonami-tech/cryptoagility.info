@@ -40,6 +40,8 @@ Source: [Monero v0.18.5.0 Consensus Code](https://github.com/monero-project/mone
 - [Monero Research Lab Signature Discussion](https://github.com/monero-project/research-lab/issues/159): Explains the requirements for a later post-quantum signer.
 - [Carrot and FCMP++ Recovery Design](https://gist.github.com/jeffro256/146bfd5306ea3a8a2a0ea4d660cd2243): Outlines a migration for eligible Carrot-derived outputs.
 - [Carrot Staging Key Binding](https://github.com/seraphis-migration/monero/pull/456): Records a key binding change to Carrot, not a replacement signature.
+- [First CLSAG Transfer](https://xmrchain.net/tx/d36d1d00554cd1211dfdc7dc546074561c27840221863fcbeaf1306393b8801a): v14 activated at block 2,210,720 on October 18, 2020, and from then only CLSAG can spend ordinary inputs. Two MLSAG transactions in that block are allowed by hash. This transfer is the first CLSAG one, and it paid 0.00001323 XMR from its input. v16 later allowed only type 6, which is CLSAG with Bulletproofs+.
+- Mature Usage Count (December 5, 2026): Block headers from two public nodes, which matched on 177,000 shared heights, give 2,216,478 to 4,402,985 non-coinbase transactions in each quarter from 2023 Q4 to 2026 Q3, with transactions on every day. A sample of 60 blocks per quarter decoded all 28,643 transactions as version 2, type 6. Each quarter's sample alone has 1,652 to 3,961 CLSAG transfers, which meets the bar. Consensus still accepts version 1 spends of old unmixable outputs, but none appeared in the sample.
 
 ## Watch List
 

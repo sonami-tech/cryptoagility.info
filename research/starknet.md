@@ -69,6 +69,7 @@ Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argen
 - [Argent Account Deployments](https://raw.githubusercontent.com/argentlabs/argent-contracts-starknet/c30f61c5b43e12fb88ea64dcdad9649033685d83/deployments/account.txt): Lists the account class on mainnet.
 - [Falcon-512 Mainnet Transaction](https://voyager.online/tx/0x72ae4404b44ad78de65bdc460f8cc87fea4a15ce93e07a37c6a68e9adb0a4b3): Records the Falcon account paying its own fee.
 - [Starknet v0.12.3 Rollout Schedule](https://community.starknet.io/t/starknet-next-versions-v0-12-3-v0-13-0-and-sepolia-testnet-migration/106529): Gives separate target dates for Goerli and mainnet.
+- [P-256 Account Transfer](https://starkscan.co/tx/0x35ed7bab8d6070da09e005ae7560c18e698bf6e4c841e94792343974cb1381d): On December 25, 2024, in block 1,012,855, Cartridge Controller account `0x56b831c1…f38a` sent 0.00048 ETH and paid its own fee with no paymaster. Its deploy calldata sets one WebAuthn P-256 owner and no guardian, and it added no owner before the transfer. The Controller verifies P-256 with the built-in `Secp256r1` syscall. A second account sent 120.89 STRK on December 30, 2024. Both are V1 transactions. Cartridge documents the route, and Starknet’s own docs do not, so the rating is Partially Live.
 
 ## Watch List
 
@@ -84,3 +85,5 @@ Source: [Argent Passkey Account Example](https://raw.githubusercontent.com/argen
 - Can a full mainnet spend confirm the prepared-key ML-DSA-44 measurement? The prepared-key benchmark contradicts the claim that ML-DSA-44 necessarily exceeds the validation limit.
 - Can SLH-DSA-SHAKE-128s fit the validation limit without a cheaper protocol operation?
 - Is there an audited migration that keeps the existing address and can remove the legacy signing path?
+- Does the deployed Cartridge Controller class `0x511dd75d…` match the GitHub source used here? Can its owner approve sessions that use Stark keys?
+- Does any official Starknet document explain how to send a native transfer from a P-256-only account?

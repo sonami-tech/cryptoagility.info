@@ -26,6 +26,7 @@ Source: [Primary evidence](https://akash.network/docs/developers/akt/queries-and
 - [Akash documents the mainnet upgrade to Cosmos SDK 0.53.](https://akash.network/blog/akash-mainnet-14-the-core-overhaul-that-changes-everything/)
 - [The Akash SDK verifies transactions across account key types.](https://github.com/akash-network/cosmos-sdk/blob/v0.53.8-akash.1/x/auth/ante/sigverify.go#L575-L591)
 - [Cosmos documents the upstream post-quantum account key.](https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys)
+- [Mainnet 14](https://akash.network/blog/akash-mainnet-14-the-core-overhaul-that-changes-everything/): The upgrade at block 23,939,793 on October 28, 2025, moved to Cosmos SDK 0.53, which accepts Ed25519 account signatures. P-256 entered at Mainnet 3 in April 2022, from a secondary source. A check of every validator’s Ed25519 key as an account found no stored account key. No transfer is confirmed, so the rating is In Development.
 
 ## Watch List
 

@@ -62,3 +62,4 @@ Source: [Draco II Proposal](https://github.com/crypto-org-chain/chain-main/discu
 ## Open Questions
 
 - What confirmed mainnet sends show sustained use of P-256? Can a native CRO bank send use Ed25519 end to end? The SDK gas check lists it, while the key reference assigns it to consensus.
+- P-256 was added in Draco II on December 7, 2021. A partial scan of 377,700 accounts found no P-256 or Ed25519 keys. With no confirmed P-256 spend, `statusNow` is One Classical Scheme.

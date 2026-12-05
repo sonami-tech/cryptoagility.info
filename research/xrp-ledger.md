@@ -56,6 +56,8 @@ Source: [SignerListSet](https://xrpl.org/docs/references/protocol/transactions/t
 - [XRP Ledger Sidechains](https://xrpl.org/docs/concepts/xrpl-sidechains): Explains how separate chains can use different rules.
 - [XLS-0100: Smart Escrows](https://xls.xrpl.org/xls/XLS-0100-smart-escrows.html): Defines conditions for escrow release.
 - [Transaction Cost](https://xrpl.org/docs/concepts/transactions/transaction-cost): Explains that the sending account pays the XRP fee.
+- [First Ed25519 Payment](https://livenet.xrpl.org/transactions/B8DD1FBC26B5C5CE3FDCF0FA0263689756EE7D2AE8EDBBB36361A65DB1FE8604): On September 25, 2015, an account with an Ed25519 master key sent 2,000,000 XRP and paid a 10,000-drop fee. Rippled 0.28.0 added Ed25519 in April 2015, before amendments existed.
+- Mature Usage Sample (December 5, 2026): A sample of 156 ledgers per quarter on 13 days found 1,020 to 9,188 qualifying Ed25519 payments in each quarter from 2023 Q4 to 2026 Q3. Over 97% sent 1,000 drops or less, and the top sender made 4% to 50% of each quarter's sample. Every quarter has qualifying transfers on all 13 sampled days. No sender documents these payments as tests. Under the count-only rule, a sample that meets the bar is enough, so XRP Ledger is Mature.
 
 ## Watch List
 - [XRP Ledger Standards Discussion 295](https://github.com/XRPLF/XRPL-Standards/discussions/295): Read revisions for changes to key encoding, rotation, or multisigning.

@@ -52,6 +52,7 @@ Source: [Cosmos SDK 0.53.8 Transaction Signature Verification](https://raw.githu
 - [Gaia 27 Testnet Bank Multisend Gas Study](https://forum.cosmos.network/t/empirical-study-bank-multi-send-gas-surcharge-in-gaia-v27-0-0/16814): Provides a testnet gas reference for bank transfers.
 - [Cosmos SDK 0.53.8 Transaction Builder](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.53.8/x/auth/tx/builder.go): Defaults to the first signer for fee payment.
 - [Cosmos SDK 0.55.0 Signature Verification](https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.55.0/x/auth/ante/sigverify.go): Uses the existing account signature check for ML-DSA-65 and adds its verification charge.
+- [Ed25519 Account Transfer](https://cosmos-api.w3coins.io/cosmos/tx/v1beta1/txs?query=tx.height=32502078): On August 14, 2026, at height 32,502,078, an account whose only key is Ed25519 sent 99.08 ATOM and paid a 5,000-uatom fee. The key is the Crosnest validator’s consensus key, reused as an account key. Gaia v25 enabled Ed25519 on June 30, 2025. No official Hub document explains an Ed25519 account route, so the rating is Partially Live.
 
 ## Watch List
 - [Gaia Releases](https://github.com/cosmos/gaia/releases): Check for the SDK dependency bump, key registration, and network upgrade instructions.
@@ -62,3 +63,4 @@ Source: [Cosmos SDK 0.53.8 Transaction Signature Verification](https://raw.githu
 ## Open Questions
 - Which Gaia upgrade and wallet releases will support ML-DSA-65 account transactions on Cosmos Hub?
 - What does a complete ATOM spend with a guest verifier cost under the Hub's gas and size limits?
+- P-256 (Gaia v6) and Ed25519 (Gaia v25) were added after launch. Find a confirmed self-paid transfer with either. An Ed25519 account exists, but public nodes are pruned. No Hub doc explains a route.

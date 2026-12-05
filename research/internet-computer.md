@@ -58,6 +58,7 @@ Source: [ICRC-1 Transfer Rule](https://github.com/dfinity/ICRC-1/tree/main/stand
 - [What is ICP's post-quantum migration plan](https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099): A community question that asks for a migration plan, including user signatures. It had no official DFINITY answer when checked.
 - [NNS Proposal Types](https://docs.internetcomputer.org/references/nns-proposal-types/): Defines the standing replica version election and deployment processes.
 - [ICRC-1 Transfer Rule](https://github.com/dfinity/ICRC-1/tree/main/standards/ICRC-1#icrc1_transfer): Defines the sending account and the fee paid by the caller.
+- [Interface Spec Changelog](https://docs.internetcomputer.org/references/ic-interface-spec/changelog/): Version 0.18.1 on August 4, 2021, added RSA PKCS#1 v1.5 signatures for WebAuthn, after Genesis. A request signed by such a key can call the ledger transfer. No such transfer was found, so the rating is In Development.
 
 ## Watch List
 - [IC interface spec changelog commits feed](https://github.com/dfinity/developer-docs/commits/main/docs/references/ic-interface-spec/changelog.md.atom): Look for a new entry that adds a user signature scheme, such as ML-DSA, to the signatures section. Check the Atom feed for new commits.

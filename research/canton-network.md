@@ -56,6 +56,7 @@ Source: [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/g
 - [Synchronizer Traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic): Explains the participant traffic balance and the traffic charge per byte.
 - [Logical Synchronizer Upgrades](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade): Defines the standing process for activating a new protocol version.
 - [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/global-synchronizer/production-operations/logical-synchronizer-upgrade#high-level-overview): Shows that participant traffic accounting survives a protocol upgrade.
+- [CIP-0062](https://raw.githubusercontent.com/canton-foundation/cips/main/cip-0062/cip-0062.md): Canton 3.3 with secp256k1 keys reached MainNet on June 25, 2025. Whether the Global Synchronizer allows secp256k1 for external parties, and whether a transfer exists, remain unverified. The roadmap stage, In Development, already covers this.
 
 ## Watch List
 
@@ -69,3 +70,4 @@ Source: [Canton Logical Synchronizer Upgrade Vote](https://docs.canton.network/g
 
 - Can an external party use ML-DSA submission keys for Canton Coin on the Global Synchronizer without changing its party ID?
 - Will wallets and confirming participant nodes support mixed classical and post-quantum thresholds during migration?
+- secp256k1 became a protocol key in Canton 3.3 in May 2025. Scan APIs denied access, so no transfer is confirmed. Fees come from a participant traffic balance. Does that meet the own-account fee test?

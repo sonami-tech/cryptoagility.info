@@ -58,6 +58,8 @@ Source: [GateChain Node Binaries](https://github.com/gatechain/node-binary#manua
 - [GateChain Account Abstraction Guide](https://www.gatechain.io/docs/tools/AccountAbstraction): The guide describes smart wallets and bundlers on GateChain.
 - [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702): The specification defines delegation authorized by the existing ECDSA key.
 - [Daimo P-256 Verifier](https://github.com/daimo-eth/p256-verifier): Daimo measures a Solidity signature check for EVM wallets.
+- [GateChain EVM Endpoints](https://github.com/gatechain/gatechain-docs/blob/45fd36fa94d9c629389b2bf321a541f70d9d000f/docs/en/integration/endpoints/index.md): Lists `evm.gatenode.cc`. That endpoint returns transaction `0x9247d379885b804c3676650eaefab02efa2c4d1c83ef99e29b116eb516e6cd56`. On May 20, 2021, after the stress test, a secp256k1 account with no contract code sent GT and paid its own gas. A 21,000-gas transfer on December 4, 2026, `0x9f866323…80e8`, shows the path is still live.
+- [First Transfer After the Stress Test](https://www.gatescan.org/gatechain/en/tx/0x858432d59a1a6bf58544be51c6bbde00161b88d73a3e02e488c20e4332cde82b): Gate announced the end of the stress test on May 20, 2021. A scan from the first block of May 21 found this 2,000 GT transfer in block 958,891 at 02:47 UTC. The sender is a secp256k1 account with no contract code, and it paid its own gas. The May 20 transfer is no longer used, because it fell inside the stress-test window.
 
 ## Watch List
 

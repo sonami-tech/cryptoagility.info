@@ -50,6 +50,8 @@ Source: [Zakura Transparent Output Prototype](https://github.com/zakura-core/com
 - [Zakura Transparent Output Prototype](https://github.com/zakura-core/common/pull/724): Defines dedicated outputs and an SLH-DSA signature format without activating a consensus change.
 - [Zakura Wallet Spend Prototype](https://github.com/zakura-core/wallet-libraries/pull/395): Reports funding, spending, and restoring the proposed outputs on a development branch.
 - [Zakura Transparent Wallet Design](https://zakura.com/engineering/transparent-pir-rotating-addresses/): Discusses a possible one-time signing option for transparent wallets.
+- [First Sapling Spend](https://mainnet.zcashexplorer.app/transactions/80d6902f0a5ec4d6aa7db2ffddf75f05854d603565f0227ecd7dff58ba5c94cc): In block 419,202 on October 29, 2018, a transaction with no transparent inputs spent one Sapling note with a RedJubjub signature and paid its 0.0001 ZEC fee from the shielded value.
+- Mature Usage Count (December 5, 2026): The Blockchair Zcash API counted non-coinbase v5 and v6 transactions with no transparent inputs and at most two transparent outputs. Each quarter from 2023 Q4 to 2026 Q3 has 14,893 to 230,270, or 6.9% to 38.1% of non-coinbase transactions, with at least 100 on 85 or more days. The filter leaves out v4 Sapling transactions, so these are lower bounds. v5 has no Sprout fields ([ZIP 225](https://zips.z.cash/zip-0225)), and v6 carries only transparent, Sapling, Orchard, and Ironwood parts ([ZIP 229](https://zips.z.cash/zip-0229)). Each counted transfer is therefore signed only by Sapling or Orchard-protocol spend signatures. Both were added after launch, so the count needs no split between them.
 
 ## Watch List
 

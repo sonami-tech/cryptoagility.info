@@ -51,6 +51,7 @@ Source: [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/
 - [Mainnet gas schedule](https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::gas_schedule::GasScheduleV2): Lists the `txn.slh_dsa_sha2_128s.base` charge, the `txn.max_transaction_size_in_bytes` limit, and the `txn.max_aa_gas` cap for account abstraction.
 - [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/blob/c7f8af62af80bedbf5b4824095fab0be29f9587c/aptos-move/framework/aptos-framework/sources/transaction_validation.move): Checks the transaction authentication key against the stored key and uses the sender as the default fee payer.
 - [AIP-66 Public Submission](https://github.com/aptos-foundation/AIPs/pull/317): Records when the passkey proposal opened for public review.
+- [secp256k1 Transfer](https://explorer.aptoslabs.com/txn/547323352?network=mainnet): On April 11, 2024, account `0x717a…b745` sent APT with `aptos_account::transfer` and paid its own gas. The indexer records one `secp256k1_ecdsa` signature from the sender and no fee payer. The address derives from the secp256k1 key, so it never had an Ed25519 key.
 
 ## Watch List
 - [Aptos AIPs folder](https://github.com/aptos-foundation/AIPs/tree/main/aips): Look for new signature scheme AIPs, such as ML-DSA or Falcon, and status changes to AIP-137 and AIP-104. Check the commit feed at `https://github.com/aptos-foundation/AIPs/commits/main.atom`.
@@ -66,3 +67,5 @@ Source: [Aptos Transaction Validation](https://github.com/aptos-labs/aptos-core/
 - No cost data exists for a post-quantum verifier written in Move, and `txn.max_aa_gas` caps the authentication function. Check whether an SLH-DSA or ML-DSA Move verifier fits under the cap at practical cost, which bears on the Level 1 case.
 - AIP-137 cites a 75-second SLH-DSA-SHA2-128s signing time on a Trezor Model T. Check whether hardware wallets plan support.
 - No governance proposal to enable flag 107 on testnet or mainnet was checked in detail. Confirm at the next update whether one exists.
+- Is there an earlier secp256k1-only transfer? The feature flag was on by December 2023.
+- Is there a WebAuthn passkey-only transfer? Keyless transfers carry a required Aptos training signature and do not qualify.
