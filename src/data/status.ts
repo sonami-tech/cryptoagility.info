@@ -54,13 +54,13 @@ export const STATE_INFO: Record<
     short: 'No Plan',
     badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/40',
     bar: 'bg-slate-500',
-    description: 'No roadmap or work toward adding new schemes is publicly visible.',
+    description: 'No roadmap or work toward a new signing scheme for users is publicly visible.',
   },
   Planned: {
     short: 'Planned',
     badge: 'bg-violet-400/15 text-violet-300 ring-violet-400/40',
     bar: 'bg-violet-400',
-    description: 'A roadmap or proposal exists, but little code is written.',
+    description: 'A roadmap or proposal toward a new signing scheme exists, but little code is written.',
   },
   'In Development': {
     short: 'Development',

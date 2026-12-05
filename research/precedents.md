@@ -42,7 +42,7 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 - **Verify one year of use.** In each of four consecutive full UTC quarters after activation under the same method, verify at least 100 qualifying transactions across at least 10 UTC days, and either at least 1% of ordinary native transfer transactions on the chain or at least 1,000 qualifying transactions. For quarters 1–2 and 3–4 separately, verify that two independently controlled users or services each used the scheme in both quarters. Separate addresses alone do not show separate control.
 - **Use reproducible counts.** Count finalized ordinary native transfer transactions across all schemes for the share. A qualifying transaction is one of these transfers where the added scheme alone authorizes spending and fees through the named path and method, with no legacy bypass. Count batches once and exclude known tests and staged activity from both counts. Cite the dates, data, counting method, and evidence of separate control. If the share is unknown, the 1,000-transaction test still applies. Mark inconclusive evidence as unverified.
 - **Keep a dated result.** Keep maturity while the method is open for upgrades and at least one scheme it added still lets users spend and pay fees on its own. Otherwise keep the result as history. Falling volume and retirement of the first qualifying scheme need no retest. Material changes to shared integration, activation, spend, or fee rules require a fresh addition and usage period. A confirmed mainnet failure of shared authorization restarts the usage period after verified repair. Routine fixes preserve the result. Withdraw maturity if the evidence is invalid unless another addition already passed.
-- **Keep the pilot separate.** Validate the thresholds on chain data before publishing method maturity. Level, Progress, and map scores keep their current rules.
+- **Keep the pilot separate.** Validate the thresholds on chain data before publishing method maturity. The pilot does not change Level, Progress, or map scores.
 
 ### Level 3 and None
 
@@ -57,13 +57,21 @@ Rulings on cases that the definitions in `src/data/status.ts` do not settle alon
 
 ## Progress
 
-- **Progress measures the chain's own roadmap toward adding new schemes.** Post-quantum readiness alone does not count.
+- **Progress measures the chain's own roadmap toward adding a new signing scheme on the rated path.** The roadmap need not be framed as agility. Independent experiments and post-quantum readiness alone do not count.
 - **A new scheme counts toward progress whether it is classical or post-quantum.** For example, a P-256 passkey rollout counts the same as an ML-DSA rollout.
+- **Rate a post-quantum plan like any other roadmap.** Use the stage definitions in `src/data/status.ts`. The plan counts only when it adds a scheme that users can spend with on the rated path. Consensus or bridge signatures, research requests, and plans that only freeze or recover old keys do not count.
 - **A verifier live for contracts only does not count as a live scheme on the rated path.** Filecoin's P-256 verifier is an example.
 - **Years of use of the original scheme alone do not make a chain Mature.**
 - **A scheme added long ago, with no further roadmap, does not keep progress high.** Rate progress from the current roadmap.
 - **Planned needs a current, published roadmap or proposal that covers how users authorize spending on the rated path.** It need not name the new scheme. An announcement that does not cover this path, or a request for a study, is not a roadmap or proposal. Record it in `keyMilestones`.
-- **A Level None chain has progress No Public Plan.** A Level 3 chain cannot be Partially Live or higher.
+- **A Level None chain has progress No Public Plan.**
+- **Reapply the Level rules when Level 3 work goes live.** The live change can move the chain to Level 1 or Level 2. If it stays Level 3, rate Progress from the live rollout. A rollout is live only when the new scheme can authorize spending on mainnet. Publishing signatures as data does not count.
+
+## Map Score
+
+- **A live post-launch addition sets a minimum map score of 10 for Level 1 and Level 2.** It credits working capability when no current roadmap remains. The map score becomes the higher of the usual score and 10. Level 3 and None do not get the minimum.
+- **A live post-launch addition needs these facts.** A distinct classical or post-quantum scheme first became usable on the rated path after mainnet launch. The chain's usual upgrade process or a verifier deployment open to any user made it usable. A contract counts when the protocol uses it as the account's spend rule, as in the Level 1 test. One confirmed mainnet transfer shows the scheme is live, as defined in the Level section, and that its account paid the fee. A re-encoding of an existing scheme, a launch scheme, or a verifier that only other contracts call does not count.
+- **Record the date of the first confirmed qualifying transfer in `liveAddition`.** Match it to a `keyMilestones` entry and list the transfer in `sources`. Check for a live addition whenever a Level 1 or Level 2 chain is rated No Public Plan. Keep the field while an added scheme is still live, even after Progress rises.
 
 ## Details
 

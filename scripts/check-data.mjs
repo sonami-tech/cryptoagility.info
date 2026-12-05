@@ -48,6 +48,11 @@ for (const e of ecosystems) {
   if (e.statusNext !== null && (typeof e.statusNext !== 'string' || !e.statusNext || e.statusNext.length > MAX_STATUS)) {
     errors.push(`${e.name}: statusNext must be null or 1 to ${MAX_STATUS} characters.`)
   }
+  // The live-addition score minimum applies only to Level 1 and Level 2, and its date must match a milestone.
+  if (e.liveAddition !== undefined && (![1, 2].includes(e.level) || !isIsoDate(e.liveAddition) ||
+    !e.keyMilestones?.some((m) => m.date === e.liveAddition))) {
+    errors.push(`${e.name}: liveAddition must be a milestone date on a Level 1 or Level 2 chain.`)
+  }
   if (!Array.isArray(e.sources) || e.sources.length < MIN_SOURCES) {
     errors.push(`${e.name}: needs at least ${MIN_SOURCES} sources.`)
   }

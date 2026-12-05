@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState } from 'react'
 import { chainLogo } from '../data/chainLogos'
 import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
-  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
+  CAP_HEIGHT, CAP_LOGO_RADIUS, CAP_PLOT, LIVE_ADDITION_FLOOR, MARKET_CAP_MAP_TITLE, agilityScore, createMarketCapMap,
   MAP_WIDTH, marketCapLabel, marketCapTick, type MarketCapScales, type MarketCapMarker,
 } from '../data/marketCapChart'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
@@ -45,6 +45,7 @@ function ScoreGuide() {
           </tbody>
         </table>
       </div>
+      <p className="mt-4 text-sm text-slate-300">A Level 1 or Level 2 chain scores at least {LIVE_ADDITION_FLOOR} when a scheme added after launch is live on mainnet.</p>
       <p className="mt-4 text-sm text-slate-300">Linear scales give equal space to equal differences. Log scales give equal space to equal ratios. Score 0 has its own lane.</p>
       {marketCapNotes.length > 0 && <div className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-300">
         <h4 className="font-semibold text-slate-100">Market Cap Coverage</h4>

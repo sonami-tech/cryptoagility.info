@@ -12,10 +12,14 @@ const SCORE_WEIGHTS = {
 } satisfies Record<ProgressState, [progress: number, flexibilityBonus: number]>
 
 const LEVEL_MULTIPLIER = { None: 0, L3: 0, L2: 0.5, L1: 1 }
+// Credits a working post-launch scheme on a Level 1 or Level 2 chain with little current work.
+export const LIVE_ADDITION_FLOOR = 10
 
-export function agilityScore(chain: Pick<Ecosystem, 'state' | 'level'>) {
+export function agilityScore(chain: Pick<Ecosystem, 'state' | 'level' | 'liveAddition'>) {
   const [progress, bonus] = SCORE_WEIGHTS[chain.state]
-  return progress + bonus * LEVEL_MULTIPLIER[levelKey(chain.level)]
+  const level = levelKey(chain.level)
+  const score = progress + bonus * LEVEL_MULTIPLIER[level]
+  return chain.liveAddition && (level === 'L1' || level === 'L2') ? Math.max(score, LIVE_ADDITION_FLOOR) : score
 }
 
 export type MapMarker = {
