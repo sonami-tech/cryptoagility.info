@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  Source for public/og-v1.png, the social share card. Render it at 1200x630, for example:
+  chrome --headless --window-size=1200,630 --screenshot=og.png scripts/og-card.html
+  Platforms cache the image by URL, so save a changed card under a new name and update the og:image tags in src/index.html.
+-->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Inter; src: url(https://rsms.me/inter/font-files/InterVariable.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: Inter, sans-serif; color: #e2e8f0; position: relative;
+  background: radial-gradient(ellipse 700px 300px at 40% -60px, rgba(52,211,153,0.20), transparent 70%), #020617; }
+.grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.07) 1px, transparent 1px);
+  background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%); }
+h1 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.06; color: #fff; }
+.grad { background: linear-gradient(90deg, #6ee7b7, #7dd3fc, #c4b5fd); -webkit-background-clip: text; color: transparent; padding-bottom: 0.08em; }
+.brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 30px; color: #cbd5e1; letter-spacing: -0.01em; }
+.abs { position: absolute; }
+</style></head><body><div class="grid"></div>
+  <div class="abs" style="left:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:22px">
+    <div class="brand"><svg width="44" height="44" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0f172a"/><path d="M21 30V22a11 11 0 0 1 22 0v8" fill="none" stroke="url(#lg)" stroke-width="8"/><rect x="11" y="27" width="42" height="29" rx="6" fill="url(#lg)"/><circle cx="32" cy="39" r="5" fill="#0f172a"/><rect x="29.5" y="39" width="5" height="10" rx="2.5" fill="#0f172a"/></svg>Crypto Agility</div>
+    <h1 style="font-size:66px;white-space:nowrap">Cryptography Breaks.<br><span class="grad">Can Your Chain Adapt?</span></h1>
+    <p style="font-size:34px;color:#cbd5e1;line-height:1.3;width:700px">Each blockchain is rated on upgrade speed and post-quantum progress.</p>
+  </div>
+  <div class="abs" style="right:64px;top:72px"><svg width="270" height="270" viewBox="-170 -170 340 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rg" x1="-106" y1="-106" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34d399"/><stop offset="0.5" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#bae6fd"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fill"><stop offset="0" stop-color="#312e81" stop-opacity="0.35"/><stop offset="1" stop-color="#312e81" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <circle r="106" fill="url(#fill)"/>
+  <path d="M71.58 -106.12 A128 128 0 0 1 78.80 100.87" stroke="#cbd5e1" stroke-opacity="0.28" stroke-width="1.2" fill="none"/>
+    <path d="M71.58 -106.12 A128 128 0 0 1 103.55 -75.24" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.6" fill="none"/>
+    <path d="M108.55 67.83 A128 128 0 0 1 78.80 100.87" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.6" fill="none"/><path d="M56.11 115.05 A128 128 0 0 1 -126.75 17.81" stroke="#cbd5e1" stroke-opacity="0.28" stroke-width="1.2" fill="none"/>
+    <path d="M56.11 115.05 A128 128 0 0 1 13.38 127.30" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.6" fill="none"/>
+    <path d="M-113.02 60.09 A128 128 0 0 1 -126.75 17.81" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.6" fill="none"/><path d="M-127.69 -8.93 A128 128 0 0 1 47.95 -118.68" stroke="#cbd5e1" stroke-opacity="0.28" stroke-width="1.2" fill="none"/>
+    <path d="M-127.69 -8.93 A128 128 0 0 1 -116.93 -52.06" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.6" fill="none"/>
+    <path d="M4.47 -127.92 A128 128 0 0 1 47.95 -118.68" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.6" fill="none"/><circle cx="54.5" cy="-122.4" r="1.2" fill="#fb7185" opacity="0.8"/><circle cx="72.6" cy="-120.9" r="0.95" fill="#fff" opacity="0.6000000000000001"/><circle cx="89.1" cy="-118.2" r="0.7" fill="#fff" opacity="0.4"/><circle cx="78.8" cy="108.4" r="1.2" fill="#fb7185" opacity="0.8"/><circle cx="68.4" cy="123.3" r="0.95" fill="#fff" opacity="0.6000000000000001"/><circle cx="57.8" cy="136.2" r="0.7" fill="#fff" opacity="0.4"/><circle cx="-133.3" cy="14.0" r="1.2" fill="#fb7185" opacity="0.8"/><circle cx="-141.0" cy="-2.5" r="0.95" fill="#fff" opacity="0.6000000000000001"/><circle cx="-146.9" cy="-18.0" r="0.7" fill="#fff" opacity="0.4"/>
+  <circle r="106" stroke="url(#rg)" stroke-width="8" stroke-opacity="0.25" fill="none" filter="url(#blur)"/>
+  <circle r="106" stroke="url(#rg)" stroke-width="1.8" fill="none"/>
+  <circle r="100.5" stroke="url(#rg)" stroke-width="0.6" stroke-opacity="0.3" fill="none"/>
+  <circle cx="87.5" cy="-59.9" r="3" fill="#fff"/>
+  <circle cx="87.5" cy="-59.9" r="9" fill="#a78bfa" opacity="0.35" filter="url(#blur)"/>
+  <circle r="26" fill="url(#core)" opacity="0.55"/>
+  <circle r="4" fill="#fff"/>
+</svg></div>
+  <div class="abs" style="left:96px;right:96px;bottom:72px">
+    <p style="font-size:30px;font-weight:600;color:#cbd5e1;margin-bottom:14px">Time to Replace a Broken Signature Scheme</p>
+    <div style="display:flex;gap:12px"><span style="flex:1;text-align:center;padding:10px 14px;border-radius:999px;font-size:26px;font-weight:650;white-space:nowrap;letter-spacing:-0.01em;color:#34d399;background:#34d39924;box-shadow:inset 0 0 0 2px #34d39980">Days to Weeks</span><span style="flex:1;text-align:center;padding:10px 14px;border-radius:999px;font-size:26px;font-weight:650;white-space:nowrap;letter-spacing:-0.01em;color:#38bdf8;background:#38bdf824;box-shadow:inset 0 0 0 2px #38bdf880">Weeks to Months</span><span style="flex:1;text-align:center;padding:10px 14px;border-radius:999px;font-size:26px;font-weight:650;white-space:nowrap;letter-spacing:-0.01em;color:#fbbf24;background:#fbbf2424;box-shadow:inset 0 0 0 2px #fbbf2480">Months to Years</span><span style="flex:1;text-align:center;padding:10px 14px;border-radius:999px;font-size:26px;font-weight:650;white-space:nowrap;letter-spacing:-0.01em;color:#cbd5e1;background:#94a3b824;box-shadow:inset 0 0 0 2px #94a3b880">Unknown</span></div>
+  </div></body></html>
