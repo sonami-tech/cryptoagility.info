@@ -1,5 +1,6 @@
 // Validates ecosystem data, market caps, and research/ before each build.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { SECTIONS, chainAnchor } from '../src/data/anchors.ts'
 
 const MIN_SOURCES = 3
 const MAX_STATUS = 36
@@ -9,8 +10,6 @@ const SHARED_RESEARCH = ['README.md', 'precedents.md', 'upstream.md', 'excluded.
 const { ecosystems, marketCaps, snapshotDate } = JSON.parse(readFileSync(new URL('../src/data/ecosystems.json', import.meta.url), 'utf8'))
 const researchDir = new URL('../research/', import.meta.url)
 
-// Must match the naming rule in research/README.md.
-const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 const isIsoDate = (date) => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
   !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date
@@ -19,12 +18,18 @@ const errors = []
 const names = new Set()
 const files = new Set()
 const usedAssets = new Set()
+// Chain anchors share the page with section anchors and section title ids.
+const reserved = new Set(Object.values(SECTIONS).flatMap((id) => [id, `${id}-title`]))
+const anchors = new Set()
 if (!isIsoDate(snapshotDate)) {
   errors.push('Expected a valid ISO snapshot date.')
 }
 for (const e of ecosystems) {
   if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
   names.add(e.name)
+  const anchor = chainAnchor(e.name)
+  if (anchors.has(anchor) || reserved.has(anchor)) errors.push(`${e.name}: link anchor #${anchor} is already in use.`)
+  anchors.add(anchor)
   if (!isIsoDate(e.evaluatedOn)) errors.push(`${e.name}: evaluatedOn must be a valid ISO date (YYYY-MM-DD).`)
   const asset = e.marketCapAsset
   if (asset === null) {
@@ -68,7 +73,7 @@ for (const e of ecosystems) {
   for (const s of e.sources ?? []) {
     if (!/^https:\/\//.test(s.url)) errors.push(`${e.name}: source URL must use https: ${s.url}`)
   }
-  const file = `${slug(e.name)}.md`
+  const file = `${anchor}.md`
   files.add(file)
   if (!existsSync(new URL(file, researchDir))) errors.push(`${e.name}: missing research/${file}.`)
 }

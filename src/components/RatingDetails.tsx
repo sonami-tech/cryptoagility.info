@@ -1,4 +1,6 @@
+import { chainAnchor } from '../data/anchors'
 import type { Ecosystem } from '../data/types'
+import { CopyLink } from './CopyLink'
 
 const evaluationDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
@@ -6,7 +8,10 @@ export function RatingDetails({ e }: { e: Ecosystem }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="space-y-3">
-        <p className="text-slate-200">{e.summary}</p>
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-slate-200">{e.summary}</p>
+          <CopyLink anchor={chainAnchor(e.name)} label={`Copy link to ${e.name}`} text="Copy Link" />
+        </div>
         <dl className="space-y-2 text-sm">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Last Evaluated</dt>

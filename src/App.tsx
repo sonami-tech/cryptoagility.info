@@ -1,8 +1,10 @@
 import { LevelBadge, ProgressMeter, StateBadge } from './components/Badges'
 import { MarketCapMap } from './components/MarketCapMap'
+import { CopyLink } from './components/CopyLink'
 import { Hero } from './components/Hero'
 import { StatusTable } from './components/StatusTable'
 import breaksTimeline from './assets/breaks-timeline.svg'
+import { SECTIONS } from './data/anchors'
 import { COVERAGE, ISSUES_URL, RULES_URL } from './data/ecosystems'
 import { MARKET_CAP_MAP_TITLE } from './data/marketCapChart'
 import { LEVEL_INFO, STATE_INFO, levelKey } from './data/status'
@@ -19,7 +21,12 @@ function Section({ id, alias, title, intro, children }: {
   return (
     <section id={id} className="relative mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-20">
       {alias && <span id={alias} aria-hidden="true" className="absolute top-0 scroll-mt-6" />}
-      <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
+      <div className="flex items-start justify-between gap-4">
+        <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight text-white md:text-4xl">{title}</h2>
+        <span className="mt-0.5 md:mt-1">
+          <CopyLink anchor={id} label={`Copy link to ${title}`} />
+        </span>
+      </div>
       {intro && <div className="mt-4 text-slate-300">{intro}</div>}
       <div className="mt-8">{children}</div>
     </section>
@@ -164,7 +171,7 @@ export default function App() {
         <Hero />
 
         <Section
-          id="status"
+          id={SECTIONS.status}
           title="Ecosystems at a Glance"
           intro={
             <div className="space-y-4">
@@ -191,8 +198,8 @@ export default function App() {
         </Section>
 
         <Section
-          id="market-cap-map"
-          alias="map"
+          id={SECTIONS.map}
+          alias={SECTIONS.mapAlias}
           title={MARKET_CAP_MAP_TITLE}
           intro={
             <p>
@@ -205,11 +212,11 @@ export default function App() {
           <MarketCapMap labelledBy="market-cap-map-title" />
         </Section>
 
-        <Section id="ratings" title="How to Read the Ratings">
+        <Section id={SECTIONS.ratings} title="How to Read the Ratings">
           <RatingGuide />
         </Section>
 
-        <Section id="why" title="Why Crypto Agility Matters">
+        <Section id={SECTIONS.why} title="Why Crypto Agility Matters">
           <WhyItMatters />
         </Section>
       </main>

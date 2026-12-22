@@ -2,7 +2,8 @@ import { RatingDetails } from './RatingDetails'
 import { RatingsFilters } from './RatingsFilters'
 import { UpdatePrompt } from './UpdatePrompt'
 import { matchingEcosystems, type RatingFilters } from '../data/ratingFilters'
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { chainAnchor } from '../data/anchors'
 import { chainLogo } from '../data/chainLogos'
 import { ecosystems } from '../data/ecosystems'
 import { LEVEL_INFO, levelKey } from '../data/status'
@@ -71,11 +72,38 @@ function Chevron({ open }: { open: boolean }) {
   )
 }
 
+const NO_FILTERS: RatingFilters = { level: 'All', state: 'All' }
+const CHAIN_BY_ANCHOR = new Map(ecosystems.map((e) => [chainAnchor(e.name), e.name]))
+
 export function StatusTable() {
-  const [filters, updateFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
+  const [filters, updateFilters] = useState<RatingFilters>(NO_FILTERS)
   const [open, setOpen] = useState<string | null>(null)
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT)
   const rows = useMemo(() => matchingEcosystems(ecosystems, filters).sort(compare(sort)), [filters, sort])
+  const scrollTarget = useRef<string>(undefined)
+
+  // A chain link such as #bitcoin opens that chain's details, even when filters would hide its row.
+  useEffect(() => {
+    function openFromHash() {
+      const anchor = decodeURIComponent(location.hash.slice(1))
+      const name = CHAIN_BY_ANCHOR.get(anchor)
+      if (!name) return
+      scrollTarget.current = anchor
+      updateFilters(NO_FILTERS)
+      setOpen(name)
+    }
+    openFromHash()
+    addEventListener('hashchange', openFromHash)
+    return () => removeEventListener('hashchange', openFromHash)
+  }, [])
+
+  // Scroll after the row renders open, because opening it changes the layout.
+  useEffect(() => {
+    const id = scrollTarget.current
+    if (!id) return
+    scrollTarget.current = undefined
+    document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  }, [open, filters])
 
   function setFilters(next: RatingFilters) {
     updateFilters(next)
@@ -181,8 +209,9 @@ function RatingsList({ rows, sort, sortBy, open, setOpen }: {
               return (
                 <Fragment key={e.name}>
                   <tr
+                    id={chainAnchor(e.name)}
                     onClick={() => setOpen(isOpen ? null : e.name)}
-                    className="grid cursor-pointer grid-cols-[auto_1fr_auto] gap-x-2 gap-y-2 border-b border-slate-800/70 px-4 py-3 transition hover:bg-slate-800/40 md:table-row md:p-0"
+                    className="scroll-mt-6 grid cursor-pointer grid-cols-[auto_1fr_auto] gap-x-2 gap-y-2 border-b border-slate-800/70 px-4 py-3 transition hover:bg-slate-800/40 md:table-row md:p-0"
                   >
                     <td className="col-span-2 md:px-4 md:py-3">
                       <div className="flex items-center gap-2">
