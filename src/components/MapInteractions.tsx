@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { LevelBadge, StateBadge } from './Badges'
 import { RatingDetails } from './RatingDetails'
+import { mapChainAnchor } from '../data/anchors'
 import { chainLogo } from '../data/chainLogos'
 import type { MarketCapMarker } from '../data/marketCapChart'
 import { LEVEL_INFO, levelKey } from '../data/status'
@@ -50,7 +51,7 @@ export function ChainDialog({ chain, close, children }: { chain: Ecosystem; clos
         <StateBadge state={chain.state} />
       </div>
       {children}
-      <RatingDetails e={chain} />
+      <RatingDetails e={chain} anchor={mapChainAnchor(chain.name)} />
     </MapDialog>
   )
 }

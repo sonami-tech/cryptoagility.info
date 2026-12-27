@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { SECTIONS, mapChainAnchor } from '../data/anchors'
 import { chainLogo } from '../data/chainLogos'
 import { COVERAGE, ecosystems } from '../data/ecosystems'
 import {
@@ -19,6 +20,10 @@ const bounds = { x: 0, y: 0, width: MAP_WIDTH, height: CAP_HEIGHT }
 const levels: AgilityLevel[] = [3, 2, 1]
 const marketCapNotes = ecosystems.flatMap((chain) => chain.marketCapNote ? [{ chain, ...chain.marketCapNote }] : [])
   .sort((a, b) => a.chain.name.localeCompare(b.chain.name, 'en'))
+
+const NO_FILTERS: RatingFilters = { level: 'All', state: 'All' }
+const MAP_CHAIN_BY_ANCHOR = new Map(ecosystems.filter((e) => e.marketCapAsset !== null).map((e) => [mapChainAnchor(e.name), e.name]))
+const linkedMapChain = () => MAP_CHAIN_BY_ANCHOR.get(decodeURIComponent(location.hash.slice(1)))
 
 const SCORE_GUIDE_TITLE = 'How the Score Works'
 const toolbarButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-sky-300 disabled:opacity-50'
@@ -76,22 +81,50 @@ function AxisSwitch({ label, checked, change }: { label: string; checked: boolea
 }
 
 export function MarketCapMap({ labelledBy }: { labelledBy: string }) {
-  const [filters, setFilters] = useState<RatingFilters>({ level: 'All', state: 'All' })
+  const [filters, setFilters] = useState<RatingFilters>(NO_FILTERS)
   const [scales, setScales] = useState(defaultScales)
+  const [selected, setSelected] = useState<string>()
+
+  // A map chain link such as #map-bitcoin opens that chain's map details, even when filters would hide it.
+  useEffect(() => {
+    function openFromHash() {
+      const name = linkedMapChain()
+      if (!name) return
+      setFilters(NO_FILTERS)
+      setSelected(name)
+      document.getElementById(SECTIONS.map)?.scrollIntoView({ block: 'start' })
+    }
+    openFromHash()
+    addEventListener('hashchange', openFromHash)
+    return () => removeEventListener('hashchange', openFromHash)
+  }, [])
+
+  function changeFilters(next: RatingFilters) {
+    setFilters(next)
+    setSelected(undefined)
+  }
+
+  // Leave the chain link so the same link opens the chain again later.
+  function closeChain() {
+    setSelected(undefined)
+    if (linkedMapChain()) history.replaceState(null, '', `#${SECTIONS.map}`)
+  }
+
   return (
     <>
-      <RatingsFilters filters={filters} onChange={setFilters} />
+      <RatingsFilters filters={filters} onChange={changeFilters} />
       <MarketCapChart key={`${filters.level}/${filters.state}`} chains={matchingEcosystems(ecosystems, filters)}
-        labelledBy={labelledBy} scales={scales} changeScales={setScales} />
+        labelledBy={labelledBy} scales={scales} changeScales={setScales}
+        selectedName={selected} select={setSelected} closeChain={closeChain} />
       <UpdatePrompt />
     </>
   )
 }
 
-function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
+function MarketCapChart({ chains, labelledBy, scales, changeScales, selectedName, select, closeChain }: {
   chains: Ecosystem[]; labelledBy: string; scales: MarketCapScales; changeScales: (scales: MarketCapScales) => void
+  selectedName: string | undefined; select: (name: string) => void; closeChain: () => void
 }) {
-  const [selected, setSelected] = useState<MarketCapMarker>()
   const [active, setActive] = useState<string>()
   const [showScoreGuide, setShowScoreGuide] = useState(false)
   const [download, setDownload] = useState<'idle' | 'busy' | 'error'>('idle')
@@ -100,6 +133,7 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
   const clip = useId()
   const map = useMemo(() => createMarketCapMap(ecosystems, chains, scales), [chains, scales])
   const { markers, zeroLane } = map
+  const selected = markers.find(({ chain }) => chain.name === selectedName)
   const highlightedName = showScoreGuide ? undefined : selected?.chain.name ?? active
   const highlighted = markers.find(({ chain }) => chain.name === highlightedName)
   // Draw the enlarged logo above its neighbors and keep the button order fixed.
@@ -186,7 +220,7 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
               </svg>
               <div className="absolute inset-0">
                 {markers.map((marker) => <MarkerButton key={marker.chain.name} marker={marker} bounds={bounds} active={active === marker.chain.name}
-                  setActive={setActive} select={setSelected} metrics={`${marker.score}/100 · ${marketCapLabel.format(marker.quote.usd)} (${marker.quote.symbol})`} />)}
+                  setActive={setActive} select={(marker: MarketCapMarker) => select(marker.chain.name)} metrics={`${marker.score}/100 · ${marketCapLabel.format(marker.quote.usd)} (${marker.quote.symbol})`} />)}
               </div>
             </div>
           </div>
@@ -197,7 +231,7 @@ function MarketCapChart({ chains, labelledBy, scales, changeScales }: {
       {showScoreGuide && <MapDialog heading={SCORE_GUIDE_TITLE} close={() => setShowScoreGuide(false)}>
         <ScoreGuide />
       </MapDialog>}
-      {selected && <ChainDialog chain={selected.chain} close={() => setSelected(undefined)}>
+      {selected && <ChainDialog chain={selected.chain} close={closeChain}>
         <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-300">
           <div><dt className="font-semibold text-slate-100">Agility Score</dt><dd>{selected.score} / 100</dd></div>
           <div><dt className="font-semibold text-slate-100">Asset Market Cap</dt><dd>

@@ -22,20 +22,22 @@ function LinkIcon({ done }: { done: boolean }) {
   )
 }
 
-async function writeClipboard(text: string) {
+async function writeClipboard(text: string, link: HTMLElement) {
   try {
     await navigator.clipboard.writeText(text)
     return true
   } catch {
     // The clipboard API exists only on HTTPS and localhost pages, so a dev server on the LAN needs the old method.
+    // The field sits next to the link, because an open modal dialog blocks selection everywhere else.
     const field = document.createElement('textarea')
     field.value = text
     field.style.position = 'fixed'
     field.style.opacity = '0'
-    document.body.append(field)
+    link.after(field)
     field.select()
     const copied = document.execCommand('copy')
     field.remove()
+    link.focus()
     return copied
   }
 }
@@ -52,8 +54,9 @@ export function CopyLink({ anchor, label, text }: { anchor: string; label: strin
 
   async function copy(event: React.MouseEvent) {
     event.preventDefault()
+    const link = event.currentTarget as HTMLElement
     const url = new URL(`#${anchor}`, location.href).href
-    if (await writeClipboard(url)) {
+    if (await writeClipboard(url, link)) {
       setResult('copied')
     } else {
       history.replaceState(null, '', url)

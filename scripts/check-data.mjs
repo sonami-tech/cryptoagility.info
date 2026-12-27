@@ -1,6 +1,6 @@
 // Validates ecosystem data, market caps, and research/ before each build.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { SECTIONS, chainAnchor } from '../src/data/anchors.ts'
+import { MAP_CHAIN_PREFIX, SECTIONS, chainAnchor } from '../src/data/anchors.ts'
 
 const MIN_SOURCES = 3
 const MAX_STATUS = 36
@@ -28,7 +28,7 @@ for (const e of ecosystems) {
   if (names.has(e.name)) errors.push(`${e.name}: duplicate name.`)
   names.add(e.name)
   const anchor = chainAnchor(e.name)
-  if (anchors.has(anchor) || reserved.has(anchor)) errors.push(`${e.name}: link anchor #${anchor} is already in use.`)
+  if (anchors.has(anchor) || reserved.has(anchor) || anchor.startsWith(MAP_CHAIN_PREFIX)) errors.push(`${e.name}: link anchor #${anchor} is already in use.`)
   anchors.add(anchor)
   if (!isIsoDate(e.evaluatedOn)) errors.push(`${e.name}: evaluatedOn must be a valid ISO date (YYYY-MM-DD).`)
   const asset = e.marketCapAsset

@@ -255,7 +255,7 @@ function RatingsList({ rows, sort, sortBy, open, setOpen }: {
                   {isOpen && (
                     <tr className="block border-b border-slate-800/70 bg-slate-950/60 md:table-row">
                       <td colSpan={5} className="block px-4 py-5 md:table-cell">
-                        <RatingDetails e={e} />
+                        <RatingDetails e={e} anchor={chainAnchor(e.name)} />
                       </td>
                     </tr>
                   )}
