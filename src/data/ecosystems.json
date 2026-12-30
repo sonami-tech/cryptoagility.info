@@ -5124,17 +5124,17 @@
     {
       "name": "Injective",
       "ticker": "INJ",
-      "evaluatedOn": "2026-12-05",
+      "evaluatedOn": "2026-12-29",
       "marketCapAsset": "injective",
       "level": 2,
-      "state": "No Public Plan",
+      "state": "In Development",
       "currentSchemes": "Wallets use secp256k1 ECDSA with Cosmos or Ethereum-style keys. The last published code also accepts Ed25519, but no Ed25519 mainnet spend is confirmed.",
-      "pqSchemes": "Injective announced quantum-resistant infrastructure in response to a call to protect users' funds. The team says work is underway. Its scope for user signatures is still open.",
+      "pqSchemes": "ML-DSA-65 accounts can send INJ and pay their own fees on the Frontier testnet. Injective has not deployed them to mainnet.",
       "statusNow": "One Classical Scheme",
-      "statusNext": "Post-Quantum Announced",
+      "statusNext": "Post-Quantum on Testnet",
       "mechanism": "The last published handler checks each account's stored key and uses the same fee rule for every key type.",
       "contractWorkaround": "EVM smart accounts can run custom checks. A Solidity P-256 check costs about 330,000 gas.",
-      "summary": "Published code shows a shared signer check. Injective announced post-quantum work and has yet to publish a plan for user signing.",
+      "summary": "Published code shows a shared signer check. Injective is testing ML-DSA-65 accounts on its Frontier testnet.",
       "keyMilestones": [
         {
           "date": "2025-11-11",
@@ -5143,6 +5143,14 @@
         {
           "date": "2026-10-12",
           "event": "Injective announced quantum-resistant infrastructure work."
+        },
+        {
+          "date": "2026-12-27",
+          "event": "Governance passed proposal 729 to launch the Frontier post-quantum testnet."
+        },
+        {
+          "date": "2026-12-29",
+          "event": "Injective launched Frontier, its first public post-quantum testnet, with ML-DSA-65 accounts."
         }
       ],
       "sources": [
@@ -5196,11 +5204,11 @@
         },
         {
           "title": "A Cosmos secp256k1 key pays for its own native INJ transfer.",
-          "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283"
+          "url": "https://injective-api.polkachu.com/cosmos/tx/v1beta1/txs/427271ABCD693D010A5F5C0FB597ABAD0BB42ECAA923E52AAE52A99493909283"
         },
         {
           "title": "An Ethereum-style secp256k1 key pays for its own native INJ transfer.",
-          "url": "https://sentry.lcd.injective.network/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5"
+          "url": "https://injective-api.polkachu.com/cosmos/tx/v1beta1/txs/6B2BDA56601DCE6E7508AEAB7E6448CB38D7C4BD0A15205DFAD9B9A0EFABC5D5"
         },
         {
           "title": "The mainnet upgrade record confirms deployment of v1.20.3-safeharbor.2.",
@@ -5209,9 +5217,25 @@
         {
           "title": "Injective published a later mainnet release as binaries.",
           "url": "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.0-1794954936"
+        },
+        {
+          "title": "Injective describes ML-DSA-65 accounts, native transfers, and account rekeying on the Frontier testnet.",
+          "url": "https://injective.com/blog/injective-launches-frontier-post-quantum-finance-goes-live-on-testnet"
+        },
+        {
+          "title": "Governance proposal 729 approved the Frontier testnet launch.",
+          "url": "https://sentry.lcd.injective.network/cosmos/gov/v1/proposals/729"
+        },
+        {
+          "title": "Injective says it is developing post-quantum account signing on native and EVM paths.",
+          "url": "https://injective.com/quantum-security"
+        },
+        {
+          "title": "A Frontier account sent INJ and paid its own fee with one ML-DSA-65 signature.",
+          "url": "https://tm.frontier.injective.dev/tx?hash=0x3C239362FB1A513EC3B157A0C68FE1B5C2C6EDEBEE9EF5B91510A1459C03D2F0"
         }
       ],
-      "ratingNotes": "The last mainnet release with published node source, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path. Later releases shipped as binaries. An Ed25519 mainnet spend remains unconfirmed."
+      "ratingNotes": "The last mainnet release with published node source, v1.20.3-safeharbor.2, accepts Ed25519 on the ordinary Cosmos path. Later releases shipped as binaries. An Ed25519 mainnet spend remains unconfirmed. Frontier runs a closed-source build and resets daily."
     },
     {
       "name": "Sei",
